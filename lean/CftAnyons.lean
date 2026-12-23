@@ -366,7 +366,9 @@ import CftAnyons.ForMathlib.HilbertBasisDiagonalUnitary
 import CftAnyons.ForMathlib.HilbertBasisEigenspace
 import CftAnyons.ForMathlib.HilbertBasisRange
 import CftAnyons.ForMathlib.HilbertBasisWeightedShift
+import CftAnyons.ForMathlib.HolomorphicAcrossRealLine
 import CftAnyons.ForMathlib.HolomorphicPointwiseLimit
+import CftAnyons.ForMathlib.HyperbolicIntegral
 import CftAnyons.ForMathlib.IndicatorCfc
 import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
@@ -1098,6 +1100,7 @@ import CftAnyons.Results.Nets.TwoCopyBase
 import CftAnyons.Results.Nets.TwoCopyTransition
 import CftAnyons.Results.Nets.TwoIntervalGrowth
 import CftAnyons.Results.Nets.TwoIntervalGrowth.BasisExtension
+import CftAnyons.Results.Nets.TwoSidedStrip
 import CftAnyons.Results.Nets.TypeOneRigidity
 import CftAnyons.Results.Nets.UltralocalCode
 import CftAnyons.Results.Nets.UltralocalCode.Cells
