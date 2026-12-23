@@ -1,0 +1,165 @@
+id = "centre-semisimple"
+title = "The unitary centre of a unitary fusion category is a unitary fusion category"
+kind = "theorem"
+strand = "fusion"
+status = "open"
+rows = ["L3"]
+source_files = ["research/tube-paths.md"]
+source_commit = "a209bdb"
+lean_module = "CftAnyons.Results.Fusion.CentreFusion"
+notes = '''For goal G7 (briefs/goals-2026-12-23.md): L3 sums over the simple objects of the centre and takes its semisimplicity from the literature. Here it is proved. This argument is not in the source, so the module is reviewed.
+What is claimed: the full subcategory of the Drinfeld centre on the objects with a unitary half-braiding is semisimple (every object is a finite direct sum of simple objects), has finitely many isomorphism classes of simple objects, finite-dimensional hom spaces, duals, a simple unit and a positive adjoint. "Simple" means simple in the unitary centre. Nothing is said on half-braidings that are not unitary: that each of them is equivalent to a unitary one is not proved here.
+Route. (1) Let the hom spaces of a dagger category be finite dimensional with a positive faithful functional τ on endomorphisms. For f : X → Y let p be the orthogonal projection of 1 onto the left ideal J of the x : X → X with f x = 0, for the inner product τ(x† y) in the order that makes J invariant under composition from the free side. Then p is a self-adjoint idempotent that projects onto the kernel of f, by positivity also for test morphisms from other objects. Positive endomorphisms have a square root: it is the square root of a multiplication operator on this finite-dimensional Hilbert space, applied to 1. (2) Projections of the centre split in C, and the half-braiding restricts to the summand; finite orthogonal sums get the sum of the half-braidings. (3) Induction on dim End(z): if End(z) is not the scalars, the kernel projection of h - λ for a self-adjoint nonscalar h and an eigenvalue λ splits z. If End(z) is the scalars and z is not 0, z is simple. (4) A simple z has a nonzero morphism S → Fz from a simple S of C, hence a nonzero morphism I(S) → z from the induced object, so z is one of the finitely many summands of the I(S_i).
+Neither the trace property of τ nor centre-averaging is needed.'''
+
+[[input]]
+kind = "module"
+name = "decomposition"
+ref = "orthogonal-decomposition.decomposition"
+type = '''∀ X : C, ∃ (n : ℕ) (S : Fin n → C) (u : ∀ i, S i ⟶ X), (∀ i, Simple (S i)) ∧ (∀ i, u i ≫ (u i)† = 𝟙 (S i)) ∧
+  (∀ i j, i ≠ j → u i ≫ (u j)† = 0) ∧ ∑ i, (u i)† ≫ u i = 𝟙 X'''
+
+[[input]]
+kind = "module"
+name = "biproduct"
+ref = "orthogonal-decomposition.biproduct"
+type = '''∀ (n : ℕ) (A : Fin n → C), ∃ (B : C) (v : ∀ i, A i ⟶ B), (∀ i, v i ≫ (v i)† = 𝟙 (A i)) ∧
+  (∀ i j, i ≠ j → v i ≫ (v j)† = 0) ∧ ∑ i, (v i)† ≫ v i = 𝟙 B'''
+
+[[input]]
+kind = "module"
+name = "representatives"
+ref = "induced-half-braiding.representatives"
+type = '''(C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    ∃ (n : ℕ) (S S' : Fin n → C) (p : ∀ i, ExactPairing (S i) (S' i)),
+      (∀ i, Simple (S i)) ∧ (∀ i, @IsStandard C _ _ _ (S i) (S' i) (p i)) ∧
+      (∀ i j, Nonempty (S i ≅ S j) → i = j) ∧ ∀ s : C, Simple s → ∃ i, Nonempty (s ≅ S i)'''
+
+[[input]]
+kind = "module"
+name = "induced"
+ref = "induced-half-braiding.exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {n : ℕ} (S S' : Fin n → C) [∀ i, ExactPairing (S i) (S' i)]
+    [∀ i, IsStandard (S i) (S' i)] (hS : ∀ i, Simple (S i))
+    (hinj : ∀ i j, Nonempty (S i ≅ S j) → i = j)
+    (hall : ∀ s : C, Simple s → ∃ i, Nonempty (s ≅ S i)) (X : C) :
+    ∃ (D : (Center.isUnitary C).FullSubcategory) (u : ∀ i, S i ⊗ (X ⊗ S' i) ⟶ D.obj.1)
+      (η : X ⟶ D.obj.1),
+      (∀ i, u i ≫ (u i)† = 𝟙 _) ∧ (∀ i j, i ≠ j → u i ≫ (u j)† = 0) ∧
+      ∑ i, (u i)† ≫ u i = 𝟙 D.obj.1 ∧ η ≫ η† = 𝟙 X ∧
+      ∀ (z : Center C) (f : X ⟶ z.1), ∃! g : D.obj ⟶ z, η ≫ g.f = f'''
+
+[[input]]
+kind = "module"
+name = "dual"
+ref = "dual-half-braiding.dual"
+type = '''∀ {E E' : C} (e : HalfBraiding E) (he : e.IsUnitary) [ExactPairing E E'] [IsStandard E E'],
+  ∃ (e' : HalfBraiding E') (he' : e'.IsUnitary),
+    (∀ X : C, (e'.β X).hom = 𝟙 _ ⊗≫ (E' ⊗ X) ◁ η_ E E' ⊗≫ E' ◁ (e.β X).inv ▷ E' ⊗≫
+      ε_ E E' ▷ (X ⊗ E') ⊗≫ 𝟙 _) ∧
+    ∃ P : ExactPairing (⟨⟨E, e⟩, he⟩ : (Center.isUnitary C).FullSubcategory) ⟨⟨E', e'⟩, he'⟩,
+      P.coevaluation.hom.f = η_ E E' ∧ P.evaluation.hom.f = ε_ E E'''
+
+[[input]]
+kind = "module"
+name = "standard_exists"
+ref = "standard-duals-exist.exists"
+type = "ExactPairing.HasStandardDuals C"
+
+[[input]]
+kind = "module"
+name = "positive"
+ref = "spherical-trace.positive"
+type = "0 ≤ traceForm X' f f, with equality only for f = 0"
+
+[[input]]
+kind = "definition"
+ref = "dagger-category"
+
+[[input]]
+kind = "definition"
+ref = "additive-dagger"
+
+[[input]]
+kind = "definition"
+ref = "linear-dagger"
+
+[[input]]
+kind = "definition"
+ref = "dagger-monoidal"
+
+[[input]]
+kind = "definition"
+ref = "positive-dagger"
+
+[[input]]
+kind = "definition"
+ref = "semisimple-category"
+
+[[input]]
+kind = "definition"
+ref = "finite-linear-category"
+
+[[input]]
+kind = "definition"
+ref = "fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "categorical-trace"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unit-scalar"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre-adjoint"
+
+[[output]]
+name = "fusion"
+type = '''(C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    IsUnitaryFusionCategory (Center.isUnitary C).FullSubcategory'''
+statement = '''Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}). The unitary centre of $\cat$ (\dref{unitary-centre}), with the tensor product of the Drinfeld centre and the adjoint of $\cat$ (\dref{unitary-centre-adjoint}), is a unitary fusion category. In particular every object of it is a finite direct sum of simple objects, and it has finitely many simple objects up to isomorphism.'''
+lean = "CategoryTheory.Center.isUnitaryFusionCategory"
+
+[[output]]
+name = "simples"
+type = '''(C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    (∃ (n : ℕ) (Z Z' : Fin n → (Center.isUnitary C).FullSubcategory) (p : ∀ i, ExactPairing (Z i) (Z' i)),
+      (∀ i, Simple (Z i)) ∧ (∀ i, @ExactPairing.IsStandard _ _ _ _ (Z i) (Z' i) (p i)) ∧
+      (∀ i j, Nonempty (Z i ≅ Z j) → i = j) ∧
+      ∀ z : (Center.isUnitary C).FullSubcategory, Simple z → ∃ i, Nonempty (z ≅ Z i)) ∧
+    (∀ z : (Center.isUnitary C).FullSubcategory,
+      ∃ (n : ℕ) (Z : Fin n → (Center.isUnitary C).FullSubcategory) (u : ∀ i, Z i ⟶ z),
+        (∀ i, Simple (Z i)) ∧ (∀ i, u i ≫ (u i)† = 𝟙 (Z i)) ∧
+        (∀ i j, i ≠ j → u i ≫ (u j)† = 0) ∧ ∑ i, (u i)† ≫ u i = 𝟙 z) ∧
+    ∀ z : (Center.isUnitary C).FullSubcategory, Simple z ↔
+      𝟙 z ≠ 0 ∧ ∀ h : z ⟶ z, ∃ c : ℂ, h = c • 𝟙 z'''
+statement = '''In the unitary centre of $\cat$ there are $n\in\NN$ and pairwise non-isomorphic simple objects $z_1,\dots,z_n$ with standard solutions (\dref{standard-solution}) such that every simple object is isomorphic to one of them. Every object $z$ has simple objects $w_i$ and morphisms $u_i\colon w_i\to z$, finitely many, with $\adj{u_i}u_i=\one$, $\adj{u_j}u_i=0$ for $i\ne j$ and $\sum_iu_i\adj{u_i}=\one$. An object $z$ is simple if and only if $\one_z\ne0$ and every endomorphism of $z$ is a multiple of $\one_z$.'''
+lean = "CategoryTheory.Center.exists_simple_objects"
