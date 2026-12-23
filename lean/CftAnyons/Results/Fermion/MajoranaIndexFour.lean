@@ -174,7 +174,8 @@ private theorem intertwines_of_isBounded {K : Type*} [NormedAddCommGroup K] [Inn
     [CompleteSpace K] (hadd : A.IsStronglyAdditive) (hin : A.IsInnerContinuous)
     {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (hπ : A.IsLocallyNormalFamily univ π)
     {S : K →L[ℂ] H} (hS : ∀ J : ProperArc, J.IsBounded →
-      ∀ a ∈ A.algebras J, S ∘L π J a = a ∘L S) (J : ProperArc) : ∀ a ∈ A.algebras J, S ∘L π J a = a ∘L S := by
+      ∀ a ∈ A.algebras J, S ∘L π J a = a ∘L S) (J : ProperArc) :
+    ∀ a ∈ A.algebras J, S ∘L π J a = a ∘L S := by
   have key (J : ProperArc) (G : Set ProperArc) (hG : ∀ K ∈ G, K ≤ J)
       (hgen : (A.algebras J : Set (H →L[ℂ] H)) =
         centralizer (centralizer (⋃ K ∈ G, (A.algebras K : Set (H →L[ℂ] H)))))
