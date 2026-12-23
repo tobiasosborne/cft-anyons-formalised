@@ -1,0 +1,141 @@
+id = "tensor-two-interval"
+title = "The two-interval index of a tensor product of completely rational nets"
+kind = "theorem"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "f8b53afcb6c8cf0556f04cb67d2fc2a007123fcbe896be1d1ff0faae98d0661e"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.TensorTwoInterval"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 7c420c01"
+notes = '''No upstream row states this module: it belongs to goal G9 (audits/2026-12-23-next-goals.md §4; the exception of ruling 1 of briefs/goals-2026-12-23.md covers it, message of the advisor of 2026-12-23).
+By tensor-net the inclusion of the algebra of two arcs in its dual algebra is the tensor product of the two inclusions. tensor-expectation.both needs isometries with orthogonal ranges that sum to the identity in the smaller algebra of each factor, indexed by a Hilbert basis of the other space.
+If neither net has a scalar arc algebra, both spaces are infinite-dimensional and separable (heat-separability), both have bases indexed by ℕ, and split-arc-algebras.isometries gives the isometries in the algebra of the first arc.
+If one net, say A, has a scalar arc algebra, then all its arc algebras are scalar (split-arc-algebras.scalars), and by Haag duality every operator on H commutes with every operator and is a scalar, so H is a line. Then the algebra of two arcs of A and its dual are equal, a basis of H has one member, and tensor-expectation.left with the isometry 1 gives the expectation for A(two arcs) ⊗ B(dual) onto A(two arcs) ⊗ B(two arcs). The same with the factors exchanged.
+The index itself is not computed. The constant is the product of the two constants. The hypotheses are more than what is used: the implementers play no role.'''
+
+[[input]]
+kind = "module"
+name = "two_arc_algebra"
+ref = "tensor-net.two_arc_algebra"
+type = '''(A.tensor B).twoArcAlgebra I₁ I₂ = vonNeumannTensor (A.twoArcAlgebra I₁ I₂) (B.twoArcAlgebra I₁ I₂)'''
+
+[[input]]
+kind = "module"
+name = "two_arc_dual"
+ref = "tensor-net.two_arc_dual"
+type = '''(A.tensor B).twoArcDual I₁ I₂ = vonNeumannTensor (A.twoArcDual I₁ I₂) (B.twoArcDual I₁ I₂)'''
+
+[[input]]
+kind = "module"
+name = "expectation_right"
+ref = "tensor-expectation.right"
+type = '''E ⊗ id is a normal expectation of M ⊗ P onto N ⊗ P with the constant of E, if N has isometries indexed by a basis of K'''
+
+[[input]]
+kind = "module"
+name = "expectation_left"
+ref = "tensor-expectation.left"
+type = '''the same with the expectation in the second factor'''
+
+[[input]]
+kind = "module"
+name = "expectation_both"
+ref = "tensor-expectation.both"
+type = '''E₁ ⊗ E₂ is a normal expectation with the product of the constants'''
+
+[[input]]
+kind = "module"
+name = "isometries"
+ref = "split-arc-algebras.isometries"
+type = '''on a separable space, with the split property and no scalar arc algebra, every arc algebra contains isometries s_n, n ∈ ℕ, with orthogonal ranges that sum to one'''
+
+[[input]]
+kind = "module"
+name = "scalars"
+ref = "split-arc-algebras.scalars"
+type = '''if one arc algebra is scalar, all are'''
+
+[[input]]
+kind = "module"
+name = "separable"
+ref = "heat-separability.of_dynamics"
+type = '''NetDynamics Ω R X → SeparableSpace H'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "tensor-net"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-vacuum-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-finite-two-interval-index"
+
+[[input]]
+kind = "definition"
+ref = "finite-index"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-dual"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-tensor-product"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[output]]
+name = "main"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : CircleNet H}
+    {B : CircleNet K} {R : ℝ → unitary (H →L[ℂ] H)} {S : ℝ → unitary (K →L[ℂ] K)} {X : H →L[ℂ] H}
+    {Y : K →L[ℂ] K} (hA : IsCompletelyRationalVacuumNet A R X)
+    (hB : IsCompletelyRationalVacuumNet B S Y) : (A.tensor B).HasFiniteTwoIntervalIndex'''
+statement = '''Let $H$ and $K$ be complex Hilbert spaces, $A$ a net on the circle on $H$ and $B$ one on $K$ \dref{circle-net}. If $A$ with rotations $R$ and heat $X$ and $B$ with rotations $S$ and heat $Y$ are completely rational \dref{completely-rational-vacuum-net}, then $\TensorNet{A}{B}$ \dref{tensor-net} has finite two-interval index \dref{circle-net-finite-two-interval-index}.'''
+lean = "CftAnyons.IsCompletelyRationalVacuumNet.hasFiniteTwoIntervalIndex_tensor"

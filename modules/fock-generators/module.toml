@@ -1,0 +1,83 @@
+id = "fock-generators"
+title = "Derivatives of second quantised operators on the vectors of finite energy"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.FockGenerators"
+prover = ""
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G13 (message of the advisor of 2026-12-23; ruling 1 of briefs/goals-2026-12-23.md).
+Paper argument. W_t a*(f) = a*(R_t f) W_t, because R_t is complex linear. So W_t maps the word a*(e_{n_1})⋯a*(e_{n_m})Ω to a*(R_t e_{n_1})⋯a*(R_t e_{n_m})Ω. The word is a continuous multilinear function of its entries (‖a*(f)‖ ≤ ‖f‖), so the product rule gives the derivative at t = 0 as the sum over the entries with X e_{n_i} in place of e_{n_i}, where X e_n is the derivative of R_t e_n.
+With T = i(x L_0 + y L_1 + z L_{−1}) one has TΩ = 0 and [T, a*(e_n)] = a*(X e_n): this is fermion-virasoro.mode for the mode −n−1 and m = 0, 1, −1, with −(m/2 − n − 1/2) = n + 1/2, n, n + 1. So T of the word is the same sum. fock-modes.span gives all of D.
+R_t need not be unitary by hypothesis; that W_t exists forces ‖R_t f‖ = ‖f‖, so x is real and z is the conjugate of y.'''
+
+[[input]]
+kind = "module"
+name = "mode"
+ref = "fermion-virasoro.mode"
+type = '''⁅L m, ψ k⁆ = -(m / 2 + (k + ε / 2)) • ψ (k + m)'''
+
+[[input]]
+kind = "module"
+name = "vacuum"
+ref = "fermion-virasoro.vacuum"
+type = '''if ψ k Ω = 0 for all k with 0 < 2 k + ε, then L n Ω = 0 for n ≥ 1, L 0 Ω = 0 for odd ε, and L (-1) Ω = 0 for odd ε'''
+
+[[input]]
+kind = "module"
+name = "span"
+ref = "fock-modes.span"
+type = '''finiteModeSpace is the span of the words in a*(e_n) applied to Ω'''
+
+[[input]]
+kind = "module"
+name = "modes"
+ref = "fock-modes.modes"
+type = '''the modes along an orthonormal sequence restrict to finiteModeSpace, satisfy IsFermionModes 1 there and are adjoint to each other; Ω lies in the subspace, and the modes k ≥ 0 map it to zero'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "field-mode"
+
+[[input]]
+kind = "definition"
+ref = "field-creation"
+
+[[input]]
+kind = "definition"
+ref = "finite-mode-space"
+
+[[input]]
+kind = "definition"
+ref = "fermion-modes"
+
+[[input]]
+kind = "definition"
+ref = "fermion-virasoro-operators"
+
+[[output]]
+name = "main"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}
+    (hc : IsFockRep c Ω) (e : HilbertBasis ℕ ℂ h)
+    {ψ : ℤ → Module.End ℂ (finiteModeSpace (fieldMode c e))}
+    (hψ : IsFermionModes 1 ψ)
+    (hψc : ∀ k v, (ψ k v : F) = fieldMode c e k v)
+    {R : ℝ → h →L[ℂ] h} {W : ℝ → F →L[ℂ] F}
+    (hR : R 0 = 1) (hWΩ : ∀ t, W t Ω = Ω) (hW : ∀ t f, W t * c f = c (R t f) * W t) {x y z : ℂ}
+    (hd : ∀ n : ℕ, HasDerivAt (fun t ↦ R t (e n))
+      (Complex.I • ((x * (n + 1 / 2)) • e n + (y * n) • e (n - 1) +
+        (z * (n + 1)) • e (n + 1))) 0)
+    (v : finiteModeSpace (fieldMode c e)) :
+    HasDerivAt (fun t ↦ W t v) (Complex.I • ((x • hψ.virasoro 0 v + y • hψ.virasoro 1 v +
+      z • hψ.virasoro (-1) v : finiteModeSpace (fieldMode c e)) : F)) 0'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}. Let $e_0,e_1,\dots$ be a Hilbert basis of $h$, $\psi_k\in\BH{F}$ the modes of $c$ along it \dref{field-mode} and $D\subseteq F$ the space of the vectors with finitely many modes \dref{finite-mode-space}. The restrictions of the $\psi_k$ to $D$ are the modes of one real fermion with the energies $k+\frac12$ \mref{fock-modes.modes}. Let $L_n\colon D\to D$ be their operators \dref{fermion-virasoro-operators}. Let $R_t\in\BH{h}$ and $W_t\in\BH{F}$, $t\in\RR$, with $R_0=\one$, $W_t\Omega=\Omega$ and $W_tc(f)=c(R_tf)W_t$ for all $f\in h$. Let $x,y,z\in\CC$ be such that for every $n\in\NN$ the map $t\mapsto R_te_n$ has at $t=0$ the derivative $\ii\bigl(x(n+\frac12)e_n+y\,n\,e_{n-1}+z(n+1)e_{n+1}\bigr)$, where the term with $e_{n-1}$ is absent for $n=0$. Then for every $v\in D$ the map $t\mapsto W_tv$ has at $t=0$ the derivative $\ii(xL_0+yL_1+zL_{-1})v$.'''
+lean = "CftAnyons.IsFockRep.hasDerivAt_of_intertwine"

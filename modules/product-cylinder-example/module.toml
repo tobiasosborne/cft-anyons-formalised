@@ -1,0 +1,221 @@
+id = "product-cylinder-example"
+title = "The tensor product of two chiral halves of the real free fermion satisfies the hypotheses of the full case"
+kind = "theorem"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "b2b826b589735527a99fe06b50f29ae4dac5aca5b4e4a02d0bb8a9f1cbfb2ce1"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.ProductCylinderExample"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 7c420c01"
+notes = '''No upstream row states this module: it belongs to goal G9 (audits/2026-12-23-next-goals.md §4; the exception of ruling 1 of briefs/goals-2026-12-23.md covers it, message of the advisor of 2026-12-23).
+The example of goal G9. The net is the tensor product of two chiral halves, each the even part of the real free fermion. It is not the diagonal (modular invariant) theory of the two halves, not the critical Ising model and not the local fermion theory on the cylinder. No claim on a centre Z(𝒞) is made beyond the vacuum puncture, and the category has no relation to the net, as in majorana-completely-rational.realised.
+example has no hypothesis. Its last clause says that both light rays act, which separates it from a chiral net viewed on the cylinder: such a net satisfies the first three clauses at once by chiral-cylinder-net and majorana-completely-rational.example, with a right light ray that acts trivially.
+realised is part (full) of uniform-inverse-completely-rational.clauses for this net. The second conclusion of part (full), that time translates of the time-zero algebras generate the algebra of every double cone, follows in the same way and is not repeated in the statement.'''
+
+[[input]]
+kind = "module"
+name = "fermion"
+ref = "majorana-completely-rational.net"
+type = '''{F H : Type u} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) :
+    ∃ (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      j A.vacuum = Ω ∧
+      (∀ (θ : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+        (∀ n : ℕ, r (lp.single 2 n 1) =
+          Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1) →
+        W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
+          ∀ x, j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) = W (j x)) ∧
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
+      (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) ∧
+      A.HasUniqueVacuum ∧ A.IsDiffeomorphismCovariant'''
+
+[[input]]
+kind = "module"
+name = "chiral_example"
+ref = "majorana-completely-rational.example"
+type = ''':
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
+        (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) ∧
+        A.HasUniqueVacuum ∧ A.IsDiffeomorphismCovariant ∧
+        ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∃ b ∈ A.algebras I, ¬ Commute a b'''
+
+[[input]]
+kind = "module"
+name = "full"
+ref = "uniform-inverse-completely-rational.clauses"
+type = '''part (full): a net on the cylinder with completely rational time-zero net, covariant under pairs of lifted Möbius maps, whose time is implemented by stripUnitary X, has the lattice clauses'''
+
+[[input]]
+kind = "module"
+name = "hypotheses"
+ref = "product-cylinder-net.hypotheses"
+type = '''two local Möbius-covariant nets with the hypotheses of part (chiral) give a net on the cylinder with the hypotheses of part (full), with heat X ⊗ Y'''
+
+[[input]]
+kind = "module"
+name = "arcs"
+ref = "product-cylinder-net.arcs"
+type = '''an inclusion of algebras of double cones forces the inclusion of both arcs, if no arc algebra is commutative'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-vacuum-net"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net"
+
+[[input]]
+kind = "definition"
+ref = "tensor-cylinder-net"
+
+[[input]]
+kind = "definition"
+ref = "time-zero-net"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net-covariant"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net-time"
+
+[[input]]
+kind = "definition"
+ref = "double-cone"
+
+[[input]]
+kind = "definition"
+ref = "double-cone-left-arc"
+
+[[input]]
+kind = "definition"
+ref = "double-cone-right-arc"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-tensor-product"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-site-object"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "lattice-clauses"
+
+[[output]]
+name = "example"
+type = ''':
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (A : CylinderNet H) (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H),
+      IsCompletelyRationalVacuumNet A.timeZeroNet Rot X ∧ A.IsMobiusCovariant ∧
+        A.IsTimeCovariant (stripUnitary X) ∧
+        (∀ O : DoubleCone, ∃ a ∈ A.algebras O, ∃ b ∈ A.algebras O, ¬ Commute a b) ∧
+        ∀ O O' : DoubleCone, A.algebras O ≤ A.algebras O' →
+          O.leftArc ≤ O'.leftArc ∧ O.rightArc ≤ O'.rightArc'''
+statement = '''There are a complex Hilbert space $H$, a net on the cylinder $A$ on $H$ \dref{cylinder-net}, unitaries $R(x)$, $x\in\RR$, on $H$ and a bounded operator $X$ on $H$ such that the time-zero net of $A$ \dref{time-zero-net} with rotations $R$ and heat $X$ is completely rational \dref{completely-rational-vacuum-net}, $A$ is covariant under pairs of lifted Möbius maps \dref{cylinder-net-covariant}, and $s\mapsto\Ug{X}{s}$ implements its cylinder time \dref{cylinder-net-time} \dref{strip-unitary}; such that no algebra $A(O)$ is commutative; and such that $A(O)\subseteq A(O')$ implies $\LeftArc{O}\subseteq\LeftArc{O'}$ and $\RightArc{O}\subseteq\RightArc{O'}$ for all double cones $O$, $O'$ \dref{double-cone-left-arc} \dref{double-cone-right-arc}.'''
+lean = "CftAnyons.exists_full_example"
+
+[[output]]
+name = "realised"
+type = '''{F H : Type w} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) :
+    ∃ (A : LocalMobiusNet H) (X : H →L[ℂ] H) (B : CylinderNet (H ⊗̂ H))
+      (Rot : ℝ → unitary (H ⊗̂ H →L[ℂ] H ⊗̂ H)),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      j A.vacuum = Ω ∧
+      (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) ∧
+      B = A.toCircleNet.tensorCylinderNet A.toCircleNet ∧
+      (∀ x : ℝ, (Rot x : H ⊗̂ H →L[ℂ] H ⊗̂ H) = HilbertTensor.map
+        (A.U (mobiusRot (2 * Real.pi * x)) : H →L[ℂ] H)
+        (A.U (mobiusRot (2 * Real.pi * -x)) : H →L[ℂ] H)) ∧
+      IsCompletelyRationalVacuumNet B.timeZeroNet Rot (HilbertTensor.map X X) ∧
+      B.IsMobiusCovariant ∧ B.IsTimeCovariant (stripUnitary (HilbertTensor.map X X)) ∧
+      ∀ {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+        [DaggerCategory C] [IsUnitaryFusionCategory C] (u : UnitSite C),
+        ∃ (D' : (Center.isUnitary C).FullSubcategory)
+          (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1) (_ : @IsStandard C _ _ _ _ _ P),
+          IsCentralPairing u.unitaryObj D' ∧
+            HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 B.timeZeroNet Rot
+              (HilbertTensor.map X X)'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. There are a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net} with representation $U$ and $X\in\BH{H}$ with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space}, with $j$ of its vacuum equal to $\Omega$, and with $U(\NetRot{t})=\Ug{X}{t}$ for every real $t$ \dref{strip-unitary}, such that the following holds. Let $B=\TensorCylNet{A}{A}$ \dref{tensor-cylinder-net}. There are unitaries $R(x)=U(\NetRot{2\pi x})\otimes U(\NetRot{-2\pi x})$, $x\in\RR$, on $\HTensor{H}{H}$ \dref{operator-tensor} such that the time-zero net of $B$ \dref{time-zero-net} with rotations $R$ and heat $X\otimes X$ is completely rational \dref{completely-rational-vacuum-net}, $B$ is covariant under pairs of lifted Möbius maps \dref{cylinder-net-covariant}, and $s\mapsto\Ug{X\otimes X}{s}$ implements its cylinder time \dref{cylinder-net-time}. The following holds for every unitary fusion category $\cat$ \dref{unitary-fusion-category} and every unit site of $\cat$ \dref{unit-site} with lift $D$ in the unitary centre \dref{unit-site-object} and underlying object $Y$. There are an object $D'$ of the unitary centre, with underlying object $Y'$, and a standard solution \dref{standard-solution} of $Y$ with $Y'$ which is central for $D$ and $D'$ \dref{central-solution}, such that the time-zero net of $B$ with the rotations $R$ and the heat $X\otimes X$ has the lattice clauses on $Y$ \dref{lattice-clauses}. The net and its heat do not depend on $\cat$ and the site.'''
+lean = "CategoryTheory.Center.exists_hasLatticeClauses_majorana_tensor"

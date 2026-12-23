@@ -1,0 +1,66 @@
+# Tensor products of nets, the reflected net and the net on the cylinder of two chiral nets (goal G9 of
+# briefs/goals-2026-12-23.md). Orchestrator: arcs.
+
+[[definition]]
+id = "circle-reflection"
+term = "reflection of the circle"
+statement = '''The reflection $\CircRefl$ of the circle is the homeomorphism $x\mapsto-x$, $\infty\mapsto\infty$ of the one-point compactification of $\RR$. In the circle coordinate it is complex conjugation: $C(\CircRefl p)=C(p)^{-1}$ for the Cayley map $C$ \dref{net-cayley}, so it takes the point at the angle $\theta$ to the point at the angle $-\theta$. It is an involution and reverses the orientation.'''
+notes = '''Goal G9. Space reflection of the time-zero circle at x = 0. It fixes the point at infinity, so bounded arcs go to bounded arcs; this matters because circle-net-finite-two-interval-index speaks of bounded arcs.'''
+lean = "CftAnyons.circleReflection"
+lean_status = "project"
+uses = ["net-cayley", "proper-circle-arc"]
+lean_form = '''def circleReflection : OnePoint ℝ ≃ₜ OnePoint ℝ := (Homeomorph.neg ℝ).onePointCongr'''
+
+[[definition]]
+id = "reflected-net"
+term = "reflected net on the circle"
+statement = '''The reflected net $\ReflNet{A}$ of a net on the circle $A$ \dref{circle-net} is $\ReflNet{A}(I)=A(\CircRefl I)$ for every proper arc $I$ \dref{circle-reflection} \dref{proper-arc-image}, with the same vacuum. The reflected net of $\ReflNet{A}$ is $A$.'''
+notes = '''Goal G9. It is the time-zero net of a right-moving copy of A on the cylinder: at time zero a_R = -x. A rotation group R of A gives the rotation group x ↦ R(-x) of the reflected net. For a local Möbius-covariant net of positive energy the rotations of the reflected net have energy ≤ 0. So, unless the rotations act trivially, the reflected net with the reflected representation is a net on the circle in the sense of circle-net and not a local-mobius-net. No predicate of completely-rational-vacuum-net asks for the sign.'''
+lean = "CftAnyons.CircleNet.reflect"
+lean_status = "project"
+uses = ["circle-net", "circle-reflection", "proper-arc-image"]
+lean_form = '''def CircleNet.reflect (A : CircleNet H) : CircleNet H where
+  algebras := ⟨fun I ↦ A.algebras (I.map circleReflection), _⟩
+  locality := _
+  vacuum := A.vacuum
+  vacuum_norm := A.vacuum_norm'''
+
+[[definition]]
+id = "tensor-net"
+term = "tensor product of two nets on the circle"
+statement = '''The tensor product $\TensorNet{A}{B}$ of two nets on the circle $A$ on $H$ and $B$ on $K$ \dref{circle-net} is the net on $\HTensor{H}{K}$ \dref{hilbert-tensor} with $(\TensorNet{A}{B})(I)=\VNTensor{A(I)}{B(I)}$ for every proper arc $I$ \dref{von-neumann-tensor-product}. Its vacuum is the tensor product of the vacua. It is local because the von Neumann tensor products of commuting algebras commute.'''
+notes = '''Goal G9. Both factors see the same arc. The net on the cylinder of two chiral halves is tensor-cylinder-net, whose time-zero net is the tensor product of the first net with the reflected second net.'''
+lean = "CftAnyons.CircleNet.tensor"
+lean_status = "project"
+uses = ["circle-net", "von-neumann-tensor-product", "hilbert-tensor"]
+lean_form = '''noncomputable def CircleNet.tensor (A : CircleNet H) (B : CircleNet K) : CircleNet (H ⊗̂ K) where
+  algebras := ⟨fun I ↦ vonNeumannTensor (A.algebras I) (B.algebras I), _⟩
+  locality := _
+  vacuum := HilbertTensor.tmul A.vacuum B.vacuum
+  vacuum_norm := _'''
+
+[[definition]]
+id = "double-cone-right-arc"
+term = "right arc of a double cone"
+statement = '''The right arc $\RightArc{O}$ of a double cone $O$ \dref{double-cone} is the proper arc \dref{proper-circle-arc} of the points $C^{-1}(\ee^{\ii a_R})$ with $(a_R,a_L)\in O$, where $C$ is the Cayley map \dref{net-cayley}. The left arc \dref{double-cone-left-arc} is written $\LeftArc{O}$. For the time-zero cone $O_I$ \dref{time-zero-cone} the left arc is $I$ and the right arc is the reflected arc $\CircRefl I$ \dref{circle-reflection}.'''
+notes = '''Goal G9. The projection (a_R, a_L) ↦ a_R = t - x. The reflection enters here: at time zero a_R = -x and a_L = x. Spacelike double cones have disjoint right arcs, as they have disjoint left arcs.'''
+lean = "CftAnyons.DoubleCone.rightArc"
+lean_status = "project"
+uses = ["double-cone", "double-cone-left-arc", "time-zero-cone", "proper-circle-arc", "net-cayley", "circle-reflection", "euler", "imaginary-unit"]
+lean_form = '''noncomputable def DoubleCone.rightArc (O : DoubleCone) : ProperArc :=
+  ⟨(fun x : ℝ × ℝ ↦ netCayley.symm (Circle.exp x.1)) '' (O : Set (ℝ × ℝ)), _⟩'''
+
+[[definition]]
+id = "tensor-cylinder-net"
+term = "net on the cylinder of two nets on the circle"
+statement = '''Two nets on the circle $A$ on $H$ and $B$ on $K$ \dref{circle-net} give a net on the cylinder \dref{cylinder-net} on $\HTensor{H}{K}$ \dref{hilbert-tensor}, $(\TensorCylNet{A}{B})(O)=\VNTensor{A(\LeftArc{O})}{B(\RightArc{O})}$ \dref{von-neumann-tensor-product} \dref{double-cone-left-arc} \dref{double-cone-right-arc}, whose vacuum is the tensor product of the vacua. Its time-zero net \dref{time-zero-net} is $\TensorNet{A}{\ReflNet{B}}$ \dref{tensor-net} \dref{reflected-net}.'''
+notes = '''Goal G9. A lives on the light ray coordinate a_L = t + x and B on a_R = t - x, so an operator of A(I) ⊗ 1 depends on a_L alone. With A = B it is the tensor product of two chiral halves. It is not the diagonal (modular invariant) theory of the two halves, which contains charge-carrying fields as well unless A has only the vacuum sector. No claim on the sectors of the time-zero net is made. A pair (φ_R, φ_L) of lifted Möbius maps over (g_R, g_L) is implemented by U_A(g_L) ⊗ U_B(g_R). Time (· + s, · + s) is L₀ + L̄₀ and the rotation (· − 2πx, · + 2πx) of the time-zero circle is L₀ − L̄₀. With the trivial net for B it is chiral-cylinder-net up to the identification of H ⊗ ℂ with H.'''
+lean = "CftAnyons.CircleNet.tensorCylinderNet"
+lean_status = "project"
+uses = ["circle-net", "cylinder-net", "hilbert-tensor", "von-neumann-tensor-product", "double-cone-left-arc", "double-cone-right-arc", "time-zero-net", "tensor-net", "reflected-net"]
+lean_form = '''noncomputable def CircleNet.tensorCylinderNet (A : CircleNet H) (B : CircleNet K) :
+    CylinderNet (H ⊗̂ K) where
+  algebras := ⟨fun O ↦ vonNeumannTensor (A.algebras O.leftArc) (B.algebras O.rightArc), _⟩
+  locality := _
+  vacuum := HilbertTensor.tmul A.vacuum B.vacuum
+  vacuum_norm := _'''

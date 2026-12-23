@@ -1,0 +1,81 @@
+id = "fermion-virasoro"
+title = "The Virasoro relations for the modes of one real fermion"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.FermionVirasoro"
+prover = ""
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G13 (message of the advisor of 2026-12-23; ruling 1 of briefs/goals-2026-12-23.md).
+Goals G13 (half-integer energies) and G12 (integer energies). This is algebra on a vector space: no topology, no net.
+Paper argument. Write r = k + ε/2, ψ_r for the mode, and L_n = ∑_{r > n/2} (r − n/2) ψ_{n−r} ψ_r (+1/16 for n = 0, ε even).
+mode. From the relations, [ψ_a ψ_b, ψ_r] = ψ_a δ_{b+r,0} − δ_{a+r,0} ψ_b. In [L_m, ψ_r] exactly one of the two pairs with b = −r or a = −r occurs in the sum (none if r = −m/2, where the right side is zero), and it gives −(m/2 + r) ψ_{m+r}.
+relations, m + n ≠ 0. C = [L_m, L_n] − (m − n) L_{m+n} commutes with every ψ_r by mode and the Jacobi identity. So it commutes with L_0. But [L_0, L_n] = −n L_n, again by mode, so [L_0, C] = −(m + n) C, and C = 0.
+relations, n = −m, m > 0. With B_t = ψ_{−t} ψ_t, B_t + B_{−t} = 1 for t ≠ 0 and B_0 = 1/2 the commutator [L_m, L_{−m}] is ∑_{s>0} s² (B_{s−m/2} − B_{s+m/2}) = 2m ∑_{t>0} t B_t + ∑_{0<t<m/2} (m/2 − t)² + (m²/8 for ε even). The finite sum is (m³ − m)/24 for odd ε and, with m²/8, (m³ − m)/24 + 2m/16 for even ε. So the term 1/16 in L_0 is needed for the relation and is not a choice.
+vacuum. In L_n with n ≥ −1 the mode on the right has positive energy, except r = 0 for n = −1 and ε even, which odd ε excludes.
+sum. The operators of one fermion commute with the modes of another, since they are quadratic. So the L^i commute with each other and the central terms add up.
+adjoint. ⟨ψ_{n−r} ψ_r v, w⟩ = ⟨v, ψ_{−r} ψ_{r−n} w⟩; put r' = r − n, then r − n/2 = r' + n/2.
+Tested in exact arithmetic on a truncated Fock space for both parities of ε before the proof.'''
+
+[[input]]
+kind = "definition"
+ref = "fermion-modes"
+
+[[input]]
+kind = "definition"
+ref = "fermion-virasoro-operators"
+
+[[input]]
+kind = "definition"
+ref = "virasoro-relations"
+
+[[output]]
+name = "mode"
+type = '''{V : Type*} [AddCommGroup V] [Module ℂ V] {ε : ℤ} {ψ : ℤ → Module.End ℂ V}
+    (hψ : IsFermionModes ε ψ) (m k : ℤ) :
+    ⁅hψ.virasoro m, ψ k⁆ = -((m : ℂ) / 2 + (k + ε / 2)) • ψ (k + m)'''
+statement = '''Let $\psi_k$, $k\in\ZZ$, be the modes of one real fermion with the energies $k+\varepsilon/2$ on the complex vector space $V$ \dref{fermion-modes}, and $L_n$ their operators \dref{fermion-virasoro-operators}. Then $\comm{L_m}{\psi_k}=-\bigl(\frac m2+k+\frac\varepsilon2\bigr)\psi_{k+m}$ for all $m,k\in\ZZ$.'''
+lean = "CftAnyons.IsFermionModes.lie_virasoro_mode"
+
+[[output]]
+name = "relations"
+type = '''{V : Type*} [AddCommGroup V] [Module ℂ V] {ε : ℤ} {ψ : ℤ → Module.End ℂ V}
+    (hψ : IsFermionModes ε ψ) :
+    IsVirasoro ℂ hψ.virasoro ((2 : ℂ)⁻¹ • (1 : Module.End ℂ V))'''
+statement = '''Let $\psi_k$, $k\in\ZZ$, be the modes of one real fermion with the energies $k+\varepsilon/2$ on the complex vector space $V$ \dref{fermion-modes}, and $L_n$ their operators \dref{fermion-virasoro-operators}. Then $(L_n)_{n\in\ZZ}$ satisfies the Virasoro relations with the central element $\frac12\one$ \dref{virasoro-relations}.'''
+lean = "CftAnyons.IsFermionModes.isVirasoro"
+
+[[output]]
+name = "vacuum"
+type = '''{V : Type*} [AddCommGroup V] [Module ℂ V] {ε : ℤ} {ψ : ℤ → Module.End ℂ V}
+    (hψ : IsFermionModes ε ψ) {Ω : V}
+    (hΩ : ∀ k : ℤ, 0 < 2 * k + ε → ψ k Ω = 0) :
+    (∀ n : ℤ, 1 ≤ n → hψ.virasoro n Ω = 0) ∧
+      hψ.virasoro 0 Ω = (if Even ε then (16 : ℂ)⁻¹ else 0) • Ω ∧
+      (Odd ε → hψ.virasoro (-1) Ω = 0)'''
+statement = '''Let $\psi_k$, $k\in\ZZ$, be the modes of one real fermion with the energies $k+\varepsilon/2$ on the complex vector space $V$ \dref{fermion-modes}, and $L_n$ their operators \dref{fermion-virasoro-operators}. Let $\Omega\in V$ with $\psi_k\Omega=0$ for all $k$ with $2k+\varepsilon>0$. Then $L_n\Omega=0$ for all $n\ge1$; $L_0\Omega=0$ if $\varepsilon$ is odd and $L_0\Omega=\frac1{16}\Omega$ if $\varepsilon$ is even; and $L_{-1}\Omega=0$ if $\varepsilon$ is odd.'''
+lean = "CftAnyons.IsFermionModes.virasoro_vacuum"
+
+[[output]]
+name = "sum"
+type = '''{V : Type*} [AddCommGroup V] [Module ℂ V]
+    {ι : Type*} [Fintype ι] {ε : ι → ℤ} {ψ : ι → ℤ → Module.End ℂ V}
+    (hψ : ∀ i, IsFermionModes (ε i) (ψ i))
+    (hanti : ∀ i i', i ≠ i' → ∀ j k, ψ i j * ψ i' k + ψ i' k * ψ i j = 0) :
+    IsVirasoro ℂ (fun n ↦ ∑ i, (hψ i).virasoro n)
+      (((Fintype.card ι : ℂ) / 2) • (1 : Module.End ℂ V))'''
+statement = '''Let $\iota$ be a finite set and, for every $i\in\iota$, let $\psi^i_k$, $k\in\ZZ$, be the modes of one real fermion with the energies $k+\varepsilon_i/2$ on the complex vector space $V$ \dref{fermion-modes}, such that $\psi^i_j\psi^{i\prime}_k+\psi^{i\prime}_k\psi^i_j=0$ for all $i\ne i^{\prime}$ and $j,k\in\ZZ$. Let $L^i_n$ be their operators \dref{fermion-virasoro-operators}. Then $\bigl(\sum_{i\in\iota}L^i_n\bigr)_{n\in\ZZ}$ satisfies the Virasoro relations with the central element $\frac{\card{\iota}}2\one$ \dref{virasoro-relations}.'''
+lean = "CftAnyons.IsFermionModes.isVirasoro_sum"
+
+[[output]]
+name = "adjoint"
+type = '''{ε : ℤ}
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+    {ψ : ℤ → Module.End ℂ V} (hψ : IsFermionModes ε ψ)
+    (h : ∀ k v w, inner ℂ (ψ k v) w = inner ℂ v (ψ (-k - ε) w)) (n : ℤ) (v w : V) :
+    inner ℂ (hψ.virasoro n v) w = inner ℂ v (hψ.virasoro (-n) w)'''
+statement = '''Let $\psi_k$, $k\in\ZZ$, be the modes of one real fermion with the energies $k+\varepsilon/2$ on the complex vector space $V$ \dref{fermion-modes}, and $L_n$ their operators \dref{fermion-virasoro-operators}. Let $V$ be an inner product space with $\ip{\psi_kv}{w}=\ip{v}{\psi_{-k-\varepsilon}w}$ for all $k\in\ZZ$ and $v,w\in V$. Then $\ip{L_nv}{w}=\ip{v}{L_{-n}w}$ for all $n\in\ZZ$ and $v,w\in V$.'''
+lean = "CftAnyons.IsFermionModes.inner_virasoro_left"

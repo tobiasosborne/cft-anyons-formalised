@@ -1,0 +1,88 @@
+id = "tensor-implementers"
+title = "Implementers of diffeomorphisms on a tensor product of nets"
+kind = "theorem"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "ddce4aa41908af89311dc1b999c1eb34dafafc3fe283b3aa0a0fe231e8aecec4"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.TensorImplementers"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 7c420c01"
+notes = '''No upstream row states this module: it belongs to goal G9 (audits/2026-12-23-next-goals.md §4; the exception of ruling 1 of briefs/goals-2026-12-23.md covers it, message of the advisor of 2026-12-23).
+main: each clause on elementary tensors; the phase of a product is the product of the phases.
+continuous. By smooth-projective-continuity.iff it is enough to look at sequences g_k → g. If H ≠ 0, choose a unit vector ξ₀ and phases z_k with z_k⟪U(g)ξ₀, U(g_k)ξ₀⟫ ≥ 0; then z_k U(g_k) → U(g) strongly. On ξ₀ this is clear. For any ξ take the sign s with β = 1 + 2s Re⟪ξ₀, ξ⟫ ≥ 1 and compare the matrix elements of ξ and of ξ + sξ₀: |a_k| → ‖ξ‖² and |a_k + β| → ‖ξ‖² + β for a_k = z_k⟪U(g)ξ, U(g_k)ξ⟫, so Re a_k → ‖ξ‖². The same for V. Then the products of the phases make U(g_k) ⊗ V(g_k) converge strongly to U(g) ⊗ V(g), by the bound on the norms and density. The moduli of the matrix elements do not see the phases.'''
+
+[[input]]
+kind = "module"
+name = "smooth_sequences"
+ref = "smooth-projective-continuity.iff"
+type = '''IsProjectivelyContinuous U ↔ the moduli of the matrix elements converge along sequences g_k with lifts f_k converging to a lift of g uniformly with all derivatives'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "tensor-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-projective-continuity"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "proper-arc-image"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-tensor-product"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "main"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : CircleNet H} {B : CircleNet K}
+    {G : Subgroup (OnePoint ℝ ≃ₜ OnePoint ℝ)} {U : G → unitary (H →L[ℂ] H)}
+    {V : G → unitary (K →L[ℂ] K)} {W : G → unitary (H ⊗̂ K →L[ℂ] H ⊗̂ K)}
+    (hU : LocalImplementers A G U) (hV : LocalImplementers B G V)
+    (hW : ∀ g, (W g : H ⊗̂ K →L[ℂ] H ⊗̂ K) = HilbertTensor.map (U g : H →L[ℂ] H) (V g)) :
+    LocalImplementers (A.tensor B) G W'''
+statement = '''Let $H$ and $K$ be complex Hilbert spaces, $A$ a net on the circle on $H$ and $B$ one on $K$ \dref{circle-net}. Let $G$ be a group of homeomorphisms of the circle, $U(g)$ projective local implementers of $G$ on $A$ and $V(g)$ on $B$ \dref{circle-net-local-implementers}, and let $W(g)$, $g\in G$, be unitaries on $\HTensor{H}{K}$ with $W(g)=U(g)\otimes V(g)$ \dref{operator-tensor}. Then the $W(g)$ are projective local implementers of $G$ on $\TensorNet{A}{B}$ \dref{tensor-net}.'''
+lean = "CftAnyons.LocalImplementers.tensor"
+
+[[output]]
+name = "continuous"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {U : circleDiffeoGroup → unitary (H →L[ℂ] H)}
+    {V : circleDiffeoGroup → unitary (K →L[ℂ] K)}
+    {W : circleDiffeoGroup → unitary (H ⊗̂ K →L[ℂ] H ⊗̂ K)} (hU : IsProjectivelyContinuous U)
+    (hV : IsProjectivelyContinuous V)
+    (hW : ∀ g, (W g : H ⊗̂ K →L[ℂ] H ⊗̂ K) = HilbertTensor.map (U g : H →L[ℂ] H) (V g)) :
+    IsProjectivelyContinuous W'''
+statement = '''Let $g\mapsto U(g)$ and $g\mapsto V(g)$ be projectively continuous maps \dref{circle-net-projective-continuity} from $\CircDiff$ \dref{circle-diffeo-group} to the unitaries on $H$ and on $K$, and let $W(g)$ be unitaries on $\HTensor{H}{K}$ with $W(g)=U(g)\otimes V(g)$ for every $g$ \dref{operator-tensor}. Then $W$ is projectively continuous.'''
+lean = "CftAnyons.IsProjectivelyContinuous.tensor"
