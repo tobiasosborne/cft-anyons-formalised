@@ -35,7 +35,7 @@ about their tensor products and braidings.
 * `CategoryTheory.Center.exists_isTwistMatching_of_character`: they match spins.
 * `CategoryTheory.Center.exists_isTwistMatching_of_rat`: every finite family of rational spins.
 * `CategoryTheory.Center.exists_isTwistMatching_half_sixteenth`: the spins `0`, `1/2`, `1/16`.
-* `CategoryTheory.Center.exists_punctures_inverseTwist_exp`: tests of the sign convention.
+* `CategoryTheory.Center.exists_punctures_inverseTwist_exp`: a line with two different twists.
 -/
 
 @[expose] public section
@@ -398,9 +398,11 @@ private theorem exp_sixteenth_ne : Complex.exp (-(2 * Real.pi / 16) * Complex.I)
   have : 16 * n + 2 = 0 := by exact_mod_cast h0
   omega
 
-/-- The sign convention is visible. Over `ℤ/16` the line of degree `1` carries punctures with the
+/-- Conjugate twists are told apart. Over `ℤ/16` the line of degree `1` carries punctures with the
 inverse twists `e^{-2πi/16}` and `e^{2πi/16}`, and no spin is matched by both. Over `{1, -1}` the
-line of degree `-1` carries a puncture with inverse twist `-1`. `module: cyclic-punctures.signs` -/
+line of degree `-1` carries a puncture with inverse twist `-1`. The sign convention itself is fixed
+by the half-braiding and the twist in `exists_punctures_of_character`.
+`module: cyclic-punctures.signs` -/
 theorem exists_punctures_inverseTwist_exp :
     (∃ z z' : Puncture (GradedHilb (Multiplicative (ZMod 16))),
       z.obj.obj.1 = point (Multiplicative.ofAdd 1) ∧ z'.obj.obj.1 = point (Multiplicative.ofAdd 1) ∧
