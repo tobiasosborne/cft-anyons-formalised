@@ -272,10 +272,11 @@ import CftAnyons.ForMathlib.CfcVanishingSplit
 import CftAnyons.ForMathlib.CircleLift
 import CftAnyons.ForMathlib.CircleLiftHomeomorph
 import CftAnyons.ForMathlib.ClosedRealSubspace
+import CftAnyons.ForMathlib.CommutantApproximation
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CommutingUnitaryConjugation
-import CftAnyons.ForMathlib.CompactOpenBetween
 import CftAnyons.ForMathlib.CompactErrorSelection
+import CftAnyons.ForMathlib.CompactOpenBetween
 import CftAnyons.ForMathlib.CompletionOperator
 import CftAnyons.ForMathlib.ComplexLinearOfReal
 import CftAnyons.ForMathlib.CompressedProgram
@@ -297,6 +298,7 @@ import CftAnyons.ForMathlib.RotationIsometry
 import CftAnyons.ForMathlib.StrongConvergenceSpan
 import CftAnyons.ForMathlib.DiagonalBasis
 import CftAnyons.ForMathlib.DiagonalBounds
+import CftAnyons.ForMathlib.DoubleAngleCfc
 import CftAnyons.ForMathlib.ENNRealCauchyProduct
 import CftAnyons.ForMathlib.EffectCompression
 import CftAnyons.ForMathlib.EuclideanCoordinates
@@ -395,6 +397,7 @@ import CftAnyons.ForMathlib.LpWeightedComp
 import CftAnyons.ForMathlib.LpWeightedCompContinuity
 import CftAnyons.ForMathlib.MatchingContraction
 import CftAnyons.ForMathlib.MatrixSubmatrixNorm
+import CftAnyons.ForMathlib.MonotoneClosedSets
 import CftAnyons.ForMathlib.MultilinearDenseSpan
 import CftAnyons.ForMathlib.NearIdentitySquareRoot
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
@@ -424,6 +427,7 @@ import CftAnyons.ForMathlib.PermInversions
 import CftAnyons.ForMathlib.PhaseProducts
 import CftAnyons.ForMathlib.PiLpBlocks
 import CftAnyons.ForMathlib.PiLpMatrixTensor
+import CftAnyons.ForMathlib.PiLpOperatorBlocks
 import CftAnyons.ForMathlib.PositiveContractionPowers
 import CftAnyons.ForMathlib.PositiveRealSubspace
 import CftAnyons.ForMathlib.PowMulExpNegSq
@@ -477,6 +481,7 @@ import CftAnyons.ForMathlib.VonNeumannAlgebraMap
 import CftAnyons.ForMathlib.WedgeRouting
 import CftAnyons.ForMathlib.WeightedChangeOfVariables
 import CftAnyons.ForMathlib.WotCompactBall
+import CftAnyons.ForMathlib.WotSecondCountableBall
 import CftAnyons.ForMathlib.ZModAddChar
 import CftAnyons.ForMathlib.ZModCircleAsymptotics
 import CftAnyons.ForMathlib.ZModCyclicDistance
@@ -778,6 +783,7 @@ import CftAnyons.Results.Limits.HeatSelection
 import CftAnyons.Results.Limits.HeatTrace
 import CftAnyons.Results.Limits.HilbertDirectLimit
 import CftAnyons.Results.Limits.JointCompressionRules
+import CftAnyons.Results.Limits.LatticeLimitDuality
 import CftAnyons.Results.Limits.LatticeLimitNet
 import CftAnyons.Results.Limits.LatticeLimitNet.Comparison
 import CftAnyons.Results.Limits.LatticeLimitNet.Dynamics
@@ -797,6 +803,8 @@ import CftAnyons.Results.Limits.ProtectedBand.Commutator
 import CftAnyons.Results.Limits.ProtectedBand.Returns
 import CftAnyons.Results.Limits.ProtectedBand.Words
 import CftAnyons.Results.Limits.RangeCentralCharge
+import CftAnyons.Results.Limits.RecoverableCommutant
+import CftAnyons.Results.Limits.RecoverableCommutant.Stages
 import CftAnyons.Results.Limits.ReducingProducts
 import CftAnyons.Results.Limits.RepresentedAgreement
 import CftAnyons.Results.Limits.ScalingLimitProducts
