@@ -279,7 +279,7 @@ theorem UnitSite.isStaticallyRealised (u : UnitSite C)
   have hε0 (k) : 0 < ε k := by positivity
   have hε : Tendsto ε atTop (𝓝 0) :=
     tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
-  choose τ R₀ hτ hsite using fun k ↦ exists_staticSiteHamiltonian u.unitaryObj D' hD (hn2 k)
+  choose τ R₀ hτ hsite using fun k ↦ exists_staticSiteHamiltonian u.unitaryObj.obj.1 D'.obj.1 (hn2 k)
     (T.K k) (T.K_nonneg k) ⟨_, T.T_vacuum_ne_zero hdyn k, T.K_apply_vacuum hdyn k⟩
     (T.isBinShift k) (T.shift_comp_K k) (hε0 k) (T.c k) (k + 1) a (by simp)
   -- the schedule

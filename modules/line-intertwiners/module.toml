@@ -1,0 +1,161 @@
+id = "line-intertwiners"
+title = "Intertwiners of localised endomorphisms on the line"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.LineIntertwiners"
+prover = ""
+reviewer = ""
+notes = '''No upstream row states this module. It collects the calculus of intertwiners on the line that sector-subobject, sector-conjugate and sector-category share (goal G19). line_duality, comm and transport are private lemmas in the Lean files of rigidity-from-charge-cancellation (mem_algebras_of_line, IsTransportable.of_unitary) and rigidity-from-finite-index (comp_comm_of_disjoint); they are stated here once in public. The localisation of a composite is already in Defs/LocalisedEndomorphism (IsLocalisedIn.comp).'''
+
+[[input]]
+kind = "module"
+name = "line_dual"
+ref = "line-interval-duality.line_dual"
+type = '''(A : CircleNet H) (hHaag : A.IsHaagDual) (hSA : A.IsStronglyAdditive) (hIC : A.IsInnerContinuous)
+    (a b : ℝ) (hab : a < b) :
+    Set.centralizer (A.algebras (ProperArc.ofIoo a b hab) : Set (H →L[ℂ] H)) =
+      Set.centralizer (Set.centralizer
+        (⋃ (c : ℝ) (d : ℝ) (hcd : c < d) (_ : Disjoint (Set.Ioo c d) (Set.Ioo a b)),
+          (A.algebras (ProperArc.ofIoo c d hcd) : Set (H →L[ℂ] H))))'''
+
+[[input]]
+kind = "module"
+name = "line_irreducible"
+ref = "line-interval-duality.line_irreducible"
+type = '''(A : CircleNet H) (hirr : A.IsIrreducible) (hSA : A.IsStronglyAdditive) (hIC : A.IsInnerContinuous) :
+    Set.centralizer (⋃ (c : ℝ) (d : ℝ) (hcd : c < d), (A.algebras (ProperArc.ofIoo c d hcd) : Set (H →L[ℂ] H))) ⊆
+      Set.range fun z : ℂ ↦ z • (1 : H →L[ℂ] H)'''
+
+[[input]]
+kind = "module"
+name = "off_finite"
+ref = "arc-generation.off_finite"
+type = '''(hA : A.IsStronglyAdditive) (K' : ProperArc)
+    {F : Set (OnePoint ℝ)} (hF : F.Finite) {π₁ π₂ : (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (h₁ : A.IsLocallyNormalRep {K'} π₁) (h₂ : A.IsLocallyNormalRep {K'} π₂)
+    (h : ∀ I : ProperArc, I ≤ K' → Disjoint (I : Set (OnePoint ℝ)) F →
+      EqOn π₁ π₂ (A.algebras I)) : EqOn π₁ π₂ (A.algebras K')'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-line-duality"
+
+[[input]]
+kind = "definition"
+ref = "localised-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "line-intertwiner"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-irreducible"
+
+[[input]]
+kind = "definition"
+ref = "transportable-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-affine-interval"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[output]]
+name = "line_duality"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hin : A.IsInnerContinuous) : A.HasLineDuality'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} that is Haag dual \dref{circle-net-haag-dual}, strongly additive \dref{circle-net-strongly-additive} and inner continuous \dref{circle-net-inner-continuous}. Then $A$ has Haag duality on the line \dref{circle-net-line-duality}.'''
+lean = "CftAnyons.CircleNet.IsHaagDual.hasLineDuality"
+
+[[output]]
+name = "local"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} [A.HasLineDuality]
+    {ρ σ : (H →L[ℂ] H) → (H →L[ℂ] H)} {T : H →L[ℂ] H} (hT : A.IsIntertwiner ρ σ T) {I K J : ProperArc}
+    (hρ : A.IsLocalisedIn ρ I) (hσ : A.IsLocalisedIn σ K) (hJ : J.IsBounded) (hI : I ≤ J)
+    (hK : K ≤ J) : T ∈ A.algebras J'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} with Haag duality on the line \dref{circle-net-line-duality}. Let $\rho$ be localised in $I$ and $\sigma$ localised in $K$ \dref{localised-endomorphism}, and let $T$ be an intertwiner from $\rho$ to $\sigma$ on the line \dref{line-intertwiner}. Then $T\in A(J)$ for every bounded arc $J$ \dref{bounded-arc} that contains $I$ and $K$.'''
+lean = "CftAnyons.CircleNet.IsIntertwiner.mem_algebras"
+
+[[output]]
+name = "comm"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} (hadd : A.IsStronglyAdditive)
+    {ρ σ : (H →L[ℂ] H) → (H →L[ℂ] H)} {I K J : ProperArc} (hρ : A.IsLocalisedIn ρ I)
+    (hσ : A.IsLocalisedIn σ K) (hd : Disjoint (I : Set (OnePoint ℝ)) K) (hJ : J.IsBounded)
+    {a : H →L[ℂ] H} (ha : a ∈ A.algebras J) : ρ (σ a) = σ (ρ a)'''
+statement = '''Let $A$ be a strongly additive \dref{circle-net-strongly-additive} net on the circle \dref{circle-net}. Let $\rho$ be localised in $I$ and $\sigma$ localised in $K$ \dref{localised-endomorphism}, with $I$ and $K$ disjoint. Then $\rho(\sigma(a))=\sigma(\rho(a))$ for every bounded arc $J$ \dref{bounded-arc} and every $a\in A(J)$.'''
+lean = "CftAnyons.CircleNet.IsStronglyAdditive.comp_comm_of_disjoint"
+
+[[output]]
+name = "scalar"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} (hirr : A.IsIrreducible)
+    (hadd : A.IsStronglyAdditive) (hin : A.IsInnerContinuous) {T : H →L[ℂ] H}
+    (hT : A.IsIntertwiner id id T) : ∃ c : ℂ, T = c • 1'''
+statement = '''Let $A$ be an irreducible \dref{circle-net-irreducible}, strongly additive \dref{circle-net-strongly-additive} and inner continuous \dref{circle-net-inner-continuous} net on the circle \dref{circle-net}. Every intertwiner from the identity to the identity on the line \dref{line-intertwiner} is a complex multiple of $\one$.'''
+lean = "CftAnyons.CircleNet.IsIrreducible.exists_eq_smul_one_of_isIntertwiner_id"
+
+[[output]]
+name = "transport"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {ρ σ : (H →L[ℂ] H) → (H →L[ℂ] H)}
+    (h : A.IsTransportable ρ) {u : H →L[ℂ] H} (hu : u ∈ unitary (H →L[ℂ] H))
+    (hi : A.IsIntertwiner ρ σ u) : A.IsTransportable σ'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net}, let $\rho$ be transportable \dref{transportable-endomorphism}, $\sigma\colon\BH{H}\to\BH{H}$ a map and $u$ a unitary \dref{unitary} on $H$ that is an intertwiner from $\rho$ to $\sigma$ on the line \dref{line-intertwiner}. Then $\sigma$ is transportable.'''
+lean = "CftAnyons.CircleNet.IsTransportable.of_isIntertwiner"
+
+[[output]]
+name = "transport_comp"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} [A.HasLineDuality]
+    {ρ σ : (H →L[ℂ] H) → (H →L[ℂ] H)} {I K : ProperArc} (hρ : A.IsLocalisedIn ρ I)
+    (hσ : A.IsLocalisedIn σ K) (hρt : A.IsTransportable ρ) (hσt : A.IsTransportable σ) :
+    A.IsTransportable (ρ ∘ σ)'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} with Haag duality on the line \dref{circle-net-line-duality}. Let $\rho$ and $\sigma$ be transportable \dref{transportable-endomorphism}, each localised in some bounded arc \dref{localised-endomorphism}. Then $\rho\circ\sigma$ is transportable.'''
+lean = "CftAnyons.CircleNet.IsTransportable.comp"
