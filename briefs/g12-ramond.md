@@ -18,7 +18,7 @@ the definitions of *law* for G11). Numerical checks are marked [N].
 `F, c, Ω` is the Fock representation of `ℓ²(ℕ)` with one-particle energies `n + 1/2`, `H` its even part and `A` the net. A vector `x` is a real function `F` on the line with `F(t+1) = −F(t)`.
 
 `F₂, c₂, Ω₂` is **the same kind of Fock representation of `ℓ²(ℕ)`, read with the energies `n`**. A real function `G` with `G(t+1) = G(t)` has the vector `y` with `y₀ = Ĝ(0)` and `y_n = √2 conj Ĝ(n)`,
-`n ≥ 1` (`IsRamondVector`). The vectors of functions are `T = {y : Im y₀ = 0}`. The vector `η = i δ₀` is orthogonal to `T` and belongs to no function. `K` is the even part of `F₂`.
+`n ≥ 1` (`IsRamondVector`). The vectors of functions are `T = {y : Im y₀ = 0}`. The vector `η = i δ₀` is orthogonal to `T` for the real part of the inner product, and belongs to no function. `K` is the even part of `F₂`.
 
 *Cut at a.* For a real `a` let `B_a x = y` if `G = F` on `(a, a+1)` (`IsRamondCut`). `B_a` is a real-linear isometry of `ℓ²(ℕ)` onto `T`. Let `I` be an arc, and let the points of the turns `a, a'` be outside
 `I`. Then `B_a = ±B_a'` on `M(I)`, because `(a, a+1)` contains exactly one lift of `I`. Products of two fields do not see the sign.
