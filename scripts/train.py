@@ -249,6 +249,18 @@ def result(t, text):
     (t["path"] / "result").write_text(text)
 
 
+def waiting(path):
+    """The other tickets without a result. Tickets of processes that are gone are removed."""
+    others = []
+    for t in sorted(p for p in QUEUE.iterdir() if not p.name.startswith(".") and p != path):
+        r = read(t)
+        if not alive(r["pid"]):
+            shutil.rmtree(t)
+        elif "result" not in r:
+            others.append(r)
+    return others
+
+
 def run(path, dry=None):
     if dry is None:
         own = read(path)
@@ -256,14 +268,7 @@ def run(path, dry=None):
             print("train:", own["result"])
             shutil.rmtree(path)
             return 0 if own["result"].startswith("merged") else 2
-        others = []
-        for t in sorted(p for p in QUEUE.iterdir() if not p.name.startswith(".") and p != path):
-            r = read(t)
-            if not alive(r["pid"]):
-                shutil.rmtree(t)
-            elif "result" not in r:
-                others.append(r)
-        tickets = [own, *others][:LIMIT]
+        tickets = [own, *waiting(path)][:LIMIT]
     else:
         tickets = dry
     if not tickets:
@@ -292,6 +297,7 @@ def run(path, dry=None):
                     ok = True
                     break
             print("train: Lean files landed meanwhile, once more", flush=True)
+            tickets = [own, *waiting(path)][:LIMIT]  # with what became ready meanwhile
     except Stop as e:
         print("train:", e, flush=True)
     print(f"train: {'CHECK PASSED' if ok else 'not merged'}", flush=True)
