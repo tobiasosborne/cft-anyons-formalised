@@ -39,6 +39,8 @@ PY
   done
   git commit -q --no-edit
 fi
+# Take the compiled files of what landed from the main checkout instead of compiling it again.
+python3 -B "$ROOT/lean/scripts/seed-build.py"
 python3 -B scripts/db.py build >/dev/null
 out=$(python3 -B scripts/db.py check || true); echo "$out" | tail -3
 echo "$out" | grep -q ': ok$' || { echo "db check failed on the branch"; exit 1; }

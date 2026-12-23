@@ -10,12 +10,15 @@ public import CftAnyons.Defs.MajoranaSpace
 public import CftAnyons.ForMathlib.Ell2Basis
 public import CftAnyons.ForMathlib.UnitAddCircleDiffeoLift
 import CftAnyons.Defs.CircleDiffeoLift
+import CftAnyons.ForMathlib.ComplexLinearOfReal
 import CftAnyons.ForMathlib.ContDiffAtPartialDeriv
 import CftAnyons.ForMathlib.SqrtDerivBound
 import CftAnyons.ForMathlib.UnitAddCircleDiffeoLiftBounds
 import CftAnyons.Results.Nets.HilbertSchmidtAbsorption
+import CftAnyons.Results.Nets.MobiusDiffeo
 import CftAnyons.Results.Nets.OscillatoryFourier
 import CftAnyons.Results.Nets.SpinorDiffeos.HalfDensity
+import CftAnyons.Results.Nets.SpinorDiffeos.MobiusLinear
 import Mathlib.Analysis.Normed.Group.Tannery
 
 /-!
@@ -30,6 +33,10 @@ Hilbert–Schmidt. The constant depends only on bounds for the derivatives of th
 family of diffeomorphisms this gives a common summable bound near a parameter `s₀`. The relative
 isometry of `s₀` to itself is a sign, so its antilinear part vanishes, and the Hilbert–Schmidt sums
 of the relative isometries tend to `0` by dominated convergence.
+
+For a Möbius map all matrix entries of the antilinear part vanish, because they are Fourier
+coefficients at negative integers of a function without negative frequencies
+(`integral_sqrt_deriv_mul_exp_eq_zero`). So `R g` is complex linear.
 
 `module: spinor-diffeos`
 -/
@@ -126,6 +133,25 @@ private theorem tendsto_tsum_antiPart {S : Type*} [TopologicalSpace S] {φ : S �
     (hβ.of_nonneg_of_le (fun _ ↦ by positivity) hs)]
   simp only [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
 
+/-- A lift of a Möbius map acts by a complex-linear map. -/
+private theorem map_I_smul_of_mobius {g : circleDiffeoGroup} {φ : DiffeoLift}
+    (hφ : ∀ t, g.val (circleTurnPoint t) = circleTurnPoint (φ.val t))
+    {m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ} (hm : ∀ p, g.val p = m • p)
+    (x : lp (fun _ : ℕ ↦ ℂ) 2) : R φ (Complex.I • x) = Complex.I • R φ x := by
+  obtain ⟨α, β, h, hαβ⟩ := exists_netCayley_mobius_smul m
+  have ht (s : ℝ) : netCayley (circleTurnPoint s) = Circle.exp (2 * Real.pi * s) :=
+    netCayley.apply_symm_apply _
+  have hz (n : ℕ) : antiPart (R φ) (ell2Basis ℕ n) = 0 := by
+    ext k
+    rw [antiPart, hentry, integral_sqrt_deriv_mul_exp_eq_zero h (fun t ↦ ?_), mul_zero]
+    · rfl
+    · rw [← ht, ← ht, ← hφ, hm, hαβ]
+  refine (ell2Basis ℕ).map_I_smul_of_basis (R φ).toLinearIsometry.toContinuousLinearMap
+    (fun n ↦ ?_) x
+  have h₁ := congrArg (Complex.I • ·) (hz n)
+  simp only [antiPart, smul_add, smul_smul, Complex.I_mul_I, neg_one_smul, smul_zero] at h₁
+  exact (add_neg_eq_zero.mp h₁).symm
+
 /-! ### Smooth families of diffeomorphisms -/
 
 variable
@@ -201,6 +227,7 @@ real-linear isometries `R g`, up to a sign. The action moves the localisation. I
 lies in an arc, `R g` is a sign on the vectors localised in the complementary arc. The antilinear
 part of `R g` is a Hilbert–Schmidt map. Along smooth families, `R` is strongly continuous up to
 signs, and the Hilbert–Schmidt sums of the antilinear parts of the relative isometries tend to `0`.
+If `g` is a Möbius map, `R g` is complex linear.
 `module: spinor-diffeos.exists` -/
 theorem exists_spinor_circleDiffeo :
     ∃ R : circleDiffeoGroup → (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
@@ -211,18 +238,21 @@ theorem exists_spinor_circleDiffeo :
       ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I.compl : Set (OnePoint ℝ)), R g x = σ • x) ∧
     (∀ (g : circleDiffeoGroup) (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)),
       Summable fun i ↦ ‖R g (e i) + Complex.I • R g (Complex.I • e i)‖ ^ 2) ∧
-    ∀ (n : ℕ) (S : Set (Fin n → ℝ)) (F : (Fin n → ℝ) → ℝ → ℝ) (h : S → circleDiffeoGroup),
+    (∀ (n : ℕ) (S : Set (Fin n → ℝ)) (F : (Fin n → ℝ) → ℝ → ℝ) (h : S → circleDiffeoGroup),
       (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ F p.1 p.2) (s, t)) →
       (∀ (s : S) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) →
       (∃ σ : S → ℤˣ, ∀ x, Continuous fun s : S ↦ σ s • R (h s) x) ∧
       ∀ (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)) (s₀ : S),
         Tendsto (fun s : S ↦ ∑' i, ‖(R (h s₀)).symm (R (h s) (e i)) +
-          Complex.I • (R (h s₀)).symm (R (h s) (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0) := by
+          Complex.I • (R (h s₀)).symm (R (h s) (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0)) ∧
+    ∀ (g : circleDiffeoGroup) (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ),
+      (∀ p, g.val p = m • p) → ∀ x, R g (Complex.I • x) = Complex.I • R g x := by
   obtain ⟨R, hg, hsign, hcont, hentry⟩ := exists_diffeoLift_representation
   choose φ hφ using exists_diffeoLift
   refine ⟨fun g ↦ R (φ g), fun g ↦ (hg g _ (hφ g)).1, fun g h ↦ ?_, fun g I hI ↦ ?_,
     fun g κ e ↦ summable_norm_sq_iff_tsum_eNorm_sq_ne_top.mpr (tsum_antiPart_ne_top hentry (φ g) e),
-    fun n S F h hF hh ↦ family hentry hsign hcont hφ hF hh⟩
+    fun n S F h hF hh ↦ family hentry hsign hcont hφ hF hh,
+    fun g m ↦ map_I_smul_of_mobius hentry (hφ g)⟩
   · obtain ⟨k, hk⟩ := exists_int_of_circleTurnPoint_comp_eq (φ g * φ h).val.continuous
       (φ (g * h)).val.continuous fun t ↦ by
         rw [← hφ, DiffeoLift.mul_apply, ← hφ, ← hφ]
