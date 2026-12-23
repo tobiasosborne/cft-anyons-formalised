@@ -1,0 +1,142 @@
+id = "split-from-trace-class"
+title = "The split property from trace-class heat"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "1ae7519aa97faf72f25f0ba08be74baa4eeaa6a87de624ba78cf2f20d00dca72"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.SplitFromTraceClass"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G15, the split property from trace-class heat, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-split-from-trace-class-plan.md. Step 7 of the plan. The statement main is the case of trace class at every temperature of Buchholz, D'Antoni and Longo, Corollary 6.4, the blessed truth trace-class-implies-split, which is not used. The proof is direct, without modular theory and without Haag duality; nothing is said about whether it is in the literature. Uniqueness of the vacuum cannot be dropped: the diagonal algebra on ℂ² for every arc, U = 1, vacuum (1,1)/√2. spatial-split-from-split-property.main, which treats rotation covariant nets, assumes strong additivity, Haag duality and a separable space; here none of these is assumed.'''
+
+[[input]]
+kind = "module"
+name = "factor"
+ref = "arc-algebra-factor.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H}
+    (hA : A.HasUniqueVacuum) (I : ProperArc) {z : H →L[ℂ] H} (hz : z ∈ A.algebras I)
+    (hz' : z ∈ (A.algebras I).commutant) : ∃ c : ℂ, z = c • 1'''
+
+[[input]]
+kind = "module"
+name = "pairing"
+ref = "vacuum-pairing.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H)
+    (hh : HasTraceClassRotationHeat A.U) {J I : ProperArc} (hJI : J.CompactlyInside I) :
+    ∃ (μ : Measure (ℝ × ℕ)) (χ₁ χ₂ : Lp (H ⊗̂ H) 2 μ),
+      ∀ a ∈ A.algebras J, ∀ b ∈ (A.algebras I).commutant,
+        inner ℂ A.vacuum (a (b A.vacuum)) =
+          inner ℂ χ₁ ((HilbertTensor.map a b).compLpL 2 μ χ₂) +
+            inner ℂ χ₂ ((HilbertTensor.map a b).compLpL 2 μ χ₁)'''
+
+[[input]]
+kind = "module"
+name = "tensor"
+ref = "split-of-commuting-factors.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {M N : VonNeumannAlgebra H} {Ω : H}
+    (hMN : ∀ a ∈ M, ∀ b ∈ N, Commute a b)
+    (hM : ∀ z ∈ M, z ∈ M.commutant → ∃ c : ℂ, z = c • 1)
+    (hN : ∀ z ∈ N, z ∈ N.commutant → ∃ c : ℂ, z = c • 1)
+    (hΩM : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (M : Set (H →L[ℂ] H))))
+    (hΩN : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (N : Set (H →L[ℂ] H))))
+    (hΩMN : Dense ((fun T : H →L[ℂ] H ↦ T Ω) ''
+      ((M.commutant : Set (H →L[ℂ] H)) ∩ (N.commutant : Set (H →L[ℂ] H)))))
+    {X : Type*} [MeasurableSpace X] {μ : Measure X} (χ₁ χ₂ : Lp (H ⊗̂ H) 2 μ)
+    (hχ : ∀ a ∈ M, ∀ b ∈ N, inner ℂ Ω (a (b Ω)) =
+      inner ℂ χ₁ ((HilbertTensor.map a b).compLpL 2 μ χ₂) +
+        inner ℂ χ₂ ((HilbertTensor.map a b).compLpL 2 μ χ₁)) :
+    ∃ W : H ≃ₗᵢ[ℂ] H ⊗̂ H, ∀ a ∈ M, ∀ b ∈ N,
+      W.conjStarAlgEquiv (a * b) = HilbertTensor.map a b'''
+
+[[input]]
+kind = "module"
+name = "cyclic_separating"
+ref = "reeh-schlieder.cyclic_separating"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) : A.toCircleNet.HasCyclicSeparatingVacuum'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-cyclic-separating"
+
+[[input]]
+kind = "definition"
+ref = "net-vacuum-uniqueness"
+
+[[input]]
+kind = "definition"
+ref = "trace-class-rotation-heat"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "type-i-factor"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) (hA : A.HasUniqueVacuum)
+    (hh : HasTraceClassRotationHeat A.U) : A.toCircleNet.HasSplitProperty'''
+statement = '''Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} whose vacuum is the only invariant vector up to scalars \dref{net-vacuum-uniqueness} and whose rotations have trace-class heat \dref{trace-class-rotation-heat}. Then the net on the circle of $A$ \dref{local-mobius-net-to-circle-net} has the split property \dref{split-property}.'''
+lean = "CftAnyons.LocalMobiusNet.hasSplitProperty_of_heat"
+
+[[output]]
+name = "spatial"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) (hA : A.HasUniqueVacuum)
+    (hh : HasTraceClassRotationHeat A.U) : A.toCircleNet.HasSpatialSplit'''
+statement = '''Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} whose vacuum is the only invariant vector up to scalars \dref{net-vacuum-uniqueness} and whose rotations have trace-class heat \dref{trace-class-rotation-heat}. Then the net on the circle of $A$ \dref{local-mobius-net-to-circle-net} is spatially split \dref{circle-net-spatial-split}.'''
+lean = "CftAnyons.LocalMobiusNet.hasSpatialSplit_of_heat"

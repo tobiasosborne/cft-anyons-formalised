@@ -104,8 +104,9 @@ theorem exists_almost_complex_pair (K : ProperArc) {ε : ℝ} (hε : 0 < ε) :
 
 /-! ### The arcs between the two arcs, and the absorption -/
 
-/-- Vectors localised in disjoint arcs are orthogonal for the real inner product. -/
-private theorem re_inner_eq_zero_of_disjoint {S L : ProperArc}
+/-- Vectors localised in disjoint arcs are orthogonal for the real inner product.
+Auxiliary to `module: split-rotation.exists` -/
+theorem re_inner_eq_zero_of_disjoint_arcs {S L : ProperArc}
     (h : Disjoint (S : Set (OnePoint ℝ)) L) {x y : lp (fun _ : ℕ ↦ ℂ) 2}
     (hx : x ∈ majoranaSpace (S : Set (OnePoint ℝ)))
     (hy : y ∈ majoranaSpace (L : Set (OnePoint ℝ))) : (inner ℂ x y).re = 0 := by
@@ -138,6 +139,42 @@ private theorem exists_arcs {a a' : ℝ} (h : a < a') (h' : a' < a + 1) :
   rw [ProperArc.coe_ofTurnIoo]
   exact image_mono (Ioo_subset_Ioo (hua _).le (hua' _))
 
+/-- Over the turns from `a` to `a'` there is a sequence of pairs `g n`, `g' n` that are together
+orthonormal for the real inner product and square summably close to complex pairs.
+Auxiliary to `module: split-rotation.exists` -/
+theorem exists_almost_complex_pairs {a a' : ℝ} (h : a < a') (h' : a' < a + 1) :
+    ∃ g g' : ℕ → lp (fun _ : ℕ ↦ ℂ) 2,
+      (∀ n, g n ∈ majoranaSpace (circleTurnPoint '' Ioo a a') ∧
+        g' n ∈ majoranaSpace (circleTurnPoint '' Ioo a a')) ∧
+      (∀ m n, (inner ℂ (g m) (g n)).re = if m = n then 1 else 0) ∧
+      (∀ m n, (inner ℂ (g' m) (g' n)).re = if m = n then 1 else 0) ∧
+      (∀ m n, (inner ℂ (g m) (g' n)).re = 0) ∧
+      Summable fun n ↦ ‖Complex.I • g n - g' n‖ ^ 2 := by
+  obtain ⟨K, hK, hKa⟩ := exists_arcs h h'
+  choose g hg g' hg' hg₁ hg₁' hgg' hd using fun n : ℕ ↦
+    exists_almost_complex_pair (K n) (ε := (1 / 2) ^ n) (by positivity)
+  have hself {x : lp (fun _ : ℕ ↦ ℂ) 2} (hx : ‖x‖ = 1) : (inner ℂ x x).re = 1 := by
+    rw [inner_self_eq_norm_sq_to_K, hx]
+    simp
+  have hmono (n : ℕ) : majoranaSpace (K n : Set (OnePoint ℝ)) ≤
+      majoranaSpace (circleTurnPoint '' Ioo a a') :=
+    majoranaSpace_mono (by rw [sdiff_eq_empty.mpr (hKa n)]; exact finite_empty)
+  refine ⟨g, g', fun n ↦ ⟨hmono n (hg n), hmono n (hg' n)⟩, fun m n ↦ ?_, fun m n ↦ ?_,
+    fun m n ↦ ?_, ?_⟩
+  · split_ifs with hmn
+    · exact hmn ▸ hself (hg₁ m)
+    · exact re_inner_eq_zero_of_disjoint_arcs (hK hmn) (hg m) (hg n)
+  · split_ifs with hmn
+    · exact hmn ▸ hself (hg₁' m)
+    · exact re_inner_eq_zero_of_disjoint_arcs (hK hmn) (hg' m) (hg' n)
+  · rcases eq_or_ne m n with rfl | hmn
+    · exact hgg' m
+    · exact re_inner_eq_zero_of_disjoint_arcs (hK hmn) (hg m) (hg' n)
+  · refine (summable_geometric_of_lt_one (r := (1 / 4 : ℝ)) (by norm_num)
+      (by norm_num)).of_nonneg_of_le (fun n ↦ sq_nonneg _) fun n ↦ ?_
+    calc ‖Complex.I • g n - g' n‖ ^ 2 ≤ ((1 / 2) ^ n) ^ 2 := by gcongr; exact (hd n).le
+      _ = (1 / 4) ^ n := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
+
 /-- The absorption of a second copy of the one-particle space moves only vectors localised over the
 turns from `a` to `a'`. -/
 private theorem exists_arc_absorption {a a' : ℝ} (h : a < a') (h' : a' < a + 1) :
@@ -146,33 +183,12 @@ private theorem exists_arc_absorption {a a' : ℝ} (h : a < a') (h' : a' < a + 1
         ∀ x ∈ majoranaSpace (L : Set (OnePoint ℝ)), T x = WithLp.toLp 2 (x, 0)) ∧
       Summable fun n ↦
         ‖T (ell2Basis ℕ n) + Complex.I • T (Complex.I • ell2Basis ℕ n)‖ ^ 2 := by
-  obtain ⟨K, hK, hKa⟩ := exists_arcs h h'
-  choose g hg g' hg' hg₁ hg₁' hgg' hd using fun n : ℕ ↦
-    exists_almost_complex_pair (K n) (ε := (1 / 2) ^ n) (by positivity)
-  have hself {x : lp (fun _ : ℕ ↦ ℂ) 2} (hx : ‖x‖ = 1) : (inner ℂ x x).re = 1 := by
-    rw [inner_self_eq_norm_sq_to_K, hx]
-    simp
-  have hsum : Summable fun n ↦ ‖Complex.I • g n - g' n‖ ^ 2 := by
-    refine (summable_geometric_of_lt_one (r := (1 / 4 : ℝ)) (by norm_num)
-      (by norm_num)).of_nonneg_of_le (fun n ↦ sq_nonneg _) fun n ↦ ?_
-    calc ‖Complex.I • g n - g' n‖ ^ 2 ≤ ((1 / 2) ^ n) ^ 2 := by gcongr; exact (hd n).le
-      _ = (1 / 4) ^ n := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
-  obtain ⟨T, hT, hTs⟩ := exists_absorption (ell2Basis ℕ) g g'
-    (fun m n ↦ by
-      split_ifs with hmn
-      · exact hmn ▸ hself (hg₁ m)
-      · exact re_inner_eq_zero_of_disjoint (hK hmn) (hg m) (hg n))
-    (fun m n ↦ by
-      split_ifs with hmn
-      · exact hmn ▸ hself (hg₁' m)
-      · exact re_inner_eq_zero_of_disjoint (hK hmn) (hg' m) (hg' n))
-    (fun m n ↦ by
-      rcases eq_or_ne m n with rfl | hmn
-      · exact hgg' m
-      · exact re_inner_eq_zero_of_disjoint (hK hmn) (hg m) (hg' n)) hsum
+  obtain ⟨g, g', hg, h₁, h₂, h₃, hsum⟩ := exists_almost_complex_pairs h h'
+  obtain ⟨T, hT, hTs⟩ := exists_absorption (ell2Basis ℕ) g g' h₁ h₂ h₃ hsum
   refine ⟨T, fun L hL x hx ↦ hT x fun n ↦ ?_, hTs⟩
-  have hKL := (hL.mono_right (hKa n)).symm
-  exact ⟨re_inner_eq_zero_of_disjoint hKL (hg n) hx, re_inner_eq_zero_of_disjoint hKL (hg' n) hx⟩
+  rw [← ProperArc.coe_ofTurnIoo a a' h h'] at hL hg
+  exact ⟨re_inner_eq_zero_of_disjoint_arcs hL.symm (hg n).1 hx,
+    re_inner_eq_zero_of_disjoint_arcs hL.symm (hg n).2 hx⟩
 
 /-! ### The angle and the rotation -/
 

@@ -1,0 +1,70 @@
+id = "spinor-generators"
+title = "Derivatives of the representation of SL(2,R) on the one-particle vectors"
+kind = "theorem"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "3fa0e9a0ba56b3bc9ffafe14ec9324280d82456e71283008486ba69ab533f391"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.SpinorMobiusGenerators"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 0c48b334"
+notes = '''No upstream row states this module: it belongs to goal G13 (message of the advisor of 2026-12-23; ruling 1 of briefs/goals-2026-12-23.md).
+Paper argument. On the functions of the turn the representation is (u_g f)(w) = (β̄w + ᾱ)⁻¹ f((αw + β)/(β̄w + ᾱ)), |w| = 1, with α = (a + d + i(b − c))/2, β = (d − a + i(b + c))/2 for the entries of g⁻¹. The vector δ_n belongs to f_n(w) = (w^n + w^{−n−1})/√2. Then u_{g_t} f_n is a rational function of the entries of g_t with values in the continuous functions on the circle, and its denominator is invertible there. So it has a derivative in the maximum norm, hence in L². At t = 0: α' = i(r − q)/2, β' = p − i(q + r)/2, where g⁻¹ is taken into account, and the derivative of f_n is a combination of f_n, f_{n−1}, f_{n+1}.
+The coefficients are those of L_0, L_1, L_{−1} on the one-particle vectors: L_0δ_n = (n + 1/2)δ_n, L_1δ_n = nδ_{n−1}, L_{−1}δ_n = (n + 1)δ_{n+1}. For the rotation p = 0, q = 1/2, r = −1/2 this is i(n + 1/2)δ_n. The formula was tested numerically with the conventions of the library in all three directions (error 1e−8).
+The explicit formula of the representation at the unit vectors is an input: spinor-mobius.unit_vectors.'''
+
+[[input]]
+kind = "module"
+name = "unit_vectors"
+ref = "spinor-mobius.unit_vectors"
+type = '''there is a homomorphism u with the first three properties of spinor-mobius.exists such that for α = ⟨(a + d)/2, (b - c)/2⟩, β = ⟨(d - a)/2, (b + c)/2⟩ with the entries of g⁻¹ the vector u g δ_n is that of the function t ↦ (√2 (conj β z + conj α))⁻¹ (w ^ n + (w ^ (n + 1))⁻¹), z = fourier 1 t, w = (α z + β)/(conj β z + conj α)'''
+
+[[input]]
+kind = "module"
+name = "function"
+ref = "majorana-one-particle.function"
+type = '''there is a real-linear isometry ι : ℓ²(ℕ) → L²(ℝ/ℤ) with IsMajoranaVector f x ↔ ι x = f'''
+
+[[input]]
+kind = "definition"
+ref = "majorana-vector"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "main"
+type = ''': ∃ u : Matrix.SpecialLinearGroup (Fin 2) ℝ →*
+      unitary (lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2),
+    (u (-1) : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) = -1 ∧
+    (∀ x, Continuous fun g ↦ (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
+    (∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+      (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x ∈
+        majoranaSpace ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔
+          x ∈ majoranaSpace S) ∧
+    ∀ (g : ℝ → Matrix.SpecialLinearGroup (Fin 2) ℝ) (p q r : ℝ), g 0 = 1 →
+      HasDerivAt (fun t ↦ g t 0 0) p 0 → HasDerivAt (fun t ↦ g t 0 1) q 0 →
+      HasDerivAt (fun t ↦ g t 1 0) r 0 → HasDerivAt (fun t ↦ g t 1 1) (-p) 0 → ∀ n : ℕ,
+      HasDerivAt (fun t ↦ (u (g t) : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2)
+          (lp.single 2 n 1))
+        (Complex.I • ((((q - r : ℝ) : ℂ) * (n + 1 / 2)) • lp.single 2 n 1 +
+          ((((q + r) / 2 : ℝ) - p * Complex.I) * n) • lp.single 2 (n - 1) 1 +
+          ((((q + r) / 2 : ℝ) + p * Complex.I) * (n + 1)) • lp.single 2 (n + 1) 1)) 0'''
+statement = '''There is a homomorphism $u$ of $SL(2,\RR)$ into the unitary group of $\ell^2(\NN)$ \dref{unitary} with the following properties. $u(-\one)=-\one$, and $g\mapsto u(g)x$ is continuous for every $x\in\ell^2(\NN)$. For every $g\in SL(2,\RR)$, every set $S$ of points of the circle and every $x\in\ell^2(\NN)$, $u(g)x\in\MajSp{gS}$ if and only if $x\in\MajSp{S}$ \dref{majorana-space} \dref{net-mobius-action}. For a map $t\mapsto g_t$ from $\RR$ to $SL(2,\RR)$ with $g_0=\one$ whose matrix entries have at $t=0$ the derivatives $\begin{pmatrix}p&q\\r&-p\end{pmatrix}$ and every $n\in\NN$ the map $t\mapsto u(g_t)\delta_n$ has at $t=0$ the derivative $\ii\Bigl((q-r)(n+\tfrac12)\delta_n+\bigl(\tfrac{q+r}2-\ii p\bigr)n\,\delta_{n-1}+\bigl(\tfrac{q+r}2+\ii p\bigr)(n+1)\delta_{n+1}\Bigr)$, where $\delta_n$ are the unit vectors and the term with $\delta_{n-1}$ is absent for $n=0$.'''
+lean = "CftAnyons.exists_spinor_mobius_hasDerivAt"
