@@ -47,12 +47,14 @@ namespace CftAnyons
 
 universe u v
 
-/-- The even part of the Fock space of two branches has a heat `X`: positive, at most one, injective,
-with finite traces, and with the multiples of the vacuum as fixed vectors. Its strip unitaries are
-the second quantisations of the rotations with the energies `m + 1 / 2`. For all rings, realised on
-Fock spaces of their modes and embedded by the second quantisation of the inclusion of the modes,
-the heats at time `t` have bounded traces and converge to `X ^ t` in the trace norm.
-`module: majorana-ring-heat.heat` -/
+-- Keep the named hypotheses on the rings of the interface in the quantified statement.
+set_option linter.unusedVariables false in
+/-- The even part of the Fock space of two branches has a heat `X`: positive, at most one,
+injective, with finite traces, and with the multiples of the vacuum as fixed vectors. Its strip
+unitaries are the second quantisations of the rotations with the energies `m + 1 / 2`. For all
+rings, realised on Fock spaces of their modes and embedded by the second quantisation of the
+inclusion of the modes, the heats at time `t` have bounded traces and converge to `X ^ t` in the
+trace norm. `module: majorana-ring-heat.heat` -/
 theorem exists_majoranaRingHeat
     {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
