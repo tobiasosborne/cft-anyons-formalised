@@ -663,6 +663,7 @@ import CftAnyons.Results.Fusion.RingOfBlocks
 import CftAnyons.Results.Fusion.RingRotation
 import CftAnyons.Results.Fusion.SeamMove
 import CftAnyons.Results.Fusion.SeamPath
+import CftAnyons.Results.Fusion.SeamPath.Average
 import CftAnyons.Results.Fusion.SectorIntervalAlgebras
 import CftAnyons.Results.Fusion.SectorSchedule
 import CftAnyons.Results.Fusion.SectorSiteCode
