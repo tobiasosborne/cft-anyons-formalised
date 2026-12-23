@@ -138,6 +138,8 @@ import CftAnyons.Defs.MarkWave
 import CftAnyons.Defs.MarkWord
 import CftAnyons.Defs.MinimalProjection
 import CftAnyons.Defs.MobiusAction
+import CftAnyons.Defs.MobiusCover
+import CftAnyons.Defs.MobiusSector
 import CftAnyons.Defs.MomentumProjection
 import CftAnyons.Defs.MovingSector
 import CftAnyons.Defs.MovingVacuum
@@ -407,6 +409,7 @@ import CftAnyons.ForMathlib.NearIdentitySquareRoot
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
 import CftAnyons.ForMathlib.NormedRingCommutator
 import CftAnyons.ForMathlib.NumberFieldRoots
+import CftAnyons.ForMathlib.OneParameterWeights
 import CftAnyons.ForMathlib.OperatorAmplification
 import CftAnyons.ForMathlib.OperatorExpansion
 import CftAnyons.ForMathlib.OperatorExponential
@@ -879,6 +882,8 @@ import CftAnyons.Results.Nets.BadEventBound
 import CftAnyons.Results.Nets.ChargeGates
 import CftAnyons.Results.Nets.CircleDilations
 import CftAnyons.Results.Nets.CircleFragmentation
+import CftAnyons.Results.Nets.ConformalNetExample
+import CftAnyons.Results.Nets.ConformalNetSectors
 import CftAnyons.Results.Nets.CovariantPolarCode
 import CftAnyons.Results.Nets.CreationLayers
 import CftAnyons.Results.Nets.CutChange
@@ -922,7 +927,10 @@ import CftAnyons.Results.Nets.MajoranaOddSector.ChargedFamily
 import CftAnyons.Results.Nets.MajoranaOddSector.OddHeat
 import CftAnyons.Results.Nets.MajoranaOddSector.OddRotations
 import CftAnyons.Results.Nets.MajoranaImplementers
+import CftAnyons.Results.Nets.MajoranaOddWeight
 import CftAnyons.Results.Nets.MajoranaOneParticle
+import CftAnyons.Results.Nets.MobiusCover
+import CftAnyons.Results.Nets.MobiusSectorUnique
 import CftAnyons.Results.Nets.MobiusDiffeo
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension
@@ -931,9 +939,12 @@ import CftAnyons.Results.Nets.PastedLocality
 import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.PoissonTail
+import CftAnyons.Results.Nets.ProductCylinderExample
+import CftAnyons.Results.Nets.ProductCylinderNet
 import CftAnyons.Results.Nets.RealCommutantCriterion
 import CftAnyons.Results.Nets.ReferenceSectorCopy
 import CftAnyons.Results.Nets.ReferenceVacuumCopy
+import CftAnyons.Results.Nets.ReflectedNet
 import CftAnyons.Results.Nets.RefinementGates
 import CftAnyons.Results.Nets.RunOperators
 import CftAnyons.Results.Nets.RunCollar
@@ -969,8 +980,7 @@ import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.FixedArcImplementers
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.CommonCodeLifts
-import CftAnyons.Results.Nets.ConformalNetExample
-import CftAnyons.Results.Nets.ConformalNetSectors
+import CftAnyons.Results.Nets.ConformalWeight
 import CftAnyons.Results.Nets.CriticalIsingRing
 import CftAnyons.Results.Nets.DisjointEndomorphismBound
 import CftAnyons.Results.Nets.FourPointDiffeo
@@ -996,6 +1006,8 @@ import CftAnyons.Results.Nets.MajoranaRingLimitNet.Interaction
 import CftAnyons.Results.Nets.MajoranaRingLimitNet.UniformlyLocal
 import CftAnyons.Results.Nets.MajoranaRingNet
 import CftAnyons.Results.Nets.MajoranaSpaceRigidity
+import CftAnyons.Results.Nets.MobiusSectorVacuum
+import CftAnyons.Results.Nets.MobiusSectorsRealised
 import CftAnyons.Results.Nets.MovingSector
 import CftAnyons.Results.Nets.SectorMoveDefect
 import CftAnyons.Results.Nets.SectorCutCode
@@ -1011,9 +1023,6 @@ import CftAnyons.Results.Nets.MultipletCompletelyRational.Energies
 import CftAnyons.Results.Nets.MultipletDiffeos
 import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.PastedCriterion
-import CftAnyons.Results.Nets.ProductCylinderExample
-import CftAnyons.Results.Nets.ProductCylinderNet
-import CftAnyons.Results.Nets.ReflectedNet
 import CftAnyons.Results.Nets.RigidityFromChargeCancellation
 import CftAnyons.Results.Nets.RigidityFromFiniteIndex
 import CftAnyons.Results.Nets.RotationHeat
