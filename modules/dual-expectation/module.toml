@@ -1,0 +1,50 @@
+id = "dual-expectation"
+title = "Finite index of the commutants"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.DualExpectation"
+notes = '''No upstream row states this module: it belongs to goal G10 (modules/fixed-point-net/plan.md; ruling 1 of briefs/goals-2026-12-23.md covers it, approved by the advisor on 2026-12-23).
+The general part of step (6) of the plan.
+main: F(T) = r⁻¹mTm*. It maps N′ into M′: for x ∈ M take y ∈ N with xm = my and x*m = my*; then x mTm* = mTym* = mT(my*)* = mT(x*m)* = mTm*x. It fixes M′ because mm* = r. It is normal, positive and M′-bimodular. With 1 = mb, T = mbTb*m* ≤ ‖b‖² mTm* for T ≥ 0 in N′, because T commutes with b. So the constant is 1/(r‖b‖²).
+The hypothesis on x and x* follows for y = E(m*xm) from an expectation E of M onto N with mE(m*x) = x.
+The existing expectation-basis has bases with E(m*m) = 1; here mm* is a scalar, which is a condition on the index. If N = M and m = 1 it is the trivial case.
+trans: composition of the expectations; the constants multiply. IsNormalExpectation.comp is in even-expectations.'''
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "finite-index"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H} (h : N ≤ M) {m : H →L[ℂ] H}
+    (hm : m ∈ M) {r : ℝ} (hr : 0 < r) (hmm : m * star m = r • (1 : H →L[ℂ] H))
+    (hb : ∀ x ∈ M, ∃ y ∈ N, x * m = m * y ∧ star x * m = m * star y)
+    (h1 : ∃ b ∈ N, m * b = 1) :
+    HasFiniteIndex M.commutant N.commutant'''
+statement = '''Let $N\subseteq M$ be von Neumann algebras on $H$ \dref{von-neumann-algebra}, $r>0$ and $m\in M$ with $m\adj{m}=r$. Suppose that for every $x\in M$ there is $y\in N$ with $xm=my$ and $\adj{x}m=m\adj{y}$, and that $mb=1$ for some $b\in N$. Then the inclusion $M'\subseteq N'$ of the commutants \dref{commutant} has finite index \dref{finite-index}.'''
+lean = "CftAnyons.hasFiniteIndex_commutant"
+
+[[output]]
+name = "trans"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N P M : VonNeumannAlgebra H} (h₁ : HasFiniteIndex N P)
+    (h₂ : HasFiniteIndex P M) : HasFiniteIndex N M'''
+statement = '''Let $N\subseteq P\subseteq M$ be von Neumann algebras on $H$ such that $N\subseteq P$ and $P\subseteq M$ have finite index \dref{finite-index}. Then $N\subseteq M$ has finite index.'''
+lean = "CftAnyons.HasFiniteIndex.trans"
