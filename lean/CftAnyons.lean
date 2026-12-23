@@ -15,6 +15,7 @@ import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.BlockPower
 import CftAnyons.Defs.ChargedGroupCode
 import CftAnyons.Defs.CutLetters
+import CftAnyons.Defs.FermionicLocalisation
 import CftAnyons.Defs.InterleavedLabels
 import CftAnyons.Defs.LabelCreation
 import CftAnyons.Defs.LabelSpread
@@ -194,7 +195,6 @@ import CftAnyons.Defs.StageAlgebra
 import CftAnyons.Defs.StageComparison
 import CftAnyons.Defs.StageObservables
 import CftAnyons.Defs.StageRotation
-import CftAnyons.Defs.StandardLocalisation
 import CftAnyons.Defs.StripGenerator
 import CftAnyons.Defs.StripSystem
 import CftAnyons.Defs.StripUnitary

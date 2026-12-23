@@ -1,18 +1,18 @@
 # n real free fermions. Tranche multiplet, briefs/goals-2026-12-23.md, goal G4.
 
 [[definition]]
-id = "standard-localisation"
-term = "standard localisation of a Hilbert space on the circle"
-statement = '''Let $h$ be a complex Hilbert space. A standard localisation of $h$ on the circle is a map $V$ that assigns to every set $S$ of points of the circle a closed real subspace $V(S)$ of $h$, such that the following holds for all sets $S$, $T$ of points of the circle. (i) If $S\setminus T$ is finite, then $V(S)\subseteq V(T)$. (ii) If the set of turns $t\in\RR/\ZZ$ with $\TurnPt{t}\in S$ \dref{circle-turn-point} is measurable, then $\rperp{V(S)}=V(S^{c})$ \dref{real-orthocomplement}, where $S^{c}$ is the complement of $S$, and $V(S\cup T)$ is the closure of $V(S)+V(T)$. (iii) If $S$ and $S^{c}$ have interior points, then $V(S)$ is a standard subspace \dref{standard-subspace}. (iv) If $I$ is a proper arc \dref{proper-circle-arc}, $x\in V(I)$ and $\varepsilon>0$, then there are a proper arc $J$ compactly inside $I$ \dref{compactly-inside} and $y\in V(J)$ with $\norm{x-y}<\varepsilon$.'''
-notes = '''The properties of the one-particle spaces of the real free fermion (majorana-space) that the proofs of duality, strong additivity, split and finite index use: majorana-one-particle.mono, compl, union, standard, exhaust. In the Lean form (ii) is two fields. A bundle of hypotheses: the theorems on the even algebras of arcs are proved for every standard localisation and applied to one and to n fermions.
+id = "fermionic-localisation"
+term = "fermionic standard localisation of a Hilbert space on the circle"
+statement = '''Let $h$ be a complex Hilbert space. A fermionic standard localisation of $h$ on the circle is a map $V$ that assigns to every set $S$ of points of the circle a closed real subspace $V(S)$ of $h$, such that the following holds for all sets $S$, $T$ of points of the circle. (i) If $S\setminus T$ is finite, then $V(S)\subseteq V(T)$. (ii) If the set of turns $t\in\RR/\ZZ$ with $\TurnPt{t}\in S$ \dref{circle-turn-point} is measurable, then $\rperp{V(S)}=V(S^{c})$ \dref{real-orthocomplement}, where $S^{c}$ is the complement of $S$, and $V(S\cup T)$ is the closure of $V(S)+V(T)$. (iii) If $S$ and $S^{c}$ have interior points, then $V(S)$ is a standard subspace \dref{standard-subspace}. (iv) If $I$ is a proper arc \dref{proper-circle-arc}, $x\in V(I)$ and $\varepsilon>0$, then there are a proper arc $J$ compactly inside $I$ \dref{compactly-inside} and $y\in V(J)$ with $\norm{x-y}<\varepsilon$.'''
+notes = '''The properties of the one-particle spaces of the real free fermion (majorana-space) that the proofs of duality, strong additivity, split and finite index use: majorana-one-particle.mono, compl, union, standard, exhaust. In the Lean form (ii) is two fields. A bundle of hypotheses: the theorems on the even algebras of arcs are proved for every fermionic standard localisation and applied to one and to n fermions.
 Condition (ii) is duality for the REAL orthogonal complement, as fermions need it, not for the symplectic complement of a net of standard subspaces for bosons. By (i) and (ii) the real orthogonal complement of V(I) is V(I') for the complementary arc I', since only end points are missing.
 No covariance is part of the notion. The representation of SL(2,ℝ) and the action of the diffeomorphisms are hypotheses of their own where a theorem needs them.
 Examples: majoranaSpace on ℓ²(ℕ) (majorana-multiplet.one), n-fold direct sums (majorana-multiplet.localisation), and h = 0, which is the only example of finite dimension. V(∅) = 0 and V of the whole circle is h, by (i) and (ii): V(∅) lies in V(∅ᶜ), its own real orthogonal complement.
 Not an example: V(S) = L²(S; ℝ) in L²(circle; ℂ), which satisfies (i), (iv) and the second half of (ii), but not the first half of (ii), because i L²(S; ℝ) is real orthogonal to V(S), and not (iii), because V(S) + iV(S) is not dense. Nor V(S) = L²(S; ℂ), which satisfies (i), (ii) and (iv), but not (iii).'''
-lean = "CftAnyons.IsStandardLocalisation"
+lean = "CftAnyons.IsFermionicLocalisation"
 lean_status = "project"
 uses = ["circle-turn-point", "real-orthocomplement", "standard-subspace", "proper-circle-arc", "compactly-inside"]
-lean_form = '''structure IsStandardLocalisation {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+lean_form = '''structure IsFermionicLocalisation {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [CompleteSpace h] (V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h) : Prop where
   mono : ∀ {S T : Set (OnePoint ℝ)}, (S \ T).Finite → V S ≤ V T
   orthogonal : ∀ {S : Set (OnePoint ℝ)},

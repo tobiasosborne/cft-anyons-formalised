@@ -1,5 +1,5 @@
 id = "localised-even-net"
-title = "The even algebras of a standard localisation with a representation of SL(2,ℝ) are a local Möbius-covariant net"
+title = "The even algebras of a fermionic standard localisation with a representation of SL(2,ℝ) are a local Möbius-covariant net"
 kind = "theorem"
 strand = "nets"
 status = "open"
@@ -11,12 +11,12 @@ prover = ""
 reviewer = ""
 notes = '''Exception granted by the advisor, briefs/goals-2026-12-23.md, ruling 1, goal G4: no upstream row.
 The arguments of majorana-even-net for an abstract family of one-particle spaces. The energies E_k are those of the one-particle rotations in the basis e.
-In noncommutative h ≠ 0 is enough, because a standard localisation of a space of finite dimension exists only for h = 0.
+In noncommutative h ≠ 0 is enough, because a fermionic standard localisation of a space of finite dimension exists only for h = 0.
 The last clause of net ties the Möbius representation of the net to the second quantisation of u. For one fermion a stronger clause holds, for every r that is localised as u(g) is. That is false for several fermions: a constant orthogonal matrix that mixes them preserves every localised space.'''
 
 [[input]]
 kind = "definition"
-ref = "standard-localisation"
+ref = "fermionic-localisation"
 
 [[input]]
 kind = "definition"
@@ -209,7 +209,7 @@ type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [Complete
     {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
-    (hV : IsStandardLocalisation V)
+    (hV : IsFermionicLocalisation V)
     (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
     (hneg : (u (-1) : h →L[ℂ] h) = -1)
     (hcont : ∀ x, Continuous fun g ↦ (u g : h →L[ℂ] h) x)
@@ -231,8 +231,8 @@ type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [Complete
         W Ω = Ω → (∀ f, W * c f = c ((u g : h →L[ℂ] h) f) * W) →
           ∀ x, j ((A.U (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) : H →L[ℂ] H) x) =
             W (j x)'''
-statement = '''Let $h$ be a complex Hilbert space, $V$ a standard localisation of $h$ on the circle \dref{standard-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $u$ be a homomorphism of $SL(2,\RR)$ into the unitary group of $h$ \dref{unitary} such that $u(g)x\in V(gS)$ if and only if $x\in V(S)$, for every $g\in SL(2,\RR)$, every set $S$ of points of the circle and every $x\in h$, where $g$ acts through its class in $\NetMobius$ \dref{net-mobius-group} \dref{net-mobius-action}. Suppose that $u(-\one)=-\one$ and that $g\mapsto u(g)x$ is continuous for every $x\in h$. Let $(e_k)_{k\in\kappa}$ be a Hilbert basis of $h$ and $E_k\ge0$ real numbers such that $u(g_\theta)e_k=\ee^{\ii E_k\theta}e_k$ for all $\theta\in\RR$ and $k\in\kappa$, where $g_\theta$ is the matrix with rows $(\cos(\theta/2),\sin(\theta/2))$ and $(-\sin(\theta/2),\cos(\theta/2))$. Then there is a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net}, with representation $U$ and vacuum $\omega$, such that $A(I)=\EvenAlg{c}{V(I)}$ \dref{even-algebra} for every proper arc $I$ \dref{proper-circle-arc} and $j\omega=\Omega$. There is a Hilbert basis $(b_S)$ of $H$, indexed by the finite subsets $S$ of $\kappa$ with an even number of elements, with $b_\emptyset=\omega$ and $U(\NetRot{\theta})b_S=\ee^{\ii\theta\sum_{k\in S}E_k}b_S$ for all $\theta\in\RR$ and all $S$ \dref{net-mobius-rotation}. If $g\in SL(2,\RR)$ and $W\in\BH{F}$ satisfy $W\Omega=\Omega$ and $Wc(f)=c(u(g)f)W$ for all $f\in h$, then $jU(g)=Wj$, where $U(g)$ is the value of $U$ at the class of $g$.'''
-lean = "CftAnyons.IsStandardLocalisation.exists_localMobiusNet"
+statement = '''Let $h$ be a complex Hilbert space, $V$ a fermionic standard localisation of $h$ on the circle \dref{fermionic-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $u$ be a homomorphism of $SL(2,\RR)$ into the unitary group of $h$ \dref{unitary} such that $u(g)x\in V(gS)$ if and only if $x\in V(S)$, for every $g\in SL(2,\RR)$, every set $S$ of points of the circle and every $x\in h$, where $g$ acts through its class in $\NetMobius$ \dref{net-mobius-group} \dref{net-mobius-action}. Suppose that $u(-\one)=-\one$ and that $g\mapsto u(g)x$ is continuous for every $x\in h$. Let $(e_k)_{k\in\kappa}$ be a Hilbert basis of $h$ and $E_k\ge0$ real numbers such that $u(g_\theta)e_k=\ee^{\ii E_k\theta}e_k$ for all $\theta\in\RR$ and $k\in\kappa$, where $g_\theta$ is the matrix with rows $(\cos(\theta/2),\sin(\theta/2))$ and $(-\sin(\theta/2),\cos(\theta/2))$. Then there is a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net}, with representation $U$ and vacuum $\omega$, such that $A(I)=\EvenAlg{c}{V(I)}$ \dref{even-algebra} for every proper arc $I$ \dref{proper-circle-arc} and $j\omega=\Omega$. There is a Hilbert basis $(b_S)$ of $H$, indexed by the finite subsets $S$ of $\kappa$ with an even number of elements, with $b_\emptyset=\omega$ and $U(\NetRot{\theta})b_S=\ee^{\ii\theta\sum_{k\in S}E_k}b_S$ for all $\theta\in\RR$ and all $S$ \dref{net-mobius-rotation}. If $g\in SL(2,\RR)$ and $W\in\BH{F}$ satisfy $W\Omega=\Omega$ and $Wc(f)=c(u(g)f)W$ for all $f\in h$, then $jU(g)=Wj$, where $U(g)$ is the value of $U$ at the class of $g$.'''
+lean = "CftAnyons.IsFermionicLocalisation.exists_localMobiusNet"
 
 [[output]]
 name = "noncommutative"
@@ -241,8 +241,8 @@ type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [Complete
     {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
-    [Nontrivial h] (hV : IsStandardLocalisation V)
+    [Nontrivial h] (hV : IsFermionicLocalisation V)
     (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) (I : ProperArc) :
     ∃ a ∈ evenAlgebra c j (V I), ∃ b ∈ evenAlgebra c j (V I), ¬ Commute a b'''
-statement = '''Let $h$ be a complex Hilbert space, $V$ a standard localisation of $h$ on the circle \dref{standard-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Suppose that $h\ne\{0\}$. Let $I$ be a proper arc \dref{proper-circle-arc}. There are two elements of $\EvenAlg{c}{V(I)}$ \dref{even-algebra} that do not commute.'''
-lean = "CftAnyons.IsStandardLocalisation.exists_not_commute"
+statement = '''Let $h$ be a complex Hilbert space, $V$ a fermionic standard localisation of $h$ on the circle \dref{fermionic-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Suppose that $h\ne\{0\}$. Let $I$ be a proper arc \dref{proper-circle-arc}. There are two elements of $\EvenAlg{c}{V(I)}$ \dref{even-algebra} that do not commute.'''
+lean = "CftAnyons.IsFermionicLocalisation.exists_not_commute"
