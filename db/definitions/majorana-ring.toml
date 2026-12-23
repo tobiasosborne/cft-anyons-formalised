@@ -1,0 +1,122 @@
+# The critical Ising ring as a ring of Majorana operators, and the two branches of its limit. Tranche star, briefs/goals-2026-12-23.md, G3.
+
+[[definition]]
+id = "two-branch-one-particle"
+term = "one-particle space of two branches"
+statement = '''$\TwoBr=\ell^2(\NN)\oplus\ell^2(\NN)$, the orthogonal sum of two copies of $\ell^2(\NN)$. An element is a pair $(x,y)$, and $x$ is its component in the branch $0$, $y$ its component in the branch $1$.'''
+notes = '''The number m in ℕ stands for the energy m + 1/2. Branch 0 is the limit of the modes of the ring near the momentum 0, branch 1 of those near the momentum π.'''
+lean = "CftAnyons.TwoBranchL2"
+lean_status = "todo"
+uses = ["two-branch-one-particle-symbol"]
+lean_form = '''abbrev TwoBranchL2 := WithLp 2 (lp (fun _ : ℕ ↦ ℂ) 2 × lp (fun _ : ℕ ↦ ℂ) 2)'''
+
+[[definition]]
+id = "two-branch-space"
+term = "localised one-particle vectors of two branches"
+statement = '''For a set $S$ of points of the circle, $\TwoBrSp{S}$ is the closed real subspace of $\TwoBr$ \dref{two-branch-one-particle} of the pairs $(x,y)$ with $\bar x\in\MajSp{S}$ and $y\in\MajSp{S}$ \dref{majorana-space}, where $\bar x$ is the sequence of the complex conjugates of the entries of $x$.'''
+notes = '''Two independent real antiperiodic functions g₀, g₁ with support in S, one for each branch. In components: y_m = √2 ∫ exp(2πi(m+1/2)t) g₁(t) dt and x_m = √2 ∫ exp(-2πi(m+1/2)t) g₀(t) dt. The unitaries that multiply the entry m of both branches by exp(is(m+1/2)) have positive energy.
+They move the support of g₁ by +s/2π turns and the support of g₀ by -s/2π turns. So the two branches move in opposite directions. The conjugation is real linear, isometric and an involution; it changes only the complex structure of the branch, not the real part of the inner product.'''
+lean = "CftAnyons.twoBranchSpace"
+lean_status = "todo"
+uses = ["two-branch-one-particle", "two-branch-space-symbol", "majorana-space", "conj"]
+lean_form = '''noncomputable def twoBranchSpace (S : Set (OnePoint ℝ)) : ClosedSubmodule ℝ TwoBranchL2 where
+  carrier := {p | star p.fst ∈ majoranaSpace S ∧ p.snd ∈ majoranaSpace S}
+  add_mem' := _
+  zero_mem' := _
+  smul_mem' := _
+  isClosed' := _'''
+
+[[definition]]
+id = "two-branch-basis"
+term = "basis vectors of the two branches"
+statement = '''For $m\in\NN$ let $\delta_m\in\ell^2(\NN)$ be the sequence with the entry $1$ at $m$ and $0$ elsewhere. $\TwoBrVec{0}{m}=(\delta_m,0)$ and $\TwoBrVec{1}{m}=(0,\delta_m)$ in $\TwoBr$ \dref{two-branch-one-particle}. They form an orthonormal basis of $\TwoBr$.'''
+lean = "CftAnyons.twoBranchBasisVector"
+lean_status = "todo"
+uses = ["two-branch-one-particle", "two-branch-basis-symbol"]
+lean_form = '''noncomputable def twoBranchBasisVector (p : Fin 2 × ℕ) : TwoBranchL2 :=
+  if p.1 = 0 then WithLp.toLp 2 (lp.single 2 p.2 1, 0) else WithLp.toLp 2 (0, lp.single 2 p.2 1)'''
+
+[[definition]]
+id = "majorana-ring-modes"
+term = "one-particle space of the Majorana ring"
+statement = '''For $r\in\NN$, $\RingMod{r}$ is the Hilbert space $\CC^{2r}$ with the coordinates $(\beta,m)$, $\beta\in\{0,1\}$, $0\le m<r$, the modes of the ring with $n=4r$ sites. The mode $(0,m)$ has the momentum $k=2\pi(m+\frac12)/n$ and the mode $(1,m)$ the momentum $k=\pi-2\pi(m+\frac12)/n$.'''
+notes = '''These 2r momenta are all k in (0, π) with exp(ikn) = -1. They are the modes of positive energy: the operators of the ring with momentum -k are the adjoints. n is divisible by 4, so no mode sits at π/2 and both branches have r modes. For r = 0 there is no site and no mode.'''
+lean = "CftAnyons.MajoranaRingModes"
+lean_status = "todo"
+uses = ["majorana-ring-modes-symbol"]
+lean_form = '''abbrev MajoranaRingModes (r : ℕ) := EuclideanSpace ℂ (Fin 2 × Fin r)'''
+
+[[definition]]
+id = "majorana-ring-site"
+term = "one-particle vector of a site of the Majorana ring"
+statement = '''Let $r\in\NN$, $n=4r$ and $x\in\NN$. $\RingSite{r}{x}\in\RingMod{r}$ \dref{majorana-ring-modes} has the value $\sqrt{2/n}\,\ee^{-\ii kx}$ at a mode of momentum $k$. So its value at $(0,m)$ is $\sqrt{2/n}\,\ee^{-2\pi\ii(m+\frac12)x/n}$ and its value at $(1,m)$ is $\sqrt{2/n}\,(-1)^x\ee^{2\pi\ii(m+\frac12)x/n}$.'''
+notes = '''In a Fock representation c of the modes the operators γ_x = c(v_x), x < n, are self-adjoint with γ_x² = 1 and anticommute (majorana-ring.orthonormal), and γ_{x+n} = -γ_x (majorana-ring.seam). Every irreducible family of n operators with these relations is of this form (majorana-ring.fock),
+so nothing is lost by the use of modes. x runs through ℕ, and the seam sign needs no separate rule. Source: F5 of the register, research/ising-limit.md §1: γ_x = √(2/n) Σ_k e^{ikx} c_k with c_k annihilating for k > 0; the field c(f) = a*(f) + a(f) is conjugate linear in the coefficients of the annihilators, hence the sign in the exponent.'''
+lean = "CftAnyons.majoranaSite"
+lean_status = "todo"
+uses = ["majorana-ring-modes", "majorana-ring-site-symbol", "euler", "imaginary-unit"]
+lean_form = '''noncomputable def majoranaSite (r x : ℕ) : MajoranaRingModes r :=
+  WithLp.toLp 2 fun p ↦ (√(2 / (4 * r)) : ℂ) *
+    if p.1 = 0 then Complex.exp (-(2 * Real.pi * (p.2 + 1 / 2) * x / (4 * r)) * Complex.I)
+    else (-1) ^ x * Complex.exp (2 * Real.pi * (p.2 + 1 / 2) * x / (4 * r) * Complex.I)'''
+
+[[definition]]
+id = "majorana-ring-sites-in"
+term = "sites of the Majorana ring in a set"
+statement = '''Let $r\in\NN$, $n=4r$ and $S$ a set of points of the circle. $\RingSitesIn{r}{S}$ is the set of the vectors $\RingSite{r}{x}$ \dref{majorana-ring-site} with $0\le x<n$ and $\TurnPt{x/n}\in S$ \dref{circle-turn-point}.'''
+notes = '''The even algebra of this set (even-algebra) is the lattice algebra of S: it is generated by the products γ_x γ_y of two sites x, y whose points lie in S. For an arc it is generated by the neighbouring pairs in the arc, that is, by the terms of the Hamiltonian in the arc.'''
+lean = "CftAnyons.majoranaSitesIn"
+lean_status = "todo"
+uses = ["majorana-ring-site", "majorana-ring-sites-in-symbol", "circle-turn-point"]
+lean_form = '''def majoranaSitesIn (r : ℕ) (S : Set (OnePoint ℝ)) : Set (MajoranaRingModes r) :=
+  {f | ∃ x < 4 * r, circleTurnPoint (x / (4 * r)) ∈ S ∧ f = majoranaSite r x}'''
+
+[[definition]]
+id = "majorana-ring-hamiltonian"
+term = "critical Ising Hamiltonian of a ring of operators"
+statement = '''Let $\gamma_x$, $x\in\NN$, be bounded operators and $n\in\NN$. $\RingHam{n}{\gamma}=-\frac12\sum_{0\le x<n}(\one+\ii\gamma_x\gamma_{x+1})$.'''
+notes = '''It is used with γ_n = -γ_0. Then the last term is 1 - iγ_{n-1}γ_0. With the Jordan–Wigner matrices γ_{2j} = Z_0…Z_{j-1}X_j and γ_{2j+1} = Z_0…Z_{j-1}Y_j one has iγ_{2j}γ_{2j+1} = -Z_j and iγ_{2j+1}γ_{2j+2} = -X_jX_{j+1}. So on the even sector Z_0…Z_{n/2-1} = 1 the operator is the
+critical transverse-field Ising chain -1/2 Σ_j (2 - Z_j - X_j X_{j+1}) with n/2 spins and periodic boundary. This remark was checked with matrices for n = 4, 8, 12, 16 and is not used. Every -(1/2)(1 + iγ_xγ_{x+1}) is minus a projection.
+Source: H_n = -Σ P_x in research/ising-limit.md §1.'''
+lean = "CftAnyons.majoranaRingHamiltonian"
+lean_status = "todo"
+uses = ["majorana-ring-hamiltonian-symbol", "bounded-operators", "imaginary-unit", "one"]
+lean_form = '''noncomputable def majoranaRingHamiltonian (n : ℕ) (γ : ℕ → F →L[ℂ] F) : F →L[ℂ] F :=
+  -(2⁻¹ : ℂ) • ∑ x ∈ range n, (1 + Complex.I • (γ x * γ (x + 1)))'''
+
+[[definition]]
+id = "majorana-ring-ground-energy"
+term = "lowest energy of the critical Ising ring"
+statement = '''For $n\in\NN$, $n\ge2$, $\RingGround{n}=-\frac n2-\frac1{\sin(\pi/n)}$.'''
+notes = '''That it is the lowest eigenvalue for n = 4r, r ≥ 1, is part of majorana-ring-energy. In Lean the value at n = 0 is 0, which is the energy of the ring without sites.'''
+lean = "CftAnyons.majoranaRingGroundEnergy"
+lean_status = "todo"
+uses = ["majorana-ring-ground-energy-symbol"]
+lean_form = '''noncomputable def majoranaRingGroundEnergy (n : ℕ) : ℝ := -(n / 2) - 1 / Real.sin (Real.pi / n)'''
+
+[[definition]]
+id = "majorana-ring-embedding"
+term = "embedding of the modes of the ring"
+statement = '''For $r\in\NN$, $\RingEmb{r}\colon\RingMod{r}\to\TwoBr$ is the complex-linear isometry that maps the basis vector of the mode $(\beta,m)$ \dref{majorana-ring-modes} to $\TwoBrVec{\beta}{m}$ \dref{two-branch-basis}.'''
+notes = '''It compares the ring with its limit. No map between rings of different size is defined.'''
+lean = "CftAnyons.majoranaRingEmbedding"
+lean_status = "todo"
+uses = ["majorana-ring-modes", "two-branch-basis", "majorana-ring-embedding-symbol"]
+lean_form = '''noncomputable def majoranaRingEmbedding (r : ℕ) : MajoranaRingModes r →ₗᵢ[ℂ] TwoBranchL2 :=
+  ((EuclideanSpace.basisFun (Fin 2 × Fin r) ℂ).toBasis.constr ℂ
+    fun p ↦ twoBranchBasisVector (p.1, p.2)).isometryOfOrthonormal _ _'''
+
+[[definition]]
+id = "majorana-ring-generator"
+term = "rescaled Hamiltonian of the critical Ising ring"
+statement = '''Let $r\in\NN$, $n=4r$, let $c\colon\RingMod{r}\to\BH{F}$ be real linear \dref{majorana-ring-modes}, $j\colon H\to F$ a linear isometry and $\gamma_x=c(\RingSite{r}{x})$ \dref{majorana-ring-site}. $\RingGen{r}=\adj{j}\,\frac{n}{4\pi}\bigl(\RingHam{n}{\gamma}-\RingGround{n}\bigr)j\in\BH{H}$ \dref{majorana-ring-hamiltonian} \dref{majorana-ring-ground-energy}.'''
+notes = '''Meant for a Fock representation c of the modes and an even part j (fock-representation, fock-even-part). The Hamiltonian is an even polynomial in the fields, so it maps the range of j into itself. On a circle of length 2π the lattice spacing is 2π/n and the velocity of the chain is 2, so the factor n/4π gives the energies m + 1/2 of the
+modes in the limit (F5.1 of the source). For r = 0 it is 0.'''
+lean = "CftAnyons.majoranaRingGenerator"
+lean_status = "todo"
+uses = ["majorana-ring-modes", "majorana-ring-site", "majorana-ring-hamiltonian", "majorana-ring-ground-energy", "majorana-ring-generator-symbol", "adjoint"]
+lean_form = '''noncomputable def majoranaRingGenerator (r : ℕ) (c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F))
+    (j : H →ₗᵢ[ℂ] F) : H →L[ℂ] H :=
+  adjoint j.toContinuousLinearMap ∘L ((r / Real.pi : ℂ) •
+    (majoranaRingHamiltonian (4 * r) (fun x ↦ c (majoranaSite r x)) -
+      (majoranaRingGroundEnergy (4 * r) : ℂ) • 1)) ∘L j.toContinuousLinearMap'''
