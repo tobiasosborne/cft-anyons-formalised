@@ -340,6 +340,7 @@ import CftAnyons.ForMathlib.IntertwiningIsometry
 import CftAnyons.ForMathlib.InvariantAdjoin
 import CftAnyons.ForMathlib.InvariantClosureProjection
 import CftAnyons.ForMathlib.IsometricTowerRep
+import CftAnyons.ForMathlib.IsometryApproximants
 import CftAnyons.ForMathlib.IsometryBlockExp
 import CftAnyons.ForMathlib.IsometryCoding
 import CftAnyons.ForMathlib.IsometryCompression
@@ -867,6 +868,7 @@ import CftAnyons.Results.Nets.MajoranaOddSector.OddHeat
 import CftAnyons.Results.Nets.MajoranaOddSector.OddRotations
 import CftAnyons.Results.Nets.MajoranaImplementers
 import CftAnyons.Results.Nets.MajoranaOneParticle
+import CftAnyons.Results.Nets.MajoranaRingNet
 import CftAnyons.Results.Nets.MobiusDiffeo
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension

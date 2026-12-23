@@ -55,12 +55,12 @@ variable {h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
 
 variable (c j) in
 /-- The restriction of the product of two fields to the even part. -/
-private noncomputable abbrev evenPair (f g : h) : H →L[ℂ] H :=
+private noncomputable def evenPair (f g : h) : H →L[ℂ] H :=
   adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap
 
 private theorem adjoint_evenPair (hc : IsFockRep c Ω) (f g : h) :
     adjoint (evenPair c j f g) = evenPair c j g f := by
-  rw [adjoint_comp, adjoint_comp, adjoint_adjoint, ← star_eq_adjoint (c f * c g), star_mul,
+  rw [evenPair, adjoint_comp, adjoint_comp, adjoint_adjoint, ← star_eq_adjoint (c f * c g), star_mul,
     (hc.isSelfAdjoint f).star_eq, (hc.isSelfAdjoint g).star_eq]
   rfl
 
@@ -87,11 +87,38 @@ private theorem mem_centralizer_centralizer (hc : IsFockRep c Ω) (hj : IsEvenPa
 private theorem continuous_field_of_isFockRep (hc : IsFockRep c Ω) : Continuous c :=
   (AddMonoidHomClass.isometry_of_norm c hc.norm_apply).continuous
 
-private theorem continuous_evenPair (hc : IsFockRep c Ω) :
-    Continuous fun p : h × h ↦ evenPair c j p.1 p.2 := by
-  have h := continuous_field_of_isFockRep hc
-  exact continuous_const.clm_comp
-    (((h.comp continuous_fst).mul (h.comp continuous_snd)).clm_comp continuous_const)
+private theorem tendsto_evenPair (hc : IsFockRep c Ω) {l : Filter ℕ} {f' g' : ℕ → h} {f g : h}
+    (hf : Tendsto f' l (𝓝 f)) (hg : Tendsto g' l (𝓝 g)) :
+    Tendsto (fun r ↦ evenPair c j (f' r) (g' r)) l (𝓝 (evenPair c j f g)) := by
+  have hcont := continuous_field_of_isFockRep hc
+  have hj : Continuous fun T : F →L[ℂ] F ↦
+      adjoint j.toContinuousLinearMap ∘L T ∘L j.toContinuousLinearMap :=
+    continuous_const.clm_comp (continuous_id.clm_comp continuous_const)
+  exact (hj.tendsto (c f * c g)).comp
+    (((hcont.tendsto f).comp hf).mul ((hcont.tendsto g).comp hg))
+
+/-- The even algebra contains the products of two fields from the real span. -/
+private theorem evenPair_mem_of_mem_span (hc : IsFockRep c Ω) {S : Set h} {f g : h}
+    (hf : f ∈ Submodule.span ℝ S) (hg : g ∈ Submodule.span ℝ S) :
+    evenPair c j f g ∈ evenAlgebra c j S := by
+  have hle : evenAlgebra c j (Submodule.span ℝ S : Set h) ≤ evenAlgebra c j S :=
+    evenAlgebra_mono hc j subset_closure
+  have hmem : evenPair c j f g ∈ evenAlgebra c j (Submodule.span ℝ S : Set h) :=
+    generator_mem_evenAlgebra c j hf hg
+  exact hle hmem
+
+/-- An embedding of Fock representations intertwines the products of two fields on the even
+parts. -/
+private theorem apply_evenPair_eq {h₁ F₁ H₁ : Type*} [NormedAddCommGroup h₁]
+    [InnerProductSpace ℂ h₁] [NormedAddCommGroup F₁] [InnerProductSpace ℂ F₁] [CompleteSpace F₁]
+    [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁] [CompleteSpace H₁]
+    {c₁ : h₁ →ₗ[ℝ] (F₁ →L[ℂ] F₁)} {Ω₁ : F₁} {j₁ : H₁ →ₗᵢ[ℂ] F₁} {w : h₁ → h} {U : F₁ → F}
+    {V : H₁ → H} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) (hc₁ : IsFockRep c₁ Ω₁)
+    (hj₁ : IsEvenPart c₁ Ω₁ j₁) (hUc : ∀ f x, U (c₁ f x) = c (w f) (U x))
+    (hV : ∀ x, j (V x) = U (j₁ x)) (f g : h₁) (y : H₁) :
+    V (evenPair c₁ j₁ f g y) = evenPair c j (w f) (w g) (V y) := by
+  apply j.injective
+  rw [hV, apply_evenPair hc₁ hj₁, apply_evenPair hc hj, hUc, hUc, hV]
 
 end generators
 
@@ -182,17 +209,13 @@ private theorem exists_approximants {S : ∀ r, Set (h' r)} {f g : h}
       Tendsto Q atTop (𝓝 (evenPair c j f g)) := by
   obtain ⟨f', hf', hlimf⟩ := hf
   obtain ⟨g', hg', hlimg⟩ := hg
-  have key (r : ℕ) (f g : h' r) (y : K r) :
-      V r (evenPair (c' r) (j' r) f g y) = evenPair c j (w r f) (w r g) (V r y) :=
-    j.injective (by rw [hV, apply_evenPair (hc' r) (hj' r), apply_evenPair hc hj, hUc, hUc, hV])
   refine ⟨fun r ↦ evenPair (c' r) (j' r) (f' r) (g' r),
-    fun r ↦ evenPair c j (w r (f' r)) (w r (g' r)),
-    fun r ↦ ?_, fun r ↦ key r _ _, fun r y ↦ ?_,
-    ((continuous_evenPair hc).tendsto (f, g)).comp (hlimf.prodMk_nhds hlimg)⟩
-  · exact evenAlgebra_mono (hc' r) (j' r) subset_closure
-      (generator_mem_evenAlgebra (c' r) (j' r) (hf' r) (hg' r))
+    fun r ↦ evenPair c j (w r (f' r)) (w r (g' r)), fun r ↦ ?_, fun r y ↦ ?_, fun r y ↦ ?_, ?_⟩
+  · exact evenPair_mem_of_mem_span (hc' r) (hf' r) (hg' r)
+  · exact apply_evenPair_eq hc hj (hc' r) (hj' r) (hUc r) (hV r) _ _ y
   · rw [adjoint_evenPair (hc' r), adjoint_evenPair hc]
-    exact key r _ _ y
+    exact apply_evenPair_eq hc hj (hc' r) (hj' r) (hUc r) (hV r) _ _ y
+  · exact tendsto_evenPair hc hlimf hlimg
 
 end embeddings
 
@@ -244,7 +267,8 @@ theorem mem_twoBranch_of_weakLimit
   obtain ⟨X, Q, hX, hXQ, hXQ', hQ⟩ := exists_approximants hc hj hc' hj' hUc hV
     (exists_tendsto_majoranaSite_span I.compl hf) (exists_tendsto_majoranaSite_span I.compl hg)
   refine LinearIsometry.commute_of_tendsto_inner_of_intertwine hl
-    (tendsto_embedding_adjoint hc hj hc' hj' hUc hV hU exists_tendsto_majoranaRingEmbedding) hM hT hXQ hXQ' hQ fun r ↦
+    (tendsto_embedding_adjoint hc hj hc' hj' hUc hV hU exists_tendsto_majoranaRingEmbedding)
+    hM hT hXQ hXQ' hQ fun r ↦
       evenAlgebra_commute (hc' r) ((hj' r).apply_mem_range (hc' r)) ?_ _ (hA r) _ (hX r)
   rintro _ ⟨x, hx, hxI, rfl⟩ _ ⟨y, hy, hyI, rfl⟩
   rw [re_inner_majoranaSite hx hy, ite_eq_right]
@@ -253,8 +277,8 @@ theorem mem_twoBranch_of_weakLimit
 
 /-- **The lattice algebras of an arc converge to the algebra of the arc.** Let the even parts `K r`
 of the rings with `4 r` sites be embedded by `V r` into the even part `H` of two branches. An
-operator `T` on `H` lies in the even algebra of the proper arc `I` if and only if there are operators
-`A r` in the even algebras of the sites in `I`, with `‖A r‖ ≤ 2 ‖T‖`, such that `V r (A r) (V r)†`
+operator `T` on `H` lies in the even algebra of the proper arc `I` if and only if there are
+operators `A r` in the even algebras of the sites in `I`, with `‖A r‖ ≤ 2 ‖T‖`, such that `V r (A r) (V r)†`
 converges strongly to `T` and the adjoints converge strongly to the adjoint of `T`.
 `module: majorana-ring-net.limits` -/
 theorem mem_twoBranch_iff_majoranaRingLimit
