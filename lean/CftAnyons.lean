@@ -956,6 +956,7 @@ import CftAnyons.Results.Nets.MajoranaDuality.Contraction
 import CftAnyons.Results.Nets.MajoranaDuality.WeakLimit
 import CftAnyons.Results.Nets.MajoranaSpaceRigidity
 import CftAnyons.Results.Nets.MobiusSectorVacuum
+import CftAnyons.Results.Nets.MobiusSectorsRealised
 import CftAnyons.Results.Nets.MovingSector
 import CftAnyons.Results.Nets.SectorMoveDefect
 import CftAnyons.Results.Nets.SectorCutCode
