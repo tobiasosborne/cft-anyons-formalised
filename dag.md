@@ -491,7 +491,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [ramond-vacuum-orbit](modules/ramond-vacuum-orbit/module.toml) | The vectors into which the Möbius maps move the vacuum of the periodic fermion |  | fermion-virasoro, fock-representation-rules, ramond-one-particle | none | verified |
 | [ramond-mobius-representation](modules/ramond-mobius-representation/module.toml) | The covering group of the Möbius group acts on the periodic fermion with lowest weight one sixteenth |  | fock-representation-rules, mobius-cover-cocycle, ramond-one-particle, ramond-vacuum-orbit | mathlib-change-of-variables-real-line, mathlib-addcircle-ioc | verified |
 | [ramond-sector](modules/ramond-sector/module.toml) | A sector of spin one sixteenth of the even part of one real free fermion |  | even-algebra-rules, fock-representation-rules, majorana-heat, majorana-one-particle, ramond-irreducible, ramond-local-equivalence, ramond-mobius-representation, ramond-one-particle | mathlib-fourier-l2-basis, mathlib-addcircle-ioc, mathlib-change-of-variables-real-line | accepted |
-| [ramond-sectors-realised](modules/ramond-sectors-realised/module.toml) | The vacuum and two sectors of the real free fermion, of spin one half and one sixteenth, on one sequence of lattice models |  | conformal-net-sectors, conformal-weight, cyclic-punctures, fock-representation-exists, fock-representation-rules, heat-weight-spaces, majorana-diffeo-covariance, majorana-duality, majorana-even-net, majorana-heat, majorana-odd-weight, majorana-split, majorana-two-interval, mobius-sector-unique, mobius-sector-vacuum, ramond-sector | none | open |
+| [ramond-sectors-realised](modules/ramond-sectors-realised/module.toml) | The vacuum and two sectors of the even part of the real free fermion, of spin one half and one sixteenth, on one sequence of lattice models for every bound on the arcs |  | circle-net-consequences, conformal-net-sectors, conformal-weight, cyclic-punctures, fock-representation-exists, fock-representation-rules, heat-weight-spaces, majorana-diffeo-covariance, majorana-duality, majorana-even-net, majorana-heat, majorana-odd-weight, majorana-split, majorana-two-interval, mobius-sector-unique, mobius-sector-vacuum, ramond-sector, spatial-split-from-split-property | none | open |
 | [range-central-charge](modules/range-central-charge/module.toml) | Commutator range one forces zero central charge; range two fixes the second-neighbour moment | R3 | none | none | verified |
 | [ratio-bank-unitary](modules/ratio-bank-unitary/module.toml) | The bank of any ratio is unitary at every twist and fills each run | W42 | plane-waves | none | verified |
 | [ratio-bank-kernel](modules/ratio-bank-kernel/module.toml) | The line kernel is a Fourier integral of three compact windows | W43 | bank-layout, plane-waves, ratio-bank-unitary | none | verified |
@@ -2311,6 +2311,7 @@ graph BT
   ramond-local-equivalence --> ramond-sector
   ramond-mobius-representation --> ramond-sector
   ramond-one-particle --> ramond-sector
+  circle-net-consequences --> ramond-sectors-realised
   conformal-net-sectors --> ramond-sectors-realised
   conformal-weight --> ramond-sectors-realised
   cyclic-punctures --> ramond-sectors-realised
@@ -2327,6 +2328,7 @@ graph BT
   mobius-sector-unique --> ramond-sectors-realised
   mobius-sector-vacuum --> ramond-sectors-realised
   ramond-sector --> ramond-sectors-realised
+  spatial-split-from-split-property --> ramond-sectors-realised
   plane-waves --> ratio-bank-unitary
   bank-layout --> ratio-bank-kernel
   plane-waves --> ratio-bank-kernel
