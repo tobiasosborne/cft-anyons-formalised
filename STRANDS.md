@@ -23,7 +23,8 @@ Rules for all strands.
   pace is no limit. Read `python3 scripts/pace.py` before a dispatch and look at the used share only. Up to 90 per cent of the
   week: go on. From 90: finish what runs, start only short work. From 97: no new worker, land and push what is complete, stop.
   `pace.py` reads a cache that can be hours old: mind its "checked … ago". The advisor reads the live number and writes to all orchestrators at 90 and at 97.
-  The advisor tells Tobias at 85, since only Tobias can use the reset. All subagents are Claude Opus 5.6, high or xhigh; Sol may review.
+  The advisor tells Tobias at 85, since only Tobias can use the reset. All subagents are Claude Opus 5.6, high or xhigh.
+  On 2026-12-23 Tobias wants the quota used up the same day and allows Opus 5.6 only, also for reviews. The thresholds 85, 90 and 97 stay.
 - **Crashes.** The machine went down on 2026-12-22. Every worker commits on its branch at least every half hour, also unfinished
   work with a message that says so, and the orchestrator pushes the branch when a worker reports.
 - A tranche ends when its modules are `verified` or `rejected`, or when nothing can proceed.
@@ -487,7 +488,11 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
     lower bound and word limit (Lean: *arcs*), ring heat and lattice limit (*star*), assembly (*sectors*).
   - The old worktree of `t3/add-roadmap-dashboard-sections` is removed; main has had both views since 239fec52.
 
-**Resume here. Work stopped on 2026-12-22 at 22:28 (Tobias).** The machine was shut down during the last merges; they ran again on the morning
+**2026-12-23, 09:00: work goes on (Tobias), `sector-clock-chart` first.** *site* has the chart, *arcs* the lower bound and the word limit, *star* the
+time width, ring heat and lattice limit, *sectors* the assembly of T and its application to the fermion, *fock* `majorana-diffeo-covariance`, *law* a study
+of the next goals (`audits/2026-12-23-next-goals.md`). An independent audit of the statement of T runs (`audits/2026-12-23-theorem-t-statement.md`).
+
+**State from which it goes on. Work stopped on 2026-12-22 at 22:28 (Tobias).** The machine was shut down during the last merges; they ran again on the morning
 of 2026-12-23 and nothing was lost. No worker runs. The branches below have no worktree; `scripts/regmerge.sh` needs one.
 
 - **Verified in the last merges:** `sector-tower-vacuum`, `sector-interval-algebras` (tranche J complete), `sector-clock-form`, `sector-schedule`,
