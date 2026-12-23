@@ -20,7 +20,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Topology.ContinuousMap.Units
 
 /-!
-# The generators of the one-particle representation of the real fermion
+# Derivatives of the one-particle representation of the real fermion
 
 The representation of `SL(2, ℝ)` on the one-particle space `ℓ²(ℕ)` that moves the localised
 subspaces is differentiable at the unit vectors. The derivatives are those of the operators
