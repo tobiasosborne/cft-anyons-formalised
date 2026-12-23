@@ -18,7 +18,8 @@ For n = 1 this is the old hypothesis. `multiplet-completely-rational.net` has th
 
 ## 2. The periodic modes, weight n/16 (stage 2)
 
-**Statements for approval, no proofs yet.** They elaborate in Lean with `sorry`: `briefs/g17-stage2-statements.lean` on this branch (it leaves before the merge).
+The advisor approved the statements on 2026-12-23. Later changes: the outputs `missing` and `extension` of `ramond-frame-rules` and `pairs` of `ramond-multiplet-irreducible`; the helper modules `cover-weight-basis`,
+`fock-rotation-basis` and `ramond-tensor-power`, split from `ramond-multiplet-representation`; and `sector` lost the hypothesis "σ = 1 or n even", which its proof does not use.
 
 **The change against the first plan: choose the complex structure first, then nothing has to be cut.** The real periodic functions of n fermions have n mean values. Pair them up to complex numbers. For n even
 the real periodic functions then *are* a complex Hilbert space h₂, for n odd they are h₂ without one real direction. In the Fock representation of h₂ the two sectors are the even part and the
@@ -33,7 +34,7 @@ one real direction. This covers every choice of the pairing, and no particular o
 | `ramond-multiplet-representation` | `exists`: V of the covering group on the whole Fock space of h₂, moves the fields as the Möbius maps do, commutes with the parity, trace-class heat, weight n/16, attained at the vacuum vector | V⊗…⊗V of `ramond-mobius-representation.whole`; the n copies of ℓ²(ℕ) are h₂ and ⌊n/2⌋ further modes up to finite rank; V commutes with those, so it is V₂⊗1 |
 | `ramond-multiplet-localisation` | `one_particle`: for an arc, a real isometry of the n copies onto h₂ that takes x to B of its periodic vectors, Hilbert–Schmidt close to complex linear | copy by copy as in G12 this gives h₂ plus ⌊n/2⌋ modes; hilbert-schmidt-absorption on both sides, with split-rotation.pairs, absorbs the modes |
 | `ramond-multiplet-irreducible` | `commutant`: an operator that commutes with the parity and with the pairs of fields of every arc is z + wP | arcs give all pairs, as in ramond-irreducible, then odd-part-rules.commutant |
-| `ramond-multiplet-sector` | `sector`: the even part, and for n even the odd part, is a Möbius covariant sector of the even net of n fermions, trace-class heat, weight n/16, with the formula on the generators | the four above, `exists_even_localisation`, ramond-sector.covariance |
+| `ramond-multiplet-sector` | `sector`: the even part and the odd part of the Fock space of h₂ are Möbius covariant sectors (for n odd they are equivalent, so they count as one) of the even net of n fermions, trace-class heat, weight n/16, with the formula on the generators | the four above, `exists_even_localisation`, ramond-sector.covariance |
 | `ramond-multiplet-inequivalent` | `circle_sign`: 0 is the only operator that intertwines a periodic sector with the vacuum or the odd part, every n; `parts`: the same between the two periodic sectors, n even | product of three pairs around the circle is 1 on one side and −1 on the other; `commutant` with an operator that exchanges the parts |
 | `multiplet-sectors-realised` | `realised`, `example`: weights 1/2 and n/16 (twice for n even), one lattice model for the list with the vacuum | multiplet-odd-sector, the two above, cyclic-punctures.matching, mobius-sectors-realised |
 

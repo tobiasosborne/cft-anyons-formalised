@@ -2,16 +2,17 @@ id = "ramond-frame-rules"
 title = "Frames of several real periodic fermions exist, and two frames give the same pair of parts"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "cd1899a4e328b7e1d91d5eeca6cb3efb64f4e813a66af251b0a8343b7cf39ca6"
 rows = []
 source_files = ["briefs/g17-multiplet-sectors.md"]
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.RamondFrameRules"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''Goal G17, stage 2, briefs/g17-multiplet-sectors.md, section 2. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. Statement approved by the advisor on 2026-12-23.
 A frame is the choice of a pairing of the mean values. For an even number of fermions it is onto, for an odd one it leaves out one direction, as i δ₀ for one fermion.
-independent: the real isometry B′B⁻¹ (with the missing direction carried to the missing direction) is complex linear up to finite rank, so it has an implementer. For an odd number the operator c₂(e)P of the missing direction e commutes with the fields of the frame and changes the parity, so the sign can be chosen 1.'''
+independent: the real isometry B′B⁻¹ (with the missing direction carried to the missing direction) is complex linear up to finite rank, so it has an implementer. For an odd number the operator P c₂(e) of the missing direction e commutes with the fields of the frame and changes the parity, so the sign can be chosen 1.'''
 
 [[input]]
 kind = "definition"
@@ -100,7 +101,7 @@ statement = '''Let $\iota$ be a finite set with an odd number of elements and $B
 name = "independent"
 lean = "CftAnyons.IsRamondFrame.exists_equiv"
 type = '''{ι : Type} [Fintype ι]
-    [Nonempty ι] {h h' F F' : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {h h' F F' : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
     [NormedAddCommGroup h'] [InnerProductSpace ℂ h'] [CompleteSpace h']
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup F'] [InnerProductSpace ℂ F'] [CompleteSpace F']
@@ -111,7 +112,7 @@ type = '''{ι : Type} [Fintype ι]
     {P' : F' →L[ℂ] F'} (hP' : P' Ω' = Ω') (hPc' : ∀ f, P' * c' f = -(c' f * P')) :
     ∃ (U : F ≃ₗᵢ[ℂ] F') (σ : ℤˣ), (¬ Even (Fintype.card ι) → σ = 1) ∧ (∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → ∀ ξ, U (c (B y) ξ) = c' (B' y) (U ξ)) ∧
       ∀ ξ, U (P ξ) = σ • P' (U ξ)'''
-statement = '''Let $\iota$ be a finite nonempty set, and let $B$ and $B'$ be frames of the periodic vectors of the fermions indexed by $\iota$ in $h$ and $h'$ \dref{ramond-frame}. Let $(c,\Omega)$ and $(c',\Omega')$ be Fock representations of $h$ on $F$ and of $h'$ on $F'$ \dref{fock-representation}, and let $P\in\BH{F}$ and $P'\in\BH{F'}$ fix the vacuum vectors and anticommute with all fields. There are a unitary $U\colon F\to F'$ and a sign $\sigma\in\{1,-1\}$ with $Uc(By)=c'(B'y)U$ for all $y\in\ell^2(\NN)^{\iota}$ with real mean values $(y_i)_0$, and $UP=\sigma P'U$. If the number of elements of $\iota$ is odd, $\sigma=1$.'''
+statement = '''Let $\iota$ be a finite set, and let $B$ and $B'$ be frames of the periodic vectors of the fermions indexed by $\iota$ in $h$ and $h'$ \dref{ramond-frame}. Let $(c,\Omega)$ and $(c',\Omega')$ be Fock representations of $h$ on $F$ and of $h'$ on $F'$ \dref{fock-representation}, and let $P\in\BH{F}$ and $P'\in\BH{F'}$ fix the vacuum vectors and anticommute with all fields. There are a unitary $U\colon F\to F'$ and a sign $\sigma\in\{1,-1\}$ with $Uc(By)=c'(B'y)U$ for all $y\in\ell^2(\NN)^{\iota}$ with real mean values $(y_i)_0$, and $UP=\sigma P'U$. If the number of elements of $\iota$ is odd, $\sigma=1$.'''
 
 [[output]]
 name = "extension"
