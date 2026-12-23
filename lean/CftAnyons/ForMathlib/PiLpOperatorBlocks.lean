@@ -30,6 +30,7 @@ noncomputable def piLpBlock (T : PiLp 2 (fun _ : ι ↦ K) →L[ℂ] PiLp 2 (fun
 
 variable (T : PiLp 2 (fun _ : ι ↦ K) →L[ℂ] PiLp 2 (fun _ : ι ↦ K))
 
+/-- A block reads one component of the image of a vector supported on one summand. -/
 theorem piLpBlock_apply (m n : ι) (v : K) : T.piLpBlock m n v = T (PiLp.single 2 n v) m := rfl
 
 /-- A block is not larger than the operator. -/

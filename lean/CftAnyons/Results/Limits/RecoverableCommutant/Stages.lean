@@ -224,6 +224,7 @@ private theorem CommutesWithWeakLimits.exists_contraction [TopologicalSpace.Sepa
   · rintro _ ⟨p, rfl⟩
     exact hTu p
 
+/-- Real multiples of self-adjoint operators are self-adjoint. -/
 private theorem isSelfAdjoint_ofReal_smul {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] [CompleteSpace E] (r : ℝ) {a : E →L[ℂ] E} (ha : IsSelfAdjoint a) :
     IsSelfAdjoint ((r : ℂ) • a) := by
@@ -243,8 +244,8 @@ private theorem CommutesWithWeakLimits.exists_bounded [TopologicalSpace.Separabl
   obtain ⟨T, hT, hTb⟩ := h'.exists_contraction hV (isSelfAdjoint_ofReal_smul _ hb) (by
     rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg (by positivity), inv_mul_le_one₀ hs]
     exact (lt_add_one _).le)
-  refine ⟨fun i ↦ (s : ℂ) • T i, fun i ↦ ⟨(M i).smul_mem (hT i).1 _, isSelfAdjoint_ofReal_smul _ (hT i).2.1, ?_⟩,
-    fun ξ ↦ ?_⟩
+  refine ⟨fun i ↦ (s : ℂ) • T i, fun i ↦ ⟨(M i).smul_mem (hT i).1 _,
+    isSelfAdjoint_ofReal_smul _ (hT i).2.1, ?_⟩, fun ξ ↦ ?_⟩
   · rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg hs.le]
     exact mul_le_of_le_one_right hs.le (hT i).2.2
   · have := (hTb ξ).const_mul s
