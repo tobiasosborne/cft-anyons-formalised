@@ -607,7 +607,7 @@ title = "Every hypothesis holds"
 planned = ["majorana-completely-rational"]
 needs = ["ex-implementers", "ex-split", "ex-index"]
 coverage = "all"
-note = "M17. Verified: every hypothesis of the chiral case of uniform-inverse-completely-rational holds, so this net has the lattice clauses on every unit site of every category. An independent audit found no blocker and no major finding (audits/2026-12-22-fermion-example.md). Not proved: that the diffeomorphism implementers extend the Möbius representation (planned: majorana-diffeo-covariance), a central charge, the value of the index, and any comparison with the Virasoro net at c = 1/2."
+note = "M17. Verified: every hypothesis of the chiral case of uniform-inverse-completely-rational holds, so this net has the lattice clauses on every unit site of every category. An independent audit found no blocker and no major finding (audits/2026-12-22-fermion-example.md). The net is also diffeomorphism covariant (majorana-diffeo-covariance, verified 2026-12-23), so it is a conformal net in the usual sense. Not proved: a central charge, the value of the index, and any comparison with the Virasoro net at c = 1/2."
 
 [[item]]
 id = "se-defs"
@@ -617,7 +617,7 @@ kind = "definition"
 title = "Covariant sectors, lists, matchings with simple punctures"
 planned = ["sector-examples", "exterior-example", "odd-part-rules", "majorana-odd-sector", "minus-one-matching", "graded-minus-one-puncture"]
 needs = []
-coverage = "part"
+coverage = "all"
 note = "D1 to D6, D10 and D12 are in Lean. First examples are verified. The odd part of the real free fermion, a sector that is no shifted vacuum, is verified (spin 1/2, no intertwiner with the vacuum), with a concrete puncture of twist −1."
 
 [[item]]
@@ -691,13 +691,11 @@ id = "se-target"
 star = "L68"
 group = "The theorem"
 kind = "result"
-title = "The main theorem T"
-planned = []
+title = "The main theorem T, and its application to the free fermion with its odd part"
+planned = ["uniform-inverse-sectors", "majorana-sectors-realised"]
 needs = ["se-tower", "se-joint"]
-coverage = "none"
-note = "Tranche A. The statement is approved (modules/sector-definitions/Assembly.lean): any finite list of covariant sectors, with the vacuum added by the theorem. Not proved yet. Then the application to the real free fermion with its odd part."
-
-# The goals of 2026-12-23 (briefs/goals-2026-12-23.md). G8 is a reserve and has no item.
+coverage = "all"
+note = "Verified on 2026-12-23 (bb2525d0). Any finite list of covariant sectors, with the vacuum added by the theorem. The sectors, their rotations and the net are supplied, and a sector is matched with its puncture by the twist alone. Nothing says that the sectors realise the centre, and nothing is said on fusion or braiding."
 
 [[star]]
 id = "usual-nets"
@@ -716,7 +714,7 @@ set = "advisor, 2026-12-23"
 [[star]]
 id = "more-examples"
 title = "More nets that satisfy the hypotheses, and the centre"
-statement = '''The even part of $n$ real fermions satisfies the chiral case of the uniform inverse theorem. The tensor product of two chiral halves satisfies the full case. The sectors of an anyon ring are the simple objects of the Drinfeld centre.'''
+statement = '''The even part of $n$ real fermions satisfies the chiral case of the uniform inverse theorem. The tensor product of two chiral halves satisfies the full case. The ring of anyons with a seam is the sum of the punctured rings over the simple objects of the unitary centre.'''
 source = "briefs/goals-2026-12-23.md, goals G4, G7, G9; upstream row L3 for the centre"
 set = "advisor, 2026-12-23"
 
@@ -726,9 +724,10 @@ star = "usual-nets"
 group = "The theorem"
 kind = "result"
 title = "G1. The hypotheses of the theorem follow from those of the literature"
-modules = ["conformal-net-hypotheses", "rotation-invariant-vector", "rotation-weights", "four-point-diffeo", "index-from-one-pair"]
+modules = ["conformal-net-hypotheses", "heat-weight-spaces", "two-arc-dual-circle", "rotation-invariant-vector", "rotation-weights", "four-point-diffeo", "index-from-one-pair"]
+planned = ["conformal-net-sectors"]
 coverage = "part"
-note = "The statement for the vacuum is approved, the lemmas are in Lean work. Haag duality, split, strong additivity and trace-class heat stay visible hypotheses. The version for sectors has no statement yet. Which known models satisfy them is literature: audits/2026-12-23-known-rational-nets.md."
+note = "For the vacuum it is verified since 2026-12-23 (cb65558f; module conformal-net-hypotheses, two forms). Haag duality, split, strong additivity and trace-class heat stay visible hypotheses. The version for sectors (conformal-net-sectors) is accepted on paper, its Lean proof comes next. Which known models satisfy them is literature: audits/2026-12-23-known-rational-nets.md."
 
 [[item]]
 id = "g6-index-bound"
@@ -748,7 +747,7 @@ kind = "result"
 title = "G2. A subsequence of lattice models has a limit net"
 modules = ["lieb-robinson", "heat-selection", "collar-representatives", "weak-limit-selection", "lattice-limit-net", "recoverable-commutant", "lattice-limit-duality"]
 coverage = "all"
-note = "The statements are approved, Lean is running. The limit may be scalar and is not unique. The heat bound is a hypothesis."
+note = "The main theorem lattice-limit-net is verified since 2026-12-23 (f974f1e4). The two modules on duality are proved on their branch and wait for the merge. The limit may be scalar and is not unique. The heat bound is a hypothesis."
 
 [[item]]
 id = "g3-ising-ring"
@@ -759,17 +758,17 @@ title = "G3. The critical Ising ring and its two Majorana branches"
 modules = ["majorana-ring", "majorana-ring-energy", "majorana-ring-heat", "majorana-ring-net", "sampled-fields", "fock-isometry", "two-branch-space", "two-branch-net"]
 planned = ["majorana-ring-limit-net"]
 coverage = "part"
-note = "Interfaces only. The definitions are not approved yet."
+note = "All statements are approved, Lean is running. The limit is the even part of the vacuum sector of two Majorana branches, not the Ising conformal field theory."
 
 [[item]]
 id = "g5-criticality"
 star = "lattice-to-net"
 group = "The converse"
 kind = "result"
-title = "G5. A conformal vacuum forces criticality (V2)"
-planned = ["criticality"]
-coverage = "none"
-note = "Started on 2026-12-23."
+title = "G5. A conformal vacuum on rings has no fixed correlation length and no shallow circuit from a product state (V2)"
+planned = ["product-correlations", "correlation-length-bound", "circuit-depth-bound", "reeh-schlieder", "chiral-ground-states"]
+coverage = "part"
+note = "The statements are approved. All five modules are proved on their branch and wait for the merge. This is not criticality: a cat state on a ring of spins, with all operators on the arcs as local observables, obeys both bounds too. The decay is for operators on whole arcs, the circuits are exact and symmetric, and nothing is said on a gap."
 
 [[item]]
 id = "g4-n-fermions"
@@ -779,7 +778,46 @@ kind = "result"
 title = "G4. The even part of n real fermions"
 planned = ["multiplet"]
 coverage = "none"
-note = "The statement is not approved yet. Nothing is claimed on so(n) at level 1."
+note = "The statement is approved. It holds for every fermionic localisation of a one-particle space; the n fermions are the example. Nothing is claimed on so(n) at level 1."
+
+[[item]]
+id = "g10-finite-fixed-points"
+star = "more-examples"
+group = "Nets"
+kind = "result"
+title = "G10. Fixed points of a finite group satisfy the hypotheses again"
+planned = ["fixed-point-net", "orthogonal-fixed-points"]
+coverage = "none"
+note = "The statement is approved (2026-12-23), for every finite group of symmetries, with one more hypothesis: the net has diffeomorphism implementers that commute with the group up to phases. The proof is a paper sketch without review. In the literature this is a theorem of Xu. Example: a finite group of orthogonal matrices on n real fermions."
+
+[[item]]
+id = "g11-conformal-weight"
+star = "usual-nets"
+group = "Sectors"
+kind = "result"
+title = "G11. For Möbius covariant sectors the twist of the puncture is the full turn of the conformal weight"
+planned = ["mobius-cover", "mobius-sector-unique", "conformal-weight", "mobius-sector-vacuum", "majorana-odd-weight", "mobius-sectors-realised"]
+coverage = "none"
+note = "Definitions and statements are approved (2026-12-23), nothing is proved yet. The representation of the universal cover is a hypothesis on the sector; it is then unique. The weights enter with the supplied sectors and are not derived from the category, and the twist fixes them only modulo one."
+
+[[item]]
+id = "g12-ramond-sector"
+star = "more-examples"
+group = "Nets"
+kind = "result"
+title = "G12. A sector of spin 1/16 of the even part of one real free fermion"
+planned = ["cyclic-punctures", "ramond-one-particle", "ramond-local-equivalence", "ramond-irreducible", "mobius-cover-cocycle", "ramond-vacuum-orbit", "ramond-mobius-representation", "ramond-sector", "ramond-sectors-realised"]
+coverage = "none"
+note = "The statements are approved (2026-12-23), with a paper proof that is not reviewed yet (briefs/g12-ramond.md). The value 1/16 comes out of the representation of the universal cover. The category would be graded Hilbert spaces, not the Ising category, and only the twists match. That the net has no further sectors is literature."
+
+[[item]]
+id = "g13-virasoro"
+star = "more-examples"
+group = "Nets"
+kind = "result"
+title = "G13. The Virasoro algebra on the Fock space of one real free fermion"
+coverage = "none"
+note = "Planned on 2026-12-23, no statement yet. One construction for half-integer and integer modes; G12 uses the latter. It would give a representation with c = 1/2 on finite-energy vectors. That alone is not a statement on the central charge of the net."
 
 [[item]]
 id = "g9-tensor-product"
@@ -789,14 +827,15 @@ kind = "result"
 title = "G9. The tensor product of two chiral halves satisfies the full case"
 planned = ["tensor-net", "reflected-net", "tensor-heat", "tensor-implementers", "tensor-split", "tensor-expectation", "product-cylinder-net"]
 coverage = "none"
-note = "The plan is approved for any two nets that satisfy the chiral case. It is the product theory, not the diagonal one."
+note = "All statements are approved, for any two nets that satisfy the chiral case; Lean is running. It is the product theory, not the diagonal one."
 
 [[item]]
 id = "g7-centre"
 star = "more-examples"
 group = "The centre"
 kind = "result"
-title = "G7. The sectors of an anyon ring and the Drinfeld centre"
+title = "G7. The ring with a seam is the sum of the punctured rings over the simple objects of the centre (L3)"
 modules = ["centre-semisimple"]
+planned = ["centre-multiplicity-count", "seam-path-unitary", "seam-move", "tube-action"]
 coverage = "part"
-note = "The unitary centre is a fusion category: draft. The statements on the ring (L3) are not approved yet."
+note = "All statements are approved, Lean is running. It is not claimed that the summands are irreducible or inequivalent, nor that the unitary centre is the Drinfeld centre."

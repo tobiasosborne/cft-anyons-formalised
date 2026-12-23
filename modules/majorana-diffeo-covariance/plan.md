@@ -1,7 +1,14 @@
 # Plan: the even part of the real free fermion is diffeomorphism covariant
 
-Status on 2026-12-22: **nothing is started.** No interface, no paper proof, no Lean. This is the plan of the orchestrator of *arcs* with the
-ruling of the advisor of the same day. Paper arguments below have been read by the two of us only.
+Status on 2026-12-23: **done**, by the orchestrator of *fock*. This file is history. What was built differs from the plan in three points.
+
+- The definition is `diffeomorphism-covariant-net` (Weiner, arXiv:math-ph/0507066v1, Definition 2.1), read by an independent reader against three sources.
+- `mobius-diffeo`, `majorana-space-rigidity`, `fixed-arc-implementers` and `smooth-projective-continuity` are modules of their own. The third proves that
+  condition (iii) of the definition follows from local implementers and Möbius covariance, the fourth compares our condition of continuity with that of the source.
+- In step 1 the map T is any bounded complex linear map, and the conclusion is that it is a real multiple of 1.
+
+The words of the example: findings 1, 2 and 5 of the audit and the notes in `db/definitions` of finding 9 are done. Of finding 9 the docstrings of
+`UniformInverse.lean`, `LatticeRealisationClauses.lean` and `LatticeVacuumLimit.lean` are left for the next change of these files.
 
 ## Goal
 
