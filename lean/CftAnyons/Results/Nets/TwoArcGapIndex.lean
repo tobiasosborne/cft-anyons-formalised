@@ -102,8 +102,8 @@ private theorem HasFiniteIndex.mono {N D M : VonNeumannAlgebra H} (h : HasFinite
     c, hc, fun x hx ↦ hb x (hDM hx)⟩
 
 /-- The commutant of the algebra of two arcs consists of the operators that commute with both arc
-algebras. -/
-private theorem CircleNet.mem_commutant_twoArcAlgebra {A : CircleNet H} {I₁ I₂ : ProperArc}
+algebras. Auxiliary to `module: two-arc-gap-index.main`. -/
+theorem CircleNet.mem_commutant_twoArcAlgebra {A : CircleNet H} {I₁ I₂ : ProperArc}
     {x : H →L[ℂ] H} : x ∈ (A.twoArcAlgebra I₁ I₂).commutant ↔
       (∀ a ∈ A.algebras I₁, Commute a x) ∧ ∀ a ∈ A.algebras I₂, Commute a x := by
   rw [← SetLike.mem_coe, VonNeumannAlgebra.coe_commutant, CircleNet.coe_twoArcAlgebra,

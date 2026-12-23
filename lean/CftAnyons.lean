@@ -1210,6 +1210,7 @@ import CftAnyons.ForMathlib.LpContinuousMul
 import CftAnyons.Results.Nets.FixedPointCommutant
 import CftAnyons.Results.Nets.FixedPointNetExists
 import CftAnyons.Results.Nets.FixedPointDiffeos
+import CftAnyons.ForMathlib.TensorSlices
 import CftAnyons.Results.Nets.IntertwinerSpaceFinite
 import CftAnyons.Results.Nets.PointChargeTrivial
 import CftAnyons.Results.Nets.PointDilation
