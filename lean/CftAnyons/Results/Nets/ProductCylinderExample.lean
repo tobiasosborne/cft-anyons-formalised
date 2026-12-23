@@ -63,8 +63,15 @@ theorem exists_full_example :
     fun O ↦ ?_, fun O O' ↦ LocalMobiusNet.arcs_le_of_tensorCylinderNet_algebras_le hc hc⟩
   obtain ⟨a, ha, b, hb, hab⟩ := hc O.leftArc
   refine ⟨_, map_one_right_mem_vonNeumannTensor _ ha, _, map_one_right_mem_vonNeumannTensor _ hb,
-    fun h ↦ hab ?_⟩
-  sorry
+    fun h ↦ hab (sub_eq_zero.mp ?_)⟩
+  have h' : HilbertTensor.map (a * b - b * a) (1 : H →L[ℂ] H) = 0 := by
+    refine HilbertTensor.ext_tmul fun x y ↦ ?_
+    have := DFunLike.congr_fun h.eq (HilbertTensor.tmul x y)
+    simpa [sub_eq_zero] using this
+  have hne : (1 : H →L[ℂ] H) ≠ 0 := fun h₀ ↦ by
+    have := DFunLike.congr_fun h₀ A.vacuum
+    simpa [show A.vacuum = 0 by simpa using this] using A.vacuum_norm
+  exact (HilbertTensor.map_eq_zero_iff.mp h').resolve_right hne
 
 end CftAnyons
 
