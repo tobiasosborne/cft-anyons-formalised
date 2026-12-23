@@ -9,7 +9,7 @@ public import CftAnyons.Defs.BinWords
 public import CftAnyons.Defs.FiniteSpinTower
 import CftAnyons.ForMathlib.CfcIntertwining
 import CftAnyons.ForMathlib.OperatorExponential
-import CftAnyons.ForMathlib.PartialIsometry
+import CftAnyons.ForMathlib.PartialIsometryCode
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
 
@@ -48,7 +48,7 @@ theorem FiniteSpinTower.P_comp_P_of_le {A : CircleNet H} {Rot : ℝ → unitary 
 `module: spin-tower-repad.partial` -/
 theorem FiniteSpinTower.T_comp_P {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
     {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (k : ℕ) : T.T k ∘L T.P k = T.T k :=
-  comp_eq_self_of_adjoint_comp_self_eq (T.isStarProjection k) (T.adjoint_comp_T k)
+  comp_eq_self_of_adjoint_comp_self (T.isStarProjection k) (T.adjoint_comp_T k)
 
 /-- The complementary energies are nonnegative. -/
 private theorem FiniteSpinTower.c_nonneg {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}

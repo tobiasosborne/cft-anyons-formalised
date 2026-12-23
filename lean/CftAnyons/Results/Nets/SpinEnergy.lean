@@ -7,7 +7,7 @@ module
 
 public import CftAnyons.Defs.TraceNorm
 public import CftAnyons.ForMathlib.OperatorExponential
-public import CftAnyons.ForMathlib.PartialIsometry
+public import CftAnyons.ForMathlib.PartialIsometryCode
 public import CftAnyons.Results.Carrier.TraceNorm
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -34,7 +34,7 @@ theorem spinEnergy_exp {H 𝒦 : Type*}
   let E := T ∘L T†
   let J := 1 - E
   let K := T ∘L A ∘L T† + (c : ℂ) • J
-  have hTP := comp_eq_self_of_adjoint_comp_self_eq hP hT
+  have hTP := comp_eq_self_of_adjoint_comp_self hP hT
   have hJT : J ∘L T = 0 := by
     simp [J, E, sub_comp, comp_assoc, hT, hTP, one_def]
   have hAJ : (T ∘L A ∘L T†) ∘L J = 0 := by
@@ -72,7 +72,7 @@ theorem spinEnergy_exp_comp {H 𝒦 : Type*}
     (A : H →L[ℂ] H) (hAP : A ∘L P = A) (hPA : P ∘L A = A) (c : ℝ) (z : ℂ) :
     exp (z • (T ∘L A ∘L T† + (c : ℂ) • (1 - T ∘L T†))) ∘L T = T ∘L exp (z • A) := by
   rw [spinEnergy_exp T P hP hT A hAP hPA c z, add_comp, smul_comp, sub_comp]
-  have hTP := comp_eq_self_of_adjoint_comp_self_eq hP hT
+  have hTP := comp_eq_self_of_adjoint_comp_self hP hT
   have hComm : Commute (exp (z • A)) P := by
     apply Commute.symm
     apply Commute.exp_right

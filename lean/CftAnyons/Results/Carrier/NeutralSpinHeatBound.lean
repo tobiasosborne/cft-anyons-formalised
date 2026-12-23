@@ -6,7 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.FiniteSpinTower
-import CftAnyons.ForMathlib.PartialIsometry
+import CftAnyons.ForMathlib.PartialIsometryCode
 import CftAnyons.Results.Carrier.TraceNorm
 import CftAnyons.Results.Limits.ExtendedTraceNorm
 

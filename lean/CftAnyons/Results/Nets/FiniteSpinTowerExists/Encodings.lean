@@ -11,7 +11,7 @@ public import CftAnyons.Defs.StripUnitary
 public import Mathlib.Analysis.InnerProductSpace.StarOrder
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 import CftAnyons.ForMathlib.IsometryCompression
-import CftAnyons.ForMathlib.PartialIsometry
+import CftAnyons.ForMathlib.PartialIsometryCode
 import CftAnyons.Results.Nets.CovariantPolarCode
 import CftAnyons.Results.Nets.CutoffBands
 import CftAnyons.Results.Nets.FiniteCodeComparison
@@ -98,7 +98,7 @@ theorem exists_encoded_energy {X : K →L[ℂ] K} (h0 : 0 ≤ X) (h1 : X ≤ 1)
       ∀ t : ℝ, exp (((t : ℂ) * Complex.I) • E) ∘L T = T ∘L stripUnitary X t := by
   obtain ⟨B, hB0, hBa, hBP, hPB, hBR, hBheat, hBtime⟩ := exists_band_generator X h0 h1 r hr hr1 hrX
   set P := energyBand X r
-  have hTP : T ∘L P = T := comp_eq_self_of_adjoint_comp_self_eq hP hT
+  have hTP : T ∘L P = T := comp_eq_self_of_adjoint_comp_self hP hT
   have hPT : P ∘L T† = T† := by
     have h := congrArg adjoint hTP
     rwa [adjoint_comp, ← star_eq_adjoint P, hP.isSelfAdjoint.star_eq] at h

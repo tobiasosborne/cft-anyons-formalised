@@ -12,7 +12,7 @@ import CftAnyons.ForMathlib.ExponentialShift
 import CftAnyons.ForMathlib.HeatContraction
 import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.LoewnerForm
-import CftAnyons.ForMathlib.PartialIsometry
+import CftAnyons.ForMathlib.PartialIsometryCode
 import CftAnyons.Results.Carrier.TraceNorm
 import CftAnyons.Results.Limits.ExtendedTraceNorm
 
@@ -49,7 +49,7 @@ private theorem exp_comp_T (T : SectorSpins F π U X spin) (k : ℕ) {t : ℝ} (
     exp (-t • T.E k) ∘L T.T k = T.T k ∘L (X ^ t) ∘L T.P k := by
   have h : (1 - T.T k ∘L adjoint (T.T k)) ∘L T.T k = 0 := by
     rw [sub_comp, comp_assoc, T.adjoint_comp_T,
-      comp_eq_self_of_adjoint_comp_self_eq (T.isStarProjection k) (T.adjoint_comp_T k)]
+      comp_eq_self_of_adjoint_comp_self (T.isStarProjection k) (T.adjoint_comp_T k)]
     exact sub_self _
   rw [T.exp_eq k ht, add_comp, smul_comp, h, smul_zero, add_zero, comp_assoc, comp_assoc,
     T.adjoint_comp_T]

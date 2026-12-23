@@ -18,11 +18,12 @@ public import CftAnyons.Defs.StageAlgebra
 public import CftAnyons.Defs.StageComparison
 public import CftAnyons.Defs.StageObservables
 public import CftAnyons.Defs.UnitSite
+import CftAnyons.ForMathlib.PartialIsometryCode
+import CftAnyons.ForMathlib.SequenceFromIndex
 import CftAnyons.Results.Fusion.ClockGroupCode
 import CftAnyons.Results.Fusion.LatticeArcs
 import CftAnyons.Results.Fusion.LatticeCollars
 import CftAnyons.Results.Fusion.RefinementStep
-import CftAnyons.Results.Fusion.SpinTowerRepad
 
 /-!
 # The stage tower with its local observables
@@ -56,46 +57,21 @@ private theorem FiniteSpinTower.exists_stageTower {A : CircleNet H} {Rot : ℝ �
     (V : ∀ k, K k →ₗᵢ[ℂ] K (k + 1))
     (hV : ∀ k, (V k).toContinuousLinearMap ∘L c k = c (k + 1) ∘L (T.circuit k).op) :
     ∃ S : StageTower K H, (∀ k, S.Λ k = c k ∘L T.T k) ∧ S.V = V := by
-  have hnc (k) (x) : ‖c k x‖ = ‖x‖ :=
-    (ContinuousLinearMap.norm_map_iff_adjoint_comp_self (c k)).2 (hc k) x
-  have hP (k) : adjoint (c k ∘L T.T k) ∘L (c k ∘L T.T k) = T.P k := by
-    calc _ = adjoint (T.T k) ∘L (adjoint (c k) ∘L c k) ∘L T.T k := by
-          rw [ContinuousLinearMap.adjoint_comp]; rfl
-      _ = T.P k := by rw [hc]; exact T.adjoint_comp_T k
-  have hnT (k) (ξ : H) : ‖T.T k ξ‖ = ‖T.P k ξ‖ := by
-    have hPP : T.P k (T.P k ξ) = T.P k ξ :=
-      DFunLike.congr_fun (T.isStarProjection k).isIdempotentElem ξ
-    have hs : adjoint (T.P k) = T.P k := (T.isStarProjection k).isSelfAdjoint
-    have h1 : adjoint (T.T k) (T.T k ξ) = T.P k ξ := DFunLike.congr_fun (T.adjoint_comp_T k) ξ
-    have h : ⟪T.T k ξ, T.T k ξ⟫_ℂ = ⟪T.P k ξ, T.P k ξ⟫_ℂ := by
-      rw [← ContinuousLinearMap.adjoint_inner_right, h1, ← ContinuousLinearMap.adjoint_inner_right,
-        hs, hPP]
-    rw [inner_self_eq_norm_sq_to_K, inner_self_eq_norm_sq_to_K] at h
-    have h' : ‖T.T k ξ‖ ^ 2 = ‖T.P k ξ‖ ^ 2 := by exact_mod_cast h
-    exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 h'
-  refine ⟨{ Λ := fun k ↦ c k ∘L T.T k, norm_le_one := fun k ↦ ?_, tendsto_norm := fun ξ ↦ ?_,
+  have hP (k) : adjoint (c k ∘L T.T k) ∘L (c k ∘L T.T k) = T.P k :=
+    (adjoint_comp_self_isometry_comp (hc k)).trans (T.adjoint_comp_T k)
+  refine ⟨{ Λ := fun k ↦ c k ∘L T.T k
+            norm_le_one := fun k ↦
+              norm_isometry_comp_le_one (T.isStarProjection k) (T.adjoint_comp_T k) (hc k)
+            tendsto_norm := fun ξ ↦ (T.tendsto_P ξ).norm.congr fun k ↦
+              (norm_isometry_comp_apply (T.isStarProjection k) (T.adjoint_comp_T k) (hc k) ξ).symm
             comp_adjoint_comp_self := fun k ↦ ?_, proj_comp_proj_of_le := fun k l h ↦ ?_,
             V := V, summable_norm_sub := ?_ }, fun _ ↦ rfl, rfl⟩
-  · refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun ξ ↦ ?_
-    change ‖c k (T.T k ξ)‖ ≤ _
-    rw [hnc, hnT, one_mul]
-    exact ((T.P k).le_opNorm ξ).trans
-      (mul_le_of_le_one_left (norm_nonneg _) (T.isStarProjection k).norm_le)
-  · have h : (fun k ↦ ‖(c k ∘L T.T k) ξ‖) = fun k ↦ ‖T.P k ξ‖ :=
-      funext fun k ↦ (hnc k _).trans (hnT k ξ)
-    rw [h]
-    exact (T.tendsto_P ξ).norm
-  · rw [hP, ContinuousLinearMap.comp_assoc, T.T_comp_P]
-  · rw [hP, hP, T.P_comp_P_of_le h]
-  · refine Summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _) (fun k ↦ ?_) T.summable
-    have h : (V k).toContinuousLinearMap ∘L (c k ∘L T.T k) -
-        (c (k + 1) ∘L T.T (k + 1)) ∘L (adjoint (c k ∘L T.T k) ∘L (c k ∘L T.T k)) =
-        c (k + 1) ∘L ((T.circuit k).op ∘L T.T k - T.T (k + 1) ∘L T.P k) := by
-      rw [hP, ← ContinuousLinearMap.comp_assoc, hV, ContinuousLinearMap.comp_sub]
-      rfl
-    rw [h]
-    refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun ξ ↦ ?_
-    exact (hnc _ _).trans_le (ContinuousLinearMap.le_opNorm _ ξ)
+  · rw [hP, comp_assoc,
+      comp_eq_self_of_adjoint_comp_self (T.isStarProjection k) (T.adjoint_comp_T k)]
+  · rw [hP, hP, comp_of_le_of_succ_comp T.isStarProjection T.P_succ_comp h]
+  · refine T.summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _) fun k ↦ ?_
+    rw [hP]
+    exact norm_comp_sub_comp_le_of_intertwine (hc (k + 1)) (hV k)
 
 end CftAnyons
 
@@ -143,11 +119,10 @@ theorem exists_latticeStageTower (D D' : (Center.isUnitary C).FullSubcategory)
     T.n_succ T.depth T.width α hcollar hIJ
   refine eventually_atTop.2 ⟨k₀, fun k hk l hkl a ha ↦ ?_⟩
   let O := stageObservables S α hinj hπ
-  let x (l : ℕ) : StageAlgebra C D.obj.1 (T.n l * (R l * m l)) :=
-    if h : k ≤ l then O.carry h a else 0
-  have hx (l) (h : k ≤ l) : x l = O.carry h a := dite_eq_left h
-  have := h k hk x (by rw [hx k le_rfl, O.carry_refl]; exact ha)
-    (fun l hl ↦ by rw [hx l hl, hx (l + 1) (Nat.le_succ_of_le hl), O.carry_succ hl]; rfl) l hkl
-  rwa [hx l hkl] at this
+  exact Nat.forall_mem_of_forall_seq (A := O.𝔄)
+    (S := fun l ↦ latticeArc D.obj.1 D'.obj.1 (T.n l * (R l * m l)) I)
+    (T := fun l ↦ latticeArc D.obj.1 D'.obj.1 (T.n l * (R l * m l)) J) (h k hk)
+    (fun _ hl ↦ O.carry hl a) (by rw [O.carry_refl]; exact ha)
+    (fun _ hl ↦ DFunLike.congr_fun (O.carry_succ hl) a) l hkl
 
 end CategoryTheory.Center
