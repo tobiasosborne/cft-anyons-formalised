@@ -2,13 +2,15 @@ id = "majorana-ring"
 title = "The Majorana operators of the critical Ising ring and their modes"
 kind = "proposition"
 strand = "fermion"
-status = "open"
+status = "verified"
+accepted_sha256 = "aaa9ac73232c595e548252418347e3adeeb0c8eec8c9b83f0f64fdc14c39fe9c"
 rows = ["F5"]
 source_files = ["research/ising-limit.md", "research/reviews/ising-limit.md"]
 source_commit = "d0661a7"
 lean_module = "CftAnyons.Results.Fermion.MajoranaRing"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, f673e9e2"
 notes = '''F5.1 with §1 of the source, the part on the operators. fock is an addition: it says that the use of modes loses nothing, since every irreducible family with the relations has a vacuum. Its proof: the annihilators a_p of the 2r modes anticommute and have square zero; apply those that do not kill a given vector, one after the other; the closure of the vectors generated from the vacuum is invariant, so it is everything by irreducibility.
 rotation is F5.1 item 3 for one particle; the eigenvalue of the mode (1,m) has the extra sign -1. The field at x moves to x+1. The translate by one site with a positive sign on every link except the seam.
 Numbers (ruling 3 of the brief, exact diagonalisation with Jordan–Wigner matrices, 2026-12-23): for n = 4, 8, 12, 16 the spectrum of H_n on all 2^{n/2} states agrees with E_n + Σ 2 sin k_p to 2e-14; the ground energies are -3.4142135624, -6.6131259298, -9.8637033052, -13.1258308955, equal to -n/2 - 1/sin(π/n).
@@ -23,10 +25,6 @@ ref = "fock-representation"
 [[input]]
 kind = "definition"
 ref = "field-annihilation"
-
-[[input]]
-kind = "definition"
-ref = "field-creation"
 
 [[input]]
 kind = "definition"
@@ -84,5 +82,5 @@ type = '''{F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     (hirr : ∀ T : F →L[ℂ] F, (∀ x < 4 * r, Commute T (γ x)) → ∃ z : ℂ, T = z • 1) :
     ∃ (c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F), IsFockRep c Ω ∧
       ∀ x < 4 * r, c (majoranaSite r x) = γ x'''
-statement = '''Let $r\in\NN$, $n=4r$, let $F\ne0$ be a complex Hilbert space and $\gamma_x\in\BH{F}$, $x\in\NN$, such that $\adj{\gamma_x}=\gamma_x$ and $\gamma_x\gamma_y+\gamma_y\gamma_x=2\delta_{xy}\one$ for $0\le x,y<n$, and such that only the multiples of $\one$ commute with all $\gamma_x$, $0\le x<n$. There is a Fock representation $(c,\Omega)$ of $\RingMod{r}$ on $F$ \dref{fock-representation} with $c(\RingSite{r}{x})=\gamma_x$ for $0\le x<n$.'''
+statement = '''Let $r\in\NN$, $n=4r$, let $F\ne0$ be a complex Hilbert space and $\gamma_x\in\BH{F}$, $x\in\NN$, such that $\adj{\gamma_x}=\gamma_x$ and $\gamma_x\gamma_y+\gamma_y\gamma_x=2\kron{x}{y}\one$ for $0\le x,y<n$, and such that only the multiples of $\one$ commute with all $\gamma_x$, $0\le x<n$. There is a Fock representation $(c,\Omega)$ of $\RingMod{r}$ on $F$ \dref{fock-representation} with $c(\RingSite{r}{x})=\gamma_x$ for $0\le x<n$.'''
 lean = "CftAnyons.exists_isFockRep_majoranaSite"

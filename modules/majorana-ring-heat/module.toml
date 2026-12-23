@@ -1,18 +1,21 @@
 id = "majorana-ring-heat"
-title = "The heats of the critical Ising rings converge to the heat of two Majorana branches"
+title = "The heats of the critical Ising rings converge to the heat of the even part of two Majorana branches"
 kind = "theorem"
 strand = "fermion"
-status = "open"
+status = "verified"
+accepted_sha256 = "1e02d6033b213bc5bdb3258a452e308bca12039df5028ff4c874cb1e532a1b6a"
 rows = ["F5"]
 source_files = ["research/ising-limit.md", "research/reviews/ising-limit.md"]
 source_commit = "d0661a7"
 lean_module = "CftAnyons.Results.Nets.MajoranaRingHeat"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, e9898c6c"
 notes = '''F5.5 item 2, the ring half, with item 3 for the evolution of the limit. The source compares the ring with the label space; here both are Fock representations and the comparison is V_r, the even part of the second quantisation of w_r. V_r is not onto and its range grows to everything. No wavelet and no map between rings is used.
 Proof idea: order the modes of the two branches lexicographically, in the ring and in the limit; then w_r keeps the order and V_r maps the words of occupied modes to words (fock-isometry.basis). In this basis all operators are diagonal: the difference has the entries exp(-tE_r(S)) - exp(-tE(S)) for S in the ring and -exp(-tE(S)) outside, both at most 2 exp(-(2t/π)E(S)) by majorana-ring-energy.bounds,
 which is summable (majorana-heat.sum for two branches), and dominated convergence gives the trace norm. The constant for the traces is the same sum. The stage r = 0 is the ring without sites with the heat 1.
-Checked with numbers: the trace at t = 1 is 2.5711, 2.5232, 2.5205 for n = 64, 256, 1024 and 2.52036 in the limit; the bound is 6.456.'''
+Checked with numbers: the trace at t = 1 is 2.5711, 2.5232, 2.5205 for n = 64, 256, 1024 and 2.52036 in the limit; the bound is 6.456.
+The type binds the rings after X, in two fixed universes, as the text does (finding 2 of the reader of the definitions). For Lean: use the lexicographic orders Fin 2 ×ₗ ℕ and Fin 2 ×ₗ Fin r (finding 6).'''
 
 [[input]]
 kind = "module"
@@ -101,22 +104,6 @@ type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [Comple
         ∀ ξ, Continuous fun x ↦ (Γ (u x) : F →L[ℂ] F) ξ'''
 
 [[input]]
-kind = "module"
-name = "fock_representation_rules_basis"
-ref = "fock-representation-rules.basis"
-type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
-    {ι : Type*} (e : HilbertBasis ι ℂ h) :
-    ∃ b : HilbertBasis (Finset ι) ℂ F, b ∅ = Ω ∧
-      (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
-          (Even S.card → b S ∈ Set.range j) ∧
-          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)) ∧
-      ∀ (u : h →ₗ[ℂ] h) (z : ι → ℂ) (U : F →L[ℂ] F), (∀ i, u (e i) = z i • e i) → U Ω = Ω →
-        (∀ f, U * c f = c (u f) * U) → ∀ S, U (b S) = (∏ i ∈ S, z i) • b S'''
-
-[[input]]
 kind = "definition"
 ref = "fock-representation"
 
@@ -180,15 +167,23 @@ ref = "operator-exponential"
 kind = "definition"
 ref = "unitary"
 
+[[input]]
+kind = "definition"
+ref = "field-annihilation"
+
+[[input]]
+kind = "definition"
+ref = "field-creation"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
 [[output]]
 name = "heat"
 type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} 
-    {F' K : ℕ → Type*} [∀ r, NormedAddCommGroup (F' r)] [∀ r, InnerProductSpace ℂ (F' r)]
-    [∀ r, CompleteSpace (F' r)] [∀ r, NormedAddCommGroup (K r)] [∀ r, InnerProductSpace ℂ (K r)]
-    [∀ r, FiniteDimensional ℂ (K r)] [∀ r, CompleteSpace (K r)]
-    {c' : ∀ r, MajoranaRingModes r →ₗ[ℝ] (F' r →L[ℂ] F' r)} {Ω' : ∀ r, F' r} {j' : ∀ r, K r →ₗᵢ[ℂ] F' r} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
     ∃ X : H →L[ℂ] H, 0 ≤ X ∧ X ≤ 1 ∧ Function.Injective X ∧
       (∀ t : ℝ, 0 < t → extendedTraceNorm (X ^ t) ≠ ⊤) ∧
       (∀ ξ, X ξ = ξ ↔ ∃ z : ℂ, j ξ = z • Ω) ∧
@@ -197,7 +192,13 @@ type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [Comple
           Complex.exp (s * (p.2 + 1 / 2) * Complex.I) • twoBranchBasisVector p) ∧
         (V : F →L[ℂ] F) Ω = Ω ∧ (∀ f, (V : F →L[ℂ] F) * c f = c ((u : _ →L[ℂ] _) f) * V) ∧
         ∀ ξ, j (stripUnitary X s ξ) = (V : F →L[ℂ] F) (j ξ)) ∧
-      ∀ (hc' : ∀ r, IsFockRep (c' r) (Ω' r)) (hj' : ∀ r, IsEvenPart (c' r) (Ω' r) (j' r))
+      ∀ {F' : ℕ → Type u} {K : ℕ → Type v} [∀ r, NormedAddCommGroup (F' r)]
+        [∀ r, InnerProductSpace ℂ (F' r)] [∀ r, CompleteSpace (F' r)]
+        [∀ r, NormedAddCommGroup (K r)] [∀ r, InnerProductSpace ℂ (K r)]
+        [∀ r, FiniteDimensional ℂ (K r)] [∀ r, CompleteSpace (K r)]
+        {c' : ∀ r, MajoranaRingModes r →ₗ[ℝ] (F' r →L[ℂ] F' r)} {Ω' : ∀ r, F' r}
+        {j' : ∀ r, K r →ₗᵢ[ℂ] F' r}
+        (hc' : ∀ r, IsFockRep (c' r) (Ω' r)) (hj' : ∀ r, IsEvenPart (c' r) (Ω' r) (j' r))
         (U : ∀ r, F' r →ₗᵢ[ℂ] F) (hU : ∀ r, U r (Ω' r) = Ω)
         (hUc : ∀ r f x, U r (c' r f x) = c (majoranaRingEmbedding r f) (U r x))
         (V : ∀ r, K r →ₗᵢ[ℂ] H) (hV : ∀ r x, j (V r x) = U r (j' r x)) (t : ℝ), 0 < t →
@@ -206,5 +207,5 @@ type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [Comple
         ∃ P : HeatLimit atTop K H H,
           (∀ r, P.heat r = NormedSpace.exp ((-t : ℂ) • majoranaRingGenerator r (c' r) (j' r))) ∧
           P.limitHeat = X ^ t ∧ P.emb = V ∧ P.limitEmb = LinearIsometry.id'''
-statement = '''Let $(c,\Omega)$ be a Fock representation of $\TwoBr$ on $F$ with an even part $j\colon H\to F$ \dref{fock-representation} \dref{fock-even-part} \dref{two-branch-one-particle}. There is an injective $X\in\BH{H}$ with $0\le X\le\one$ \dref{loewner-order} and $\xtnorm{X^t}<\infty$ for $t>0$ \dref{extended-trace-norm} such that: (i) $X\xi=\xi$ if and only if $j\xi$ is a multiple of $\Omega$; (ii) for every $s\in\RR$ there are unitaries $u$ on $\TwoBr$ and $W$ on $F$ with $u\TwoBrVec{\beta}{m}=\ee^{\ii s(m+\frac12)}\TwoBrVec{\beta}{m}$ \dref{two-branch-basis}, $W\Omega=\Omega$, $Wc(f)=c(uf)W$ for all $f$ and $j\Ug{X}{s}=Wj$ \dref{strip-unitary}; (iii) for every $r\in\NN$ let $(c_r,\Omega_r)$ be a Fock representation of $\RingMod{r}$ on $F_r$ \dref{majorana-ring-modes} with an even part $j_r\colon K_r\to F_r$, $K_r$ finite dimensional, $U_r\colon F_r\to F$ an isometry with $U_r\Omega_r=\Omega$ and $U_rc_r(f)=c(\RingEmb{r}f)U_r$ \dref{majorana-ring-embedding}, and $V_r\colon K_r\to H$ an isometry with $jV_r=U_rj_r$. Then for every $t>0$ the numbers $\xtnorm{\ee^{-t\RingGen{r}}}$ \dref{majorana-ring-generator} \dref{operator-exponential} are bounded in $r$, and the heats $\ee^{-t\RingGen{r}}$ with the isometries $V_r$ form a heat limit along $r\to\infty$ with limit heat $X^t$ on $H$ \dref{heat-limit}.'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\TwoBr$ on $F$ with an even part $j\colon H\to F$ \dref{fock-representation} \dref{fock-even-part} \dref{two-branch-one-particle}. There is an injective $X\in\BH{H}$ with $0\le X\le\one$ \dref{loewner-order} and $\xtnorm{X^t}<\infty$ for $t>0$ \dref{extended-trace-norm} such that: (i) $X\xi=\xi$ if and only if $j\xi$ is a multiple of $\Omega$; (ii) for every $s\in\RR$ there are unitaries $u$ on $\TwoBr$ and $W$ on $F$ with $u\TwoBrVec{\beta}{m}=\ee^{\ii s(m+\frac12)}\TwoBrVec{\beta}{m}$ \dref{two-branch-basis}, $W\Omega=\Omega$, $Wc(f)=c(uf)W$ for all $f$ and $j\Ug{X}{s}=Wj$ \dref{strip-unitary}; (iii) for every $r\in\NN$ let $(c_r,\Omega_r)$ be a Fock representation of $\RingMod{r}$ on $F_r$ \dref{majorana-ring-modes} with an even part $j_r\colon K_r\to F_r$, $K_r$ finite dimensional, $U_r\colon F_r\to F$ an isometry with $U_r\Omega_r=\Omega$ and $U_rc_r(f)=c(\RingEmb{r}f)U_r$ \dref{majorana-ring-embedding}, and $V_r\colon K_r\to H$ an isometry with $jV_r=U_rj_r$. Then for every $t>0$ the numbers $\xtnorm{\ee^{-t\RingGen{r}}}$ \dref{majorana-ring-generator} \dref{operator-exponential} are bounded in $r$, and the heats $\ee^{-t\RingGen{r}}$ with the isometries $V_r$ form a heat limit along $r\to\infty$ with limit heat $X^t$ on $H$ \dref{heat-limit}. The comparison space is $H$ and the isometry of the limit is the identity of $H$.'''
 lean = "CftAnyons.exists_majoranaRingHeat"
