@@ -6,19 +6,30 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.BandApproximation
+public import CftAnyons.Defs.BinWords
 public import CftAnyons.Defs.StaticChain
 public import Mathlib.Analysis.InnerProductSpace.Positive
 import CftAnyons.ForMathlib.HermitianKronecker
 import CftAnyons.Results.Limits.BottomBand
 import CftAnyons.Results.Limits.LinkInteraction.Coefficients
 import CftAnyons.Results.Limits.LinkInteraction.Free
+import CftAnyons.Results.Limits.LinkInteraction.Ring
 import CftAnyons.Results.Limits.LinkInteraction.Shift
 
 /-!
 # A local interaction of spins and links with any low band
 
-The Hamiltonian of links on a ring is a cyclic nearest-neighbour energy whose factors are Hermitian
-matrices, the same at every site.
+The spins sit at the vertices of a graph and the registers on its edges. A move at a vertex acts on
+one spin and adds one label to the registers of the edges at that vertex. The number of occupied
+registers plus a small multiple of the moves has any supplied energy of the spins as its low band,
+at the order given by the number of vertices. On a ring the Hamiltonian is a cyclic
+nearest-neighbour energy whose factors are Hermitian matrices, the same at every site.
+
+## Main results
+
+* `CftAnyons.isBandApproximation_link`: `module: link-interaction.main`.
+* `CftAnyons.isBandApproximation_linkRing`: `module: link-interaction.ring`.
+* `CftAnyons.exists_pairEnergy_eq_linkRing`: `module: link-interaction.pair`.
 -/
 
 @[expose] public section
@@ -139,6 +150,47 @@ theorem isBandApproximation_link {V E : Type*} [Fintype V] [DecidableEq V] [Fint
   · rw [div_eq_mul_inv _ (τ ^ N), hs']
     gcongr
     norm_num
+
+/-- **A translation-invariant local interaction on a ring with any low band.** Let `K ≥ 0` have
+ground energy zero on a ring of `n ≥ 2` spins and commute with the shift. The Hamiltonian of links
+on the ring for `K`, shifted to the ground energy zero, has the energy `K` as its low band up to
+errors of order `τ`, with the insertion of zero labels as comparison map, and energies of order
+`τ ^ (-n)` above. `module: link-interaction.ring` -/
+theorem isBandApproximation_linkRing {n d : ℕ} [NeZero n] [NeZero d] (hn : 2 ≤ n)
+    (K : SpinWords n d →L[ℂ] SpinWords n d) (hK : 0 ≤ K) (hK0 : ∃ ψ, ψ ≠ 0 ∧ K ψ = 0)
+    {sh : SpinWords n d →L[ℂ] SpinWords n d} (hsh : IsBinShift (spinWordBasis n d) sh)
+    (hKsh : sh ∘L K = K ∘L sh) :
+    ∃ τ₀ c : ℝ, 0 < τ₀ ∧ ∀ τ : ℝ, 0 < τ → τ ≤ τ₀ → ∃ e : ℝ,
+      0 ≤ linkRing K τ - (e : ℂ) • 1 ∧ (∃ ψ, ψ ≠ 0 ∧ (linkRing K τ - (e : ℂ) • 1) ψ = 0) ∧
+        IsBandApproximation (linkRing K τ - (e : ℂ) • 1) K (linkRingInsert n d) (c * τ) (c * τ)
+          (3 / 4 * τ⁻¹ ^ n) := by
+  obtain ⟨Θ, hΘ, hΘJ⟩ := exists_rotated_coordinates hn hsh hKsh
+  have hmain := isBandApproximation_link (fun i : ZMod n ↦ i) (fun i ↦ i + 1)
+    (by rwa [ZMod.card]) (fun S ↦ cutSize_ring_pos) K hK hK0
+  rw [ZMod.card] at hmain
+  set m := max 1 ‖linkInteraction (fun i : ZMod n ↦ i) (fun i ↦ i + 1) K‖
+  have hm : 1 ≤ m := le_max_left _ _
+  set r : ℝ := (8 * m)⁻¹
+  have hr : 0 < r := by positivity
+  have hr1 : r ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
+  refine ⟨r / 2, 4 / r ^ (n + 1), by positivity, fun τ hτ hτr ↦ ?_⟩
+  obtain ⟨e, h1, ⟨ψ, hψ, hψL⟩, h3⟩ := hmain τ hτ hτr
+  have hL : Θ.conjStarAlgEquiv (((τ⁻¹ ^ n : ℝ) : ℂ) • (linkCost (ZMod n) (ZMod n) d + (τ : ℂ) •
+      linkInteraction (fun i : ZMod n ↦ i) (fun i ↦ i + 1) K - (e : ℂ) • 1)) =
+        linkRing K τ - ((τ⁻¹ ^ n * e : ℝ) : ℂ) • 1 := by
+    rw [smul_sub, map_sub, hΘ, smul_smul, map_smul, map_one, Complex.ofReal_mul]
+  refine ⟨τ⁻¹ ^ n * e, ?_, ⟨Θ ψ, by simpa using hψ, ?_⟩, ?_⟩
+  · rw [← hL, nonneg_iff_isPositive]
+    have h4 := (nonneg_iff_isPositive.1 h1).conj_adjoint
+      (Θ : _ →L[ℂ] EuclideanSpace ℂ (ZMod n → LinkLetter n d))
+    rwa [LinearIsometryEquiv.adjoint_eq_symm] at h4
+  · rw [← hL, LinearIsometryEquiv.conjStarAlgEquiv_apply_apply, Θ.symm_apply_apply, hψL, map_zero]
+  · rw [← hL, ← hΘJ]
+    refine (h3.conj Θ).mono ?_ (le_of_eq (by ring)) le_rfl
+    rw [mul_div_right_comm]
+    gcongr
+    · norm_num
+    · exact pow_le_of_le_one hr.le hr1 (Nat.succ_ne_zero n)
 
 end Main
 
