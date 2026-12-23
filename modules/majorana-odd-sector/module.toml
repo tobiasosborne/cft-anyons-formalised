@@ -2,15 +2,14 @@ id = "majorana-odd-sector"
 title = "The odd part of the real free fermion is a sector of the even part with spin one half"
 kind = "theorem"
 strand = "nets"
-status = "verified"
-accepted_sha256 = "bc57ec6f3b8bc630b5ebd616de6f222b2801552f5bc64e535c409bb450909ea6"
+status = "accepted"
+accepted_sha256 = "53c21728cc55b2c3de14e7475d1fc4bea09fcb7a68b45279ea79892b3f43508c"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.MajoranaOddSector"
 prover = "Claude Opus 5.6 (xhigh)"
 reviewer = "GPT-6.2 Sol (high)"
-statements_checked = "Claude Opus 5.6, 2026-12-23, 0369222f"
 notes = '''No upstream row. briefs/l68.md, §9 ruling 5: the first example of covariant-sector that is not a shifted vacuum. We say "the odd part of the real free fermion". We do not compare this sector with a sector of the Virasoro net at c = 1/2.
 Form. sector holds for every net with the even algebras and every family R that is the restriction of the second-quantised rotations; the hypothesis hR says this for every W with the defining properties, and there is exactly one. two_sectors is for the net of majorana-completely-rational.
 X is e^{-D} with D the energy, for the vacuum with D = 0 on the vacuum vector and for the odd part with D = Σ(n+1/2) over odd sets, so the lowest energy is 1/2. The tie is U(x) = stripUnitary X (2πx) for both, as in the chiral clause of uniform-inverse-completely-rational.
@@ -18,7 +17,16 @@ Suggested proof of sector. For an arc I choose a unit vector g_I in V_(I.compl) 
 of the rotated arc. Heat: majorana-heat.diagonal for the energies minus 1/2, which vanish only at the set {0}, then sector-examples.sector_shift with 1/2. Irreducibility and intertwiner: commutant, for j₁Tj₁* and for jTj₁*; the second maps odd to even, so it is no combination of 1 and P unless it is 0.
 Proof of commutant: for unit vectors f₀, g₀ in the spaces of an arc I and of its complement that lie in the space of a third arc, c(f)c(g) = (c(f)c(f₀))(c(f₀)c(g₀))(c(g₀)c(g)), and the two spaces span h; then odd-part-rules.commutant.
 
-The energies are not used for the inequivalence. The statement excludes every bounded intertwiner, not only unitaries.'''
+The energies are not used for the inequivalence. The statement excludes every bounded intertwiner, not only unitaries.
+On 2026-12-23 (goal G17) the parts that do not depend on the number of fermions were moved to localised-odd-sector. The outputs are unchanged. The two passages above on the choice of g_I and on the commutant describe arguments that are now in that module. The shortened proof has more than 20 steps, so it was reviewed again (review-2.md).'''
+
+[[input]]
+kind = "definition"
+ref = "fermionic-localisation"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
 
 [[input]]
 kind = "definition"
@@ -42,10 +50,6 @@ ref = "proper-circle-arc"
 
 [[input]]
 kind = "definition"
-ref = "complementary-circle-arc"
-
-[[input]]
-kind = "definition"
 ref = "circle-net"
 
 [[input]]
@@ -63,10 +67,6 @@ ref = "covariant-sector"
 [[input]]
 kind = "definition"
 ref = "locally-normal-family"
-
-[[input]]
-kind = "definition"
-ref = "locally-normal-representation"
 
 [[input]]
 kind = "definition"
@@ -111,6 +111,71 @@ ref = "real-orthocomplement"
 [[input]]
 kind = "truth"
 ref = "mathlib-orthogonal-decomposition"
+
+[[input]]
+kind = "module"
+name = "odd_commutant"
+ref = "localised-odd-sector.commutant"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] [Nontrivial h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h} (hV : IsFermionicLocalisation V)
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {P : F →L[ℂ] F}
+    (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) {S : F →L[ℂ] F}
+    (hS : ∀ I : ProperArc, ∀ f ∈ V I, ∀ g ∈ V I, Commute S (c f * c g)) :
+    ∃ z w : ℂ, S = z • 1 + w • P'''
+
+[[input]]
+kind = "module"
+name = "odd_family"
+ref = "localised-odd-sector.family"
+type = '''{h F H K : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} {j₁ : K →ₗᵢ[ℂ] F}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ) {A : CircleNet H}
+    {V : ProperArc → Set h} (hV : Monotone V) (hA : ∀ I, A.algebras I = evenAlgebra c j (V I))
+    (hg : ∀ I, ∃ g : h, ‖g‖ = 1 ∧ ∀ f ∈ V I, (inner ℂ f g).re = 0) :
+    ∃ π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K), A.IsLocallyNormalFamily univ π ∧
+      (∀ J : ProperArc, ∃ v : K ≃ₗᵢ[ℂ] H, ∀ a ∈ A.algebras J, ∀ ξ, v (π J a ξ) = a (v ξ)) ∧
+      (∀ I, ∀ f ∈ V I, ∀ g ∈ V I, ∀ x,
+        j₁ (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) x) =
+          c f (c g (j₁ x))) ∧
+      ∀ (u : unitary (h →L[ℂ] h)) (W : unitary (F →L[ℂ] F)) (R : unitary (H →L[ℂ] H))
+        (U : unitary (K →L[ℂ] K)),
+        (∀ f, (W : F →L[ℂ] F) * c f = c ((u : h →L[ℂ] h) f) * (W : F →L[ℂ] F)) →
+        (∀ ξ, j ((R : H →L[ℂ] H) ξ) = (W : F →L[ℂ] F) (j ξ)) →
+        (∀ ξ, j₁ ((U : K →L[ℂ] K) ξ) = (W : F →L[ℂ] F) (j₁ ξ)) →
+        ∀ I J, (u : h →L[ℂ] h) '' V I = V J → ∀ a ∈ A.algebras I,
+          (U : K →L[ℂ] K) * π I a * star (U : K →L[ℂ] K) =
+            π J ((R : H →L[ℂ] H) * a * star (R : H →L[ℂ] H))'''
+
+[[input]]
+kind = "module"
+name = "odd_intertwiner"
+ref = "localised-odd-sector.intertwiner"
+type = '''{h F H K : Type*}
+    [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] [Nontrivial h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h} (hV : IsFermionicLocalisation V)
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ)
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (hπ : ∀ I : ProperArc, ∀ f ∈ V I, ∀ g ∈ V I, ∀ x,
+      j₁ (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) x) =
+        c f (c g (j₁ x)))
+    {T : K →L[ℂ] H} (hT : ∀ I : ProperArc, ∀ a ∈ evenAlgebra c j (V I), T ∘L π I a = a ∘L T) :
+    T = 0'''
+
+[[input]]
+kind = "module"
+name = "localisation_one"
+ref = "majorana-multiplet.one"
+type = ''': IsFermionicLocalisation majoranaSpace'''
 
 [[input]]
 kind = "module"
@@ -199,80 +264,9 @@ type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
 
 [[input]]
 kind = "module"
-name = "covariance"
-ref = "even-algebra-rules.covariance"
-type = '''{h h₂ F F₂ H H₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
-    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)}
-    {j : H →ₗᵢ[ℂ] F} {j₂ : H₂ →ₗᵢ[ℂ] F₂}
-    {R : h → h₂} (U : F ≃ₗᵢ[ℂ] F₂) (hU : ∀ f x, U (c f x) = c₂ (R f) (U x))
-    (V : H ≃ₗᵢ[ℂ] H₂) (hV : ∀ x, j₂ (V x) = U (j x)) (W : Set h) :
-    V.conjStarAlgEquiv '' (evenAlgebra c j W : Set (H →L[ℂ] H)) =
-      (evenAlgebra c₂ j₂ (R '' W) : Set (H₂ →L[ℂ] H₂))'''
-
-[[input]]
-kind = "module"
-name = "even_commutant"
-ref = "odd-part-rules.commutant"
-type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {P : F →L[ℂ] F}
-    (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) {S : F →L[ℂ] F}
-    (hS : ∀ f g, Commute S (c f * c g)) : ∃ z w : ℂ, S = z • 1 + w • P'''
-
-[[input]]
-kind = "module"
-name = "charge"
-ref = "odd-part-rules.charge"
-type = '''{h F H K : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
-    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
-    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ) {g : h} (hg : ‖g‖ = 1) :
-    ∃ V : K ≃ₗᵢ[ℂ] H, ∀ x, j (V x) = c g (j₁ x)'''
-
-[[input]]
-kind = "module"
-name = "transport"
-ref = "odd-part-rules.transport"
-type = '''{h F H K : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
-    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F} {W : Set h} {g : h}
-    (hg : ∀ f ∈ W, (inner ℂ f g).re = 0) {V : K ≃ₗᵢ[ℂ] H} (hV : ∀ x, j (V x) = c g (j₁ x)) :
-    (∀ f ∈ W, ∀ f' ∈ W, ∀ x,
-      j₁ (V.symm (adjoint j.toContinuousLinearMap (c f (c f' (j (V x)))))) = c f (c f' (j₁ x))) ∧
-    ∀ g' : h, (∀ f ∈ W, (inner ℂ f g').re = 0) → ∀ V' : K ≃ₗᵢ[ℂ] H, (∀ x, j (V' x) = c g' (j₁ x)) →
-      ∀ a ∈ evenAlgebra c j W, ∀ x, V.symm (a (V x)) = V'.symm (a (V' x))'''
-
-[[input]]
-kind = "module"
 name = "mono"
 ref = "majorana-one-particle.mono"
 type = '''{S T : Set (OnePoint ℝ)} (h : (S \ T).Finite) : majoranaSpace S ≤ majoranaSpace T'''
-
-[[input]]
-kind = "module"
-name = "arc_compl"
-ref = "majorana-one-particle.arc_compl"
-type = '''(I : ProperArc) :
-    (majoranaSpace (I : Set (OnePoint ℝ)))ᗮ = majoranaSpace (I.compl : Set (OnePoint ℝ))'''
-
-[[input]]
-kind = "module"
-name = "standard"
-ref = "majorana-one-particle.standard"
-type = '''{S : Set (OnePoint ℝ)} (hS : (interior S).Nonempty)
-    (hS' : (interior Sᶜ).Nonempty) :
-    ∃ K : StandardSubspace (lp (fun _ : ℕ ↦ ℂ) 2), K.toClosedSubmodule = majoranaSpace S'''
 
 [[input]]
 kind = "module"
