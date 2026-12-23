@@ -3,14 +3,14 @@ title = "The even part of n real free fermions is a completely rational vacuum n
 kind = "theorem"
 strand = "nets"
 status = "verified"
-accepted_sha256 = "8b56e1d473bc6351942a7570177bf2fee7319449d1bc5af94e6c7c5f2a37be1f"
+accepted_sha256 = "a004447a0aef0193658d2b4f4552d273031129d3e5257f171297e6181e7594b1"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.MultipletCompletelyRational"
 prover = "Claude Opus 5.6 (high)"
 reviewer = "Claude Opus 5.6 (high)"
-statements_checked = "Claude Opus 5.6, 2026-12-23, 9531c6b9"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 60b032c5"
 notes = '''Exception granted by the advisor, briefs/goals-2026-12-23.md, ruling 1, goal G4: no upstream row.
 The assembly. ι is a finite nonempty set, so n = |ι| ≥ 1; example has ι = {0, …, n-1}. We say "the even part of n real free fermions" and compare the net with no other construction. No central charge and no value of an index is claimed, and nothing is said on sectors.
 energy_one: the vectors of the basis of net with energy 1 are the pairs {(0,i),(0,i')} with i ≠ i', since every mode has energy at least 1/2. So the dimension of the space of energy 1 is n(n-1)/2, which is different for different n ≥ 1. So for different n ≥ 1 no unitary carries the net, the vacuum, the Möbius representation and the heat of one into those of the other. That the net alone determines n is not claimed.
@@ -217,9 +217,10 @@ type = '''(ι : Type) [Fintype ι] [DecidableEq ι] :
         ∀ (κ : Type) (e : HilbertBasis κ ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)) (s₀ : S),
           Tendsto (fun s : S ↦ ∑' k, ‖(R (d s₀)).symm (R (d s) (e k)) +
             Complex.I • (R (d s₀)).symm (R (d s) (Complex.I • e k))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0)) ∧
-      ∀ (g : circleDiffeoGroup) (s : Matrix.SpecialLinearGroup (Fin 2) ℝ),
+      (∀ (g : circleDiffeoGroup) (s : Matrix.SpecialLinearGroup (Fin 2) ℝ),
         (∀ p, g.val p = (s : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) →
-          ∃ σ : ℤˣ, ∀ x, R g x = σ • (u s : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) x'''
+          ∃ σ : ℤˣ, ∀ x, R g x = σ • (u s : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
+      ∀ g : circleDiffeoGroup, ∃ Q : lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2, ∀ x i, R g x i = Q (x i)'''
 
 [[input]]
 kind = "module"

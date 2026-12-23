@@ -3,17 +3,18 @@ title = "SL(2,ℝ) and the circle diffeomorphisms act on the one-particle space 
 kind = "theorem"
 strand = "nets"
 status = "verified"
-accepted_sha256 = "e69600c7d3d8edecb959e76c0b5896545fb87fc14eeb4ed0b6fe494674c478f2"
+accepted_sha256 = "7dd580ef40d8762d58ccc165b9ffed464b36856f2511ef06dd90464a88173aa1"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.MultipletDiffeos"
 prover = "Claude Opus 5.6 (high)"
 reviewer = "Claude Opus 5.6 (high)"
-statements_checked = "Claude Opus 5.6, 2026-12-23, 9531c6b9"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 60b032c5"
 notes = '''Exception granted by the advisor, briefs/goals-2026-12-23.md, ruling 1, goal G4: no upstream row.
 u and R act in every component as the maps of spinor-mobius.exists and spinor-diffeos.exists for one fermion. The signs do not depend on the vector, so one sign serves all components. The Hilbert–Schmidt sums are finite sums of those of one fermion.
-(j) for one fermion: by (f) of spinor-diffeos.exists R_g is complex linear, u(s)^-1 R_g preserves every localised space, so it is a real scalar by majorana-space-rigidity.scalar, and a sign because it is isometric. Both families are in one statement because (j) needs both.'''
+(j) for one fermion: by (f) of spinor-diffeos.exists R_g is complex linear, u(s)^-1 R_g preserves every localised space, so it is a real scalar by majorana-space-rigidity.scalar, and a sign because it is isometric. Both families are in one statement because (j) needs both. (k) says that R_g acts by one map in every component, so it commutes with the matrices that mix the fermions.
+The strengthening of 2026-12-23 (clause (k)) was approved by the advisor and is reviewed in modules/multiplet-symmetries/review-1.md.'''
 
 [[input]]
 kind = "definition"
@@ -151,9 +152,10 @@ type = '''(ι : Type) [Fintype ι] [DecidableEq ι] :
         ∀ (κ : Type) (e : HilbertBasis κ ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)) (s₀ : S),
           Tendsto (fun s : S ↦ ∑' k, ‖(R (d s₀)).symm (R (d s) (e k)) +
             Complex.I • (R (d s₀)).symm (R (d s) (Complex.I • e k))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0)) ∧
-      ∀ (g : circleDiffeoGroup) (s : Matrix.SpecialLinearGroup (Fin 2) ℝ),
+      (∀ (g : circleDiffeoGroup) (s : Matrix.SpecialLinearGroup (Fin 2) ℝ),
         (∀ p, g.val p = (s : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) →
-          ∃ σ : ℤˣ, ∀ x, R g x = σ • (u s : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) x'''
+          ∃ σ : ℤˣ, ∀ x, R g x = σ • (u s : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
+      ∀ g : circleDiffeoGroup, ∃ Q : lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2, ∀ x i, R g x i = Q (x i)'''
 statement = '''Let $\iota$ be a finite set and $h=\ell^2(\NN)^{\iota}$ \dref{majorana-multiplet-space}. For $n\in\NN$ and $i\in\iota$ let $\delta_{n,i}\in h$ be the vector whose component at $i$ is the unit vector of $\ell^2(\NN)$ at $n$ and whose other components are zero. There are a homomorphism $u$ of $SL(2,\RR)$ into the unitary group of $h$ \dref{unitary} and a family of real-linear isometries $R_g$ of $h$ onto itself, indexed by $g\in\CircDiff$ \dref{circle-diffeo-group}, such that the following holds.
 
 (a) $u(-\one)=-\one$.
@@ -174,5 +176,7 @@ statement = '''Let $\iota$ be a finite set and $h=\ell^2(\NN)^{\iota}$ \dref{maj
 
 (i) Let $S\subseteq\RR^n$, let $\Phi\colon\RR^n\times\RR\to\RR$ be smooth at each point of $S\times\RR$ and let $d_s\in\CircDiff$, $s\in S$, satisfy $d_s(\TurnPt{t})=\TurnPt{\Phi(s,t)}$ for all $s\in S$ and $t\in\RR$ \dref{circle-turn-point}. Then there are signs $\sigma_s$, $s\in S$, such that $s\mapsto\sigma_sR_{d_s}x$ is continuous on $S$ for every $x$, and for every Hilbert basis $(e_k)$ of $h$ and every $s_0\in S$, $\sum_k\norm{R_{d_{s_0}}^{-1}R_{d_s}e_k+\ii R_{d_{s_0}}^{-1}R_{d_s}(\ii e_k)}^2\to0$ as $s\to s_0$ in $S$, where the sums are in $[0,\infty]$.
 
-(j) If $g\in\CircDiff$ and $s\in SL(2,\RR)$ satisfy $gp=sp$ for all points $p$ of the circle, then there is a sign $\sigma$ with $R_gx=\sigma u(s)x$ for all $x\in h$.'''
+(j) If $g\in\CircDiff$ and $s\in SL(2,\RR)$ satisfy $gp=sp$ for all points $p$ of the circle, then there is a sign $\sigma$ with $R_gx=\sigma u(s)x$ for all $x\in h$.
+
+(k) For every $g\in\CircDiff$ there is one real-linear isometry $Q$ of $\ell^2(\NN)$ onto itself, the same for all $i\in\iota$, with $(R_gx)_i=Q(x_i)$ for all $x\in h$ and $i\in\iota$, where $x_i$ is the component of $x$ at $i$.'''
 lean = "CftAnyons.exists_multiplet_symmetries"
