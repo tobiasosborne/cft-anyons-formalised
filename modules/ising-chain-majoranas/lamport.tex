@@ -1,0 +1,61 @@
+\modulehead{ising-chain-majoranas}{The critical Ising spin chain as two Majorana rings}
+\begin{statement}
+\textbf{relations.} Let $n\ge1$, $\gamma_x=\ChainMaj{n}{x}$ \dref{chain-majorana} and $P=\SpinString{n}{n}$ \dref{spin-string}. For $0\le x,y<2n$: $\adj{\gamma_x}=\gamma_x$ and $\gamma_x\gamma_y+\gamma_y\gamma_x=2\kron{x}{y}\one$. An operator that commutes with all $\gamma_x$, $0\le x<2n$, is a multiple of $\one$. $\adj P=P$, $P^2=\one$ and $P\gamma_x=-\gamma_xP$ for $0\le x<2n$.
+
+\textbf{pairs.} Let $n\ge1$, $\gamma_x=\ChainMaj{n}{x}$ and $P=\SpinString{n}{n}$. Then $\ii\gamma_{2i}\gamma_{2i+1}=\PauliZ{i}$ for $0\le i<n$ \dref{pauli-z}, $\ii\gamma_{2i+1}\gamma_{2i+2}=\PauliX{i}\PauliX{i+1}$ for $0\le i<n-1$ \dref{pauli-x}, and $\ii\gamma_{2n-1}\gamma_0=-P\,\PauliX{n-1}\PauliX{0}$.
+
+\textbf{split.} Let $n\ge1$, $\sigma\in\{1,-1\}$, and let $\gamma_x$, $x\in\NN$, be operators on the spin word space of $n$ letters with two values \dref{spin-word-space} with $\gamma_x=\ChainMaj{n}{x}$ for $0\le x<2n$ and $\gamma_{2n}=-\sigma\gamma_0$. If $\SpinString{n}{n}\xi=\sigma\xi$, then $\IsingHam{n}\xi=\RingHam{2n}{\gamma}\xi+n\xi$ \dref{ising-chain-hamiltonian} \dref{majorana-ring-hamiltonian}.
+\end{statement}
+\begin{proof}
+Let $n\ge1$. The sites are $0,\dots,n-1$, counted modulo $n$. Let $b_w$ be the basis vector of the word $w$ in the spin word space \dref{spin-word-space}, and $S_m=\SpinString{n}{m}$ for $m\in\NN$, so $P=S_n$. In steps $\langle1\rangle3$ to $\langle1\rangle9$ let $\gamma_x=\ChainMaj{n}{x}$.
+
+\step{1}{1} For every site $j$ and every $m\in\NN$ the operators $\PauliX{j}$, $\PauliZ{j}$ and $S_m$ are self-adjoint with square $\one$. $S_0=\one$, and $S_{m+1}=S_m\PauliZ{m}$ for $0\le m<n$.
+\pf By \dref{pauli-x}, $\PauliX{j}$ permutes the orthonormal basis $(b_w)$ by a map $w\mapsto w'$ that is its own inverse, since $1-(1-w_j)=w_j$. So ${\PauliX{j}}^2=\one$ and $\ip{b_v}{\PauliX{j}b_w}=\ip{\PauliX{j}b_v}{b_w}$ for all words $v,w$. By \dref{pauli-z} and \dref{spin-string}, $\PauliZ{j}$ and $S_m$ are diagonal in this basis with the values $\pm1$. For $m=0$ the sum in the exponent is empty. For $0\le m<n$ the sum over the sites $i<m+1$ is the sum over the sites $i<m$ plus $w_m$.
+
+\step{1}{2} All $\PauliX{i}$ commute with each other, and all $\PauliZ{j}$ and $S_m$ commute with each other. $\PauliX{j}\PauliZ{j}=-\PauliZ{j}\PauliX{j}$, and $\PauliX{i}\PauliZ{j}=\PauliZ{j}\PauliX{i}$ for sites $i\ne j$. For $0\le i<n$ and $m\in\NN$, $S_m\PauliX{i}=-\PauliX{i}S_m$ if $i<m$ and $S_m\PauliX{i}=\PauliX{i}S_m$ if $i\ge m$.
+\pf Changes of two different letters may be exchanged, and for equal sites there is nothing to show. The $\PauliZ{j}$ and $S_m$ are diagonal in one basis. Let $w'$ be $w$ with the letter at $i$ replaced by $1-w_i$. Then $(-1)^{w'_i}=-(-1)^{w_i}$ and $w'_j=w_j$ for $j\ne i$. So $\PauliZ{i}$ has opposite values at $b_w$ and $b_{w'}$, and $\PauliZ{j}$ has equal ones. The value of $S_m$ is $(-1)^s$ with $s$ the sum of the letters at the sites below $m$. It changes its sign from $b_w$ to $b_{w'}$ if $i<m$ and stays if $i\ge m$. Since $\PauliX{i}b_w=b_{w'}$, these are the claims on every $b_w$.
+
+\step{1}{3} Let $0\le j<n$. Then $\gamma_{2j}$ and $\gamma_{2j+1}$ are self-adjoint with square $\one$, $\ii\gamma_{2j}\gamma_{2j+1}=\PauliZ{j}$ and $\gamma_{2j}\gamma_{2j+1}+\gamma_{2j+1}\gamma_{2j}=0$.
+\pf By \dref{chain-majorana}, $\gamma_{2j}=S_j\PauliX{j}$ and $\gamma_{2j+1}=-\ii\gamma_{2j}\PauliZ{j}$. By $\langle1\rangle2$, $S_j$ commutes with $\PauliX{j}$, so by $\langle1\rangle1$ $\gamma_{2j}$ is self-adjoint with square $\one$. By $\langle1\rangle2$, $\gamma_{2j}\PauliZ{j}=-\PauliZ{j}\gamma_{2j}$. So $\adj{\gamma_{2j+1}}=\ii\PauliZ{j}\gamma_{2j}=-\ii\gamma_{2j}\PauliZ{j}=\gamma_{2j+1}$ and $\gamma_{2j+1}^2=-\gamma_{2j}\PauliZ{j}\gamma_{2j}\PauliZ{j}=\gamma_{2j}^2{\PauliZ{j}}^2=\one$. Also $\gamma_{2j}\gamma_{2j+1}=-\ii\gamma_{2j}^2\PauliZ{j}=-\ii\PauliZ{j}$ and $\gamma_{2j+1}\gamma_{2j}=-\ii\gamma_{2j}\PauliZ{j}\gamma_{2j}=\ii\gamma_{2j}^2\PauliZ{j}=\ii\PauliZ{j}$.
+
+\step{1}{4} Let $0\le j<k<n$, $x\in\{2j,2j+1\}$ and $y\in\{2k,2k+1\}$. Then $\gamma_x\gamma_y=-\gamma_y\gamma_x$.
+\pf By \dref{chain-majorana}, $\gamma_x$ is a multiple of $S_j\PauliX{j}$ or of $S_j\PauliX{j}\PauliZ{j}$, and $\gamma_y$ is a multiple of $S_k\PauliX{k}$ or of $S_k\PauliX{k}\PauliZ{k}$. By $\langle1\rangle2$ and $j<k$, $S_k$ commutes with $S_j$ and $\PauliZ{j}$ and anticommutes with $\PauliX{j}$, and $\PauliX{k}$ and $\PauliZ{k}$ commute with $S_j$, $\PauliX{j}$ and $\PauliZ{j}$. So exactly one sign appears when $\gamma_y$ passes $\gamma_x$.
+
+\step{1}{5} $\adj{\gamma_x}=\gamma_x$ and $\gamma_x\gamma_y+\gamma_y\gamma_x=2\kron{x}{y}\one$ for $0\le x,y<2n$.
+\pf Write $x\in\{2j,2j+1\}$ and $y\in\{2k,2k+1\}$ with $0\le j,k<n$. If $j=k$, use $\langle1\rangle3$: for $x=y$ the sum is $2\gamma_x^2=2\one$, for $x\ne y$ it is $0$. If $j<k$, use $\langle1\rangle4$. If $k<j$, use $\langle1\rangle4$ with $x$ and $y$ exchanged. Self-adjointness is $\langle1\rangle3$.
+
+\step{1}{6} Let $T$ be an operator that commutes with $\gamma_x$ for $0\le x<2n$. Then $T=t\one$ for some $t\in\CC$.
+
+\step{2}{1} $T$ commutes with $\PauliZ{j}$ and $\PauliX{j}$ for $0\le j<n$.
+\pf $\PauliZ{j}=\ii\gamma_{2j}\gamma_{2j+1}$ by $\langle1\rangle3$. By $\langle1\rangle1$ and induction on $j$, $S_j$ is the product of the $\PauliZ{i}$ with $i<j$, so $T$ commutes with $S_j$. By \dref{chain-majorana} and $S_j^2=\one$, $\PauliX{j}=S_j\gamma_{2j}$.
+
+\step{2}{2} For every word $w$ there is $t_w\in\CC$ with $Tb_w=t_wb_w$.
+\pf Let $v\ne w$ be a word. There is a site $j$ with $v_j\ne w_j$, so $(-1)^{v_j}=-(-1)^{w_j}$. By $\langle2\rangle1$ and $\langle1\rangle1$, $(-1)^{w_j}\ip{b_v}{Tb_w}=\ip{b_v}{T\PauliZ{j}b_w}=\ip{\PauliZ{j}b_v}{Tb_w}=(-1)^{v_j}\ip{b_v}{Tb_w}$. So $\ip{b_v}{Tb_w}=0$.
+
+\step{2}{3} $t_w=t_0$ for every word $w$, where $0$ is the word with all letters $0$.
+\pf Let $w'$ be $w$ with the letter at one site $j$ changed. By $\langle2\rangle1$, $t_{w'}b_{w'}=T\PauliX{j}b_w=\PauliX{j}Tb_w=t_wb_{w'}$, so $t_{w'}=t_w$. By induction on the number of letters $1$ of $w$, changing one of them in each step, $t_w=t_0$.
+
+\qedstep{2} \pf By $\langle2\rangle2$ and $\langle2\rangle3$, $T$ and $t_0\one$ agree on the basis $(b_w)$.
+
+\step{1}{7} $\adj P=P$, $P^2=\one$ and $P\gamma_x=-\gamma_xP$ for $0\le x<2n$.
+\pf The first two claims are $\langle1\rangle1$ with $m=n$. By $\langle1\rangle2$, $P=S_n$ commutes with all $S_j$ and $\PauliZ{j}$ and anticommutes with $\PauliX{j}$ for $0\le j<n$. By \dref{chain-majorana}, $\gamma_x$ is a multiple of a product of such operators with exactly one factor $\PauliX{j}$.
+
+\step{1}{8} $\gamma_{2i+1}=\ii S_{i+1}\PauliX{i}$ for $0\le i<n$.
+\pf By \dref{chain-majorana}, $\langle1\rangle2$ and $\langle1\rangle1$, $\gamma_{2i+1}=-\ii S_i\PauliX{i}\PauliZ{i}=\ii S_i\PauliZ{i}\PauliX{i}=\ii S_{i+1}\PauliX{i}$.
+
+\step{1}{9} \textbf{pairs} holds.
+\pf The first formula is in $\langle1\rangle3$. Let $0\le i<n-1$. By $\langle1\rangle8$ and \dref{chain-majorana}, $\ii\gamma_{2i+1}\gamma_{2i+2}=-S_{i+1}\PauliX{i}S_{i+1}\PauliX{i+1}$. By $\langle1\rangle2$ with $i<i+1$ this is $S_{i+1}^2\PauliX{i}\PauliX{i+1}$, and $S_{i+1}^2=\one$. By $\langle1\rangle8$ with $i=n-1$ and $\gamma_0=S_0\PauliX{0}=\PauliX{0}$, $\ii\gamma_{2n-1}\gamma_0=-S_n\PauliX{n-1}\PauliX{0}$.
+
+\step{1}{10} \textbf{split} holds.
+\pf Let $\sigma$, $\gamma_x$ and $\xi$ be as in \textbf{split}.
+
+\step{2}{1} $\sum_{0\le x<2n}\ii\gamma_x\gamma_{x+1}=\sum_{0\le i<n}\PauliZ{i}+\sum_{0\le i<n-1}\PauliX{i}\PauliX{i+1}+\sigma P\,\PauliX{n-1}\PauliX{0}$.
+\pf The numbers $x<2n$ are the $2i$ and the $2i+1$ with $0\le i<n$. For $x=2i$ and for $x=2i+1$ with $i<n-1$, $x+1<2n$, and the terms are given by $\langle1\rangle9$. The last term is $x=2n-1$. Since $0<2n$, $\gamma_0=\ChainMaj{n}{0}$, so $\ii\gamma_{2n-1}\gamma_{2n}=-\sigma\,\ii\gamma_{2n-1}\gamma_0=\sigma P\,\PauliX{n-1}\PauliX{0}$ by $\langle1\rangle9$.
+
+\qedstep{2} \pf By $\langle1\rangle2$, $P$ anticommutes with $\PauliX{n-1}$ and with $\PauliX{0}$, so it commutes with their product, and $\sigma P\,\PauliX{n-1}\PauliX{0}\xi=\sigma\PauliX{n-1}\PauliX{0}P\xi=\sigma^2\PauliX{n-1}\PauliX{0}\xi=\PauliX{n-1}\PauliX{0}\xi$. The site $n$ is the site $0$, so this is the bond of $j=n-1$. By $\langle2\rangle1$, $\sum_{x<2n}\ii\gamma_x\gamma_{x+1}\xi=\sum_{j\in\Zmod n}(\PauliX{j}\PauliX{j+1}+\PauliZ{j})\xi=-2\IsingHam{n}\xi$ \dref{ising-chain-hamiltonian}. By \dref{majorana-ring-hamiltonian}, $\RingHam{2n}{\gamma}\xi=-\frac12\bigl(2n\xi-2\IsingHam{n}\xi\bigr)=\IsingHam{n}\xi-n\xi$.
+
+\qedstep{1} \pf \textbf{relations} is $\langle1\rangle5$, $\langle1\rangle6$ and $\langle1\rangle7$. The other two outputs are $\langle1\rangle9$ and $\langle1\rangle10$.
+\end{proof}
+\begin{remark}
+For $n=1$ there is one bond, $\PauliX{0}\PauliX{0}=\one$, and the second formula of \textbf{pairs} is empty. For $n=2$ the bond of the two sites occurs twice in $\IsingHam{2}$, once for $j=0$ and once for $j=1$. The proof covers both cases without change.
+\end{remark}
