@@ -149,18 +149,14 @@ private theorem exists_single_isometry {ι E : Type*} [Fintype ι] [DecidableEq 
       map_smul' := fun a v ↦ by ext k; obtain rfl | hk := eq_or_ne k i <;> simp [*] }
     fun v ↦ PiLp.norm_single 2 (fun _ : ι ↦ E) i v, fun _ ↦ rfl⟩
 
-/-- The derivative of a curve of vectors with one nonzero component. -/
-private theorem hasDerivAt_single {ι : Type*} [Finite ι] [DecidableEq ι]
-    {f : ℝ → lp (fun _ : ℕ ↦ ℂ) 2} {x : ℝ} {a b d : ℂ} {v w z : lp (fun _ : ℕ ↦ ℂ) 2} (i : ι)
-    (h : HasDerivAt f (Complex.I • (a • v + b • w + d • z)) x) :
-    HasDerivAt (fun t ↦ (PiLp.single 2 i (f t) : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2))
-      (Complex.I • (a • PiLp.single 2 i v + b • PiLp.single 2 i w + d • PiLp.single 2 i z)) x := by
-  cases nonempty_fintype ι
-  obtain ⟨T, hTs⟩ := exists_single_isometry (E := lp (fun _ : ℕ ↦ ℂ) 2) i
-  have hT := (T.continuous.tendsto _).comp (tendsto_of_hasDerivAt h)
+/-- The derivative of the image of a curve in `ℓ²(ℕ)` under a complex linear isometry. -/
+private theorem hasDerivAt_isometry {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (T : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℂ] E) {f : ℝ → lp (fun _ : ℕ ↦ ℂ) 2}
+    {f' : lp (fun _ : ℕ ↦ ℂ) 2} {x : ℝ} (h : HasDerivAt f f' x) :
+    HasDerivAt (fun t ↦ T (f t)) (T f') x := by
   refine hasDerivAt_of_tendsto ?_
-  simp only [← hTs, ← map_smul, ← map_sub, ← map_add]
-  exact hT
+  simp only [← map_smul, ← map_sub]
+  exact (T.continuous.tendsto _).comp (tendsto_of_hasDerivAt h)
 
 /-- **The Virasoro algebra on the vacuum space of the even part of finitely many real free
 fermions.** Let `ι` be a finite set. Let `A` be a net on the even part of the Fock space of the
@@ -321,8 +317,10 @@ theorem exists_isVirasoro_rotationWeightSpace_multiplet (ι : Type*) [Fintype ι
       (W := fun t ↦ (Γ (u.unitaryPiLp ι (γ t)) : F →L[ℂ] F)) (by simp [h₀]) (fun t ↦ (hWt t).1)
       (fun t ↦ (hWt t).2) (x := (q - r : ℝ)) (y := ((q + r) / 2 : ℝ) - p * Complex.I)
       (z := ((q + r) / 2 : ℝ) + p * Complex.I) (fun n i ↦ by
+        obtain ⟨T, hT⟩ := exists_single_isometry (E := lp (fun _ : ℕ ↦ ℂ) 2) i
         simp only [he, unitaryPiLp_single]
-        exact hasDerivAt_single i (hud γ p q r h₀ h₁ h₂ h₃ h₄ n)) (φ v)
+        simp only [← hT, ← map_smul, ← map_add]
+        exact hasDerivAt_isometry T (hud γ p q r h₀ h₁ h₂ h₃ h₄ n)) (φ v)
     have hUt (t : ℝ) : (Γ (u.unitaryPiLp ι (γ t)) : F →L[ℂ] F) (φ v) =
         j ((A.U (γ t : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) : H →L[ℂ] H) v) :=
       (hU _ _ _ _ (hu (γ t)) (fun _ _ ↦ rfl) (hWt t).1 (hWt t).2 v).symm
