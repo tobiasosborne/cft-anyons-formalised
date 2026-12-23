@@ -25,14 +25,14 @@ Let the point `p` cut the arc `I` into `I₁` and `I₂`.
 * `CftAnyons.LocalMobiusNet.exists_mobius_shrink`: there are Möbius maps that preserve `I₁` and `I₂`
   and whose implementers conjugate every operator of the arc `I` to a sequence that tends weakly to
   its vacuum expectation. The maps are dilations that shrink `I` to `p`. By locality a weak limit
-  point commutes with the algebras of all arcs that do not contain `p`, and by strong additivity with
-  all arc algebras, so it is a scalar.
+  point commutes with the algebras of all arcs that do not contain `p`, and by strong additivity
+  with all arc algebras, so it is a scalar.
 * `CftAnyons.IsFixedPointNet.isStronglyAdditive`: the net of fixed points of a finite symmetry group
   `G` is strongly additive. For `a₁`, `ψ₁` of the arc `I₁` and `a₂`, `ψ₂` of the arc `I₂` the
-  products of the averages of `a₁ ψ₁,ₙ*` and `ψ₂,ₙ a₂`, with the fields `ψ` shrunk to `p`, tend
+  products of the averages of `a₁ ψ₁,ₙ*` and `ψ₂,ₙ a₂`, with the operators `ψ` shrunk to `p`, tend
   weakly to `∑ u v, ⟪ψ₁ Ω, u⁻¹ v ψ₂ Ω⟫ • (u a₁ u*) (v a₂ v*)`. The members of `G` are linearly
-  independent, so the coefficients span all functions of `u⁻¹ v`. The delta function gives the average
-  of `a₁ a₂`, and the products `a₁ a₂` generate the algebra of the arc `I`.
+  independent, so the coefficients span all functions of `u⁻¹ v`. The delta function gives the
+  average of `a₁ a₂`, and the products `a₁ a₂` generate the algebra of the arc `I`.
 -/
 
 @[expose] public section
@@ -234,8 +234,8 @@ theorem LocalMobiusNet.exists_mobius_shrink {H : Type*} [NormedAddCommGroup H]
     simp only [X, mul_apply_eq_comp, hstar]
     rw [← adjoint_inner_left, ← star_eq_adjoint, hstar]
   have hcΩ : c = inner ℂ A.vacuum (z A.vacuum) := by
-    have h := tendsto_nhds_unique (hY A.vacuum A.vacuum) (by simp only [hconst]; exact
-      tendsto_const_nhds)
+    have h := tendsto_nhds_unique (hY A.vacuum A.vacuum)
+      (tendsto_const_nhds.congr fun n ↦ (hconst n).symm)
     simpa [inner_smul_right, inner_self_eq_norm_sq_to_K, A.vacuum_norm] using h
   have h := hY η ξ
   simp only [smul_apply, one_apply_eq_self, inner_smul_right, hcΩ] at h
@@ -252,8 +252,8 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 private abbrev op (u : G) : H →L[ℂ] H := ((u : unitary (H →L[ℂ] H)) : H →L[ℂ] H)
 
 /-- The sum of the conjugates of an operator by the members of the group. -/
-private noncomputable abbrev orbitSum (G : Subgroup (unitary (H →L[ℂ] H))) [Fintype G] (x : H →L[ℂ] H) :
-    H →L[ℂ] H :=
+private noncomputable abbrev orbitSum (G : Subgroup (unitary (H →L[ℂ] H))) [Fintype G]
+    (x : H →L[ℂ] H) : H →L[ℂ] H :=
   ∑ u : G, op u * x * star (op u)
 
 omit [Fintype G] in
@@ -338,14 +338,16 @@ private theorem commute_twisted_sum (hG : A.IsSymmetryGroup G) {I I₁ I₂ : Pr
   · refine hZ₂ _ (orbitSum_mem hG (mul_mem (hc₂ n hψ₂) ha₂)) fun u hu ↦ ?_
     exact commute_sum_conj _ ⟨u, hu⟩
 
+omit [Fintype G] in
 /-- If the members of the group are linearly independent and the vacuum is cyclic for two arcs, the
 matrix elements of the group between vectors of the two arcs span all functions on the group. -/
-private theorem span_matrixElements
+private theorem span_matrixElements [Finite G]
     (hind : LinearIndependent ℂ fun u : G ↦ op u) (hcyc : A.toCircleNet.HasCyclicSeparatingVacuum)
     (I₁ I₂ : ProperArc) :
     Submodule.span ℂ {f : G → ℂ | ∃ ψ₁ ∈ A.algebras I₁, ∃ ψ₂ ∈ A.algebras I₂,
       f = fun w ↦ inner ℂ (ψ₁ A.vacuum) (op w (ψ₂ A.vacuum))} = ⊤ := by
   classical
+  have := Fintype.ofFinite G
   by_contra hne
   obtain ⟨d, hd, hd₀⟩ :=
     Submodule.exists_dual_map_eq_bot_of_lt_top (lt_top_iff_ne_top.mpr hne) inferInstance
