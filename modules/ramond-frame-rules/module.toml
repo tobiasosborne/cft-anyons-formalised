@@ -112,3 +112,21 @@ type = '''{ι : Type} [Fintype ι]
     ∃ (U : F ≃ₗᵢ[ℂ] F') (σ : ℤˣ), (¬ Even (Fintype.card ι) → σ = 1) ∧ (∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → ∀ ξ, U (c (B y) ξ) = c' (B' y) (U ξ)) ∧
       ∀ ξ, U (P ξ) = σ • P' (U ξ)'''
 statement = '''Let $\iota$ be a finite nonempty set, and let $B$ and $B'$ be frames of the periodic vectors of the fermions indexed by $\iota$ in $h$ and $h'$ \dref{ramond-frame}. Let $(c,\Omega)$ and $(c',\Omega')$ be Fock representations of $h$ on $F$ and of $h'$ on $F'$ \dref{fock-representation}, and let $P\in\BH{F}$ and $P'\in\BH{F'}$ fix the vacuum vectors and anticommute with all fields. There are a unitary $U\colon F\to F'$ and a sign $\sigma\in\{1,-1\}$ with $Uc(By)=c'(B'y)U$ for all $y\in\ell^2(\NN)^{\iota}$ with real mean values $(y_i)_0$, and $UP=\sigma P'U$. If the number of elements of $\iota$ is odd, $\sigma=1$.'''
+
+[[output]]
+name = "extension"
+lean = "CftAnyons.IsRamondFrame.exists_isometry"
+type = '''{ι : Type} [Fintype ι]
+    {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B) :
+    ∃ R : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) ≃ₗᵢ[ℝ] WithLp 2 (EuclideanSpace ℂ (Fin (Fintype.card ι / 2)) × h),
+      (∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → R y = WithLp.toLp 2 (0, B y)) ∧
+      (∀ (κ : Type) (e : HilbertBasis κ ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)),
+        Summable fun k ↦ ‖R (e k) + Complex.I • R (Complex.I • e k)‖ ^ 2) ∧
+      ∀ (w : EuclideanSpace ℂ (Fin (Fintype.card ι / 2))) (v : h),
+        (∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → (inner ℂ (B y) v).re = 0) →
+          ∀ i, ∃ t : ℝ, (R.symm (WithLp.toLp 2 (w, v))) i = lp.single 2 0 (t * Complex.I)'''
+statement = '''Let $\iota$ be a finite set with $n$ elements, $m=\lfloor n/2\rfloor$ and $B$ a frame of the periodic vectors of the fermions indexed by $\iota$ in $h_2$ \dref{ramond-frame}. There is a real-linear isometry $R$ of $\ell^2(\NN)^{\iota}$ onto the Hilbert sum $\Cn m\oplus h_2$ such that
+(a) $Ry=(0,By)$ for all $y$ with real mean values $(y_i)_0$;
+(b) $\sum_k\norm{Re_k+\ii R(\ii e_k)}^2<\infty$ for every Hilbert basis $(e_k)$ of $\ell^2(\NN)^{\iota}$;
+(c) if $w\in\Cn m$ and $v\in h_2$ with $\RePart\ip{By}{v}=0$ for all $y$ with real mean values, then there are $t_i\in\RR$ with $R^{-1}(w,v)=(t_i\ii\delta_0)_{i\in\iota}$, where $\delta_0$ has the coordinate $1$ at $0$ and $0$ elsewhere.'''

@@ -44,6 +44,60 @@ theorem IsRamondFrame.exists_missing {h : Type*} [NormedAddCommGroup h] [InnerPr
     ∃ d : h, ‖d‖ = 1 ∧ (∀ y : ℓ^ ι, (∀ i, (y i 0).im = 0) → (inner ℂ (B y) d).re = 0) ∧
       ∀ v : h, ∃ (y : ℓ^ ι) (t : ℝ), (∀ i, (y i 0).im = 0) ∧ v = B y + t • d := sorry
 
+/-- A frame extends to a real isometry of the whole one-particle space, with `card ι / 2` further modes. -/
+theorem IsRamondFrame.exists_isometry {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {B : (ℓ^ ι) →L[ℝ] h} (hB : IsRamondFrame B) :
+    ∃ R : (ℓ^ ι) ≃ₗᵢ[ℝ] WithLp 2 (EuclideanSpace ℂ (Fin (Fintype.card ι / 2)) × h),
+      (∀ y : ℓ^ ι, (∀ i, (y i 0).im = 0) → R y = WithLp.toLp 2 (0, B y)) ∧
+      (∀ (κ : Type) (e : HilbertBasis κ ℂ (ℓ^ ι)),
+        Summable fun k ↦ ‖R (e k) + Complex.I • R (Complex.I • e k)‖ ^ 2) ∧
+      ∀ (w : EuclideanSpace ℂ (Fin (Fintype.card ι / 2))) (v : h),
+        (∀ y : ℓ^ ι, (∀ i, (y i 0).im = 0) → (inner ℂ (B y) v).re = 0) →
+          ∀ i, ∃ t : ℝ, (R.symm (WithLp.toLp 2 (w, v))) i = lp.single 2 0 (t * Complex.I) := sorry
+
+/-- The covering group acts on the Fock space of `n` copies of the one-particle space. -/
+theorem IsFockRep.exists_ramond_representation_multiplet {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+    [CompleteSpace F] {c : (ℓ^ ι) →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ V : mobiusCover →* unitary (F →L[ℂ] F),
+      (∀ ξ : F, Continuous fun g ↦ (V g : F →L[ℂ] F) ξ) ∧
+      (∀ (g : mobiusCover) (r : ℓ →L[ℝ] ℓ), IsRamondAction g r →
+        ∀ y y' : ℓ^ ι, (∀ i, y' i = r (y i)) → (V g : F →L[ℂ] F) * c y = c y' * (V g : F →L[ℂ] F)) ∧
+      (∀ P : F →L[ℂ] F, P Ω = Ω → (∀ y, P * c y = -(c y * P)) → ∀ g, Commute P (V g : F →L[ℂ] F)) ∧
+      ∀ x : ℝ, (V (rot x) : F →L[ℂ] F) Ω =
+        Complex.exp (2 * Real.pi * (Fintype.card ι / 16) * x * Complex.I) • Ω := sorry
+
+theorem IsFockRep.exists_rotation_basis {h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {κ : Type*} (e : HilbertBasis κ ℂ h) (ε : κ → ℝ)
+    {D : ℝ → h →L[ℂ] h} (hD : ∀ x k, D x (e k) = Complex.exp (2 * Real.pi * ε k * x * Complex.I) • e k)
+    {A : ℝ → unitary (F →L[ℂ] F)}
+    (hA : ∀ x f, (A x : F →L[ℂ] F) * c f = c (D x f) * (A x : F →L[ℂ] F)) :
+    ∃ (z : ℝ → ℂ) (b : HilbertBasis (Finset κ) ℂ F), b ∅ = Ω ∧
+      (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset κ,
+          (Even S.card → b S ∈ Set.range j) ∧
+          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)) ∧
+      ∀ x S, (A x : F →L[ℂ] F) (b S) =
+        (z x * Complex.exp (2 * Real.pi * (∑ k ∈ S, ε k : ℝ) * x * Complex.I)) • b S := sorry
+
+theorem phase_eq_of_two_bases {I J F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+    (b : HilbertBasis I ℂ F) (b' : HilbertBasis J ℂ F) {T : ℝ → F →L[ℂ] F} {s : ℝ} {z : ℝ → ℂ}
+    {E : I → ℝ} {E' : J → ℝ} (hE : ∀ i, 0 ≤ E i) (hE' : ∀ j, 0 ≤ E' j)
+    {i₀ : I} (hi₀ : E i₀ = 0) {j₀ : J} (hj₀ : E' j₀ = 0)
+    (hT : ∀ x i, T x (b i) = Complex.exp (2 * Real.pi * (s + E i) * x * Complex.I) • b i)
+    (hT' : ∀ x j, T x (b' j) = (z x * Complex.exp (2 * Real.pi * E' j * x * Complex.I)) • b' j) (x : ℝ) :
+    z x = Complex.exp (2 * Real.pi * s * x * Complex.I) := sorry
+
+theorem hasTraceClassHeat_of_basis {κ K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {V : mobiusCover →* unitary (K →L[ℂ] K)} (b : HilbertBasis κ ℂ K) (E : κ → ℝ)
+    (hV : ∀ x k, (V (rot x) : K →L[ℂ] K) (b k) = Complex.exp (2 * Real.pi * E k * x * Complex.I) • b k)
+    (hs : ∀ t : ℝ, 0 < t → Summable fun k ↦ Real.exp (-(t * E k))) : HasTraceClassHeat V := sorry
+
+theorem coverWeightSpace_ne_bot_iff_of_basis {κ K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {V : mobiusCover →* unitary (K →L[ℂ] K)} (b : HilbertBasis κ ℂ K) (E : κ → ℝ)
+    (hV : ∀ x k, (V (rot x) : K →L[ℂ] K) (b k) = Complex.exp (2 * Real.pi * E k * x * Complex.I) • b k)
+    (a : ℝ) : coverWeightSpace V a ≠ ⊥ ↔ ∃ k, E k = a := sorry
+
 /-- the covering group acts on the whole Fock space of the frame. -/
 theorem IsRamondFrame.exists_representation [Nonempty ι] {h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [CompleteSpace h] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]

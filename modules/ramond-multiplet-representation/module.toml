@@ -42,6 +42,34 @@ kind = "definition"
 ref = "mobius-cover-rotation"
 
 [[input]]
+kind = "definition"
+ref = "majorana-multiplet-space"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-tmul"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "cover-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-orthogonal-decomposition"
+
+[[input]]
 kind = "module"
 name = "ramond_mobius_representation_whole"
 ref = "ramond-mobius-representation.whole"
@@ -151,6 +179,26 @@ ref = "majorana-multiplet.basis"
 type = '''(ι : Type*) [Fintype ι] [DecidableEq ι] :
     ∃ e : HilbertBasis (ℕ × ι) ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2),
       ∀ n i, e (n, i) = PiLp.single 2 i (lp.single 2 n 1 : lp (fun _ : ℕ ↦ ℂ) 2)'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_functor"
+ref = "fock-representation-rules.functor"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    (u : h ≃ₗᵢ[ℂ] h₂) : ∃! U : F ≃ₗᵢ[ℂ] F₂, U Ω = Ω₂ ∧ ∀ f x, U (c f x) = c₂ (u f) (U x)'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_exists_exists"
+ref = "fock-representation-exists.exists"
+type = '''(h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [CompleteSpace h] : ∃ (F : Type u) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℂ F)
+      (_ : CompleteSpace F) (c : h →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F), IsFockRep c Ω'''
 
 [[output]]
 name = "exists"

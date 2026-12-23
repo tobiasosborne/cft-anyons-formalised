@@ -1,0 +1,95 @@
+id = "fock-rotation-basis"
+title = "Implementers of a diagonal one-parameter family are diagonal on the Fock space up to a phase"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = ["briefs/g17-multiplet-sectors.md"]
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.FockRotationBasis"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''Goal G17, stage 2, briefs/g17-multiplet-sectors.md, section 2. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. Statement approved by the advisor on 2026-12-23.
+Helper module, split from ramond-multiplet-representation (steps 3 and 4 of its first version). phase compares two eigenbases with energies at least 0, both with 0 attained: this fixes the phase itself, and not only modulo the energies.'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_basis"
+ref = "fock-representation-rules.basis"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {ι : Type*} (e : HilbertBasis ι ℂ h) :
+    ∃ b : HilbertBasis (Finset ι) ℂ F, b ∅ = Ω ∧
+      (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
+          (Even S.card → b S ∈ Set.range j) ∧
+          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)) ∧
+      ∀ (u : h →ₗ[ℂ] h) (z : ι → ℂ) (U : F →L[ℂ] F), (∀ i, u (e i) = z i • e i) → U Ω = Ω →
+        (∀ f, U * c f = c (u f) * U) → ∀ S, U (b S) = (∏ i ∈ S, z i) • b S'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_functor"
+ref = "fock-representation-rules.functor"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    (u : h ≃ₗᵢ[ℂ] h₂) : ∃! U : F ≃ₗᵢ[ℂ] F₂, U Ω = Ω₂ ∧ ∀ f x, U (c f x) = c₂ (u f) (U x)'''
+
+[[input]]
+kind = "module"
+name = "shale_stinespring_unique"
+ref = "shale-stinespring.unique"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {h₂ F₂ : Type*}
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {R : h → h₂} {U V : F ≃ₗᵢ[ℂ] F₂}
+    (hU : ∀ f x, U (c f x) = c₂ (R f) (U x)) (hV : ∀ f x, V (c f x) = c₂ (R f) (V x)) :
+    ∃ z : ℂ, ‖z‖ = 1 ∧ ∀ x, V x = z • U x'''
+
+[[output]]
+name = "basis"
+lean = "CftAnyons.IsFockRep.exists_rotation_basis"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {κ : Type*} (e : HilbertBasis κ ℂ h) (ε : κ → ℝ)
+    {D : ℝ → h →L[ℂ] h} (hD : ∀ x k, D x (e k) = Complex.exp (2 * Real.pi * ε k * x * Complex.I) • e k)
+    {A : ℝ → unitary (F →L[ℂ] F)}
+    (hA : ∀ x f, (A x : F →L[ℂ] F) * c f = c (D x f) * (A x : F →L[ℂ] F)) :
+    ∃ (z : ℝ → ℂ) (b : HilbertBasis (Finset κ) ℂ F), b ∅ = Ω ∧
+      (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset κ,
+          (Even S.card → b S ∈ Set.range j) ∧
+          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)) ∧
+      ∀ x S, (A x : F →L[ℂ] F) (b S) =
+        (z x * Complex.exp (2 * Real.pi * (∑ k ∈ S, ε k : ℝ) * x * Complex.I)) • b S'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}, $(e_k)_{k\in\kappa}$ a Hilbert basis of $h$, and $\varepsilon_k\in\RR$. For $x\in\RR$ let $D_x\in\BH h$ with $D_xe_k=\ee^{2\pi\ii\varepsilon_kx}e_k$ for all $k$, and let $A_x$ be a unitary of $F$ \dref{unitary} with $A_xc(f)=c(D_xf)A_x$ for all $f\in h$. There are a function $z\colon\RR\to\CC$ and a Hilbert basis $(b_S)$ of $F$, indexed by the finite subsets $S$ of $\kappa$, with $b_\emptyset=\Omega$ and $A_xb_S=z(x)\ee^{2\pi\ii x\sum_{k\in S}\varepsilon_k}b_S$ for all $x$ and $S$. For every even part $j$ of $(c,\Omega)$ \dref{fock-even-part}, $b_S$ is in the range of $j$ if $\card S$ is even, and orthogonal to it if $\card S$ is odd.'''
+
+[[output]]
+name = "phase"
+lean = "CftAnyons.phase_eq_of_two_bases"
+type = '''{I J F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+    (b : HilbertBasis I ℂ F) (b' : HilbertBasis J ℂ F) {T : ℝ → F →L[ℂ] F} {s : ℝ} {z : ℝ → ℂ}
+    {E : I → ℝ} {E' : J → ℝ} (hE : ∀ i, 0 ≤ E i) (hE' : ∀ j, 0 ≤ E' j)
+    {i₀ : I} (hi₀ : E i₀ = 0) {j₀ : J} (hj₀ : E' j₀ = 0)
+    (hT : ∀ x i, T x (b i) = Complex.exp (2 * Real.pi * (s + E i) * x * Complex.I) • b i)
+    (hT' : ∀ x j, T x (b' j) = (z x * Complex.exp (2 * Real.pi * E' j * x * Complex.I)) • b' j) (x : ℝ) :
+    z x = Complex.exp (2 * Real.pi * s * x * Complex.I)'''
+statement = '''Let $F$ be a complex inner product space with Hilbert bases $(b_i)_{i\in I}$ and $(b'_j)_{j\in J}$, $T_x\in\BH F$ for $x\in\RR$, $s\in\RR$ and $z\colon\RR\to\CC$. Let $E_i\ge0$ and $E'_j\ge0$ be real numbers with $E_{i_0}=0$ and $E'_{j_0}=0$ for some $i_0\in I$ and $j_0\in J$. Suppose $T_xb_i=\ee^{2\pi\ii(s+E_i)x}b_i$ and $T_xb'_j=z(x)\ee^{2\pi\ii E'_jx}b'_j$ for all $x$, $i$ and $j$. Then $z(x)=\ee^{2\pi\ii sx}$ for all $x$.'''
