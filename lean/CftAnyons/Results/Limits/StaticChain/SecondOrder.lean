@@ -27,8 +27,8 @@ variable {K S H E : Type*} [Fintype K] [DecidableEq K] [Fintype S] [DecidableEq 
   [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
 
 /-- The second order of the coupling of spins to a path of `m + 1` registers. Here `A k i α` and
-`A' k i α` annihilate and create an excitation `α` at the vertex `i` of the path `k`, `J` inserts the
-empty registers, and `P`, `Q` are the spin operators at the two ends of the paths.
+`A' k i α` annihilate and create an excitation `α` at the vertex `i` of the path `k`, `J` inserts
+the empty registers, and `P`, `Q` are the spin operators at the two ends of the paths.
 Auxiliary to `module: static-chain.main`. -/
 theorem exists_secondOrder (m : ℕ) (A A' : K → ℕ → S → E →L[ℂ] E) (p q : K → S → E →L[ℂ] E)
     (P Q : K → S → H →L[ℂ] H) (J : H →L[ℂ] E) {c : ℂ} (hc : c * c = (m + 2) / 2)
@@ -121,7 +121,6 @@ theorem exists_secondOrder (m : ℕ) (A A' : K → ℕ → S → E →L[ℂ] E) 
     simp only [g, smul_apply, sub_apply, map_smul, map_sub,
       hPQ, smul_sub, smul_smul]
     push_cast
-    simp only [zero_add]
     have h1 : c * (c * (1 - 1 / ((m : ℂ) + 2))) = (m + 1) / 2 := by
       rw [← mul_assoc, hc]; field_simp; ring
     have h2 : c * (c * (1 / ((m : ℂ) + 2))) = 1 / 2 := by

@@ -18,7 +18,7 @@ homomorphism from matrices to operators on `ℓ²(I → Z)`, and operators at di
 commute.
 -/
 
-@[expose] public section
+public section
 
 namespace Matrix
 
@@ -26,7 +26,7 @@ variable {I Z : Type*} [Fintype I] [DecidableEq I] [Fintype Z] [DecidableEq Z]
 
 /-- The matrix on words that acts by `a` on the letter `i`. 
 Auxiliary to `module: static-chain.main`. -/
-def siteMatrix (i : I) (a : Matrix Z Z ℂ) : Matrix (I → Z) (I → Z) ℂ :=
+@[expose] def siteMatrix (i : I) (a : Matrix Z Z ℂ) : Matrix (I → Z) (I → Z) ℂ :=
   fun y x ↦ if ∀ l, l ≠ i → y l = x l then a (y i) (x i) else 0
 
 omit [Fintype I] [Fintype Z] [DecidableEq Z] in
@@ -116,13 +116,13 @@ noncomputable def siteOp (i : I) :
 
 /-- `siteOp` is the operator of `siteMatrix`. Auxiliary to `module: static-chain.main`. -/
 theorem siteOp_apply (i : I) (a : Matrix Z Z ℂ) :
-    siteOp i a = toEuclideanCLM (𝕜 := ℂ) (siteMatrix i a) := rfl
+    siteOp i a = toEuclideanCLM (𝕜 := ℂ) (siteMatrix i a) := by rfl
 
 /-- The product of two operators at different positions as a matrix.
 Auxiliary to `module: static-chain.main`. -/
 theorem siteOp_mul_siteOp {i j : I} (hij : i ≠ j) (a b : Matrix Z Z ℂ) :
-    siteOp i a * siteOp j b = toEuclideanCLM (𝕜 := ℂ) fun y x : I → Z ↦
-      if ∀ l, l ≠ i → l ≠ j → y l = x l then a (y i) (x i) * b (y j) (x j) else 0 := by
+    siteOp i a * siteOp j b = toEuclideanCLM (𝕜 := ℂ) (of fun y x : I → Z ↦
+      if ∀ l, l ≠ i → l ≠ j → y l = x l then a (y i) (x i) * b (y j) (x j) else 0) := by
   rw [siteOp_apply, siteOp_apply, ← map_mul]
   congr 1
   ext y x
@@ -134,9 +134,9 @@ theorem commute_siteOp {i j : I} (hij : i ≠ j) (a b : Matrix Z Z ℂ) :
   rw [Commute, SemiconjBy, siteOp_mul_siteOp hij, siteOp_mul_siteOp hij.symm]
   congr 1
   ext y x
-  rw [mul_comm]
-  congr 1
-  exact propext (forall_congr' fun l ↦ ⟨fun h h1 h2 ↦ h h2 h1, fun h h1 h2 ↦ h h2 h1⟩)
+  have h : (∀ l, l ≠ i → l ≠ j → y l = x l) ↔ ∀ l, l ≠ j → l ≠ i → y l = x l :=
+    forall_congr' fun l ↦ ⟨fun h h1 h2 ↦ h h2 h1, fun h h1 h2 ↦ h h2 h1⟩
+  simp only [of_apply, h, mul_comm]
 
 /-- The action on a basis vector. Auxiliary to `module: static-chain.main`. -/
 theorem siteOp_single (i : I) (a : Matrix Z Z ℂ) (x : I → Z) :
