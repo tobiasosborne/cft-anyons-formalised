@@ -4,10 +4,11 @@
 id = "net-symmetry-group"
 term = "symmetry group of a local Möbius-covariant net"
 statement = '''Let $A$ be a local Möbius-covariant net on $H$ with representation $U$ of $\NetMobius$ and vacuum $\Omega$ \dref{local-mobius-net}. A group $G$ of unitaries of $H$ \dref{unitary} is a symmetry group of $A$ if for every $u\in G$: $u\Omega=\Omega$; $uA(I)\adj{u}\subseteq A(I)$ for every proper arc $I$ \dref{proper-circle-arc}; and $uU(m)=U(m)u$ for every $m\in\NetMobius$ \dref{net-mobius-group}.'''
-notes = '''Goal G10. Source: Xu, arXiv:math/0004150v1, Definition 2.1, p. 7 (refs/known-nets/math_0004150v1.pdf): a finite group G with a faithful unitary representation V acts properly on A if V(g)aV(g*) ∈ A(I) for a ∈ A(I), [V(g), U(h)] = 0 and V(g)Ω = Ω. A subgroup of the unitary group acts faithfully; a representation V gives the subgroup V(G), and its footnote 1, p. 7, passes to the quotient by the kernel in the same way. Nothing here says that G is finite or closed.
+notes = '''Goal G10. Source: Xu, arXiv:math/0004150v1, Definition 2.1, p. 7 (refs/known-nets/math_0004150v1.pdf): a finite group G with a faithful unitary representation V acts properly on A if V(g)aV(g*) ∈ A(I) for a ∈ A(I), [V(g), U(h)] = 0 and V(g)Ω = Ω. A subgroup of the unitary group acts faithfully; a representation V gives the subgroup V(G), and its footnote 1, p. 7, passes to the quotient by the kernel in the same way. Nothing here says that G is finite or closed. Xu's net is irreducible (axiom F, p. 5); we do not ask for it here.
 Since G is a group, the inclusion for u and for its inverse gives uA(I)u* = A(I).
-Carpi, Kawahigashi, Longo and Weiner, arXiv:1503.01260v4, (41), p. 21, define the automorphism group by the first two conditions only. They say that the third follows, because the vacuum determines the Möbius representation. That is modular theory, which we do not have, so we ask for it.
-The trivial group is a symmetry group of every net.'''
+Carpi, Kawahigashi, Longo and Weiner, arXiv:1503.01260v4, (41), p. 21, define the automorphism group by the first two conditions only. They say that the third follows: the arc algebras and the vacuum determine the Möbius representation. That is modular theory, which we do not have, so we ask for it.
+The trivial group is a symmetry group of every net.
+Read by an independent reader on 2026-12-23 (audits/2026-12-23-fixed-point-definitions.md); accepted.'''
 lean = "CftAnyons.LocalMobiusNet.IsSymmetryGroup"
 lean_status = "project"
 uses = ["local-mobius-net", "net-mobius-group", "proper-circle-arc", "unitary"]
@@ -23,10 +24,11 @@ lean_form = '''structure LocalMobiusNet.IsSymmetryGroup (A : LocalMobiusNet H)
 id = "fixed-point-net"
 term = "net of fixed points"
 statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net}, $G$ a group of unitaries of $H$ \dref{unitary} and $j\colon K\to H$ a linear isometry of complex Hilbert spaces \dref{isometry}. A local Möbius-covariant net $B$ on $K$ is the net of fixed points of $G$ in $A$ along $j$ if (i) the range of $j$ is $\{\xi\in H : u\xi=\xi\text{ for all }u\in G\}$; (ii) for every proper arc $I$ \dref{proper-circle-arc}, $B(I)$ is the set of all $T\in\BH{K}$ for which there is $a\in A(I)$ with $au=ua$ for all $u\in G$ and $jT=aj$; (iii) $jU_B(m)=U_A(m)j$ for all $m\in\NetMobius$ \dref{net-mobius-group}; (iv) $j$ maps the vacuum of $B$ to the vacuum of $A$.'''
-notes = '''Goal G10. Source: Xu, arXiv:math/0004150v1, p. 7, before Proposition 2.1: B(I) = {a ∈ A(I) | V(g)aV(g*) = a for all g}, H_0 the invariant vectors with projection P_0, and A^G(I) = B(I)P_0 on H_0. Carpi, Kawahigashi, Longo and Weiner, arXiv:1503.01260v4, Example 3.6, p. 24, define A^G(I) = A(I)^G on the space of A.
-A relation between A, G, j and B, in the style of fock-even-part: K is a space of its own and j is explicit data. (i) fixes j up to a unitary of K. Given A, G and j there is at most one B, because (ii), (iii) and (iv) determine its algebras, its representation and its vacuum. That there is one, for a finite symmetry group, is fixed-point-net-exists.exists; that the operators in (ii) form a von Neumann algebra is part of it.
+notes = '''Goal G10. Source: Xu, arXiv:math/0004150v1, p. 7, before Proposition 2.1: B(I) = {a ∈ A(I) | V(g)aV(g*) = a for all g}, H_0 the invariant vectors with projection P_0, and A^G(I) = B(I)P_0 on H_0. Carpi, Kawahigashi, Longo and Weiner, arXiv:1503.01260v4, Example 3.6, p. 24, define A^G(I) = A(I)^G for a compact subgroup G of the automorphism group, on the space of A; on p. 23 they restrict a subnet to the closure of B(S¹)Ω. For finite G this is the space of invariant vectors, by averaging and the cyclicity of the vacuum for one arc.
+A relation between A, G, j and B, in the style of fock-even-part: K is a space of its own and j is explicit data. (i) fixes j up to a unitary of K. Given A, G and j there is at most one B, because (ii), (iii) and (iv) determine its algebras, its representation and its vacuum. That there is one, for a finite symmetry group, is to be proved in fixed-point-net-exists.exists (open on 2026-12-23); that the operators in (ii) form a von Neumann algebra is part of it.
 In (ii) an operator a that commutes with G maps invariant vectors to invariant vectors, so it has a restriction T.
-G need not be a symmetry group for the definition to make sense. Every net is the net of fixed points of the trivial group along the identity.'''
+G need not be a symmetry group for the definition to make sense, but only for a symmetry group is it the net of the sources. Every net is the net of fixed points of the trivial group along the identity.
+Read by an independent reader on 2026-12-23 (audits/2026-12-23-fixed-point-definitions.md); accepted with changes of these notes.'''
 lean = "CftAnyons.IsFixedPointNet"
 lean_status = "project"
 uses = ["local-mobius-net", "net-mobius-group", "proper-circle-arc", "unitary", "isometry"]
@@ -43,9 +45,10 @@ lean_form = '''structure IsFixedPointNet (A : LocalMobiusNet H) (G : Subgroup (u
 id = "equivariant-diffeomorphism-covariance"
 term = "diffeomorphism covariance compatible with a group"
 statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net} and $G$ a group of unitaries of $H$ \dref{unitary}. The net is diffeomorphism covariant compatibly with $G$ if there is a map $g\mapsto U(g)$ from $\CircDiff$ \dref{circle-diffeo-group} to the unitaries of $H$ with the properties (i) to (iv) of \dref{diffeomorphism-covariant-net} and, (v), for all $u\in G$ and $g\in\CircDiff$ there is $z\in\CC$ with $\abs{z}=1$ and $uU(g)=z\,U(g)u$.'''
-notes = '''Goal G10. Clause (v) is an extra hypothesis of ours. Carpi, Kawahigashi, Longo and Weiner, arXiv:1503.01260v4, p. 21, (40) and the sentence after (41): every automorphism of a conformal net commutes with the representation of Diff+(S1), by the uniqueness of the diffeomorphism symmetry. Their representation is projective, so on operators this is commutation up to a phase, which is (v). We do not have the uniqueness theorem, so (v) is asked for.
-For a finite symmetry group of a net the phase is 1 for all u and g: fixed-point-diffeos.phase.
-(iii) follows from the other clauses, as for diffeomorphism-covariant-net. For the trivial group the definition is diffeomorphism-covariant-net.'''
+notes = '''Goal G10. Clause (v) is an extra hypothesis of ours. For an irreducible net (net-vacuum-uniqueness) and a symmetry group it follows from the uniqueness of the diffeomorphism symmetry, Carpi, Kawahigashi, Longo and Weiner, arXiv:1503.01260v4, Theorem 6.10, p. 54, applied to U and uU(·)u*; they use it on p. 21, (40) and the sentence after (41). We do not have this theorem, so (v) is asked for. For such nets it excludes nothing.
+Their representation is projective, so on operators the statement is commutation up to a phase. The phase hides nothing: it is multiplicative in g and Diff+(S1) is a simple group, so it is 1. For a finite symmetry group an elementary proof is planned in fixed-point-diffeos.phase (open on 2026-12-23).
+(iii) follows from the other clauses, as for diffeomorphism-covariant-net. For the trivial group the definition is diffeomorphism-covariant-net.
+Read by an independent reader on 2026-12-23 (audits/2026-12-23-fixed-point-definitions.md); accepted with changes of these notes.'''
 lean = "CftAnyons.LocalMobiusNet.IsDiffeomorphismCovariantWith"
 lean_status = "project"
 uses = ["local-mobius-net", "diffeomorphism-covariant-net", "circle-diffeo-group", "unitary"]

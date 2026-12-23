@@ -116,7 +116,7 @@ theorem IsFixedPointNet.hasTraceClassRotationHeat (h : IsFixedPointNet A G j B)
   sorry
 
 -- fixed-point-diffeos.phase
-theorem commute_of_commute_up_to_phase [Finite G]
+theorem LocalMobiusNet.IsSymmetryGroup.commute_implementer [Finite G] (hG : A.IsSymmetryGroup G)
     {U : circleDiffeoGroup → unitary (H →L[ℂ] H)}
     (hU : LocalImplementers A.toCircleNet circleDiffeoGroup U) (hc : IsProjectivelyContinuous U)
     (hz : ∀ u ∈ G, ∀ g, ∃ z : ℂ, ‖z‖ = 1 ∧
@@ -126,7 +126,7 @@ theorem commute_of_commute_up_to_phase [Finite G]
   sorry
 
 -- fixed-point-diffeos.covariant
-theorem IsFixedPointNet.isDiffeomorphismCovariant [Finite G]
+theorem IsFixedPointNet.isDiffeomorphismCovariant [Finite G] (hG : A.IsSymmetryGroup G)
     (h : IsFixedPointNet A G j B) (hA : A.IsDiffeomorphismCovariantWith G) :
     B.IsDiffeomorphismCovariant := by
   sorry
