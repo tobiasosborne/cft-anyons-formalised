@@ -319,6 +319,7 @@ import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.CountableIsometries
 import CftAnyons.ForMathlib.DensePointwiseLimit
 import CftAnyons.ForMathlib.RealOrthonormalDenseSpan
+import CftAnyons.ForMathlib.RieszProjection
 import CftAnyons.ForMathlib.RotationIsometry
 import CftAnyons.ForMathlib.StrongConvergenceSpan
 import CftAnyons.ForMathlib.DiagonalBasis
@@ -465,6 +466,8 @@ import CftAnyons.ForMathlib.PoissonExtension
 import CftAnyons.ForMathlib.PositiveContractionPowers
 import CftAnyons.ForMathlib.PositiveRealSubspace
 import CftAnyons.ForMathlib.PowMulExpNegSq
+import CftAnyons.ForMathlib.PowerSeriesAbsNorm
+import CftAnyons.ForMathlib.PowerSeriesInvSqrt
 import CftAnyons.ForMathlib.PowerSeriesNormProd
 import CftAnyons.ForMathlib.ProdL2Operators
 import CftAnyons.ForMathlib.ProjectionCoefficients
@@ -783,6 +786,9 @@ import CftAnyons.Results.Limits.BareRotationLimit
 import CftAnyons.Results.Limits.AveragedProbes
 import CftAnyons.Results.Limits.BellPairs
 import CftAnyons.Results.Limits.BinomialFilter
+import CftAnyons.Results.Limits.BottomBand
+import CftAnyons.Results.Limits.BottomBand.Coefficients
+import CftAnyons.Results.Limits.BottomBand.Resolvent
 import CftAnyons.Results.Limits.BoundedRankProjections
 import CftAnyons.Results.Limits.BoundedRankProjections.ColumnBound
 import CftAnyons.Results.Limits.BoundedRankProjections.Diffuse
