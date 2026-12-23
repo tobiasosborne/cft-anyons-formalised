@@ -1007,6 +1007,7 @@ import CftAnyons.Results.Nets.CommonCodeLifts
 import CftAnyons.Results.Nets.ConformalWeight
 import CftAnyons.Results.Nets.CriticalIsingRing
 import CftAnyons.Results.Nets.DisjointEndomorphismBound
+import CftAnyons.Results.Nets.FiniteIndexRelativeCommutant
 import CftAnyons.Results.Nets.FourPointDiffeo
 import CftAnyons.Results.Nets.HeatWeightSpaces
 import CftAnyons.Results.Nets.IndexFromOnePair
@@ -1148,3 +1149,8 @@ import CftAnyons.ForMathlib.InvariantVectors
 import CftAnyons.Results.Nets.FixedPointCommutant
 import CftAnyons.Results.Nets.FixedPointNetExists
 import CftAnyons.Results.Nets.FixedPointDiffeos
+import CftAnyons.Results.Nets.IntertwinerSpaceFinite
+import CftAnyons.Results.Nets.PointChargeTrivial
+import CftAnyons.Results.Nets.PointDilation
+import CftAnyons.Results.Nets.StrongAdditivityFromFiniteIndex
+import CftAnyons.Results.Nets.TwoArcGapIndex
