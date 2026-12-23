@@ -32,6 +32,7 @@ import CftAnyons.Defs.RunOperator
 import CftAnyons.Defs.SpinArc
 import CftAnyons.Defs.SpinGate
 import CftAnyons.ForMathlib.Ell2Basis
+import CftAnyons.ForMathlib.EuclideanSpaceOperators
 import CftAnyons.ForMathlib.FamilyBlock
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
 import CftAnyons.ForMathlib.HilbertBasisSum
@@ -123,6 +124,8 @@ import CftAnyons.Defs.HeatLimit
 import CftAnyons.Defs.HilbertTensor
 import CftAnyons.Defs.HilbertTensorPow
 import CftAnyons.Defs.InverseTwist
+import CftAnyons.Defs.IsingChain
+import CftAnyons.Defs.IsingChainEmbedding
 import CftAnyons.Defs.LatticeArc
 import CftAnyons.Defs.LatticeLaplacian
 import CftAnyons.Defs.LatticeMode
@@ -169,6 +172,7 @@ import CftAnyons.Defs.PairWindow
 import CftAnyons.Defs.PairWord
 import CftAnyons.Defs.PastedRepresentation
 import CftAnyons.Defs.PeriodicBank
+import CftAnyons.Defs.PeriodicMajoranaRing
 import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PlaneWaveTower
 import CftAnyons.Defs.PolarIsometry
@@ -700,6 +704,8 @@ import CftAnyons.Results.Fermion.FockVirasoro
 import CftAnyons.Results.Fermion.GradedTensorFock
 import CftAnyons.Results.Fermion.HalfParity
 import CftAnyons.Results.Fermion.ImplementerContinuity
+import CftAnyons.Results.Fermion.IsingChainMajoranas
+import CftAnyons.Results.Fermion.IsingChainMajoranas.Pauli
 import CftAnyons.Results.Fermion.MajoranaIndexFour
 import CftAnyons.Results.Fermion.MajoranaRing
 import CftAnyons.Results.Fermion.MajoranaRingEnergy
@@ -1248,8 +1254,12 @@ import CftAnyons.Results.Reconstruction.SpectralMultiplier
 import CftAnyons.Results.Reconstruction.TraceGapStability
 import CftAnyons.Results.Reconstruction.TraceMargins
 import CftAnyons.Defs.FockModes
+import CftAnyons.Defs.FockRepresentationOfBasis
+import CftAnyons.Defs.MajoranaRingModeSum
 import CftAnyons.ForMathlib.InvariantVectors
 import CftAnyons.ForMathlib.LpContinuousMul
+import CftAnyons.Results.Fermion.PeriodicMajoranaRing
+import CftAnyons.Results.Fermion.PeriodicRingEnergy
 import CftAnyons.Results.Nets.FixedPointCommutant
 import CftAnyons.Results.Nets.FixedPointNetExists
 import CftAnyons.Results.Nets.FixedPointDiffeos

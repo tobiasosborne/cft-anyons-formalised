@@ -1,0 +1,59 @@
+id = "periodic-majorana-ring"
+title = "The Majorana ring without a seam and its modes"
+kind = "proposition"
+strand = "fermion"
+status = "accepted"
+accepted_sha256 = "b8177df0853a96201ec9f777f2181cc145f27113276665f8036e2a9c59dd766a"
+rows = []
+source_files = []
+source_commit = ""
+review_waived = "briefs/goals-2026-12-23.md @ c4ecd79d"
+lean_module = "CftAnyons.Results.Fermion.PeriodicMajoranaRing"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. The pattern of majorana-ring, with periodic in place of antiperiodic functions on the sites. The momenta 0 and π have one real mode each; together they are the complex mode (0,0). Tested by exact diagonalisation for 2, 3, 4, 5, 6 and 8 spins.'''
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-modes"
+
+[[input]]
+kind = "definition"
+ref = "majorana-periodic-site"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[output]]
+name = "period"
+type = '''(r x : ℕ) :
+    majoranaPeriodicSite r (x + 4 * r) = majoranaPeriodicSite r x'''
+statement = '''Let $r,x\in\NN$ and $n=4r$. Then $\RingPerSite{r}{x+n}=\RingPerSite{r}{x}$ \dref{majorana-periodic-site}.'''
+lean = "CftAnyons.majoranaPeriodicSite_add"
+
+[[output]]
+name = "orthonormal"
+type = '''{r x y : ℕ} (hx : x < 4 * r) (hy : y < 4 * r) :
+    (⟪majoranaPeriodicSite r x, majoranaPeriodicSite r y⟫_ℂ).re = if x = y then 1 else 0'''
+statement = '''Let $r\in\NN$ and $0\le x,y<4r$. Then $\RePart\ip{\RingPerSite{r}{x}}{\RingPerSite{r}{y}}$ is $1$ if $x=y$ and $0$ otherwise.'''
+lean = "CftAnyons.re_inner_majoranaPeriodicSite"
+
+[[output]]
+name = "span"
+type = '''(r : ℕ) :
+    Submodule.span ℝ (majoranaPeriodicSite r '' Set.Iio (4 * r)) = ⊤'''
+statement = '''The real span of the vectors $\RingPerSite{r}{x}$, $0\le x<4r$, is $\RingMod{r}$ \dref{majorana-ring-modes}.'''
+lean = "CftAnyons.span_majoranaPeriodicSite"
+
+[[output]]
+name = "fock"
+type = '''{F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F] [Nontrivial F] {r : ℕ} {γ : ℕ → F →L[ℂ] F}
+    (hsa : ∀ x < 4 * r, IsSelfAdjoint (γ x))
+    (hγ : ∀ x < 4 * r, ∀ y < 4 * r, γ x * γ y + γ y * γ x = if x = y then 2 else 0)
+    (hirr : ∀ T : F →L[ℂ] F, (∀ x < 4 * r, Commute T (γ x)) → ∃ z : ℂ, T = z • 1) :
+    ∃ (c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F), IsFockRep c Ω ∧
+      ∀ x < 4 * r, c (majoranaPeriodicSite r x) = γ x'''
+statement = '''Let $r\in\NN$, $n=4r$, let $F\ne0$ be a complex Hilbert space and $\gamma_x\in\BH{F}$, $x\in\NN$, such that $\adj{\gamma_x}=\gamma_x$ and $\gamma_x\gamma_y+\gamma_y\gamma_x=2\kron{x}{y}\one$ for $0\le x,y<n$, and such that only the multiples of $\one$ commute with all $\gamma_x$, $0\le x<n$. Then there is a Fock representation $(c,\Omega)$ of $\RingMod{r}$ on $F$ \dref{fock-representation} with $c(\RingPerSite{r}{x})=\gamma_x$ for $0\le x<n$.'''
+lean = "CftAnyons.exists_isFockRep_majoranaPeriodicSite"

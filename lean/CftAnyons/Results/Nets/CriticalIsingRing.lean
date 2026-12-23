@@ -24,7 +24,7 @@ import CftAnyons.Results.Nets.MajoranaRingNet
 import CftAnyons.Results.Nets.TwoBranchNet
 
 /-!
-# The critical Ising ring and its limit
+# The critical Majorana ring and its limit
 
 The rings with `4 r` Majorana operators and the seam `γ (x + 4 r) = -γ x` converge, along the whole
 sequence, to the even part of the vacuum sector of two Majorana branches, one moving to the right
@@ -61,8 +61,8 @@ private theorem sum_seam {F : Type*} [NormedAddCommGroup F] [InnerProductSpace �
       rw [e, majoranaSite_add (by omega), map_neg, h 0 (by omega), zero_add, hs]
   simp only [h x hx, h1]
 
-/-- **The critical Ising ring and its limit.** For every `r` let `γ r` be an irreducible family of
-`4 r` self-adjoint anticommuting unitaries with the seam `γ r (4 r) = -γ r 0`, and let `H_r` be the
+/-- **The critical Majorana ring and its limit.** For every `r` let `γ r` be an irreducible family
+of `4 r` self-adjoint anticommuting unitaries with the seam `γ r (4 r) = -γ r 0`, and let `H_r` be the
 ring Hamiltonian. The rings are Fock representations of the modes, the ground state is the vacuum,
 and the even parts `K r` embed by the second quantisation `V r` of the inclusion of the modes into
 the even part `H` of the vacuum sector of two Majorana branches, one moving to the right and one to

@@ -21,7 +21,7 @@ import CftAnyons.Results.Nets.MajoranaRingHeat.DiagonalLimit
 import CftAnyons.Results.Nets.MajoranaRingHeat.Modes
 
 /-!
-# The heats of the critical Ising rings converge
+# The heats of the critical Majorana rings converge
 
 Module `majorana-ring-heat`. The even part of the Fock space of two Majorana branches carries a heat
 `X` whose fixed vectors are the multiples of the vacuum and whose strip unitaries are the second
