@@ -11,7 +11,7 @@ public import CftAnyons.Defs.SectorWord
 public import CftAnyons.Defs.TrialTest
 public import CftAnyons.Results.Carrier.SectorClockLocal
 public import CftAnyons.Results.Carrier.SectorClockForm
-public import CftAnyons.Results.Carrier.SectorPlaceholder
+public import CftAnyons.Results.Carrier.SectorClockChart
 public import CftAnyons.Results.Carrier.SectorWordLimit.Comparison
 public import CftAnyons.Results.Carrier.SectorWordLimit.Instance
 public import CftAnyons.Results.Carrier.SparseCode
