@@ -3,10 +3,11 @@
 Orchestrator *law*, Claude Opus 5.6, 2026-12-23. A study with a proof on paper. Nothing is verified in Lean, no interface is written and no prover has started.
 
 Read by the advisor, who recomputed steps 1 to 9, found no error and approved the plan on 2026-12-23. The definitions are approved subject to the fresh reader
-(Claude Opus 5.6, xhigh), whose report is `audits/2026-12-23-full-nets-review.md`. That report is not in yet; this line changes when it is.
+(Claude Opus 5.6, xhigh), whose report is `audits/2026-12-23-full-nets-review.md`. The reader found
+no blocker and no major. Their three minors and the nits are entered below; the finding numbers in brackets refer to that report.
 
-**Verdict.** The full case can be brought to the form of the chiral one, by a direct proof with bounded operators. Every clause on the time-zero
-net follows from the definition of a full net and trace-class heat, except finite two-interval index.
+**Verdict.** The full case can be brought to the form of the chiral one, by a direct proof with bounded operators. Finite two-interval
+index is the only clause on the time-zero net that has to be assumed. Given it, all others follow from the definition of a full net, unique vacuum, diffeomorphism covariance and trace-class heat.
 
 > **Target.** Let A be a local conformal net on the cylinder (Möbius covariance for both light rays, positive energy, unique vacuum, diffeomorphism
 > covariance) with trace-class e^{−β(L₀+L̄₀)} for all β > 0, whose time-zero net has finite index for one pair of arcs. Then A has the lattice
@@ -15,7 +16,7 @@ net follows from the definition of a full net and trace-class heat, except finit
 No assumption on the chiral parts is made: not that they are rational, and not that A is a finite extension of their product.
 The proof does not use parity. The sectors of A are not compared with Z(C), as before.
 
-**The one new point.** For the wedge W = {a_L > 0, a_R < 0} use the *Lorentz boosts*, not the dilations of the time-zero circle. Under the boosts the
+**The one point that differs from G15.** For the wedge W = {a_L > 0, a_R < 0} use the *Lorentz boosts*, not the dilations of the time-zero circle. Under the boosts the
 translations of both light rays extend into the same strip. Under the dilations the two rays extend into opposite strips, and the argument of G15 fails.
 
 ## 1. The usual definition (question 1)
@@ -36,9 +37,11 @@ Read: Kawahigashi and Longo, arXiv:math-ph/0304022v1 (`refs/full-cft/`), §2, pp
 
 *What differs.* (a) Our nets live on the cylinder from the start. The step from M to the cylinder is cited, not proved. (b) `deck` is a hypothesis for us and
 a proposition for them. (c) Strong continuity is written out. (d) They ask triviality only for g in Diff(ℝ) × Diff(ℝ); we ask it for all pairs of lifts.
+On paper (d) is no extra assumption: a conjugation with shifts puts the points ±π into the cone, and the source's condition gives ours (reader's remark).
 
 *A remark on the source.* Haag duality on the cylinder is Prop. 2.2 (ii), p. 7, with reference to Brunetti, Guido, Longo. There, Theorem 2.3 is proved in two
 dimensions under "the further assumption that parity is implemented" (p. 14). A full net need not have parity. The proof below does not use it.
+Kawahigashi and Longo give a second reference, Guido and Longo, gr-qc/0212025, which nobody here has read [8].
 
 ## 2. The time-zero net (question 2)
 
@@ -66,8 +69,9 @@ inherits all properties from a) to e) from A." It gives no proof of the inherita
 **If A is a finite extension of the product of its chiral parts A_L ⊗ A_R** (the advisor's question): only two clauses can use this, and in our formulation
 they are the two hypotheses on A.
 - *Finite index.* If A_L and A_R are completely rational and A_L ⊗ A_R ⊂ A has finite index λ, then μ(A_L)μ(A_R) = λ²μ(A), Kawahigashi, Longo and Müger,
-  math/9903104v2, Prop. 24, p. 19, if A too is completely rational. In their proof the finiteness is read off from the diagram, so I expect finite index of A to come out;
-  I have not proved it. It would be a separate module, not needed for the target.
+  math/9903104v2, Prop. 24, p. 19, if A too is completely rational. For the special case of the LR net B ⊃ A ⊗ A^opp they prove that B is completely rational,
+  Prop. 25, p. 20: "Therefore µB < ∞ follows by a diagram similar to the one in (5)". Before it stands "The following Proposition may be generalized to the case of a finite-index inclusion A ⊂ B as above", without proof [3].
+  It would be a separate module, not needed for the target.
 - *Heat.* H is a finite sum of products of sectors of A_L and A_R. Trace-class heat on H needs it in each sector that occurs, not only in the vacuum sectors. I know no
   proof that it follows from the vacuum sectors. So it stays an assumption on H, as in L94 §1 ("including its extension fields in the full case").
 - *Diffeomorphisms.* For an extension by sectors that are covariant under the diffeomorphisms it should follow. Not examined; it is part of the definition here.
@@ -77,7 +81,7 @@ they are the two hypotheses on A.
   space duality for a double cone and its complement *in M* is more: it is clause (a) of complete rationality of the source, p. 9, and it is strong additivity in disguise. We do not use it.
 - *Uniqueness of the vacuum* is needed for factors and split: the constant net of the diagonal matrices on ℂ², U = 1, vacuum (1,1)/√2.
 - *Cyclicity* is needed for Haag duality: A(O) = ℂ on ℂ².
-- *Strong additivity* fails without finite index: A_L ⊗ A_R with A_L the Virasoro net of c > 1. Known for the chiral net, see the plan of G18.
+- *Strong additivity* fails without finite index: A_L ⊗ A_R with A_L the Virasoro net of c > 1. For the chiral net this is the truth `virasoro-duality-failure-above-one` [4].
 - *The fermions* ψ_L, ψ_R together are no example against anything: the net they generate is not local. Its even part is local (`two-branch-net`), and Haag dual.
 
 ## 4. The proof on paper
@@ -103,17 +107,18 @@ its extension in the lower half-plane, so use a ↦ T_R(a) on K(W)′), gives D(
 
 **Step 5. The strip.** Let k = (k_L, k_R) with k_L = h(c₁,ℓ₁)h(c₂,ℓ₂), h(c,ℓ) = T(c)T′(−1/ℓ), and k_R its reflection. So kW is a time-zero cone compactly inside W, and every one arises, as in the chiral case.
 Conjugation by Λ(t) turns T_L(c) into T_L(ce^t) and T_R(−c) into T_R(−ce^{−t}). At t + iθ the exponents are i·ce^{t}e^{iθ}P_L and −i·ce^{−t}e^{−iθ}P_R, both with real part −ce^{±t}sin θ·P ≤ 0 for 0 ≤ θ ≤ π. The same for T′. So
-S(t) = U(Λ(t)kΛ(−t)) extends to contractions S(z) for 0 ≤ Im z ≤ π/2, and S(t + iπ/2) = U(Λ(t))X₁X₂U(Λ(−t)), where X_j is the product of T_L(ic_j)T′_L(i/ℓ_j) and T_R(ic_j)T′_R(i/ℓ_j) (up to the order of commuting factors).
+S(t) = U(Λ(t)kΛ(−t)) extends to contractions S(z) for 0 ≤ Im z ≤ π/2, and S(t + iπ/2) = U(Λ(t))X₁X₂U(Λ(−t)), where X_j is the product of T_L(ic_j)T′_L(i/ℓ_j) and T_R(ic_j)T′_R(i/ℓ_j) (up to the order of commuting factors). Left and right factors commute at imaginary parameters too.
 
 *Hilbert–Schmidt.* On each ray ρ(2r) = T(tan(r/2))T′(sin r)T(tan(r/2)). Multiply the two: the left side is the cylinder time by 2r, and it extends to the heat X^{2σ} at r = iσ. By uniqueness on a half disc, for 0 < σ < 1,
 X^{2σ} = YY* with Y the product over both rays of T(i tanh(σ/2))T′(i sinh(σ)/2). X^{2σ} has finite trace, so Y is Hilbert–Schmidt. For small σ, X_j is Y with contractions multiplied on both sides, since each T(i·) and T′(i·) is a semigroup.
 The heat for L₀ + L̄₀ is enough; no condition on L₀ or L̄₀ alone.
 
-**Step 6. Split.** The rest of G15 does not see the difference: ⟨Ω, bU(k)aΩ⟩ is the average over the two boundary lines (`two-sided-strip`), with locality in the form U(Λ(t)kΛ(−t))W ⊂ W. So `split-of-commuting-factors`
+**Step 6. Split.** The rest of G15 does not see the difference: ⟨Ω, bU(k)aΩ⟩ is the average over the two boundary lines (`two-sided-strip`), with locality in the form Λ(t)kΛ(−t)W ⊂ W. So `split-of-commuting-factors`
 gives the unitary and the type I factor. Here M = A(kW), N = A(W)′. Its hypotheses are steps 2 and 4.
 
 **Step 7. Heat.** Let Xξ = ξ. Then YY*ξ = ξ for the Y of step 5, a product of contractions. So each contraction preserves the norm of what it is applied to. T_R(is) and the others are positive contractions, and ‖Tη‖ = ‖η‖ for a positive contraction T gives Tη = η. One after
-the other fixes ξ, so ξ is invariant under the four groups, and a multiple of Ω. The other clauses of `net-dynamics` are in the hypothesis or clear.
+the other fixes ξ, so ξ is invariant under the four groups, and a multiple of Ω. Two more clauses of `net-dynamics` need a line [5]. First XΩ = Ω: z ↦ ⟨Ω, X^{−iz}Ω⟩ is bounded and holomorphic for Im z > 0 and is 1 on the real line,
+so ⟨Ω, XΩ⟩ = 1, and X ≤ 1 gives the claim. Second, the rotations commute with X: the same uniqueness for matrix elements.
 
 **Step 8. Diffeomorphisms.** For g a diffeomorphism of the circle with lift f put V₀(g) = V(rfr, f). Covariance and the projective law are clear; another lift changes V₀(g) by a phase, because V agrees with U up to a phase on `deck`. If g is the identity outside a compact part of I, a lift is the identity on a lift of I^c, so
 V₀(g) commutes with A(O_{I^c}), and lies in C(I) by step 3.
@@ -125,7 +130,8 @@ The rotation identity holds at r = 0.37i to machine precision. This tests signs 
 
 ## 5. G18 without positive energy: where positivity enters
 
-Read: the Lean proofs on `t3/strong-additivity` (416c1e51; its `PointChargeTrivial` was a draft then) and `t3/point-dilation` (43c4ee7a), by their references to the net, not line by line.
+Read: the Lean proofs, by their references to the net, not line by line. All four modules of G18 are verified on main since 055a4b9f. The fresh reader replaced `LocalMobiusNet` in the four files by a structure without energy, with the hypotheses
+listed at the end of this section: all four compile unchanged, up to facts that are proved in another of the files. So module 11 is a renaming.
 
 | Module | What it uses of the net A | Positivity |
 |---|---|---|
@@ -133,7 +139,7 @@ Read: the Lean proofs on `t3/strong-additivity` (416c1e51; its `PointChargeTrivi
 | `two-arc-gap-index` | locality, covariance, `index-from-one-pair` (already for a `CircleNet`) | none |
 | `point-charge-trivial` | covariance, continuity of U, invariance of Ω, cyclic vacuum, Haag duality | only through the last two |
 | `strong-additivity-from-finite-index` | locality, factors, Haag duality, non-scalar arc algebras | only through these three |
-| `fixed-arc-implementers` (behind clause (iii)) | clause (iii) is part of the hypothesis | none |
+| `fixed-arc-implementers` | not needed: clause (iii) for C is the fourth clause of the definition for the pair (rfr, f) [7] | none |
 
 - *Reeh–Schlieder* enters as "Ω is cyclic for C(I)" (step 2) and as `reeh-schlieder.nonscalar`. The second follows from the first: if C(I) = ℂ then H is a line. That case is treated apart.
 - *Uniqueness of the vacuum for the dilations* is not used. The state φ is invariant because U₀ fixes Ω, and it detects by cyclicity.
@@ -150,7 +156,10 @@ But only its time-zero algebras are in Lean. Missing: the net on the cylinder, a
 
 **Recommended instead: fixed points of a product.** Let A₁, A₂ be chiral nets with symmetries u₁, u₂ of order 2, not trivial, and B the fixed points of u₁⊗u₂ in A₁⊗A₂. B contains a₁⊗a₂ with both factors odd, for instance the product of a left and a right current. Take A₁ = A₂ the even net of two real fermions
 and u the change of sign of one of them (`orthogonal-fixed-points`).
-- *It is not a product.* An x in B(I×J) for all J commutes with 1⊗A₂(J^c) for all J, so with 1⊗B(H₂), as the vacuum of A₂ is unique. So x = a⊗1, and invariance gives a even. In the same way on the other ray. So the two chiral parts commute with u₁⊗1, and a₁⊗a₂ with odd factors does not.
+- *It is not a product.* B acts on the fixed space K = H₁⁺⊗H₂⁺ ⊕ H₁⁻⊗H₂⁻, since its vacuum is not cyclic on H₁⊗H₂ [2]. Let x be in the left part for I, on K. For each right arc J it is the restriction of one x_J in the fixed points of A₁(I)⊗A₂(J), because Ω ∈ K separates.
+  If J₀ ⊂ J then x_{J₀} = x_J, and any two arcs are joined by a chain of inclusions. So all x_J are one operator x̂ on H₁⊗H₂. It commutes with 1⊗A₂(J^c) for all J, so with 1⊗B(H₂), as the vacuum of A₂ is unique. So x̂ = a⊗1, and invariance gives a even.
+  In the same way on the other ray. So both chiral parts commute with the restriction of u₁⊗1 to K, and a₁⊗a₂ with both factors odd does not.
+- *What it does not show.* The rotation by 2π of one ray alone acts as 1, as both odd parts have integer weights. That the group is a cover matters only for the two-branch net [10].
 - The representation, the vacuum and the heat are restrictions. The implementers restrict up to a phase (`tensor-implementers`, `fixed-point-diffeos`).
 - *Finite index* is the work: `fixed-point-additive` and `fixed-point-index` are stated for `LocalMobiusNet`. In their Lean files the word `positiveEnergy` does not occur; only `fixed-point-net-exists` uses it, to give the net its positivity. They need the change of variables of section 5.
 
@@ -168,7 +177,7 @@ and u the change of sign of one of them (`orthogonal-fixed-points`).
 | 6 | `boosted-squeeze` | step 5 | ForMathlib files of `squeezed-heat` | 450 |
 | 7 | `cone-vacuum-pairing` | step 6, the average | `two-sided-strip` | 250 |
 | 8 | `cylinder-split-from-heat` | step 6 | `split-of-commuting-factors` | 150 |
-| 9 | `time-zero-covariance` | step 8 and U₀ | `fixed-arc-implementers` | 400 |
+| 9 | `time-zero-covariance` | step 8 and U₀ | – | 400 |
 | 10 | `full-net-heat` | step 7 | 6 | 150 |
 | 11 | general forms of the four modules of G18 | section 5 | their proofs | change of variables |
 | 12 | `uniform-inverse-full` | the target | `uniform-inverse-completely-rational.clauses`, `index-from-one-pair` | 100 |
@@ -180,7 +189,8 @@ After 1, the modules 2, 6 and 9 can start from statements. 11 is independent of 
 
 - *Module 1.* The group of lifted maps with its topology is new in the library, and all others rest on it. If the topology is awkward, continuity can be asked for the one-parameter groups instead.
 - *Step 3, signs.* T_R has its extension on the other side of K(W). The reader should check this step and step 5 first.
-- *Step 7* assumes X ≤ 1 in the definition of trace-class heat. This is L₀ + L̄₀ ≥ 0. It follows from positivity of the Minkowski time translations (Brunetti, Guido, Longo, (1.7), p. 12), but we do not prove it.
+- *Step 7* assumes X ≤ 1 in the definition of trace-class heat. This is L₀ + L̄₀ ≥ 0. It follows from positivity of the Minkowski time translations (Brunetti, Guido, Longo, (1.7), p. 12), and on paper
+  from step 5: on spectral subspaces of X away from 0 and ∞ the rotation identity continues and gives ‖X^{2σ}ξ‖ ≤ ‖ξ‖ for small σ > 0 (reader's remark). The field stays.
 - *Finite index for the example* may cost more than the rest of the example.
 
 ## 9. Decisions of the advisor, 2026-12-23
@@ -203,18 +213,42 @@ net, none on Minkowski space.
    Nothing of this exists on main or on a branch; the sketch in the appendix is all there is.
 2. Modules 1, 2, 3 and 4, to main completely: Haag duality at time zero.
 3. Modules 5 to 8: the split property.
-4. Module 11 by whoever knows G18, as soon as G18 is on main.
+4. Module 11 by whoever knows G18. G18 is on main, so it can start at any time.
 5. Modules 9, 10 and 12, then 13.
 
-*Module 1 is better cut in two*, which do not depend on each other. This is a proposal of *law* after the approval, not yet ruled on.
+*Module 1 is cut in two* (decided by the advisor, 2026-12-23): first one ray, then double cones.
 
-- `lifted-mobius-generators`, on one ray. Write T(a) for the lift of the translation that fixes π, D(t) for the lift of the dilation that fixes π, R(s) for the shift by s, and T′(a) = R(π)T(a)R(−π).
+- `lifted-mobius-generators`, on one ray: the lifted group, its topology and the one-parameter groups that generate it. Write T(a) for the lift of the translation that fixes π, D(t) for the lift of the dilation that fixes π, R(s) for the shift by s, and T′(a) = R(π)T(a)R(−π).
   (a) T and D are homomorphisms of ℝ, and T, D, R are continuous. (b) D(t)T(a)D(−t) = T(e^t a), D(t)T′(a)D(−t) = T′(e^{−t}a), R(π)D(t)R(−π) = D(−t). (c) R(2r) = T(tan(r/2))T′(sin r)T(tan(r/2)) for |r| < π; the sign is to be checked on
   matrices. (d) A subgroup with all T(a) and T′(a) is everything: by (c) it contains the shifts, so the kernel of the map to the Möbius group, and `mobius-generators.generate` does the rest.
   The tool: two lifts of the same Möbius map that agree at one point are equal.
 - `cone-mobius-action`, on the cylinder. (a) The pairs act on `DoubleCone`, so covariance reads U(g)A(O)U(g)* = A(g•O), without the relational form of `Implements`. (b) The action is transitive (`mobius-lift.interval`).
   (c) The causal complement of O_I is O_{I^c} (`cylinder-geometry.causal_complement`), and complements are carried along (`causal_complement_image`). (d) For W: the boosts (D(−t), D(t)) preserve it; (1, T(a)), (T(−a), 1), (1, T′(−a)) and (T′(a), 1)
-  with a ≥ 0 carry it into itself; (R(−π), R(π)) carries it onto its complement.
+  with a ≥ 0 carry it into itself; (R(−π), R(π)) carries it onto its complement. (e) The diagonal: for a lift f of m, with r(θ) = −θ, the pair (rfr, f) carries O_I onto O_{mI}.
+
+*Names* [11]. `CylinderNet.IsMobiusCovariant A` exists and says that implementers exist, so the predicate on (A, U) needs a name that is not confused with it. `leftPart`, `rightPart` and `IsChiralProduct` belong in the namespace `CylinderNet`.
+
+*Files of the reader* in `scratch/law/G22/reader/`, on this machine only and not tracked. All compile, with the `sorry`s named.
+- `Chiral.lean`, `ChiralDiffeo.lean`: every `LocalMobiusNet` on the left ray with trivial right part is a `MobiusCylinderNet`, with its heat and its diffeomorphisms. Taken as data: the projections of the groups of lifts, and a few smaller facts. The recommended example for the database entry.
+- `Compose.lean`: module 12 from the statements of the appendix, up to step 7 and the continuity of `spaceRotation`.
+- `NoPos_*.lean`, `gen.py`: module 11.
+
+*A cheap further output of module 4* (reader's remark, not needed for the target): the boosts are the modular group, D(t) = U(Λ(−2πt)). For z(t) = D(t)U(Λ(2πt)) is a one-parameter group that commutes with w, and conjugation by w turns it into z(−t). So z = 1. Parity is not used.
+
+*Modules 2 and 6, a proposal of fock* (2026-12-23, sound to *law*, not yet ruled on). Each has a part with operators only, which can start before the definitions.
+
+- Module 2: `limit`, the lemma of step 1; and `factors`: if a ↦ T(a)S(a) has a contractive extension and unitaries V_n commute with T and satisfy V_nS(a)V_n* = S(e^{−n}a), then T has one, and the same with the roles exchanged. The corollary for the net goes into module 3.
+- Module 6: `boosted-strip` for four one-parameter groups, the left ones commuting with the right ones, with the scalings of the boosts and the rotation identity (c) for small r. Then `boosted-squeeze` applies it to the net.
+
+*Notes of fock on these proofs*, sketches. *law* compared the signs and the formula for X^{2σ} with step 5, nothing more.
+
+- `limit`: for F bounded, continuous on Im z ≥ 0 and holomorphic inside, F(z) is the Poisson average of its boundary values. Integrate (F(ζ) − F(z))/((ζ − z)(ζ − z̄)) over the boundary of [−R,R] × [0,R] (Mathlib's rectangle theorem,
+  `dslope`); the three far sides are O(1/R). So the averages of F_n(·)ξ tend to that of F(·)ξ. The rest is in `ForMathlib/PoissonExtension.lean`, in lemmas that are private now (`tendsto_poissonAverage`, `exists_poissonAverage_clm`,
+  `differentiableOn_of_tendsto_of_norm_le`). `exists_contractive_extension_of_tendsto` does not apply: it asks for a total set of eigenvectors.
+- `factors`: V_nT(a)S(a)V_n* = T(a)S(e^{−n}a) → T(a) strongly, then `limit`. T and S need not commute.
+- `boosted-strip`: the model is the Lean file of `squeezed-heat`, with ForMathlib files `ImaginaryTimeSemigroup`, `UpperHalfPlaneUniqueness`, `HilbertSchmidtSum` and `TrigonometricImaginaryPart`. On the strip the factors are T_L(ce^z), T′_L(−e^{−z}/ℓ),
+  T_R(−ce^{−z}), T′_R(e^z/ℓ). Two points go beyond `squeezed-heat`: the extensions of left and right commute also at imaginary points (uniqueness), and the Hilbert–Schmidt step uses X^{2σ} = Z*Z with
+  Z = T′_L(iβ/2)T_L(iα)T′_R(iβ/2)T_R(iα), α = tanh(σ/2), β = sinh σ, in place of a basis of weight vectors.
 
 With (c) and (d) module 4 gives A(O)′ = A(O′) for all double cones, and the time-zero statement is the case O = O_I. The private lemmas on real vectors in the Lean file of `mobius-net-haag-duality` are about a single
 von Neumann algebra and can move to a shared file.
