@@ -1,0 +1,27 @@
+id = "bottom-band"
+title = "The lowest band of a perturbed matrix as a power series"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["A19"]
+source_files = ["research/static-links.md", "research/reviews/static-links.md"]
+source_commit = "ef53f4f"
+lean_module = "CftAnyons.Results.Limits.BottomBand"
+prover = ""
+reviewer = ""
+notes = '''A19 §1, output A19.1, general matrix perturbation theory. The source states it for the analytic function F(z). Here F enters through its Taylor coefficients F_i, and the bound for every partial sum is the statement
+that the band is IsBandApproximation. The coefficient a_i and m_i are the Taylor coefficients of A(z) and M(z) of the source at W = 0, written as circle integrals of words in V and the free resolvent; the output with W = 0 is what
+A19 §2 step 4 uses: if all a_i, m_i below order n are scalar, then so are the F_i, and F_n is a_n up to a scalar. The inverse D† of the source is replaced by any G with DG = VJ and J*G = 0, so no pseudoinverse is needed.
+The resolvent is Ring.inverse in Lean, a true inverse on the circle |w| = g/2 since the spectrum of D is in {0} ∪ [g, ∞).'''
+
+[[input]]
+kind = "definition"
+ref = "band-approximation"
+
+[[output]]
+name = "main"
+type = '''{X E : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X] [FiniteDimensional ℂ X] [CompleteSpace X] [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [CompleteSpace E] (D V W : E →L[ℂ] E) (hD : IsSelfAdjoint D) (hV : IsSelfAdjoint V) (hW : IsSelfAdjoint W) (J : X →ₗᵢ[ℂ] E) (hJ : D ∘L J.toContinuousLinearMap = 0) {g r : ℝ} (hg : 0 < g) (hr : 0 < r) (hgap : ∀ y ∈ (LinearMap.range J.toLinearMap)ᗮ, g * ‖y‖ ^ 2 ≤ (⟪y, D y⟫_ℂ).re) (hrV : r * ‖V‖ + r ^ 2 * ‖W‖ ≤ g / 8) : let J' := J.toContinuousLinearMap let res : ℂ → E →L[ℂ] E := fun w ↦ Ring.inverse (w • 1 - D) let a : ℕ → X →L[ℂ] X := fun i ↦ (2 * Real.pi * Complex.I : ℂ)⁻¹ • ∮ w in C(0, g / 2), w • (adjoint J' ∘L (res w * (V * res w) ^ i) ∘L J') let m : ℕ → X →L[ℂ] X := fun i ↦ (2 * Real.pi * Complex.I : ℂ)⁻¹ • ∮ w in C(0, g / 2), adjoint J' ∘L (res w * (V * res w) ^ i) ∘L J' ∃ F : ℕ → X →L[ℂ] X, (∀ i, IsSelfAdjoint (F i)) ∧ F 0 = 0 ∧ F 1 = adjoint J' ∘L V ∘L J' ∧ (∀ i, ‖F i‖ ≤ g / r ^ i) ∧ (F 1 = 0 → ∀ G : X →L[ℂ] E, D ∘L G = V ∘L J' → adjoint J' ∘L G = 0 → F 2 = adjoint J' ∘L (W ∘L J' - V ∘L G)) ∧ (W = 0 → ∀ n, 0 < n → (∀ i < n, (∃ z : ℂ, a i = z • 1) ∧ ∃ z : ℂ, m i = z • 1) → (∀ i < n, ∃ z : ℂ, F i = z • 1) ∧ ∃ z : ℂ, F n = a n + z • 1) ∧ ∀ t : ℝ, 0 < t → t ≤ r / 2 → ∀ k : ℕ, IsBandApproximation (D + (t : ℂ) • V + ((t : ℂ) ^ 2) • W) (∑ i ∈ Finset.range (k + 1), ((t : ℂ) ^ i) • F i) J' (2 * t / r) (2 * g * (t / r) ^ (k + 1)) (7 * g / 8)'''
+statement = '''Let $X$, $E$ be finite-dimensional complex Hilbert spaces, $D,V,W\in\BH{E}$ self-adjoint and $J\colon X\to E$ an isometry with $DJ=0$ and $\ip{y}{Dy}\ge g\norm{y}^2$ for $y\perp\ran J$, where $g>0$. Let $r>0$ with $r\norm V+r^2\norm W\le g/8$. For $i\ge0$ let
+\[ a_i=\frac1{2\pi\ii}\oint_{|w|=g/2}w\,\adj J(w-D)^{-1}\bigl(V(w-D)^{-1}\bigr)^iJ\,dw,\qquad m_i=\frac1{2\pi\ii}\oint_{|w|=g/2}\adj J(w-D)^{-1}\bigl(V(w-D)^{-1}\bigr)^iJ\,dw. \]
+There are self-adjoint $F_i\in\BH{X}$, $i\ge0$, with $F_0=0$, $F_1=\adj JVJ$ and $\norm{F_i}\le g\,r^{-i}$, such that: if $F_1=0$ and $G\colon X\to E$ satisfies $DG=VJ$ and $\adj JG=0$, then $F_2=\adj J(WJ-VG)$; if $W=0$, $n\ge1$ and $a_i,m_i\in\CC\one$ for all $i<n$, then $F_i\in\CC\one$ for all $i<n$ and $F_n-a_n\in\CC\one$; and for $0<t\le r/2$ and every $k\ge0$ the operator $D+tV+t^2W$ has the energy $\sum_{i\le k}t^iF_i$ as a band (\dref{band-approximation}) with comparison map $J$, errors $2t/r$ and $2g(t/r)^{k+1}$, and energies at least $7g/8$ off the band.'''
+lean = "CftAnyons.exists_band_expansion"
