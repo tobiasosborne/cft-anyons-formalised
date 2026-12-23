@@ -475,12 +475,12 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [ramond-multiplet-representation](modules/ramond-multiplet-representation/module.toml) | The covering group acts on several periodic fermions with lowest weight n/16 |  | fock-representation-exists, fock-representation-rules, graded-tensor-fock, majorana-multiplet, ramond-mobius-representation, shale-stinespring | mathlib-orthogonal-decomposition | open |
 | [ramond-local-equivalence](modules/ramond-local-equivalence/module.toml) | On every arc the periodic fermion is unitarily equivalent to the antiperiodic one |  | arc-lifts, fock-representation-rules, hilbert-schmidt-absorption, implementer-continuity, majorana-one-particle, oscillatory-fourier, ramond-one-particle, shale-stinespring, split-rotation | mathlib-smooth-transition | verified |
 | [ramond-multiplet-localisation](modules/ramond-multiplet-localisation/module.toml) | On an arc several periodic fermions are a rotation of the antiperiodic ones, close to a complex linear one |  | hilbert-schmidt-absorption, majorana-multiplet, ramond-local-equivalence, ramond-one-particle, split-rotation | none | open |
-| [ramond-multiplet-irreducible](modules/ramond-multiplet-irreducible/module.toml) | Pairs of periodic fields of all arcs have only the parity in their commutant |  | fock-representation-rules, odd-part-rules, ramond-one-particle | none | open |
 | [ramond-frame-rules](modules/ramond-frame-rules/module.toml) | Frames of several real periodic fermions exist, and two frames give the same pair of parts |  | fock-representation-rules, majorana-multiplet, shale-stinespring | none | open |
+| [ramond-multiplet-irreducible](modules/ramond-multiplet-irreducible/module.toml) | Pairs of periodic fields of all arcs have only the parity in their commutant |  | fock-representation-rules, ramond-frame-rules, ramond-one-particle | mathlib-addcircle-ioc | open |
 | [ramond-irreducible](modules/ramond-irreducible/module.toml) | The products of two periodic fields in arcs are irreducible on the even part |  | fock-representation-rules, ramond-one-particle | mathlib-addcircle-ioc | verified |
 | [ramond-sector](modules/ramond-sector/module.toml) | A sector of spin one sixteenth of the even part of one real free fermion |  | even-algebra-rules, fock-representation-rules, majorana-heat, majorana-one-particle, ramond-irreducible, ramond-local-equivalence, ramond-mobius-representation, ramond-one-particle | mathlib-fourier-l2-basis, mathlib-addcircle-ioc, mathlib-change-of-variables-real-line | verified |
-| [ramond-multiplet-sector](modules/ramond-multiplet-sector/module.toml) | The periodic modes of n real fermions give sectors of conformal weight n/16 |  | even-algebra-rules, fock-representation-rules, majorana-multiplet, odd-part-rules, ramond-frame-rules, ramond-local-equivalence, ramond-multiplet-irreducible, ramond-multiplet-localisation, ramond-multiplet-representation, ramond-one-particle, ramond-sector, shale-stinespring | none | open |
-| [ramond-multiplet-inequivalent](modules/ramond-multiplet-inequivalent/module.toml) | The sectors of the periodic modes are inequivalent to the vacuum, to the odd part and to each other |  | fock-representation-rules, odd-part-rules, ramond-frame-rules, ramond-multiplet-irreducible, ramond-one-particle | none | open |
+| [ramond-multiplet-sector](modules/ramond-multiplet-sector/module.toml) | The periodic modes of n real fermions give sectors of conformal weight n/16 |  | even-algebra-rules, fock-representation-rules, majorana-multiplet, odd-part-rules, ramond-local-equivalence, ramond-mobius-representation, ramond-multiplet-irreducible, ramond-multiplet-localisation, ramond-multiplet-representation, ramond-one-particle, ramond-sector | mathlib-exists-hilbert-basis | open |
+| [ramond-multiplet-inequivalent](modules/ramond-multiplet-inequivalent/module.toml) | The sectors of the periodic modes are inequivalent to the vacuum, to the odd part and to each other |  | fock-representation-rules, odd-part-rules, ramond-frame-rules, ramond-multiplet-irreducible, ramond-one-particle | mathlib-addcircle-ioc | open |
 | [multiplet-sectors-realised](modules/multiplet-sectors-realised/module.toml) | The vacuum, the odd part and the sectors of the periodic modes of n real fermions are limits of one lattice model |  | cyclic-punctures, even-algebra-rules, fock-representation-exists, fock-representation-rules, heat-weight-spaces, localised-odd-sector, mobius-sectors-realised, multiplet-completely-rational, multiplet-odd-sector, ramond-frame-rules, ramond-multiplet-inequivalent, ramond-multiplet-sector | none | open |
 | [multiplet-symmetries](modules/multiplet-symmetries/module.toml) | Finite groups of orthogonal matrices act on the even net of n real free fermions |  | even-algebra-rules, fock-isometry, fock-representation-rules, heat-weight-spaces, localised-even-covariance, localised-even-duality, localised-even-index, localised-even-net, majorana-heat, majorana-multiplet, mobius-diffeo, multiplet-completely-rational, multiplet-diffeos | none | verified |
 | [multiplet-virasoro](modules/multiplet-virasoro/module.toml) | The Virasoro algebra on the vacuum space of the even part of finitely many real free fermions |  | even-algebra-rules, fock-representation-rules, majorana-multiplet, multiplet-completely-rational, multiplet-fock-virasoro, rotation-weights, spinor-generators, spinor-mobius | none | verified |
@@ -1029,8 +1029,8 @@ graph BT
   ramond-multiplet-representation["ramond-multiplet-representation<br/>open"]
   ramond-local-equivalence["ramond-local-equivalence<br/>verified"]
   ramond-multiplet-localisation["ramond-multiplet-localisation<br/>open"]
-  ramond-multiplet-irreducible["ramond-multiplet-irreducible<br/>open"]
   ramond-frame-rules["ramond-frame-rules<br/>open"]
+  ramond-multiplet-irreducible["ramond-multiplet-irreducible<br/>open"]
   ramond-irreducible["ramond-irreducible<br/>verified"]
   ramond-sector["ramond-sector<br/>verified"]
   ramond-multiplet-sector["ramond-multiplet-sector<br/>open"]
@@ -2339,12 +2339,12 @@ graph BT
   ramond-local-equivalence --> ramond-multiplet-localisation
   ramond-one-particle --> ramond-multiplet-localisation
   split-rotation --> ramond-multiplet-localisation
-  fock-representation-rules --> ramond-multiplet-irreducible
-  odd-part-rules --> ramond-multiplet-irreducible
-  ramond-one-particle --> ramond-multiplet-irreducible
   fock-representation-rules --> ramond-frame-rules
   majorana-multiplet --> ramond-frame-rules
   shale-stinespring --> ramond-frame-rules
+  fock-representation-rules --> ramond-multiplet-irreducible
+  ramond-frame-rules --> ramond-multiplet-irreducible
+  ramond-one-particle --> ramond-multiplet-irreducible
   fock-representation-rules --> ramond-irreducible
   ramond-one-particle --> ramond-irreducible
   even-algebra-rules --> ramond-sector
@@ -2359,14 +2359,13 @@ graph BT
   fock-representation-rules --> ramond-multiplet-sector
   majorana-multiplet --> ramond-multiplet-sector
   odd-part-rules --> ramond-multiplet-sector
-  ramond-frame-rules --> ramond-multiplet-sector
   ramond-local-equivalence --> ramond-multiplet-sector
+  ramond-mobius-representation --> ramond-multiplet-sector
   ramond-multiplet-irreducible --> ramond-multiplet-sector
   ramond-multiplet-localisation --> ramond-multiplet-sector
   ramond-multiplet-representation --> ramond-multiplet-sector
   ramond-one-particle --> ramond-multiplet-sector
   ramond-sector --> ramond-multiplet-sector
-  shale-stinespring --> ramond-multiplet-sector
   fock-representation-rules --> ramond-multiplet-inequivalent
   odd-part-rules --> ramond-multiplet-inequivalent
   ramond-frame-rules --> ramond-multiplet-inequivalent

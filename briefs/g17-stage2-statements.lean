@@ -153,7 +153,7 @@ theorem exists_isMobiusSector_ramondMultiplet (ι : Type) [Fintype ι] [Decidabl
     {B : (ℓ^ ι) →L[ℝ] h₂} (hB : IsRamondFrame B)
     {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂) {P : F₂ →L[ℂ] F₂}
     (hP : P Ω₂ = Ω₂) (hPc : ∀ f, P * c₂ f = -(c₂ f * P)) {j₂ : K →ₗᵢ[ℂ] F₂} {σ : ℤˣ}
-    (hj₂ : ∀ ξ, ξ ∈ Set.range j₂ ↔ P ξ = σ • ξ) (hσ : σ = 1 ∨ Even (Fintype.card ι))
+    (hj₂ : ∀ ξ, ξ ∈ Set.range j₂ ↔ P ξ = σ • ξ)
     {A : LocalMobiusNet H} (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaMultipletSpace ι I))
     (hU : ∀ (m : PSL) (s : ℓ →L[ℂ] ℓ) (r : (ℓ^ ι) →L[ℂ] (ℓ^ ι)) (W : F →L[ℂ] F),
       (∀ (S : Set (OnePoint ℝ)) (x : ℓ), s x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
