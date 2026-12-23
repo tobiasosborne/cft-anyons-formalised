@@ -2,12 +2,15 @@ id = "smooth-projective-continuity"
 title = "Projective continuity along smooth families is continuity in the smooth topology"
 kind = "proposition"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "177b2c55c95d1ec97a7d81d5bfcd353023d9dc3fdc1215f81bee0b01d1e2ad4c"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.SmoothProjectiveContinuity"
-notes = '''No upstream row. Part of the task majorana-diffeo-covariance (modules/majorana-diffeo-covariance/plan.md, advisor, 2026-12-23). The right-hand side is sequential continuity of g ↦ |<η, U(g)ξ>| for the topology of uniform convergence of the lifts with all derivatives. That topology is metrizable, so this is continuity. So the condition circle-net-projective-continuity is the strong continuity of the literature (Weiner, arXiv:math-ph/0507066v1, Section 2.2, p. 6). U is any function; no net and no group law is used.
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row. Part of the task majorana-diffeo-covariance (modules/majorana-diffeo-covariance/plan.md, advisor, 2026-12-23). The right-hand side is sequential continuity of g ↦ |<η, U(g)ξ>| for the topology of uniform convergence of the lifts with all derivatives. The literature asks for a strongly continuous homomorphism into U(H)/T (Weiner, arXiv:math-ph/0507066v1, Section 2.2, p. 6). Two steps from here to there are paper arguments and not in Lean: (a) The smooth topology of the group is metrizable, and g_k → g in it exactly if suitable lifts converge uniformly with all derivatives. (b) If |<η, U_kξ>| → |<η, Uξ>| for all ξ, η, then U_k → U in U(H)/T: Let V_k = z_k U*U_k with phases z_k such that <ξ_0, V_kξ_0> ≥ 0 for one fixed unit vector ξ_0; then V_kξ_0 → ξ_0. For a unit vector η orthogonal to ξ_0 there are phases c_k, d_k with V_kη - c_kη → 0 and V_k(ξ_0+η) - d_k(ξ_0+η) → 0, so d_k → 1 and c_k → 1, and V_k → 1 strongly. U is any function; no net and no group law is used.
 Suggested proof. From families to sequences: it is enough to find, for every subsequence, a further one along which the values converge. Let d_k = f_k - f_0, a periodic smooth function. Choose the subsequence such that sup |d_k^(i)| ≤ 2^(-k^2) for i ≤ k. Let χ be a smooth bump function on ℝ with support in [1/2, 2] away from the ends and χ(1) = 1. Then F(s, t) = f_0(t) + Σ_k χ(2^k s) d_k(t) is smooth on ℝ × ℝ by contDiff_tsum_of_eventually, F(0, ·) = f_0 and F(2^-k, ·) = f_k. Use the hypothesis on S = {0} ∪ {2^-k}.
 From sequences to families: S is first countable. For s_k → s in S the functions F(s_k, ·) are lifts, all t-derivatives of F are jointly continuous at the points of S × ℝ, and [0, 1] is compact; periodicity gives uniform convergence on ℝ.'''
 
@@ -27,6 +30,10 @@ ref = "circle-turn-point"
 kind = "definition"
 ref = "unitary"
 
+[[input]]
+kind = "definition"
+ref = "net-cayley"
+
 [[output]]
 name = "iff"
 type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -39,5 +46,5 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
         (∀ i, TendstoUniformly (fun k ↦ iteratedDeriv i (f k)) (iteratedDeriv i f₀) atTop) →
         ∀ ξ η : H, Tendsto (fun k ↦ ‖inner ℂ η ((U (g k) : H →L[ℂ] H) ξ)‖) atTop
           (𝓝 ‖inner ℂ η ((U g₀ : H →L[ℂ] H) ξ)‖)'''
-statement = '''Let $g\mapsto U(g)$ be a map from $\CircDiff$ \dref{circle-diffeo-group} to the unitaries of a complex Hilbert space $H$ \dref{unitary}. It is projectively continuous \dref{circle-net-projective-continuity} if and only if the following holds. Let $g_0,g_1,g_2,\dots\in\CircDiff$ and let $f_0,f_1,f_2,\dots\colon\RR\to\RR$ be smooth functions with $g_k(\TurnPt{t})=\TurnPt{f_k(t)}$ for all $k$ and $t$ \dref{circle-turn-point}, such that for every $i\in\NN$ the derivatives $f_k^{(i)}$ converge to $f_0^{(i)}$ uniformly on $\RR$ as $k\to\infty$. Then $|\ip{\eta}{U(g_k)\xi}|\to|\ip{\eta}{U(g_0)\xi}|$ for all $\xi,\eta\in H$.'''
+statement = '''Let $g\mapsto U(g)$ be a map from $\CircDiff$ \dref{circle-diffeo-group} to the unitaries of a complex Hilbert space $H$ \dref{unitary}. It is projectively continuous \dref{circle-net-projective-continuity} if and only if the following holds. Let $g_k\in\CircDiff$ and let $f_k\colon\RR\to\RR$ be smooth, $k\in\NN$. Let $g_\infty\in\CircDiff$ and let $f_\infty\colon\RR\to\RR$ be smooth. Let $g_k(\TurnPt{t})=\TurnPt{f_k(t)}$ and $g_\infty(\TurnPt{t})=\TurnPt{f_\infty(t)}$ for all $k$ and $t$ \dref{circle-turn-point}, and for every $i\in\NN$ let $f_k^{(i)}\to f_\infty^{(i)}$ uniformly on $\RR$ as $k\to\infty$. Then $|\ip{\eta}{U(g_k)\xi}|\to|\ip{\eta}{U(g_\infty)\xi}|$ for all $\xi,\eta\in H$.'''
 lean = "CftAnyons.isProjectivelyContinuous_iff_tendsto"
