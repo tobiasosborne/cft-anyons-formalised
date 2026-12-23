@@ -38,6 +38,12 @@ private theorem groupSite_ne (k l : ZMod n) {i j : ℕ} (hi : i < R) (hj : j < R
     ((k.val * R + i : ℕ) : ZMod (n * R)) ≠ ((l.val * R + j : ℕ) : ZMod (n * R)) :=
   fun h ↦ hij (groupSite_injective hi hj h).2
 
+omit [Fintype X] [Fintype S] in
+private theorem single_neg_one (a b : ChainLetter X S) :
+    single a b (-1 : ℂ) = -single a b 1 := by
+  rw [← neg_one_smul ℂ (single a b (1 : ℂ)), smul_single, smul_eq_mul, mul_one]
+
+omit [NeZero n] in
 private theorem site_zero (hR : R = m + 2) (τ : ℝ)
     (hp : ∀ k α, p k α = siteOp ((k.val * R + 0 : ℕ) : ZMod (n * R)) (fromBlocks (P α) 0 0 0))
     (hq : ∀ k α, q k α =
@@ -49,6 +55,7 @@ private theorem site_zero (hR : R = m + 2) (τ : ℝ)
   rw [chainAt_one, chainSite_zero, h]
   simp only [map_smul, map_sum, map_add, map_mul, hp, hq, sub_add_cancel]
 
+omit [NeZero n] in
 private theorem site_succ (τ : ℝ)
     (hA : ∀ k i α, A k i α = siteOp ((k.val * R + (i + 1) : ℕ) : ZMod (n * R))
       (single (.inr none) (.inr (some α)) 1))
@@ -102,7 +109,8 @@ private theorem bond_mid (τ : ℝ)
   have hne := groupSite_ne (R := R) k k (i := i + 1) (j := i + 1 + 1) (by omega) hi (by omega)
   rw [chainAt_two _ _ _ (chainBond_mid P Q τ R i (by omega)) (groupSite_add_one k (i + 1)) hne,
     Fintype.sum_sum_type, Finset.sum_add_distrib, neg_add]
-  simp only [Sum.elim_inl, Sum.elim_inr, map_neg, neg_mul, Finset.sum_neg_distrib, hA, hA']
+  simp only [Sum.elim_inl, Sum.elim_inr, single_neg_one, map_neg, neg_mul,
+    Finset.sum_neg_distrib, hA, hA']
   congr 2
   exact Finset.sum_congr rfl fun α _ ↦ (commute_siteOp hne _ _).eq
 

@@ -49,8 +49,9 @@ theorem chainAt_two {κ : Type*} [Fintype κ]
   ext y x
   refine Eq.trans ?_ (Matrix.sum_apply _ _ _ _).symm
   by_cases h : ∀ i, i ≠ j → i ≠ j + 1 → y i = x i
-  · simp only [of_apply, ite_eq_left h, ← ht]
-    exact ite_eq_left (by simpa [Fin.forall_fin_two] using h)
+  · simp only [of_apply, ite_eq_left h]
+    refine (ite_eq_left (by simpa [Fin.forall_fin_two] using h)).trans ?_
+    simp [ht]
   · simp only [of_apply, ite_eq_right h, Finset.sum_const_zero]
     exact ite_eq_right (by simpa [Fin.forall_fin_two] using h)
 
@@ -126,17 +127,17 @@ omit [Fintype X] in
 Auxiliary to `module: static-chain.main`. -/
 theorem chainBond_mid (R i : ℕ) (hi : i + 1 + 1 ≠ R) (p q) :
     chainBond R P Q τ (i + 1) p q = ∑ α : S ⊕ S,
-      (Sum.elim (fun α ↦ -(single (.inr (some α)) (.inr none) 1))
-        (fun α ↦ -(single (.inr none) (.inr (some α)) 1)) α :
+      (Sum.elim (fun α ↦ single (.inr (some α)) (.inr none) (-1))
+        (fun α ↦ single (.inr none) (.inr (some α)) (-1)) α :
           Matrix (ChainLetter X S) (ChainLetter X S) ℂ) (q 0) (p 0) *
       (Sum.elim (fun α ↦ single (.inr none) (.inr (some α)) 1)
         (fun α ↦ single (.inr (some α)) (.inr none) 1) α :
           Matrix (ChainLetter X S) (ChainLetter X S) ℂ) (q 1) (p 1) := by
   unfold chainBond
-  simp only [Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, Matrix.neg_apply]
+  simp only [Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr]
   generalize p 0 = p0; generalize p 1 = p1; generalize q 0 = q0; generalize q 1 = q1
   rcases p1 with x | _ | β <;> rcases q1 with y | _ | γ <;> rcases p0 with x' | _ | β' <;>
-    rcases q0 with y' | _ | γ' <;> simp [single_apply, hi, eq_comm, apply_ite Neg.neg]
+    rcases q0 with y' | _ | γ' <;> simp [single_apply, hi, eq_comm]
 
 end Matrices
 

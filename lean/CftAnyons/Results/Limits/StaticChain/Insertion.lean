@@ -110,12 +110,13 @@ private theorem chainInsert_single (x : ZMod n → X) :
 
 section Ext
 
-variable {ι E F G : Type*} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup E] [NormedSpace ℂ E]
+variable {ι E F G : Type*} [Finite ι] [DecidableEq ι] [NormedAddCommGroup E] [NormedSpace ℂ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedAddCommGroup G] [NormedSpace ℂ G]
 
 private theorem clm_ext {f g : EuclideanSpace ℂ ι →L[ℂ] E}
-    (h : ∀ x, f (EuclideanSpace.single x 1) = g (EuclideanSpace.single x 1)) : f = g :=
-  ContinuousLinearMap.coe_injective ((EuclideanSpace.basisFun ι ℂ).toBasis.ext fun x ↦ by
+    (h : ∀ x, f (EuclideanSpace.single x 1) = g (EuclideanSpace.single x 1)) : f = g := by
+  have := Fintype.ofFinite ι
+  exact ContinuousLinearMap.coe_injective ((EuclideanSpace.basisFun ι ℂ).toBasis.ext fun x ↦ by
     simpa using h x)
 
 private theorem apply_apply_ext (J : EuclideanSpace ℂ ι →L[ℂ] E) (f : E →L[ℂ] F)
@@ -145,7 +146,7 @@ theorem exists_chainInsert_eq (hR : 0 < R) :
     simpa using chainInsert_single x
   refine ⟨LinearMap.isometryOfOrthonormal (chainInsert n R X S).toLinearMap
     (v := (EuclideanSpace.basisFun (ZMod n → X) ℂ).toBasis)
-    (by simpa using (EuclideanSpace.basisFun (ZMod n → X) ℂ).orthonormal) ?_, ?_⟩
+    (EuclideanSpace.basisFun (ZMod n → X) ℂ).orthonormal ?_, ?_⟩
   · rw [h1]
     exact EuclideanSpace.orthonormal_single.comp _ (spinWord_injective hR)
   · ext1 x; rfl
@@ -168,9 +169,11 @@ theorem siteOp_spin_chainInsert (hR : 0 < R) (k : ZMod n) (M : Matrix X X ℂ)
     · rw [Function.update_of_ne fun h ↦ (Nat.succ_ne_zero i) (groupSite_injective hi hR h).2,
         spinWord_succ _ _ hi, spinWord_succ _ _ hi]
   refine apply_apply_ext (chainInsert n R X S) _ (chainInsert n R X S ∘L siteOp k M) (fun x ↦ ?_) ψ
-  rw [ContinuousLinearMap.comp_apply, chainInsert_single, siteOp_single, siteOp_single, spinWord_zero hR, map_sum, Fintype.sum_sum_type]
+  rw [ContinuousLinearMap.comp_apply, chainInsert_single, siteOp_single, siteOp_single,
+    spinWord_zero hR, map_sum, Fintype.sum_sum_type]
   simp only [map_smul, chainInsert_single, h, fromBlocks_apply₁₁, fromBlocks_apply₂₁,
-    Matrix.zero_apply, zero_smul, Finset.sum_const_zero, add_zero]
+    Matrix.zero_apply, zero_smul, Finset.sum_const_zero]
+  exact add_zero _
 
 /-- There are no excitations to annihilate after the insertion.
 Auxiliary to `module: static-chain.main`. -/
@@ -212,18 +215,31 @@ theorem siteOp_annihilate_create_chainInsert (k l : ZMod n) {i j : ℕ} (hi : i 
       (by have := groupSite_injective hi hj h'; exact ⟨this.1, by omega⟩)) _ _).eq,
       mul_apply_eq_comp, siteOp_annihilate_chainInsert k hi, map_zero]
 
+private theorem monomialOp_id_eq {ι : Type*} [Fintype ι] [DecidableEq ι] (c : ι → ℂ) :
+    monomialOp id c = toEuclideanCLM (𝕜 := ℂ) (diagonal c) := by
+  refine clm_ext fun x ↦ ?_
+  have h1 := (EuclideanSpace.basisFun ι ℂ).toBasis.constr_basis ℂ
+    (fun x ↦ c x • EuclideanSpace.single (id x) (1 : ℂ)) x
+  rw [OrthonormalBasis.coe_toBasis, EuclideanSpace.basisFun_apply] at h1
+  refine Eq.trans h1 ?_
+  ext v
+  rw [ofLp_toEuclideanCLM, mulVec_diagonal]
+  by_cases hv : v = x <;> simp [hv]
+
 private theorem monomialOp_apply {ι : Type*} [Fintype ι] [DecidableEq ι] (c : ι → ℂ)
     (y : EuclideanSpace ℂ ι) (w : ι) : monomialOp id c y w = c w * y w := by
-  have h : monomialOp id c = toEuclideanCLM (𝕜 := ℂ) (diagonal c) := by
-    refine clm_ext fun x ↦ ?_
-    have h1 := (EuclideanSpace.basisFun ι ℂ).toBasis.constr_basis ℂ
-      (fun x ↦ c x • EuclideanSpace.single (id x) (1 : ℂ)) x
-    rw [OrthonormalBasis.coe_toBasis, EuclideanSpace.basisFun_apply] at h1
-    refine Eq.trans h1 ?_
-    ext v
-    rw [ofLp_toEuclideanCLM, mulVec_diagonal]
-    by_cases hv : v = x <;> simp [hv]
-  rw [h, ofLp_toEuclideanCLM, mulVec_diagonal]
+  rw [monomialOp_id_eq, ofLp_toEuclideanCLM, mulVec_diagonal]
+
+omit [NeZero n] in
+/-- The cost of the letters that are not allowed is self-adjoint.
+Auxiliary to `module: static-chain.main`. -/
+theorem isSelfAdjoint_cost : IsSelfAdjoint (monomialOp id
+    (fun w : ZMod (n * R) → ChainLetter X S ↦ ((Finset.univ.filter
+      fun j : ZMod (n * R) ↦ ¬(w j).allowed (j.val % R)).card : ℂ))) := by
+  rw [IsSelfAdjoint, monomialOp_id_eq, ← map_star, star_eq_conjTranspose, diagonal_conjTranspose]
+  congr 2
+  funext w
+  simp
 
 omit [NeZero n] in
 private theorem monomialOp_cost_single {w : ZMod (n * R) → ChainLetter X S} (h : cost n R w = 0) :
@@ -256,8 +272,8 @@ theorem cost_create_chainInsert (hR : 0 < R) (k : ZMod n) {i : ℕ} (hi : i + 1 
       (siteOp ((k.val * R + (i + 1) : ℕ) : ZMod (n * R)) (single (.inr (some α)) (.inr none) 1)
         (chainInsert n R X S ψ)) = 0 := by
   refine apply_apply_apply_eq_zero (chainInsert n R X S) _ _ (fun x ↦ ?_) ψ
-  rw [chainInsert_single, siteOp_single, spinWord_succ _ _ hi, Finset.sum_eq_single (.inr (some α)), single_apply_same,
-    one_smul]
+  rw [chainInsert_single, siteOp_single, spinWord_succ _ _ hi,
+    Finset.sum_eq_single (.inr (some α)), single_apply_same, one_smul]
   · refine monomialOp_cost_single (cost_eq_zero (fun l ↦ ⟨x l, ?_⟩) fun l j hj ↦ ?_)
     · rw [Function.update_of_ne fun h ↦ (Nat.succ_ne_zero i)
         (groupSite_injective hR hi h).2.symm, spinWord_zero hR]
@@ -275,6 +291,16 @@ private theorem re_inner_diagonal {ι : Type*} [Fintype ι] {y z : EuclideanSpac
   refine Finset.sum_congr rfl fun w _ ↦ ?_
   rw [h, RCLike.inner_apply, mul_assoc, Complex.re_ofReal_mul, Complex.mul_conj,
     Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+
+omit [NeZero n] in
+/-- The cost of the letters that are not allowed is not negative.
+Auxiliary to `module: static-chain.main`. -/
+theorem re_inner_cost_nonneg (y : ChainWords (n * R) X S) :
+    0 ≤ (⟪y, monomialOp id (fun w : ZMod (n * R) → ChainLetter X S ↦ ((Finset.univ.filter
+      fun j : ZMod (n * R) ↦ ¬(w j).allowed (j.val % R)).card : ℂ)) y⟫_ℂ).re := by
+  rw [re_inner_diagonal (fun w ↦ (cost n R w : ℝ)) fun w ↦ by
+    rw [monomialOp_apply, Complex.ofReal_natCast]; rfl]
+  positivity
 
 private theorem norm_sq_annihilate {I : Type*} [Fintype I] [DecidableEq I] (i : I) (α : S)
     (y : EuclideanSpace ℂ (I → ChainLetter X S)) :
@@ -316,17 +342,19 @@ theorem norm_sq_le_excitations_add_cost {m : ℕ} (hm : R = m + 2) {y : ChainWor
     positivity
   rcases Nat.eq_zero_or_pos (cost n R w) with hc | hc
   · by_contra h2
-    refine h0 ?_
-    obtain ⟨x, rfl⟩ := exists_eq_spinWord hc fun k i hi α hw ↦ h2 ?_
-    · have h3 := hy (EuclideanSpace.single x 1)
-      rw [chainInsert_single, EuclideanSpace.inner_single_left] at h3
-      simpa using h3
-    · rw [hc, Nat.cast_zero, add_zero]
+    have h3 (k : ZMod n) (i) (hi : i + 1 < R) (α) :
+        w ((k.val * R + (i + 1) : ℕ) : ZMod (n * R)) ≠ .inr (some α) := by
+      refine fun hw ↦ h2 ?_
+      rw [hc, Nat.cast_zero, add_zero]
       refine le_trans ?_ (Finset.single_le_sum (fun _ _ ↦ by positivity) (Finset.mem_univ k))
       refine le_trans ?_ (Finset.single_le_sum (fun _ _ ↦ by positivity) (Finset.mem_univ α))
       refine le_trans ?_ (Finset.single_le_sum (fun _ _ ↦ by positivity)
         (Finset.mem_range.2 (by omega : i < m + 1)))
       rw [ite_eq_left hw]
+    obtain ⟨x, rfl⟩ := exists_eq_spinWord hc h3
+    have h4 := hy (EuclideanSpace.single x 1)
+    rw [chainInsert_single, EuclideanSpace.inner_single_left] at h4
+    exact h0 (by simpa using h4)
   · have h2 : (1 : ℝ) ≤ cost n R w := by exact_mod_cast hc
     linarith
 

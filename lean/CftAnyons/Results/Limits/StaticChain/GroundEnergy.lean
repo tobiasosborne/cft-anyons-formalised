@@ -42,6 +42,15 @@ theorem IsBandApproximation.smul {h : E →L[ℂ] E} {K : X →L[ℂ] X} {J : X 
   · rw [smul_apply, inner_smul_right, Complex.re_ofReal_mul, mul_assoc]
     exact mul_le_mul_of_nonneg_left (hg y hy) hc
 
+/-- The constants of a band approximation can be weakened.
+Auxiliary to `module: static-chain.main`. -/
+theorem IsBandApproximation.mono {h : E →L[ℂ] E}
+    {K : X →L[ℂ] X} {J : X →L[ℂ] E} {p q g p' q' g' : ℝ} (hB : IsBandApproximation h K J p q g)
+    (hp : p ≤ p') (hq : q ≤ q') (hg : g' ≤ g) : IsBandApproximation h K J p' q' g' := by
+  obtain ⟨B, hinv, hp', hq', hg'⟩ := hB
+  exact ⟨B, hinv, hp'.trans hp, hq'.trans hq, fun y hy ↦
+    (mul_le_mul_of_nonneg_right hg (sq_nonneg _)).trans (hg' y hy)⟩
+
 end Scale
 
 private theorem re_inner_smul_self {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
@@ -75,9 +84,9 @@ theorem exists_lowest_eigenvalue {E : Type*} [NormedAddCommGroup E] [InnerProduc
 variable {X E : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X] [CompleteSpace X]
   [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [CompleteSpace E]
 
-/-- Let `h` have the energy `K` as a band with the error `δ` and let `e₀` be the lowest eigenvalue of
-`K`. The lowest eigenvalue `e` of `h` differs from `e₀` by at most `δ`, and `h - e` has the energy
-`K - e₀` as a band. Auxiliary to `module: static-chain.main`. -/
+/-- Let `h` have the energy `K` as a band with the error `δ` and let `e₀` be the lowest eigenvalue
+of `K`. The lowest eigenvalue `e` of `h` differs from `e₀` by at most `δ`, and `h - e` has the
+energy `K - e₀` as a band. Auxiliary to `module: static-chain.main`. -/
 theorem IsBandApproximation.exists_sub_lowest {h : E →L[ℂ] E} {K : X →L[ℂ] X} {J : X →L[ℂ] E}
     {p δ g e₀ : ℝ} (hB : IsBandApproximation h K J p δ g) (hh : IsSelfAdjoint h)
     (hK : 0 ≤ K - (e₀ : ℂ) • 1) (hK0 : ∃ ψ, ψ ≠ 0 ∧ (K - (e₀ : ℂ) • 1) ψ = 0)
