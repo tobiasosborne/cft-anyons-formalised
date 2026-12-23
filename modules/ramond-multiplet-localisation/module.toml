@@ -116,12 +116,18 @@ type = '''(ι : Type*) [Fintype ι] [DecidableEq ι] :
 
 [[input]]
 kind = "module"
-name = "ramond_frame_rules_parity"
-ref = "ramond-frame-rules.parity"
+name = "ramond_frame_rules_extension"
+ref = "ramond-frame-rules.extension"
 type = '''{ι : Type} [Fintype ι]
     {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
     {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B) :
-    Even (Fintype.card ι) ↔ ∀ v, ∃ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) ∧ B y = v'''
+    ∃ R : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) ≃ₗᵢ[ℝ] WithLp 2 (EuclideanSpace ℂ (Fin (Fintype.card ι / 2)) × h),
+      (∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → R y = WithLp.toLp 2 (0, B y)) ∧
+      (∀ (κ : Type) (e : HilbertBasis κ ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)),
+        Summable fun k ↦ ‖R (e k) + Complex.I • R (Complex.I • e k)‖ ^ 2) ∧
+      ∀ (w : EuclideanSpace ℂ (Fin (Fintype.card ι / 2))) (v : h),
+        (∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → (inner ℂ (B y) v).re = 0) →
+          ∀ i, ∃ t : ℝ, (R.symm (WithLp.toLp 2 (w, v))) i = lp.single 2 0 (t * Complex.I)'''
 
 [[input]]
 kind = "module"
