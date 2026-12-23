@@ -1,0 +1,224 @@
+\modulehead{recoverable-commutant}{The recoverable operators are the commutant of the weak limit points of the commutant}
+% Used below and not yet declared in the interface (2026-12-23): definitions commutant and projection-onto-subspace, modules
+% heat-functions.identity and heat-separability.of_trace, truth mathlib-wot-coefficients. Declared and not used: output-words.product,
+% output-words.adjoint, mathlib-cfc-calculus.
+\begin{statement}
+\textbf{main.} Let a heat limit along any filter $l$ on a set $I$ be given (\dref{heat-limit}) and for every $i\in I$ a unital star subalgebra
+$M_i\subseteq\BH{K_i}$. For $b\in\BH{\Hlim}$ the following are equivalent.
+\begin{enumerate}[nosep]
+\item[(a)] There are $B_i\in M_i$, $i\in I$, that converge to $b$ in full output (\dref{full-output-convergence}).
+\item[(b)] $b$ commutes with every weak physical limit, along any proper filter $l'\le l$, of contractions $C_i\in\BH{K_i}$, $i\in I$, that commute with
+$M_i$ (\dref{probe-family}, \dref{heat-limit-comap}).
+\end{enumerate}
+\end{statement}
+\begin{proof}
+Limits are along $l$ if no other filter is named, and ``eventually'' means for all $i$ in some member of $l$. Finitely many eventual statements hold
+eventually together. Let $V_i=\adj{j_i}J\colon\Hlim\to K_i$. The commutant $\cmt{S}$ of a set $S$ of operators is that of \dref{commutant}.
+
+For $\xi,\eta\in\Hlim$ and $C\in\BH{K_i}$, $\ip{J\eta}{j_iC\adj{j_i}J\xi}=\ip{V_i\eta}{CV_i\xi}$. So for a proper filter $l'\le l$ and contractions
+$C_i\in\BH{K_i}$, by \dref{probe-family} and \dref{heat-limit-comap}, $c$ is the weak physical limit of $(C_i)$ along $l'$ if and only if
+$\ip{V_i\eta}{C_iV_i\xi}\to\ip{\eta}{c\xi}$ along $l'$ for all $\xi,\eta\in\Hlim$. Let $W\subseteq\BH{\Hlim}$ be the set of all these $c$, for all proper
+$l'\le l$ and all contractions $C_i\in\cmt{M_i}$, $i\in I$. Then (b) says $b\in\cmt{W}$.
+
+\step{1}{1} (The maps $V_i$) (i) $\norm{V_i\xi}\le\norm{\xi}$ for all $i\in I$ and $\xi\in\Hlim$. (ii) Let $b\in\BH{\Hlim}$ and $B_i\in\BH{K_i}$, $i\in I$, with
+$\sup_i\norm{B_i}<\infty$. Then $(B_i)$ converges to $b$ in full output if and only if $B_iV_i\xi-V_ib\xi\to0$ and $\adj{B_i}V_i\xi-V_i\adj{b}\xi\to0$ for
+every $\xi\in\Hlim$.
+\step{2}{1} (i) holds, and $\norm{\adj{j_i}\zeta}\le\norm{\zeta}$ for $\zeta\in G$.
+\pf $J$ and $j_i$ are isometries (\dref{heat-limit}), so $\norm{J\xi}=\norm{\xi}$ and $\norm{\adj{j_i}}=\norm{j_i}\le1$.
+\step{2}{2} For $T_i\in\BH{K_i}$, $i\in I$, $d\in\BH{\Hlim}$ and $\xi\in\Hlim$: $j_iT_i\adj{j_i}J\xi-Jd\xi\to0$ if and only if $T_iV_i\xi-V_id\xi\to0$.
+\pf As $\adj{j_i}j_i=\one$, one has $T_iV_i\xi-V_id\xi=\adj{j_i}(j_iT_i\adj{j_i}J\xi-Jd\xi)$, which with $\langle2\rangle1$ gives one direction. The other follows from
+\[
+ j_iT_i\adj{j_i}J\xi-Jd\xi=j_i(T_iV_i\xi-V_id\xi)-(Jd\xi-j_i\adj{j_i}Jd\xi),
+\]
+because $j_i$ is isometric and the last bracket tends to $0$ by \mref{heat-functions.identity} for the vector $d\xi$.
+\qedstep{2}
+\pf (i) is $\langle2\rangle1$. For one family of probes the conditions of \dref{full-output-convergence} are a common bound for $\norm{B_i}$ and $\norm{b}$, which
+exists by assumption, total boundedness of the one-point sets $\{b\xi\}$ and $\{\adj{b}\xi\}$, which always holds, and the two limits. By
+$\langle2\rangle2$ for $(T_i,d)=(B_i,b)$ and $(T_i,d)=(\adj{B_i},\adj{b})$ these are the limits in (ii).
+
+\step{1}{2} (a) implies (b).
+\pf Let $B_i\in M_i$ converge to $b$ in full output, which includes $\sup_i\norm{B_i}<\infty$, and let $c\in W$ be the weak physical limit along $l'$ of $C_i\in\cmt{M_i}$, $\norm{C_i}\le1$. Let
+$\xi,\eta\in\Hlim$. By Cauchy--Schwarz and $\langle1\rangle1$(i)
+\begin{align*}
+ \abs{\ip{V_i\eta}{C_iB_iV_i\xi}-\ip{V_i\eta}{C_iV_ib\xi}}&\le\norm{\eta}\,\norm{B_iV_i\xi-V_ib\xi},\\
+ \abs{\ip{V_i\eta}{B_iC_iV_i\xi}-\ip{V_i\adj{b}\eta}{C_iV_i\xi}}&\le\norm{\adj{B_i}V_i\eta-V_i\adj{b}\eta}\,\norm{\xi}.
+\end{align*}
+The right sides tend to $0$ by $\langle1\rangle1$(ii), and $C_iB_i=B_iC_i$. So $\ip{V_i\eta}{C_iV_ib\xi}-\ip{V_i\adj{b}\eta}{C_iV_i\xi}\to0$ along $l$, and
+along $l'\le l$. Along $l'$ this difference tends to $\ip{\eta}{cb\xi}-\ip{\adj{b}\eta}{c\xi}=\ip{\eta}{(cb-bc)\xi}$. Since $l'$ is proper, limits along $l'$ are unique, and
+$\ip{\eta}{(cb-bc)\xi}=0$. As $\xi$ and $\eta$ are arbitrary, $cb=bc$.
+
+\step{1}{3} $\cmt{W}$ contains $\one$ and is closed under linear combinations, products, adjoints and limits in norm.
+\pf Adjoints: let $c\in W$ be the weak physical limit of $(C_i)$ along $l'$. As $M_i$ is closed under adjoints, $\adj{C_i}\in\cmt{M_i}$, and
+$\norm{\adj{C_i}}=\norm{C_i}\le1$. Along $l'$,
+$\ip{V_i\eta}{\adj{C_i}V_i\xi}=\conj{\ip{V_i\xi}{C_iV_i\eta}}\to\conj{\ip{\xi}{c\eta}}=\ip{\eta}{\adj{c}\xi}$. So $\adj{c}\in W$. If $b\in\cmt{W}$, then $\adj{c}b=b\adj{c}$ for
+every $c\in W$, and taking adjoints $\adj{b}c=c\adj{b}$. The other claims follow from \dref{commutant}, since the product of operators is bilinear, associative and continuous in norm.
+
+\step{1}{4} (Uniformity) Let $b\in\cmt{W}$, $\eta,\eta'\in\Hlim$ and $\varepsilon>0$. Eventually
+\[
+ \abs{\ip{V_i\eta}{CV_ib\eta'}-\ip{V_i\adj{b}\eta}{CV_i\eta'}}\le\varepsilon\qquad\text{for all }C\in\cmt{M_i}\text{ with }\norm{C}\le1.
+\]
+\pf Let $E$ be the set of $i\in I$ for which some $C\in\cmt{M_i}$ with $\norm{C}\le1$ violates the inequality. For $i\in E$ let $C_i$ be such a $C$, and $C_i=0$ for
+$i\in I\setminus E$. Assume that $I\setminus E$ is not in $l$. We derive a contradiction.
+\step{2}{1} The sets that contain $F\cap E$ for some $F\in l$ form a proper filter $l_1\le l$ with $E\in l_1$.
+\pf If $F\cap E=\emptyset$ for some $F\in l$, then $F\subseteq I\setminus E$ and $I\setminus E\in l$, against the assumption. So $l_1$ is proper. The other claims are clear from
+$(F\cap E)\cap(F'\cap E)=(F\cap F')\cap E$ and $F\cap E\subseteq F$.
+\step{2}{2} Let $S_i=\adj{V_i}C_iV_i\in\BH{\Hlim}$. There is $c\in\BH{\Hlim}$ such that for every $F\in l_1$ and every neighbourhood $U$ of $c$ in the weak operator
+topology there is $i\in F$ with $S_i\in U$.
+\pf By $\langle1\rangle1$(i) every $S_i$ lies in the closed unit ball of $\BH{\Hlim}$. If the claim fails, then every $c$ in this ball has a weakly open neighbourhood $U_c$ and
+there is $F_c\in l_1$ with $S_i\notin U_c$ for all $i\in F_c$. By \mref{wot-compact-ball.main} finitely many $U_{c_1},\dots,U_{c_n}$ cover the ball. The
+intersection $F_{c_1}\cap\dots\cap F_{c_n}$ is in $l_1$, so it contains some $i$, as $l_1$ is proper. For this $i$ the operator $S_i$ is in the ball and in none of the $U_{c_m}$, a contradiction.
+\step{2}{3} There is a proper filter $l_2\le l_1$ such that $\ip{V_i\eta_1}{C_iV_i\xi_1}\to\ip{\eta_1}{c\xi_1}$ along $l_2$ for all $\xi_1,\eta_1\in\Hlim$.
+\pf Let $l_2$ be the family of sets that contain $\{i\in F:S_i\in U\}$ for some $F\in l_1$ and some neighbourhood $U$ of $c$ in the weak operator topology. It is a filter, since
+finite intersections of such $F$ and of such $U$ are again of this kind, it is proper by $\langle2\rangle2$, and $l_2\le l_1$. By construction $S_i\to c$ along $l_2$ in
+the weak operator topology. This is the claim, by \tref{mathlib-wot-coefficients} and $\ip{\eta_1}{S_i\xi_1}=\ip{V_i\eta_1}{C_iV_i\xi_1}$.
+\step{2}{4} $cb=bc$.
+\pf $C_i\in\cmt{M_i}$ and $\norm{C_i}\le1$ for all $i\in I$, and $l_2\le l_1\le l$ is proper by $\langle2\rangle1$ and $\langle2\rangle3$. So $c\in W$ by $\langle2\rangle3$. Use $b\in\cmt{W}$.
+\qedstep{2}
+\pf By $\langle2\rangle3$, along $l_2$,
+$\ip{V_i\eta}{C_iV_ib\eta'}-\ip{V_i\adj{b}\eta}{C_iV_i\eta'}\to\ip{\eta}{cb\eta'}-\ip{\adj{b}\eta}{c\eta'}=\ip{\eta}{(cb-bc)\eta'}$, which is $0$ by $\langle2\rangle4$. But for $i\in E$, and $E\in l_1\subseteq l_2$,
+the absolute value of the left side exceeds $\varepsilon$. As $l_2$ is proper, this is a contradiction. So $I\setminus E\in l$, which is the claim.
+
+\step{1}{5} (An estimate in finite dimension) Let $E$ be a finite-dimensional complex inner product space, $N\subseteq\BH{E}$ a unital star subalgebra and $\omega,y\in E$.
+(i) There is $x=\adj{x}\in N$ with $\norm{y-x\omega}\le\norm{y-a\omega}$ for all $a=\adj{a}\in N$.
+(ii) Let $x$ be as in (i), $y'\in E$ and $\delta\ge0$, such that for all $T\in\cmt{N}$ with $\norm{T}\le1$
+\[
+ \text{(H1)}\ \abs{\ip{y}{T\omega}-\ip{\omega}{Ty}}\le\delta,\qquad\text{(H2)}\ \abs{\ip{y}{Ty}-\ip{\omega}{Ty'}}\le\delta .
+\]
+Then $\norm{y-x\omega}^2\le\norm{y}\bigl(\sqrt\delta+(\sqrt\delta\,\norm{y'}+\delta)^{1/2}\bigr)$.
+\step{2}{1} (i) holds.
+\pf $R=\{a\omega:a=\adj{a}\in N\}$ is a real linear subspace of the finite-dimensional space $E$, hence closed, and $0\in R$. The set $\{r\in R:\norm{y-r}\le\norm{y}\}$ is compact and contains $0$. The continuous function
+$r\mapsto\norm{y-r}$ has a minimum on it, which is a minimum on $R$.
+
+Fix $x$ as in (i) and let $\zeta=y-x\omega$. For (ii) fix also $y'$ and $\delta$ as in (ii).
+\step{2}{2} $\norm{\zeta}\le\norm{y}$, and $\RePart\ip{\zeta}{a\omega}=0$ for every $a=\adj{a}\in N$.
+\pf The first is (i) for $a=0$. For $t\in\RR$ the operator $x+ta$ is a self-adjoint element of $N$, so by (i)
+$\norm{\zeta}^2\le\norm{\zeta-ta\omega}^2=\norm{\zeta}^2-2t\RePart\ip{\zeta}{a\omega}+t^2\norm{a\omega}^2$. This holds for all $t\in\RR$ only if $\RePart\ip{\zeta}{a\omega}=0$.
+\step{2}{3} $\ip{\zeta}{a\omega}+\ip{\omega}{a\zeta}=0$ for every $a\in N$.
+\pf For $a=\adj{a}$, $\ip{\omega}{a\zeta}=\ip{a\omega}{\zeta}=\conj{\ip{\zeta}{a\omega}}$, so the sum is $2\RePart\ip{\zeta}{a\omega}=0$ by $\langle2\rangle2$. A general $a\in N$ is $a_1+\ii a_2$ with
+$a_1=\frac12(a+\adj{a})$ and $a_2=\frac1{2\ii}(a-\adj{a})$, which are self-adjoint elements of $N$, and the sum is complex linear in $a$.
+
+Let $E\oplus E$ be the direct sum with the sum inner product, $\iota_1,\iota_2\colon E\to E\oplus E$ the two inclusions, which are isometries, and
+$\hat a=\iota_1a\adj{\iota_1}+\iota_2a\adj{\iota_2}$ for $a\in\BH{E}$, that is $\hat a(u,v)=(au,av)$. Let $L=\{(a\omega,a\zeta):a\in N\}$ and $p=\projon{L}$
+(\dref{projection-onto-subspace}).
+\step{2}{4} $p\hat a=\hat ap$ for $a\in N$, $p(\omega,\zeta)=(\omega,\zeta)$ and $p(\zeta,\omega)=0$.
+\pf $L$ is a subspace and $\hat aL\subseteq L$ for $a\in N$, as $N$ is an algebra. If $u\in\orth{L}$ and $a\in N$, then $\ip{\hat au}{u'}=\ip{u}{\widehat{\adj{a}}u'}=0$ for $u'\in L$, since $\adj{a}\in N$. So $\hat a\orth{L}\subseteq\orth{L}$. For any $u$,
+$\hat au=\hat apu+\hat a(u-pu)$ with $\hat apu\in L$ and $\hat a(u-pu)\in\orth{L}$, so $p\hat au=\hat apu$ by uniqueness in \dref{projection-onto-subspace}. As $\one\in N$, $(\omega,\zeta)\in L$.
+For $a\in N$, $\ip{(\zeta,\omega)}{(a\omega,a\zeta)}=\ip{\zeta}{a\omega}+\ip{\omega}{a\zeta}=0$ by $\langle2\rangle3$, so $(\zeta,\omega)\in\orth{L}$.
+
+Let $A=\adj{\iota_1}p\iota_1$, $B=\adj{\iota_1}p\iota_2$ and $D=\adj{\iota_2}p\iota_2$. As $\adj{p}=p$, $\adj{\iota_2}p\iota_1=\adj{B}$, $\adj{A}=A$ and $\adj{D}=D$.
+\step{2}{5} $A,B,\adj{B},D\in\cmt{N}$ and $\norm{B},\norm{D}\le1$. For $v\in E$, $\ip{v}{Av}\ge0$, $\norm{Dv}^2\le\ip{v}{Dv}$ and $\norm{(\one-D)v}^2\le\ip{v}{(\one-D)v}$.
+\pf For $a\in N$ and $m\in\{1,2\}$, $\hat a\iota_m=\iota_ma$ and $\adj{\iota_m}\hat a=a\adj{\iota_m}$. With $\langle2\rangle4$, $\adj{\iota_m}p\iota_na=\adj{\iota_m}p\hat a\iota_n=\adj{\iota_m}\hat ap\iota_n=a\adj{\iota_m}p\iota_n$.
+The norms are at most $1$, as $\norm{p}\le1$ and $\norm{\adj{\iota_m}}=\norm{\iota_n}\le1$. As $p=\adj{p}=p^2$, $\ip{v}{Av}=\norm{p\iota_1v}^2\ge0$ and $\norm{Dv}^2\le\norm{p\iota_2v}^2=\ip{v}{Dv}$. As
+$\adj{\iota_2}\iota_2=\one$, $\one-D=\adj{\iota_2}(\one-p)\iota_2$, and $\one-p$ is also a projection.
+\step{2}{6} $\adj{B}\omega=(\one-D)\zeta$, $A\zeta=-B\omega$ and $D\omega=-\adj{B}\zeta$.
+\pf The second component of $p(\omega,\zeta)=(\omega,\zeta)$ is $\adj{B}\omega+D\zeta=\zeta$. The components of $p(\zeta,\omega)=0$ are $A\zeta+B\omega=0$ and
+$\adj{B}\zeta+D\omega=0$. Use $\langle2\rangle4$.
+\step{2}{7} $0\le\ip{\zeta}{A\zeta}\le\delta$ and $0\le\ip{\zeta}{(\one-D)\zeta}\le\delta$.
+\step{3}{1} Let $S=\frac12(\adj{B}-B)$. Then $S\in\cmt{N}$, $\norm{S}\le1$, $\adj{S}=-S$ and $\ip{\zeta}{A\zeta}+\ip{\zeta}{(\one-D)\zeta}=2\RePart\ip{\zeta}{S\omega}$.
+\pf The first three claims follow from $\langle2\rangle5$. By $\langle2\rangle6$ $A\zeta+(\one-D)\zeta=(\adj{B}-B)\omega=2S\omega$, and the left side is real.
+\step{3}{2} $\RePart\ip{x\omega}{S\omega}=0$.
+\pf $x=\adj{x}\in N$ commutes with $S$. So $\ip{S\omega}{x\omega}=-\ip{\omega}{Sx\omega}=-\ip{\omega}{xS\omega}=-\ip{x\omega}{S\omega}$, and the left side is the complex conjugate of $\ip{x\omega}{S\omega}$.
+\step{3}{3} $\abs{2\RePart\ip{y}{S\omega}}\le\delta$.
+\pf $2\RePart\ip{y}{S\omega}=\ip{y}{S\omega}+\ip{S\omega}{y}=\ip{y}{S\omega}-\ip{\omega}{Sy}$. Use (H1) for $T=S$.
+\qedstep{3}
+\pf Both numbers are at least $0$ by $\langle2\rangle5$. As $\zeta=y-x\omega$, their sum is $2\RePart\ip{y}{S\omega}\le\delta$ by $\langle3\rangle1$, $\langle3\rangle2$ and $\langle3\rangle3$.
+\step{2}{8} $\norm{(\one-D)\zeta}\le\sqrt\delta$, $\norm{D\omega}\le\sqrt\delta$ and $\norm{Dy}^2\le\sqrt\delta\,\norm{y'}+\delta$.
+\pf The first is $\langle2\rangle5$ and $\langle2\rangle7$. By $\langle2\rangle5$ and $\langle2\rangle6$,
+$\norm{D\omega}^2\le\ip{\omega}{D\omega}=-\ip{\omega}{\adj{B}\zeta}=-\ip{B\omega}{\zeta}=\ip{A\zeta}{\zeta}=\ip{\zeta}{A\zeta}\le\delta$ by $\langle2\rangle7$. By
+$\langle2\rangle5$ and (H2) for $T=D$, $\norm{Dy}^2\le\ip{y}{Dy}\le\abs{\ip{\omega}{Dy'}}+\delta=\abs{\ip{D\omega}{y'}}+\delta\le\sqrt\delta\,\norm{y'}+\delta$.
+\qedstep{2}
+\pf (i) is $\langle2\rangle1$. For (ii), $\RePart\ip{\zeta}{x\omega}=0$ by $\langle2\rangle2$, so
+\[
+ \norm{\zeta}^2=\RePart\ip{\zeta}{y-x\omega}=\RePart\ip{\zeta}{y}=\RePart\bigl(\ip{\zeta}{Dy}+\ip{(\one-D)\zeta}{y}\bigr)\le\norm{\zeta}\norm{Dy}+\norm{(\one-D)\zeta}\norm{y}.
+\]
+Insert $\norm{\zeta}\le\norm{y}$ from $\langle2\rangle2$ and the bounds of $\langle2\rangle8$.
+
+\step{1}{6} (Self-adjoint operators, finitely many vectors, no bound) Let $c=\adj{c}\in\cmt{W}$, $k\in\NN$ and $\xi_1,\dots,\xi_k\in\Hlim$. There are $x_i=\adj{x_i}\in M_i$, $i\in I$, with
+$x_iV_i\xi_m-V_ic\xi_m\to0$ for $m=1,\dots,k$.
+\pf For $i\in I$ let $E_i=K_i^k$ with $\ip{u}{v}=\sum_m\ip{u_m}{v_m}$, let $a^{(k)}u=(au_m)_m$ for $a\in\BH{K_i}$, and $N_i=\{a^{(k)}:a\in M_i\}$. Let $\omega_i=(V_i\xi_m)_m$, $y_i=(V_ic\xi_m)_m$ and
+$y'_i=(V_ic^2\xi_m)_m$ in $E_i$, and $\rho=\bigl(\sum_m(\norm{c\xi_m}^2+\norm{c^2\xi_m}^2)\bigr)^{1/2}$.
+\step{2}{1} $N_i$ is a unital star subalgebra of $\BH{E_i}$, and every self-adjoint element of $N_i$ is $a^{(k)}$ for some $a=\adj{a}\in M_i$.
+\pf $a\mapsto a^{(k)}$ is linear and multiplicative, maps $\one$ to $\one$ and $\adj{(a^{(k)})}=(\adj{a})^{(k)}$. If $a^{(k)}$ is self-adjoint, it equals $a_1^{(k)}$ for $a_1=\frac12(a+\adj{a})\in M_i$.
+\step{2}{2} Let $T\in\cmt{N_i}$ with $\norm{T}\le1$. There are $T_{mn}\in\cmt{M_i}$, $1\le m,n\le k$, with $\norm{T_{mn}}\le1$ and $\ip{u}{Tv}=\sum_{m,n}\ip{u_m}{T_{mn}v_n}$ for $u,v\in E_i$.
+\pf Let $\kappa_n\colon K_i\to E_i$ be the inclusion of summand $n$, an isometry, and $T_{mn}=\adj{\kappa_m}T\kappa_n$. The formula follows from $v=\sum_n\kappa_nv_n$, and $\norm{T_{mn}}\le\norm{T}$. For $a\in M_i$,
+$a^{(k)}\kappa_n=\kappa_na$ and $\adj{\kappa_m}a^{(k)}=a\adj{\kappa_m}$, so $T_{mn}a=\adj{\kappa_m}Ta^{(k)}\kappa_n=\adj{\kappa_m}a^{(k)}T\kappa_n=aT_{mn}$.
+\step{2}{3} For every $\delta>0$, eventually (H1) and (H2) of $\langle1\rangle5$ hold for $E_i$, $N_i$, $\omega_i$, $y_i$, $y'_i$ and $\delta$.
+\pf By $\langle2\rangle2$ the differences in (H1) and (H2) are the sums over $m,n$ of
+\[
+ \ip{V_ic\xi_m}{T_{mn}V_i\xi_n}-\ip{V_i\xi_m}{T_{mn}V_ic\xi_n}\quad\text{and}\quad\ip{V_ic\xi_m}{T_{mn}V_ic\xi_n}-\ip{V_i\xi_m}{T_{mn}V_ic^2\xi_n}.
+\]
+As $c=\adj{c}\in\cmt{W}$, $\langle1\rangle4$ applies with $b=c$ and $\varepsilon=\delta/(k^2+1)$, for $(\eta,\eta')=(\xi_m,\xi_n)$ and for $(\eta,\eta')=(\xi_m,c\xi_n)$. Eventually all these $2k^2$ terms have absolute value at most $\varepsilon$, for all $T$ at once.
+\qedstep{2}
+\pf By $\langle1\rangle5$(i) and $\langle2\rangle1$ choose for every $i\in I$ an $x_i=\adj{x_i}\in M_i$ such that $x_i^{(k)}\omega_i$ has the least distance to $y_i$ among the $a\omega_i$ with $a=\adj{a}\in N_i$. By $\langle1\rangle1$(i)
+$\norm{y_i},\norm{y'_i}\le\rho$. So for every $\delta>0$, by $\langle1\rangle5$(ii) and $\langle2\rangle3$ eventually
+$\sum_m\norm{V_ic\xi_m-x_iV_i\xi_m}^2=\norm{y_i-x_i^{(k)}\omega_i}^2\le\rho\bigl(\sqrt\delta+(\sqrt\delta\,\rho+\delta)^{1/2}\bigr)$. The right side tends to $0$ as $\delta\downarrow0$, and $x_i$ does not depend on $\delta$.
+
+\step{1}{7} (Change of variable) Let $b=\adj{b}\in\cmt{W}$ with $\norm{b}\le\frac12$. There is $c=\adj{c}\in\cmt{W}$ with $cb=bc$, $2c=b(\one+c^2)$ and $(\one+c^2)(\one-\frac12bc)=\one$.
+\pf Let $Z$ be the set of $z=\adj{z}\in\cmt{W}$ with $zb=bz$ and $\norm{z}\le1$, and $f(z)=\frac12b(\one+z^2)$ for $z\in Z$.
+\step{2}{1} $Z$ is closed in norm, $0\in Z$, $f(Z)\subseteq Z$, and $\norm{f(z)-f(z')}\le\frac12\norm{z-z'}$ for $z,z'\in Z$.
+\pf The first two follow from $\langle1\rangle3$. Let $z,z'\in Z$. By $\langle1\rangle3$ $f(z)\in\cmt{W}$. It commutes with $b$ and is self-adjoint, because $b$ and $z^2$ are self-adjoint and commute. Moreover $\norm{f(z)}\le\frac12\cdot\frac12\cdot2=\frac12$, and
+$\norm{f(z)-f(z')}=\frac12\norm{b(z(z-z')+(z-z')z')}\le\frac12\cdot\frac12\cdot2\norm{z-z'}$.
+\step{2}{2} There is $c\in Z$ with $f(c)=c$.
+\pf Let $z_0=0$ and $z_{n+1}=f(z_n)$. By $\langle2\rangle1$ $\norm{z_{n+1}-z_n}\le2^{-n}\norm{z_1}$, so $(z_n)$ is a Cauchy sequence in $Z$. Its limit $c$ is in $Z$, and $f(c)=c$ by continuity of $f$.
+\qedstep{2}
+\pf $f(c)=c$ is $2c=b(\one+c^2)$. With $cb=bc$, $(\one+c^2)(\one-\frac12bc)=\one+c^2-\frac12b(\one+c^2)c=\one+c^2-c^2=\one$.
+
+\step{1}{8} (Bounded elements of a stage algebra) Let $K$ be a finite-dimensional complex inner product space, $M\subseteq\BH{K}$ a unital star subalgebra and $x=\adj{x}\in M$. There are $r,T\in M$ with $r(\one+x^2)=\one$, $rx=xr$, $\norm{r}\le1$, $T=2rx=\adj{T}$ and $\norm{T}\le1$.
+\pf Let $S=\one+x^2\in M$.
+\step{2}{1} $S$ is bijective, its inverse $r$ is in $M$, $\adj{r}=r$, $rx=xr$ and $\norm{r}\le1$.
+\pf For $v\in K$, $\norm{v}^2\le\norm{v}^2+\norm{xv}^2=\ip{v}{Sv}\le\norm{v}\norm{Sv}$, so $\norm{v}\le\norm{Sv}$. So $S$ is injective, hence bijective as $K$ is finite-dimensional, and $\norm{r}\le1$. The linear map $a\mapsto Sa$ of the finite-dimensional space $M$ into itself is
+injective, hence surjective. So $Sr'=\one$ for some $r'\in M$, and $r'=r$. As $S$ is self-adjoint and commutes with $x$, so does its inverse.
+\qedstep{2}
+\pf Let $T=2rx$. By $\langle2\rangle1$ $T\in M$ and $\adj{T}=2xr=T$. For $u\in K$ let $v=ru$. Then $u=Sv$, $Tu=2xv$ and
+$\norm{u}^2-\norm{Tu}^2=\norm{v}^2+2\norm{xv}^2+\norm{x^2v}^2-4\norm{xv}^2=\norm{v-x^2v}^2\ge0$, where $\ip{v}{x^2v}=\norm{xv}^2$ is used twice.
+
+\step{1}{9} (Contractions, finitely many vectors) Let $b=\adj{b}\in\cmt{W}$ with $\norm{b}\le\frac12$, $k\in\NN$ and $\xi_1,\dots,\xi_k\in\Hlim$. There are $T_i=\adj{T_i}\in M_i$, $i\in I$, with $\norm{T_i}\le1$ and $T_iV_i\xi_m-V_ib\xi_m\to0$ for $m=1,\dots,k$.
+\pf Take $c$ from $\langle1\rangle7$ and let $\eta_m=(\one-\frac12bc)\xi_m$. By $\langle1\rangle7$, $\xi_m=(\one+c^2)\eta_m$ and $b\xi_m=2c\eta_m$. Take $x_i$ from $\langle1\rangle6$ for $c$ and the $2k$ vectors $\eta_1,\dots,\eta_k,c\eta_1,\dots,c\eta_k$. Take $r_i,T_i\in M_i$ from
+$\langle1\rangle8$ for $x=x_i$. Let $\theta_i=x_iV_i-V_ic$. Then
+\begin{align*}
+ 2r_i\theta_i\eta_m-2r_ix_i\theta_ic\eta_m&=2r_ix_iV_i\eta_m+2r_ix_iV_ic^2\eta_m-2r_iV_ic\eta_m-2r_ix_i^2V_ic\eta_m\\
+ &=T_iV_i(\one+c^2)\eta_m-2r_i(\one+x_i^2)V_ic\eta_m=T_iV_i\xi_m-V_ib\xi_m .
+\end{align*}
+As $2r_ix_i=T_i$, the norm of the left side is at most $2\norm{\theta_i\eta_m}+\norm{\theta_ic\eta_m}$, which tends to $0$ by the choice of $x_i$.
+
+\step{1}{10} (Selection) Let $\kappa$ be a countable set. For $i\in I$ let $Q_i$ be a nonempty compact subset of a topological space, and for $p\in\kappa$ let $e_{i,p}\colon Q_i\to[0,\infty)$ be continuous. Assume that for every finite $\kappa_0\subseteq\kappa$ and every
+$\varepsilon>0$ there are $z_i\in Q_i$, $i\in I$, such that eventually $e_{i,p}(z_i)<\varepsilon$ for all $p\in\kappa_0$. Then there are $q_i\in Q_i$, $i\in I$, with $e_{i,p}(q_i)\to0$ for every $p\in\kappa$.
+\step{2}{1} There are reals $w_p>0$, $p\in\kappa$, with $\sum_pw_p\le1$. For $i\in I$ the function $F_i(q)=\sum_pw_p\min(1,e_{i,p}(q))$ on $Q_i$ is continuous and has a minimum at some $q_i\in Q_i$.
+\pf Take an injection $\nu\colon\kappa\to\NN$ and $w_p=2^{-\nu(p)-1}$. The terms are continuous with values in $[0,w_p]$, so the series converges uniformly. $Q_i$ is compact and not empty.
+\step{2}{2} $F_i(q_i)\to0$.
+\pf Let $\varepsilon>0$ and let $\kappa_0\subseteq\kappa$ be finite with $\sum_{p\notin\kappa_0}w_p<\varepsilon/2$. Let $z_i$ be as in the assumption for $\kappa_0$ and $\varepsilon/2$. Eventually $0\le F_i(q_i)\le F_i(z_i)\le\frac\varepsilon2\sum_{p\in\kappa_0}w_p+\sum_{p\notin\kappa_0}w_p<\varepsilon$.
+\qedstep{2}
+\pf Let $p\in\kappa$ and $0<\varepsilon\le1$. As $w_p\min(1,e_{i,p}(q_i))\le F_i(q_i)$, by $\langle2\rangle2$ eventually $\min(1,e_{i,p}(q_i))<\varepsilon\le1$, and then $e_{i,p}(q_i)<\varepsilon$.
+
+\step{1}{11} (All vectors) Let $b=\adj{b}\in\cmt{W}$ with $\norm{b}\le\frac12$. There are $T_i=\adj{T_i}\in M_i$, $i\in I$, with $\norm{T_i}\le1$ and $T_iV_i\xi-V_ib\xi\to0$ for every $\xi\in\Hlim$.
+\step{2}{1} There are $\xi_p\in\Hlim$, $p\in\NN$, that form a dense set.
+\pf The limit heat $X\ge0$ is injective with $\xtnorm{X}<\infty$ (\dref{heat-limit}), so $\Hlim$ has a countable dense subset by \mref{heat-separability.of_trace}. It is not empty, as $0\in\Hlim$.
+\step{2}{2} There are $T_i=\adj{T_i}\in M_i$, $i\in I$, with $\norm{T_i}\le1$ and $T_iV_i\xi_p-V_ib\xi_p\to0$ for every $p\in\NN$.
+\pf $\langle1\rangle10$ for $\kappa=\NN$, $Q_i=\{T\in M_i:T=\adj{T},\norm{T}\le1\}$ and $e_{i,p}(T)=\norm{TV_i\xi_p-V_ib\xi_p}$. The set $Q_i$ contains $0$. It is a closed and bounded subset of the finite-dimensional space $\BH{K_i}$, as $M_i$ is a linear subspace, so it is compact. The functions are
+continuous. The assumption on finite sets of vectors is $\langle1\rangle9$.
+\qedstep{2}
+\pf Let $T_i$ be as in $\langle2\rangle2$, $\xi\in\Hlim$ and $\varepsilon>0$. Choose $p$ with $(1+\norm{b})\norm{\xi-\xi_p}<\varepsilon/2$ by $\langle2\rangle1$. By $\langle1\rangle1$(i)
+$\norm{T_iV_i\xi-V_ib\xi}\le\norm{T_iV_i\xi_p-V_ib\xi_p}+(1+\norm{b})\norm{\xi-\xi_p}$, which is eventually less than $\varepsilon$.
+
+\step{1}{12} (b) implies (a).
+\pf Let $b\in\cmt{W}$. Let $b_1=\frac12(b+\adj{b})$ and $b_2=\frac1{2\ii}(b-\adj{b})$. They are self-adjoint, in $\cmt{W}$ by $\langle1\rangle3$, and $b=b_1+\ii b_2$. Choose $t>0$ with $t\norm{b_1}\le\frac12$ and $t\norm{b_2}\le\frac12$. Take $T^1_i$ and $T^2_i$ from
+$\langle1\rangle11$ for $tb_1$ and $tb_2$, and let $B_i=t^{-1}(T^1_i+\ii T^2_i)$. Then $B_i\in M_i$ and $\norm{B_i}\le2/t$. For $\xi\in\Hlim$
+\begin{align*}
+ B_iV_i\xi-V_ib\xi&=t^{-1}(T^1_iV_i\xi-V_itb_1\xi)+\ii t^{-1}(T^2_iV_i\xi-V_itb_2\xi)\to0,\\
+ \adj{B_i}V_i\xi-V_i\adj{b}\xi&=t^{-1}(T^1_iV_i\xi-V_itb_1\xi)-\ii t^{-1}(T^2_iV_i\xi-V_itb_2\xi)\to0 .
+\end{align*}
+By $\langle1\rangle1$(ii) $(B_i)$ converges to $b$ in full output.
+
+\qedstep{1}
+\pf $\langle1\rangle2$ and $\langle1\rangle12$.
+\end{proof}
+\begin{remark}
+(1) The source has a second identity, for the von Neumann algebra generated by $W$. It is not stated here. It follows from (a)$\Leftrightarrow$(b) with \emph{finite-bicommutant}.
+
+(2) No step uses that $l$ is proper. If it is not, both (a) and (b) hold for every $b$.
+
+(3) The operators $x_i$ of $\langle1\rangle6$ need not be bounded in $i$. That is why $\langle1\rangle7$ to $\langle1\rangle9$ are needed.
+
+(4) For Lean. $\langle1\rangle5$ and $\langle1\rangle8$ are statements about one finite-dimensional space, without filters. In $\langle1\rangle7$ one may instead take $c=g(b)$ by the continuous functional calculus with $g(t)=t/(1+\sqrt{1-t^2})$, which is allowed for
+$\norm{b}\le1$. $\langle1\rangle10$ is the selection step of \emph{collar-representatives}, stated again because it is not an output there.
+\end{remark}

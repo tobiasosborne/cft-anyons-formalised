@@ -1,0 +1,76 @@
+id = "collar-representatives"
+title = "A time average over a width that tends to zero turns a weak limit into a full output limit"
+kind = "theorem"
+strand = "limits"
+status = "accepted"
+accepted_sha256 = "e765de3c7c02012f6378387b4ef52b7d7803865d4b9b2041dcde1ddb190390e2"
+rows = ["L83"]
+source_files = ["research/local-time-limit.md", "research/reviews/local-time-limit.md"]
+source_commit = "472349c"
+lean_module = "CftAnyons.Results.Limits.CollarRepresentatives"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''L83.1, freed from the geometry: the sets S_i are the operators of the collar region, and the hypothesis on the averages is (1) of the source, which lieb-robinson.uniform supplies in lattice-limit-net. The sets S_i are closed: without that, or a countably generated filter finer than the cofinite one on a countable index set, the statement is false (one index, S = the averages themselves; found by the prover of the first version, 2026-12-23). In finite dimension one minimiser of a weighted sum of the errors over the compact set of contractions in S_i replaces the choice of widths s(n) of the source, for every filter. The limit space is separable because it carries an injective heat of finite trace norm.
+The time unit is that of the heat limit.'''
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "probe-family"
+
+[[input]]
+kind = "definition"
+ref = "full-output-convergence"
+
+[[input]]
+kind = "definition"
+ref = "smeared-probe"
+
+[[input]]
+kind = "definition"
+ref = "time-translate"
+
+[[input]]
+kind = "module"
+name = "smear"
+ref = "smeared-convergence.convergence"
+type = '''weak limits of bounded probes become full output limits after smearing'''
+
+[[input]]
+kind = "module"
+name = "continuity"
+ref = "output-words.continuity"
+type = '''t ↦ U_t ξ is continuous'''
+
+[[input]]
+kind = "module"
+name = "apply"
+ref = "smeared-probe.apply"
+type = "the smearing is the integral, with the bound by the L¹ norm"
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "smeared-probe.adjoint"
+type = "the adjoint of a smearing is the smearing of the adjoint"
+
+[[input]]
+kind = "module"
+name = "basic"
+ref = "strip-generator-calculus.basic"
+type = "the strip unitaries are unitary, U_0 = 1"
+
+[[input]]
+kind = "module"
+name = "separable"
+ref = "heat-separability.of_trace"
+type = "the limit space is separable"
+
+[[output]]
+name = "representatives"
+type = '''(P : HeatLimit l K G 𝓗) (S : ∀ i, Set (K i →L[ℂ] K i)) (hS : ∀ i, IsClosed (S i)) (B : ∀ i, K i →L[ℂ] K i) (hB : ∀ i, ‖B i‖ ≤ 1) (b : 𝓗 →L[ℂ] 𝓗) (hw : P.HasWeakLimit B b) {s₀ : ℝ} (hs₀ : 0 < s₀) (h : ∀ s : ℝ, 0 < s → s < s₀ → ∃ C : ∀ i, K i →L[ℂ] K i, (∀ i, C i ∈ S i ∧ ‖C i‖ ≤ 1) ∧ Tendsto (fun i ↦ ‖smearedProbe (P.heat i) (B i) ((Set.Icc (-s) s).indicator fun _ ↦ ((2 * s)⁻¹ : ℂ)) - C i‖) l (𝓝 0)) : ∃ C : ∀ i, K i →L[ℂ] K i, (∀ i, C i ∈ S i ∧ ‖C i‖ ≤ 1) ∧ P.FullOutput (fun _ : Unit ↦ C) (fun _ ↦ b)'''
+statement = '''Let a heat limit along any filter $l$ be given (\dref{heat-limit}), closed sets $S_i\subseteq\BH{K_i}$, contractions $B_i\in\BH{K_i}$ with weak physical limit $b$ (\dref{probe-family}), and $s_0>0$. For every $s\in(0,s_0)$ let there be contractions $C^s_i\in S_i$ with $\norm{\smear{X_i}{B_i}{f_s}-C^s_i}\to0$ along $l$, where $f_s=(2s)^{-1}1_{[-s,s]}$ (\dref{smeared-probe}). Then there are contractions $C_i\in S_i$ that converge to $b$ in full output (\dref{full-output-convergence}).'''
+lean = "CftAnyons.HeatLimit.exists_fullOutput_of_average"

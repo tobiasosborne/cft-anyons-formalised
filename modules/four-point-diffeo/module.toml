@@ -2,13 +2,14 @@ id = "four-point-diffeo"
 title = "Circle diffeomorphisms with prescribed values at finitely many points"
 kind = "lemma"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "a91878b4ff382d98824719185757ef2ca2f44f0b6f4eac51975ec070c2448500"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.FourPointDiffeo"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''No upstream row states this module: it belongs to goal G1, the reading of L94 §1 for conformal nets in the usual definition (audits/2026-12-23-next-goals.md §1, ruling 1 of briefs/goals-2026-12-23.md). interpolate for any number of points, by induction: the diffeomorphism that is right at the first k points is followed by a dilation of circle-dilations.dilation which moves the image of the next point to its place and fixes the arc from c to the k-th image. arcs is the case of the four end points of two bounded arcs; the point at infinity is TurnPt(1/2), so c = -1/2. The two arcs may come out exchanged, because the diffeomorphisms preserve the orientation and fix the point at infinity. index-from-one-pair and goal G6 use it.'''
 
 [[input]]
@@ -35,13 +36,6 @@ type = '''(g : OnePoint ℝ ≃ₜ OnePoint ℝ) {f : ℝ → ℝ} (hf : StrictM
     (hc : Continuous f) (hg : ∀ t, g (circleTurnPoint t) = circleTurnPoint (f t))
     {a b : ℝ} (hab : a < b) (hb : b < a + 1) (hfb : f b < f a + 1) :
     (ProperArc.ofTurnIoo a b hab hb).map g = ProperArc.ofTurnIoo (f a) (f b) (hf hab) hfb'''
-
-[[input]]
-kind = "module"
-name = "exists_turn_arc"
-ref = "arc-lifts.exists_turn_arc"
-type = '''(I : ProperArc) :
-    ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), I = ProperArc.ofTurnIoo a b hab hb'''
 
 [[input]]
 kind = "definition"

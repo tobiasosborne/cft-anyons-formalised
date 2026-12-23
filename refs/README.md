@@ -83,3 +83,20 @@ citation, link, form. Check `~/Projects/cft-anyons` and its notes for links befo
 | `index/` | Kawahigashi, Conformal field theory, tensor categories and operator algebras, arXiv:1503.05675 | PDF |
 | `index/` | Giorgetti, Rehren, Braided categories of endomorphisms as invariants for local quantum field theories, arXiv:1512.01995v1 | PDF |
 | `index/` | Carpi, Conti, Hillier, Weiner, Representations of conformal nets, universal C*-algebras and K-theory, arXiv:1202.2543v4 | PDF |
+| `known-nets/` | Henriques, Tener, A genus zero functorial CFT associated to the vacuum sector of a conformal net, arXiv:2608.24437v1; also Every conformal net has an associated unitary VOA, arXiv:2507.20735v3; Integrable VOAs, arXiv:2612.14770v1 | PDF |
+| `known-nets/` | Xu, Mutual information and the global index for conformal nets, arXiv:2612.01718v1 | PDF |
+| `known-nets/` | Tener, Fusion and positivity in chiral conformal field theory, arXiv:1910.08257v3, GAFA 34 (2024) | PDF |
+| `known-nets/` | Gui, Unbounded field operators in categorical extensions of conformal nets, arXiv:2001.03095v5; Comparison of extensions of unitary VOAs and conformal nets, arXiv:2505.03235v3 | PDF |
+| `known-nets/` | Carpi, Kawahigashi, Longo, Weiner, From vertex operator algebras to conformal nets and back, arXiv:1503.01260v4 | PDF |
+| `known-nets/` | Carpi, Gaudio, Giorgetti, Hillier, Haploid algebras in C*-tensor categories and the Schellekens list, arXiv:2211.12790v3 | PDF |
+| `known-nets/` | Dong, Xu, Conformal nets associated with lattices and their orbifolds, arXiv:math/0411499v2 | PDF |
+| `known-nets/` | Xu, Algebraic orbifold conformal field theories, arXiv:math/0004150v1; On a conjecture of Kac–Wakimoto, arXiv:math/9904098v2 | PDF |
+| `known-nets/` | Carpi, Gaudio, Conformal nets from minimal W-algebras, arXiv:2506.04270v2; Gaudio, arXiv:2410.07099v2 | PDF |
+| `known-nets/` | Carpi, Hillier, Kawahigashi, Longo, Xu, N = 2 superconformal nets, arXiv:1207.2398v4 | PDF |
+| `known-nets/` | Kawahigashi, Longo, Noncommutative spectral invariants and black hole entropy, arXiv:math-ph/0405037v2 | PDF |
+| `known-nets/` | Longo, Tanimoto, Rotational KMS states and type I conformal nets, arXiv:1608.08903v2 | PDF |
+| `known-nets/` | Bischoff, Kawahigashi, Longo, Characterization of 2D rational local conformal nets, arXiv:1410.8848v2 | PDF |
+| `known-nets/` | Gaberdiel, Neitzke, arXiv:hep-th/0009235v2; Dong, Li, Mason, arXiv:q-alg/9703016v2; Abe, Buhl, Dong, arXiv:math/0204021v1 | PDF |
+| `known-nets/` | From subfactors to categories and topology II, arXiv:math/0111205v1 | PDF |
+| `known-nets/` | Dong, Jiao, Xu, On the Haagerup vertex operator algebras, arXiv:2611.04778v1; Arhancet, arXiv:2611.03560v2 (**introduction only**) | PDF |
+| `known-nets/` | OpenAI, Strongly rational unitary vertex operator algebras and conformal nets, 25 September 2026, github.com/openai/math; Wang, Yang, arXiv:2612.34460v1 | PDF |
