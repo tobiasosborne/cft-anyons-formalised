@@ -61,8 +61,6 @@ type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [Comple
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
     ∃ U : circleDiffeoGroup → unitary (H →L[ℂ] H),
       LocalImplementers A circleDiffeoGroup U ∧ IsProjectivelyContinuous U ∧
-      (∀ (g : circleDiffeoGroup) (I : ProperArc), (∀ p ∈ (I : Set (OnePoint ℝ)), g.val p = p) →
-        (U g : H →L[ℂ] H) ∈ (A.algebras I).commutant) ∧
       ∀ (g : circleDiffeoGroup) (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ),
         (∀ p, g.val p = m • p) →
           ∃ (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F) (z : ℂ),
@@ -77,6 +75,20 @@ name = "mem"
 ref = "mobius-diffeo.mem"
 type = '''(m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) :
     ∃ g : circleDiffeoGroup, ∀ p, g.val p = m • p'''
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "module"
+name = "fixed"
+ref = "fixed-arc-implementers.commutant"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) {G : Subgroup (OnePoint ℝ ≃ₜ OnePoint ℝ)} {U : G → unitary (H →L[ℂ] H)}
+    (hU : LocalImplementers A.toCircleNet G U) (g : G) (I : ProperArc)
+    (hg : ∀ p ∈ (I : Set (OnePoint ℝ)), g.val p = p) :
+    (U g : H →L[ℂ] H) ∈ (A.algebras I).commutant'''
 
 [[output]]
 name = "covariant"
