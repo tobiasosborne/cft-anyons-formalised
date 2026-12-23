@@ -14,7 +14,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 # The Virasoro relations of the quadratic operators of one real fermion
 
 The operators `L n` of the modes of one real fermion satisfy the Virasoro relations with the central
-term `1 / 2`, for half-integer and for integer modes. The commutator with a mode is a multiple of
+element `1 / 2`, for half-integer and for integer modes. The commutator with a mode is a multiple of
 one mode. If the mode `k` is adjoint to the mode of opposite energy, then `L n` is adjoint to
 `L (-n)`. The sums of the operators of `N` families of modes that anticommute with each other
 satisfy the relations with the central element `N / 2`.
