@@ -26,7 +26,7 @@ The bounds of `CftAnyons.Results.Limits.CorrelationLengthBound` and
 `CftAnyons.Results.Limits.CircuitDepthBound` for Möbius covariant nets on a space of dimension other
 than one. By the theorem of Reeh and Schlieder such a net satisfies their two hypotheses for all
 arcs, so the arcs disappear from the statement: the bounds hold with every constant below one half,
-the largest distance of two arcs in turns.
+the supremum of the distances of two arcs in turns.
 
 * `CftAnyons.LocalMobiusNet.exists_forall_correlationLength_ge`: states of rings that converge to
   the vacuum have no correlation length much shorter than the ring.
@@ -36,9 +36,10 @@ the largest distance of two arcs in turns.
   rational net of this kind, on every unit site, whose ground states obey both bounds.
 * `CftAnyons.exists_completelyRational_finrank_ne_one`: there is such a net.
 
-This is not a proof of criticality. A cat state obeys both bounds too. The decay that is excluded is
-one for operators on whole arcs, the circuits are exact and their gates lie in the algebras of the
-arcs. Nothing is said on the energy gap of a lattice Hamiltonian in units of its couplings.
+This is not a proof of criticality. A cat state on a ring of spins, with all operators on the arcs
+as local observables, obeys both bounds too. The decay that is excluded is one for operators on
+whole arcs, the circuits are exact and their gates lie in the algebras of the arcs. Nothing is said
+on the energy gap of a lattice Hamiltonian in units of its couplings.
 -/
 
 @[expose] public section
