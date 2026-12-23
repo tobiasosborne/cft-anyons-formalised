@@ -25,6 +25,8 @@ import CftAnyons.Results.Nets.LocalisedEvenIndex
 import CftAnyons.Results.Nets.LocalisedEvenNet
 import CftAnyons.Results.Nets.MajoranaHeat
 import CftAnyons.Results.Nets.MajoranaMultiplet
+import CftAnyons.Results.Nets.MajoranaSpaceRigidity
+import CftAnyons.Results.Nets.MobiusDiffeo
 import CftAnyons.Results.Nets.MultipletDiffeos
 
 /-!
@@ -170,6 +172,108 @@ private theorem rotation_apply_of_implements {F H : Type*} [NormedAddCommGroup F
 
 end localisation
 
+section copies
+
+variable {ι : Type} [Fintype ι]
+
+local notation "𝓗" => PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2
+
+/-- Let `T` act on every copy by one operator `t`, and let `T` map exactly the vectors localised in
+`S` to vectors localised in `S'`. Then `t` does the same for one fermion. -/
+private theorem mem_majoranaSpace_iff_of_copies [Nonempty ι] {T : 𝓗 →L[ℂ] 𝓗}
+    {t : lp (fun _ : ℕ ↦ ℂ) 2 → lp (fun _ : ℕ ↦ ℂ) 2} (ht : ∀ x i, T x i = t (x i))
+    {S S' : Set (OnePoint ℝ)}
+    (hT : ∀ x, T x ∈ majoranaMultipletSpace ι S' ↔ x ∈ majoranaMultipletSpace ι S)
+    (y : lp (fun _ : ℕ ↦ ℂ) 2) : t y ∈ majoranaSpace S' ↔ y ∈ majoranaSpace S := by
+  let x : 𝓗 := WithLp.toLp 2 fun _ ↦ y
+  have h₁ : T x ∈ majoranaMultipletSpace ι S' ↔ ∀ _ : ι, t y ∈ majoranaSpace S' :=
+    forall_congr' fun i ↦ by
+      change T x i ∈ _ ↔ _
+      rw [ht x i]
+      exact Iff.rfl
+  have h₂ : x ∈ majoranaMultipletSpace ι S ↔ ∀ _ : ι, y ∈ majoranaSpace S := Iff.rfl
+  exact (forall_const ι).symm.trans (h₁.symm.trans ((hT x).trans (h₂.trans (forall_const ι))))
+
+/-- An operator `r` that acts on every copy by one operator `s`, where `s` moves the localised
+one-fermion spaces like the Möbius map `m`, and that is implemented on the Fock space by an operator
+that fixes the vacuum, is the operator `u g` of a representative `g` of `m`, if `u` is a
+representation that moves the localised spaces and acts on every copy by one operator. -/
+private theorem exists_eq_of_copies [Nonempty ι] {F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F] {c : 𝓗 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}
+    (hc : IsFockRep c Ω) {u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (𝓗 →L[ℂ] 𝓗)}
+    (hneg : (u (-1) : 𝓗 →L[ℂ] 𝓗) = -1)
+    (hu : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : 𝓗),
+      (u g : 𝓗 →L[ℂ] 𝓗) x ∈ majoranaMultipletSpace ι
+        ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔
+          x ∈ majoranaMultipletSpace ι S)
+    (hcop : ∀ g, ∃ t : lp (fun _ : ℕ ↦ ℂ) 2 → lp (fun _ : ℕ ↦ ℂ) 2,
+      ∀ x i, (u g : 𝓗 →L[ℂ] 𝓗) x i = t (x i))
+    {m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ}
+    {s : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2} {r : 𝓗 →L[ℂ] 𝓗} {W : F →L[ℂ] F}
+    (hs : ∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+      s x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S)
+    (hr : ∀ x i, r x i = s (x i)) (hW : W Ω = Ω) (hWc : ∀ f, W * c f = c (r f) * W) :
+    ∃ g : Matrix.SpecialLinearGroup (Fin 2) ℝ,
+      (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) = m ∧ r = u g := by
+  classical
+  obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective m
+  obtain ⟨i₀⟩ := ‹Nonempty ι›
+  have : Nonempty ι := ⟨i₀⟩
+  obtain ⟨t, ht⟩ := hcop g
+  obtain ⟨t', ht'⟩ := hcop g⁻¹
+  have hinv (x : 𝓗) : (u g : 𝓗 →L[ℂ] 𝓗) ((u g⁻¹ : 𝓗 →L[ℂ] 𝓗) x) = x := by
+    have h : (u g : 𝓗 →L[ℂ] 𝓗) * (u g⁻¹ : 𝓗 →L[ℂ] 𝓗) = 1 := by
+      rw [← Submonoid.coe_mul, ← map_mul, mul_inv_cancel, map_one, Submonoid.coe_one]
+    exact DFunLike.congr_fun h x
+  have htt (y : lp (fun _ : ℕ ↦ ℂ) 2) : t (t' y) = y := by
+    have h := congrArg (fun z : 𝓗 ↦ z i₀) (hinv (WithLp.toLp 2 fun _ ↦ y))
+    simpa only [ht, ht'] using h
+  -- the operator `u g⁻¹ * r` in one copy keeps all localised spaces, so it is a real scalar
+  let ins : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] 𝓗 :=
+    (PiLp.continuousLinearEquiv 2 ℂ fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2).symm.toContinuousLinearMap ∘L
+      ContinuousLinearMap.pi fun _ ↦ ContinuousLinearMap.id ℂ _
+  let T : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2 :=
+    PiLp.proj 2 (fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) i₀ ∘L (u g⁻¹ : 𝓗 →L[ℂ] 𝓗) ∘L ins ∘L s
+  have hT (y) : T y = t' (s y) := ht' (ins (s y)) i₀
+  obtain ⟨a, ha⟩ := exists_eq_smul_one_of_majoranaSpace (T := T) fun S x hx ↦
+    (mem_majoranaSpace_iff_of_copies ht (hu g S) _).mp <| by
+      rw [hT, htt]
+      exact (hs S x).mpr hx
+  have hra : r = (a : ℂ) • (u g : 𝓗 →L[ℂ] 𝓗) := by
+    refine ContinuousLinearMap.ext fun x ↦ PiLp.ext fun i ↦ ?_
+    have h : t' (s (x i)) = (a : ℂ) • x i := (hT _).symm.trans (DFunLike.congr_fun ha (x i))
+    have h' : (u g : 𝓗 →L[ℂ] 𝓗) ((a : ℂ) • x) i = s (x i) := by
+      rw [ht, PiLp.smul_apply, ← h, htt]
+    rw [hr, ← h', map_smul]
+    rfl
+  -- the square of a field operator shows that the scalar is a sign
+  have ha1 : a * a = 1 := by
+    let e : 𝓗 := PiLp.single 2 i₀ (lp.single 2 0 1 : lp (fun _ : ℕ ↦ ℂ) 2)
+    have he : ‖e‖ = 1 := by simp [e]
+    have hre : ‖r e‖ ^ 2 = a * a := by
+      rw [hra, smul_apply, norm_smul, Unitary.norm_map, he, mul_one, Complex.norm_real,
+        Real.norm_eq_abs, sq_abs, sq]
+    have h₁ : c e (c e Ω) = Ω := by
+      have h := hc.mul_self e
+      rw [he, one_pow, Complex.ofReal_one, one_smul] at h
+      exact DFunLike.congr_fun h Ω
+    have h₂ : c (r e) (c (r e) Ω) = ((a * a : ℝ) : ℂ) • Ω := by
+      rw [← hre]
+      exact DFunLike.congr_fun (hc.mul_self (r e)) Ω
+    have hWc' (x : F) : W (c e x) = c (r e) (W x) := DFunLike.congr_fun (hWc e) x
+    have h : Ω = ((a * a : ℝ) : ℂ) • Ω := by rw [← h₂, ← hW, ← hWc', ← hWc', h₁]
+    have hΩ : Ω ≠ 0 := norm_ne_zero_iff.mp (hc.norm_vacuum ▸ one_ne_zero)
+    exact_mod_cast (smul_left_injective ℂ hΩ ((one_smul ℂ Ω).trans h)).symm
+  obtain rfl | rfl := mul_self_eq_one_iff.mp ha1
+  · exact ⟨g, rfl, by rw [hra, Complex.ofReal_one, one_smul]⟩
+  · refine ⟨-1 * g, ?_, ?_⟩
+    · rw [QuotientGroup.mk_mul, (QuotientGroup.eq_one_iff _).mpr
+        (Subgroup.mem_center_iff.mpr fun k ↦ (Commute.neg_one_right k).eq), one_mul]
+    · rw [map_mul, Submonoid.coe_mul, hneg, hra, Complex.ofReal_neg, Complex.ofReal_one]
+      exact ContinuousLinearMap.ext fun x ↦ neg_one_smul ℂ _
+
+end copies
+
 /-- The one-particle space of at least one real fermion is not zero. -/
 private theorem nontrivial_multiplet (ι : Type*) [Finite ι] [Nonempty ι] :
     Nontrivial (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) := by
@@ -187,7 +291,11 @@ and `X` are diagonal with the sum of the energies `k + 1 / 2` of the modes. The 
 rotations and `X` is a completely rational vacuum net, and `X` generates the rotations. The net has
 a unique vacuum and is diffeomorphism covariant. The rotation through `θ` is the restriction of
 every operator of the Fock space that fixes the vacuum and implements the phases
-`exp (i (k + 1 / 2) θ)` of the modes. `module: multiplet-completely-rational.net` -/
+`exp (i (k + 1 / 2) θ)` of the modes. In the same way the operator of a Möbius map `m` is the
+restriction of every operator of the Fock space that fixes the vacuum and implements a one-particle
+operator which is, in every copy, one operator that moves the localised one-fermion spaces like `m`.
+The copies must not be mixed: a constant orthogonal matrix preserves every localised space.
+`module: multiplet-completely-rational.net` -/
 theorem exists_isCompletelyRationalVacuumNet_multiplet (ι : Type) [Fintype ι] [DecidableEq ι]
     [Nonempty ι] {F H : Type u} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] [CompleteSpace F]
@@ -212,8 +320,16 @@ theorem exists_isCompletelyRationalVacuumNet_multiplet (ι : Type) [Fintype ι] 
         ∀ x, j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) = W (j x)) ∧
       IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
       (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) ∧
-      A.HasUniqueVacuum ∧ A.IsDiffeomorphismCovariant := by
-  obtain ⟨u, R, hneg, hcont, hu, hrot, hRV, hRmul, hRloc, hRsum, hRfam, hRu, -⟩ :=
+      A.HasUniqueVacuum ∧ A.IsDiffeomorphismCovariant ∧
+      ∀ (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ)
+        (s : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2)
+        (r : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ]
+          PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+        (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+          s x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
+        (∀ x i, r x i = s (x i)) →
+        W Ω = Ω → (∀ f, W * c f = c (r f) * W) → ∀ x, j ((A.U m : H →L[ℂ] H) x) = W (j x) := by
+  obtain ⟨u, R, hneg, hcont, hu, hrot, hRV, hRmul, hRloc, hRsum, hRfam, hRu, hRQ⟩ :=
     exists_multiplet_symmetries ι
   obtain ⟨e, he⟩ := exists_hilbertBasis_multiplet ι
   have hV := isFermionicLocalisation_majoranaMultipletSpace ι
@@ -227,11 +343,26 @@ theorem exists_isCompletelyRationalVacuumNet_multiplet (ι : Type) [Fintype ι] 
   obtain ⟨X, hXb, hX, ht⟩ := exists_heat_of_modes b hb hU
   refine ⟨A, X, b, hA, hΩ, hb, hU, hXb, fun θ r W hr hWΩ hWc ↦ ?_,
     hV.isCompletelyRationalVacuumNet u hu e (fun I J hJ ↦ ?_) hc hj hA hD hX, ht,
-    hasUniqueVacuum_of_diagonal b hb (fun S ↦ mt (sum_half_integer_eq_zero_iff S).mp) hU, hD⟩
+    hasUniqueVacuum_of_diagonal b hb (fun S ↦ mt (sum_half_integer_eq_zero_iff S).mp) hU, hD,
+    fun m s r W hs hr hWΩ hWc ↦ ?_⟩
   · exact rotation_apply_of_implements hW e (fun g hg k ↦ he k.1 k.2 ▸ hrot θ g hg k.1 k.2)
       (fun k ↦ he k.1 k.2 ▸ hr k.1 k.2) hWΩ hWc
   · obtain ⟨R, h₁, h₂, h₃⟩ := exists_split_rotation_multiplet ι hJ
     exact ⟨R, h₁, h₂, h₃ _ e⟩
+  · -- `u g` is `R d` up to a sign, for the diffeomorphism `d` of `g`, and `R d` acts copy by copy
+    obtain ⟨g, rfl, rfl⟩ := exists_eq_of_copies hc hneg hu (fun g ↦ by
+      obtain ⟨d, hd⟩ := exists_circleDiffeo_eq_mobius
+        (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ)
+      obtain ⟨σ, hσ⟩ := hRu d g hd
+      obtain ⟨Q, hQ⟩ := hRQ d
+      refine ⟨fun y ↦ σ • Q y, fun x i ↦ ?_⟩
+      have h : σ • (u g : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ]
+          PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) x i = Q (x i) :=
+        (congrArg (fun z : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2 ↦ z i) (hσ x)).symm.trans
+          (hQ x i)
+      change _ = σ • Q (x i)
+      rw [← h, smul_smul, ← sq, Int.units_sq, one_smul]) hs hr hWΩ hWc
+    exact hW g W hWΩ hWc
 
 /-- **The nets of n real free fermions.** For every `n ≥ 1` there is a completely rational chiral
 net, the even part of n real free fermions, with a unique vacuum. It is diffeomorphism covariant,
@@ -250,7 +381,7 @@ theorem exists_multiplet_example (n : ℕ) (hn : 1 ≤ n) :
   have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
   obtain ⟨F, _, _, _, c, Ω, hc⟩ := exists_isFockRep (PiLp 2 fun _ : Fin n ↦ lp (fun _ : ℕ ↦ ℂ) 2)
   obtain ⟨H, _, _, _, j, hj⟩ := hc.exists_isEvenPart
-  obtain ⟨A, X, b, hA, -, -, -, hb, -, hX, ht, hvac, hdiff⟩ :=
+  obtain ⟨A, X, b, hA, -, -, -, hb, -, hX, ht, hvac, hdiff, -⟩ :=
     exists_isCompletelyRationalVacuumNet_multiplet (Fin n) hc hj
   have := nontrivial_multiplet (Fin n)
   refine ⟨H, _, _, _, A, X, hX, ht, hvac, hdiff, fun I ↦ hA I ▸
@@ -301,7 +432,7 @@ theorem exists_hasLatticeClauses_multiplet (ι : Type) [Fintype ι] [DecidableEq
           IsCentralPairing u.unitaryObj D' ∧
             HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet
               (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X := by
-  obtain ⟨A, X, -, hA, hΩ, -, -, -, hW, hX, ht, hvac, hdiff⟩ :=
+  obtain ⟨A, X, -, hA, hΩ, -, -, -, hW, hX, ht, hvac, hdiff, -⟩ :=
     exists_isCompletelyRationalVacuumNet_multiplet ι hc hj
   refine ⟨A, X, hA, hΩ, hW, hX, ht, hvac, hdiff, fun u ↦ ?_⟩
   obtain ⟨D', P, hP, hD, h, -⟩ := uniformInverse_completelyRational u
