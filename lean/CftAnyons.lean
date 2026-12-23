@@ -494,10 +494,16 @@ import CftAnyons.Results.Carrier.RingClockLocal
 import CftAnyons.Results.Carrier.RingClockLocal.Matrices
 import CftAnyons.Results.Carrier.RingClockTransport
 import CftAnyons.Results.Carrier.RingDimensionBound
+import CftAnyons.Results.Carrier.SectorClockChart
 import CftAnyons.Results.Carrier.SectorClockChart.Arcs
+import CftAnyons.Results.Carrier.SectorClockChart.BranchWords
 import CftAnyons.Results.Carrier.SectorClockChart.Coordinates
+import CftAnyons.Results.Carrier.SectorClockChart.IdleWords
 import CftAnyons.Results.Carrier.SectorClockChart.Pieces
+import CftAnyons.Results.Carrier.SectorClockChart.ProbeMoves
+import CftAnyons.Results.Carrier.SectorClockChart.Program
 import CftAnyons.Results.Carrier.SectorClockChart.ProgramEdges
+import CftAnyons.Results.Carrier.SectorClockChart.Rows
 import CftAnyons.Results.Carrier.SectorClockChart.States
 import CftAnyons.Results.Carrier.SectorClockForm
 import CftAnyons.Results.Carrier.SectorClockForm.Arc
