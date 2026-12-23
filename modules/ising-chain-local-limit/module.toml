@@ -1,0 +1,311 @@
+id = "ising-chain-local-limit"
+title = "Every local operator of the net is a limit from the critical Ising spin chain, in both summands"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.IsingChainLocalLimit"
+prover = ""
+reviewer = ""
+notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. The final step of stage 2. Proof idea: on products of two fields of I the family π is W* (.) W with the unitary W of two-branch-local-equivalence, compatible by the sign rule of two-branch-periodic-cut. The even words in the sampled fields converge in both summands, and Kaplansky is used for the *-algebra of the pairs (T, π_I(T)), as in majorana-ring-net.
+The converse is not stated, and is a goal of its own: that a limit from the arc I with the first component T has the second component π_I(T). For strong limits with adjoints an ideal argument leaves one case to exclude: bounded operators of the arc that tend to 0 where the spin flip is 1 and to 1 where it is -1. In other words, that no local measurement tells the two sectors apart. The lattice operator that exchanges the sectors, a single X_j, tends to 0, so one needs lattice versions of the unitaries W, or a uniform estimate between the two vacua on an arc. Weak limits need Haag duality of the second representation as well.
+π is a representation of the net on the second summand. No covariance is stated.'''
+
+[[input]]
+kind = "module"
+name = "span"
+ref = "periodic-majorana-ring.span"
+type = '''(r : ℕ) :
+    Submodule.span ℝ (majoranaPeriodicSite r '' Set.Iio (4 * r)) = ⊤'''
+
+[[input]]
+kind = "module"
+name = "orthonormal"
+ref = "periodic-majorana-ring.orthonormal"
+type = '''{r x y : ℕ} (hx : x < 4 * r) (hy : y < 4 * r) :
+    (⟪majoranaPeriodicSite r x, majoranaPeriodicSite r y⟫_ℂ).re = if x = y then 1 else 0'''
+
+[[input]]
+kind = "module"
+name = "period"
+ref = "periodic-majorana-ring.period"
+type = '''(r x : ℕ) :
+    majoranaPeriodicSite r (x + 4 * r) = majoranaPeriodicSite r x'''
+
+[[input]]
+kind = "module"
+name = "seam"
+ref = "majorana-ring.seam"
+type = '''{r : ℕ} (hr : 0 < r) (x : ℕ) : majoranaSite r (x + 4 * r) = -majoranaSite r x'''
+
+[[input]]
+kind = "module"
+name = "relations"
+ref = "ising-chain-majoranas.relations"
+type = '''(n : ℕ) [NeZero n] :
+    (∀ x < 2 * n, IsSelfAdjoint (chainMajorana n x)) ∧
+    (∀ x < 2 * n, ∀ y < 2 * n, chainMajorana n x * chainMajorana n y +
+      chainMajorana n y * chainMajorana n x = if x = y then 2 else 0) ∧
+    (∀ T : SpinWords n 2 →L[ℂ] SpinWords n 2, (∀ x < 2 * n, Commute T (chainMajorana n x)) →
+      ∃ z : ℂ, T = z • 1) ∧
+    IsSelfAdjoint (spinString n n) ∧ spinString n n * spinString n n = 1 ∧
+    ∀ x < 2 * n, spinString n n * chainMajorana n x = -(chainMajorana n x * spinString n n)'''
+
+[[input]]
+kind = "module"
+name = "pairs"
+ref = "ising-chain-majoranas.pairs"
+type = '''(n : ℕ) [NeZero n] :
+    (∀ i < n, Complex.I • (chainMajorana n (2 * i) * chainMajorana n (2 * i + 1)) =
+      pauliZ n (i : ℕ)) ∧
+    (∀ i, i + 1 < n → Complex.I • (chainMajorana n (2 * i + 1) * chainMajorana n (2 * i + 2)) =
+      pauliX n (i : ℕ) * pauliX n (i + 1 : ℕ)) ∧
+    Complex.I • (chainMajorana n (2 * n - 1) * chainMajorana n 0) =
+      -(spinString n n * (pauliX n (n - 1 : ℕ) * pauliX n 0))'''
+
+[[input]]
+kind = "module"
+name = "map"
+ref = "two-branch-periodic-cut.map"
+type = '''(a : ℝ) :
+    ∃ R : TwoBranchL2 ≃ₗᵢ[ℝ] TwoBranchL2, ∀ p q, IsTwoBranchPeriodicCut a p q ↔ R p = q'''
+
+[[input]]
+kind = "module"
+name = "sign"
+ref = "two-branch-periodic-cut.sign"
+type = '''(I : ProperArc) {a a' : ℝ}
+    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ)))
+    (ha' : circleTurnPoint a' ∉ (I : Set (OnePoint ℝ))) :
+    ∃ σ : ℤˣ, ∀ p ∈ twoBranchSpace (I : Set (OnePoint ℝ)), ∀ q q' : TwoBranchL2,
+      IsTwoBranchPeriodicCut a p q → IsTwoBranchPeriodicCut a' p q' → q' = σ • q'''
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "two-branch-local-equivalence.unitary"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω)
+    (hj : IsEvenPart c Ω j) (I : ProperArc) {a : ℝ}
+    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ))) :
+    ∃ W : H ≃ₗᵢ[ℂ] H, ∀ p ∈ twoBranchSpace (I : Set (OnePoint ℝ)),
+      ∀ p' ∈ twoBranchSpace (I : Set (OnePoint ℝ)), ∀ q q', IsTwoBranchPeriodicCut a p q →
+        IsTwoBranchPeriodicCut a p' q' → ∀ ξ η, j η = c q (c q' (j ξ)) →
+          j (W η) = c p (c p' (j (W ξ)))'''
+
+[[input]]
+kind = "module"
+name = "samples"
+ref = "periodic-sampled-fields.samples"
+type = '''(I : ProperArc) {a : ℝ} (ha₀ : 0 ≤ a)
+    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ))) {p q : TwoBranchL2}
+    (hp : p ∈ twoBranchSpace (I : Set (OnePoint ℝ))) (hpq : IsTwoBranchPeriodicCut a p q) :
+    ∃ s : ∀ _ : ℕ, ℕ →₀ ℝ,
+      (∀ r, ∀ x ∈ (s r).support, 4 * r * a < x ∧ (x : ℝ) < 4 * r * (a + 1) ∧
+        circleTurnPoint (x / (4 * r)) ∈ (I : Set (OnePoint ℝ)) ∧
+        circleTurnPoint (((x / 2 : ℕ) : ℝ) / (2 * r)) ∈ (I : Set (OnePoint ℝ))) ∧
+      Tendsto (fun r ↦ majoranaRingEmbedding r ((s r).sum fun x t ↦ t • majoranaSite r x))
+        atTop (𝓝 p) ∧
+      Tendsto (fun r ↦ majoranaRingEmbedding r ((s r).sum fun x t ↦ t • majoranaPeriodicSite r x))
+        atTop (𝓝 q)'''
+
+[[input]]
+kind = "module"
+name = "net"
+ref = "two-branch-net.net"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
+    ∃ B : CircleNet H, (∀ I, B.algebras I = evenAlgebra c j (twoBranchSpace I)) ∧ j B.vacuum = Ω ∧
+      B.IsHaagDual ∧ B.HasCyclicSeparatingVacuum ∧ B.IsInnerContinuous ∧
+      ∀ I, ∃ a ∈ B.algebras I, ∃ b ∈ B.algebras I, ¬ Commute a b'''
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "two-branch-space.mono"
+type = '''{S T : Set (OnePoint ℝ)} (h : S ⊆ T) :
+    twoBranchSpace S ≤ twoBranchSpace T'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "two-branch-space.standard"
+type = '''(I : ProperArc) :
+    ∃ K : StandardSubspace TwoBranchL2,
+      K.toClosedSubmodule = twoBranchSpace (I : Set (OnePoint ℝ))'''
+
+[[input]]
+kind = "module"
+name = "invariant"
+ref = "even-algebra-rules.invariant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (f g : h) (x : H) :
+    c f (c g (j x)) ∈ Set.range j'''
+
+[[input]]
+kind = "module"
+name = "generator"
+ref = "even-algebra-rules.generator"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {j : H →ₗᵢ[ℂ] F} (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (f g : h) (x : H) :
+    j (adjoint j.toContinuousLinearMap (c f (c g (j x)))) = c f (c g (j x))'''
+
+[[input]]
+kind = "module"
+name = "commutant"
+ref = "even-algebra-rules.commutant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (V : Set h) (T : H →L[ℂ] H) :
+    T ∈ (evenAlgebra c j V).commutant ↔
+      ∀ f ∈ V, ∀ g ∈ V, ∀ x, c f (c g (j (T x))) = j (T (adjoint j.toContinuousLinearMap (c f (c g (j x)))))'''
+
+[[input]]
+kind = "module"
+name = "norm"
+ref = "fock-representation-rules.norm"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f : h) :
+    ‖c f‖ = ‖f‖'''
+
+[[input]]
+kind = "module"
+name = "irreducible"
+ref = "fock-representation-rules.irreducible"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {T : F →L[ℂ] F}
+    (hT : ∀ f, Commute T (c f)) : ∃ z : ℂ, T = z • 1'''
+
+[[input]]
+kind = "module"
+name = "parity"
+ref = "fock-representation-rules.parity"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) (x : F) :
+    (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-one-particle"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-space"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-periodic-cut"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-string"
+
+[[input]]
+kind = "definition"
+ref = "pauli-x"
+
+[[input]]
+kind = "definition"
+ref = "pauli-z"
+
+[[input]]
+kind = "definition"
+ref = "chain-majorana"
+
+[[input]]
+kind = "definition"
+ref = "ising-even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "ising-chain-embedding"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-sum-two"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[output]]
+name = "local"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    {B : CircleNet H} (hB : ∀ I : ProperArc, B.algebras I = evenAlgebra c j (twoBranchSpace I))
+    {V : ∀ k : ℕ, SpinWords (2 * (k + 1)) 2 →ₗᵢ[ℂ] WithLp 2 (H × H)}
+    (hV : ∀ k, IsIsingChainEmbedding c Ω j (k + 1) (V k)) :
+    ∃ π : ProperArc → (H →L[ℂ] H) → (H →L[ℂ] H),
+      B.IsLocallyNormalFamily Set.univ π ∧
+      -- the representation on the products of two fields of an arc
+      (∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+        ∀ p ∈ twoBranchSpace (I : Set (OnePoint ℝ)), ∀ p' ∈ twoBranchSpace (I : Set (OnePoint ℝ)),
+          ∀ q q', IsTwoBranchPeriodicCut a p q → IsTwoBranchPeriodicCut a p' q' → ∀ ξ,
+            j (π I (adjoint j.toContinuousLinearMap ∘L (c p * c p') ∘L j.toContinuousLinearMap) ξ) =
+              c q (c q' (j ξ))) ∧
+      -- it is irreducible
+      (∀ T : H →L[ℂ] H, (∀ I, ∀ A ∈ B.algebras I, Commute T (π I A)) → ∃ z : ℂ, T = z • 1) ∧
+      -- every operator of the net, in both summands, is a limit from the same arc of the chain
+      ∀ I, ∀ T ∈ B.algebras I, ∃ A : ∀ k : ℕ, SpinWords (2 * (k + 1)) 2 →L[ℂ] SpinWords (2 * (k + 1)) 2,
+        (∀ k, A k ∈ isingEvenAlgebra (2 * (k + 1)) (I : Set (OnePoint ℝ))) ∧
+        (∀ k, ‖A k‖ ≤ 2 * ‖T‖) ∧
+        (∀ ξ, Tendsto (fun k ↦ V k (A k (adjoint (V k).toContinuousLinearMap ξ))) atTop
+          (𝓝 (WithLp.toLp 2 (T ξ.fst, π I T ξ.snd)))) ∧
+        ∀ ξ, Tendsto (fun k ↦ V k (adjoint (A k) (adjoint (V k).toContinuousLinearMap ξ))) atTop
+          (𝓝 (WithLp.toLp 2 (adjoint T ξ.fst, adjoint (π I T) ξ.snd)))'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\TwoBr$ on $F$ with an even part $j\colon H\to F$ \dref{fock-representation} \dref{fock-even-part} \dref{two-branch-one-particle}. Let $B$ be a net on the circle on $H$ \dref{circle-net} with $B(I)=\EvenAlg{c}{\TwoBrSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{two-branch-space} \dref{proper-circle-arc}. For $k\in\NN$ let $V_k$ be a linear isometry of the spin word space of $2(k+1)$ letters with two values \dref{spin-word-space} into $H\oplus H$ \dref{hilbert-sum-two} that compares the chain of $2(k+1)$ spins with the two branches \dref{ising-chain-embedding}. There is a family of maps $\pi_I\colon\BH{H}\to\BH{H}$, $I$ a proper arc, such that:
+
+(i) $\pi$ is a locally normal family for $B$ on all proper arcs \dref{locally-normal-family};
+
+(ii) let $a\in\RR$ with $\TurnPt{a}\notin I$ \dref{circle-turn-point}, $p,p'\in\TwoBrSp{I}$ with the periodic vectors $q,q'$ cut at $a$ \dref{two-branch-periodic-cut}, and $T=\adj jc(p)c(p')j$. Then $j\pi_I(T)\xi=c(q)c(q')j\xi$ for all $\xi\in H$;
+
+(iii) an operator on $H$ that commutes with $\pi_I(A)$ for every proper arc $I$ and every $A\in B(I)$ is a multiple of $\one$;
+
+(iv) for every proper arc $I$ and every $T\in B(I)$ there are $A_k\in\IsingEven{2(k+1)}{I}$, $k\in\NN$ \dref{ising-even-algebra}, with $\norm{A_k}\le2\norm{T}$, $V_kA_k\adj{V_k}(\xi,\eta)\to(T\xi,\pi_I(T)\eta)$ and $V_k\adj{A_k}\adj{V_k}(\xi,\eta)\to(\adj T\xi,\adj{\pi_I(T)}\eta)$ as $k\to\infty$, for all $\xi,\eta\in H$.'''
+lean = "CftAnyons.exists_isingChain_localLimit"

@@ -118,6 +118,8 @@ import CftAnyons.Defs.HeatLimit
 import CftAnyons.Defs.HilbertTensor
 import CftAnyons.Defs.HilbertTensorPow
 import CftAnyons.Defs.InverseTwist
+import CftAnyons.Defs.IsingChain
+import CftAnyons.Defs.IsingChainEmbedding
 import CftAnyons.Defs.LatticeArc
 import CftAnyons.Defs.LatticeLaplacian
 import CftAnyons.Defs.LatticeMode
@@ -164,6 +166,7 @@ import CftAnyons.Defs.PairWindow
 import CftAnyons.Defs.PairWord
 import CftAnyons.Defs.PastedRepresentation
 import CftAnyons.Defs.PeriodicBank
+import CftAnyons.Defs.PeriodicMajoranaRing
 import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PlaneWaveTower
 import CftAnyons.Defs.PolarIsometry
