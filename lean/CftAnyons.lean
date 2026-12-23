@@ -27,7 +27,6 @@ import CftAnyons.Defs.SpinGate
 import CftAnyons.ForMathlib.Ell2Basis
 import CftAnyons.ForMathlib.FamilyBlock
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
-import CftAnyons.ForMathlib.HilbertBasisRange
 import CftAnyons.ForMathlib.HilbertBasisSum
 import CftAnyons.ForMathlib.HilbertSchmidtSum
 import CftAnyons.ForMathlib.NearbyOrthogonalUnit
@@ -342,6 +341,7 @@ import CftAnyons.ForMathlib.HeatTraceEigenbasis
 import CftAnyons.ForMathlib.HilbertBasisDiagonal
 import CftAnyons.ForMathlib.HilbertBasisDiagonalConj
 import CftAnyons.ForMathlib.HilbertBasisDiagonalUnitary
+import CftAnyons.ForMathlib.HilbertBasisRange
 import CftAnyons.ForMathlib.HilbertBasisWeightedShift
 import CftAnyons.ForMathlib.IndicatorCfc
 import CftAnyons.ForMathlib.InnerMapIsometry
@@ -448,8 +448,8 @@ import CftAnyons.ForMathlib.StrongFunctionalCalculus
 import CftAnyons.ForMathlib.StrongOperatorIntegral
 import CftAnyons.ForMathlib.StrongSeparability
 import CftAnyons.ForMathlib.StronglyMeasurableOperator
-import CftAnyons.ForMathlib.TendstoOfNormOfDenseSpan
 import CftAnyons.ForMathlib.SubseqClusterPoint
+import CftAnyons.ForMathlib.TendstoOfNormOfDenseSpan
 import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.TensorProductDensity
 import CftAnyons.ForMathlib.TensorOperator
@@ -606,6 +606,7 @@ import CftAnyons.Results.Fermion.AlternatingStandardSubspace
 import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.EvenDuality
 import CftAnyons.Results.Fermion.EvenExpectations
+import CftAnyons.Results.Fermion.EvenIndexFour
 import CftAnyons.Results.Fermion.EvenSplit
 import CftAnyons.Results.Fermion.FockIsometry
 import CftAnyons.Results.Fermion.FockRepresentationExists
@@ -613,6 +614,7 @@ import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.GradedTensorFock
 import CftAnyons.Results.Fermion.HalfParity
 import CftAnyons.Results.Fermion.ImplementerContinuity
+import CftAnyons.Results.Fermion.MajoranaIndexFour
 import CftAnyons.Results.Fermion.MajoranaRing
 import CftAnyons.Results.Fermion.MajoranaRingEnergy
 import CftAnyons.Results.Fermion.MajoranaSplit
@@ -641,6 +643,7 @@ import CftAnyons.Results.Fusion.ClockGroupCode
 import CftAnyons.Results.Fusion.CollarArithmetic
 import CftAnyons.Results.Fusion.ConformalNetHypotheses
 import CftAnyons.Results.Fusion.CyclicHamiltonian
+import CftAnyons.Results.Fusion.CyclicPunctures
 import CftAnyons.Results.Fusion.DualHalfBraiding
 import CftAnyons.Results.Fusion.Duality
 import CftAnyons.Results.Fusion.FPDimConjugate
@@ -754,12 +757,12 @@ import CftAnyons.Results.Limits.HeatFunctions.Proj
 import CftAnyons.Results.Limits.HeatFunctions.Strip
 import CftAnyons.Results.Limits.HeatFunctions.Trace
 import CftAnyons.Results.Limits.HeatBands
-import CftAnyons.Results.Limits.HeatSelection
 import CftAnyons.Results.Limits.HeatBands.Band
 import CftAnyons.Results.Limits.HeatBands.Convergence
 import CftAnyons.Results.Limits.HeatBands.LimitTail
 import CftAnyons.Results.Limits.HeatBands.Spectrum
 import CftAnyons.Results.Limits.HeatBands.TraceTail
+import CftAnyons.Results.Limits.HeatSelection
 import CftAnyons.Results.Limits.HeatTrace
 import CftAnyons.Results.Limits.HilbertDirectLimit
 import CftAnyons.Results.Limits.JointCompressionRules
@@ -895,10 +898,6 @@ import CftAnyons.Results.Nets.MajoranaOddSector.OddHeat
 import CftAnyons.Results.Nets.MajoranaOddSector.OddRotations
 import CftAnyons.Results.Nets.MajoranaImplementers
 import CftAnyons.Results.Nets.MajoranaOneParticle
-import CftAnyons.Results.Nets.MajoranaRingHeat
-import CftAnyons.Results.Nets.MajoranaRingHeat.DiagonalLimit
-import CftAnyons.Results.Nets.MajoranaRingHeat.Modes
-import CftAnyons.Results.Nets.MajoranaRingNet
 import CftAnyons.Results.Nets.MobiusDiffeo
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension
@@ -913,7 +912,6 @@ import CftAnyons.Results.Nets.ReferenceVacuumCopy
 import CftAnyons.Results.Nets.RefinementGates
 import CftAnyons.Results.Nets.RunOperators
 import CftAnyons.Results.Nets.RunCollar
-import CftAnyons.Results.Nets.SampledFields
 import CftAnyons.Results.Nets.SectorLocalisation
 import CftAnyons.Results.Nets.ShortArcExtension
 import CftAnyons.Results.Nets.ShortArcExtension.Covariance
@@ -947,6 +945,7 @@ import CftAnyons.Results.Nets.FixedArcImplementers
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.CommonCodeLifts
 import CftAnyons.Results.Nets.CriticalIsingRing
+import CftAnyons.Results.Nets.DisjointEndomorphismBound
 import CftAnyons.Results.Nets.FourPointDiffeo
 import CftAnyons.Results.Nets.HeatWeightSpaces
 import CftAnyons.Results.Nets.IndexFromOnePair
@@ -955,6 +954,13 @@ import CftAnyons.Results.Nets.MajoranaDiffeoCovariance
 import CftAnyons.Results.Nets.MajoranaDuality
 import CftAnyons.Results.Nets.MajoranaDuality.Contraction
 import CftAnyons.Results.Nets.MajoranaDuality.WeakLimit
+import CftAnyons.Results.Nets.MajoranaRingHeat
+import CftAnyons.Results.Nets.MajoranaRingHeat.DiagonalLimit
+import CftAnyons.Results.Nets.MajoranaRingHeat.Modes
+import CftAnyons.Results.Nets.MajoranaRingLimitNet
+import CftAnyons.Results.Nets.MajoranaRingLimitNet.Interaction
+import CftAnyons.Results.Nets.MajoranaRingLimitNet.UniformlyLocal
+import CftAnyons.Results.Nets.MajoranaRingNet
 import CftAnyons.Results.Nets.MajoranaSpaceRigidity
 import CftAnyons.Results.Nets.MovingSector
 import CftAnyons.Results.Nets.SectorMoveDefect
@@ -973,6 +979,7 @@ import CftAnyons.Results.Nets.RigidityFromFiniteIndex
 import CftAnyons.Results.Nets.RotationHeat
 import CftAnyons.Results.Nets.RotationInvariantVector
 import CftAnyons.Results.Nets.RotationWeights
+import CftAnyons.Results.Nets.SampledFields
 import CftAnyons.Results.Nets.SectorCellCopy
 import CftAnyons.Results.Nets.SectorCodesExist
 import CftAnyons.Results.Nets.SectorDataExist
@@ -1019,9 +1026,6 @@ import CftAnyons.Results.Nets.VacuumMoveDefect
 import CftAnyons.Results.Nets.VacuumMoveDefect.Sector
 import CftAnyons.Results.Nets.WindowLifts
 import CftAnyons.Results.Nets.WordFibres
-import CftAnyons.Results.Nets.MajoranaRingLimitNet
-import CftAnyons.Results.Nets.MajoranaRingLimitNet.Interaction
-import CftAnyons.Results.Nets.MajoranaRingLimitNet.UniformlyLocal
 import CftAnyons.Results.Nets.TwoBranchNet
 import CftAnyons.Results.Nets.TwoBranchSpace
 import CftAnyons.Results.Reconstruction.DefectIdentities

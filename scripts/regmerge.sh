@@ -14,6 +14,7 @@ W=$(git -C "$ROOT" worktree list | awk -v b="[$branch]" '$3==b {print $1}')
 # Before the lock: bring the branch up to the last pushed main and build it in its worktree, among the workers' builds.
 # So a branch that does not build blocks nobody, and under the lock only what landed meanwhile is compiled.
 PREMERGE_REF=origin/main "$ROOT/scripts/premerge.sh" "$branch" || { echo "premerge failed, nothing merged"; exit 1; }
+mkdir -p "$W/lean/scratch"
 (cd "$W/lean" && scripts/lake.sh build > "$W/lean/scratch/prebuild.log" 2>&1) \
   || { echo "the branch does not build, see $W/lean/scratch/prebuild.log"; exit 1; }
 # One lock from here to the landing, so main cannot move between the last merge of main into the branch and
