@@ -57,15 +57,17 @@ private theorem sum_half_integer_eq_one_iff {ι : Type*} {S : Finset (ℕ × ι)
   obtain ⟨m, hm⟩ := hS
   lia
 
-/-- The eigenspace of energy one has dimension `n (n - 1) / 2`: different numbers of fermions have
-different nets. `module: multiplet-completely-rational.energy_one` -/
+/-- The space of energy one has the finite dimension `n (n - 1) / 2`. So for different `n ≥ 1` the
+nets with their rotations and heats are not unitarily equivalent.
+`module: multiplet-completely-rational.energy_one` -/
 theorem finrank_eigenspace_energy_one (ι : Type*) [Fintype ι] {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] {X : H →L[ℂ] H}
     (b : HilbertBasis {S : Finset (ℕ × ι) // Even S.card} ℂ H)
     (hb : ∀ S : {S : Finset (ℕ × ι) // Even S.card},
       X (b S) = (Real.exp (-∑ k ∈ S.1, ((k.1 : ℝ) + 1 / 2)) : ℂ) • b S) :
-    Module.finrank ℂ (Module.End.eigenspace (X : H →ₗ[ℂ] H) (Real.exp (-1) : ℂ)) =
-      (Fintype.card ι).choose 2 := by
+    FiniteDimensional ℂ (Module.End.eigenspace (X : H →ₗ[ℂ] H) (Real.exp (-1) : ℂ)) ∧
+      Module.finrank ℂ (Module.End.eigenspace (X : H →ₗ[ℂ] H) (Real.exp (-1) : ℂ)) =
+        (Fintype.card ι).choose 2 := by
   classical
   -- The sets of energy one are the images of the sets of two fermions.
   let f : ι ↪ ℕ × ι := .sectR 0 ι
@@ -88,10 +90,16 @@ theorem finrank_eigenspace_energy_one (ι : Type*) [Fintype ι] {H : Type*} [Nor
           obtain rfl : n = 0 := h _ hi
           exact ⟨i, ⟨_, hi, rfl⟩, rfl⟩
       exact ⟨S.image Prod.snd, by rw [← Finset.card_map f, h', hS], h'⟩
-  rw [b.finrank_eigenspace hb (s := T.subtype fun S ↦ Even S.card) fun S ↦ ?_,
-    Finset.card_subtype, Finset.filter_true_of_mem fun S hS ↦ ((hT S).mp hS).1 ▸ even_two,
-    Finset.card_map, Finset.card_powersetCard, Finset.card_univ]
-  rw [Finset.mem_subtype, hT, ← sum_half_integer_eq_one_iff S.2]
-  rw [Complex.ofReal_inj, Real.exp_eq_exp, neg_inj]
+  have hs (S : {S : Finset (ℕ × ι) // Even S.card}) :
+      S ∈ T.subtype (fun S : Finset (ℕ × ι) ↦ Even S.card) ↔
+        (Real.exp (-∑ k ∈ S.1, ((k.1 : ℝ) + 1 / 2)) : ℂ) = (Real.exp (-1) : ℂ) := by
+    rw [Finset.mem_subtype, hT, ← sum_half_integer_eq_one_iff S.2]
+    rw [Complex.ofReal_inj, Real.exp_eq_exp, neg_inj]
+  refine ⟨?_, ?_⟩
+  · rw [b.eigenspace_eq_span hb hs]
+    exact .span_of_finite ℂ (Set.finite_range _)
+  rw [b.finrank_eigenspace hb hs, Finset.card_subtype,
+    Finset.filter_true_of_mem fun S hS ↦ ((hT S).mp hS).1 ▸ even_two, Finset.card_map,
+    Finset.card_powersetCard, Finset.card_univ]
 
 end CftAnyons
