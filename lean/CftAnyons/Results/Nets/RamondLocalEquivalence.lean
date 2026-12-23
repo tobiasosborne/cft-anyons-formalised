@@ -173,8 +173,8 @@ theorem exists_ramond_extension (I : ProperArc) {a : ℝ}
   have horth {x} (hx : x ∈ majoranaSpace (ProperArc.ofTurnIoo b c hbc hc : Set (OnePoint ℝ)))
       (n : ℕ) : (inner ℂ (g n) x).re = 0 ∧ (inner ℂ (g' n) x).re = 0 := by
     rw [← ProperArc.coe_ofTurnIoo l l' hl hl'] at hg
-    exact ⟨re_inner_eq_zero_of_disjoint hdisj' (hg n).1 hx,
-      re_inner_eq_zero_of_disjoint hdisj' (hg n).2 hx⟩
+    exact ⟨re_inner_eq_zero_of_disjoint_arcs hdisj' (hg n).1 hx,
+      re_inner_eq_zero_of_disjoint_arcs hdisj' (hg n).2 hx⟩
   obtain ⟨T, hT, hTs⟩ := exists_absorption (ell2Basis ℕ) g g' h₁ h₂ h₃ hsum
   obtain ⟨Q, hQ, d, hQs⟩ := exists_ramond_rotation hap (by linarith) hqa hq
   obtain ⟨B, hB, -⟩ := exists_isRamondCut_iff a
@@ -229,7 +229,7 @@ theorem IsFockRep.exists_ramond_localisation {F H : Type*} [NormedAddCommGroup F
   obtain ⟨g, hg, -, -, hg₁, -⟩ := exists_almost_complex_pair I.compl one_pos
   obtain ⟨W, hW⟩ := hc.exists_even_localisation hc₂ hj hj₂ S (ell2Basis ℕ) (hSs ℕ _) hg₁
     (X := majoranaSpace (I : Set (OnePoint ℝ)))
-    fun x hx ↦ re_inner_eq_zero_of_disjoint I.disjoint_compl.symm hg hx
+    fun x hx ↦ re_inner_eq_zero_of_disjoint_arcs I.disjoint_compl.symm hg hx
   refine ⟨W, fun x hx x' hx' y y' hy hy' ξ η h ↦ hW x hx x' hx' ξ η ?_⟩
   obtain rfl := hS x hx y hy
   obtain rfl := hS x' hx' y' hy'

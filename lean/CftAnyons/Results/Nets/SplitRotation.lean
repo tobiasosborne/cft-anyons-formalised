@@ -106,7 +106,7 @@ theorem exists_almost_complex_pair (K : ProperArc) {ε : ℝ} (hε : 0 < ε) :
 
 /-- Vectors localised in disjoint arcs are orthogonal for the real inner product.
 Auxiliary to `module: split-rotation.exists` -/
-theorem re_inner_eq_zero_of_disjoint {S L : ProperArc}
+theorem re_inner_eq_zero_of_disjoint_arcs {S L : ProperArc}
     (h : Disjoint (S : Set (OnePoint ℝ)) L) {x y : lp (fun _ : ℕ ↦ ℂ) 2}
     (hx : x ∈ majoranaSpace (S : Set (OnePoint ℝ)))
     (hy : y ∈ majoranaSpace (L : Set (OnePoint ℝ))) : (inner ℂ x y).re = 0 := by
@@ -163,13 +163,13 @@ theorem exists_almost_complex_pairs {a a' : ℝ} (h : a < a') (h' : a' < a + 1) 
     fun m n ↦ ?_, ?_⟩
   · split_ifs with hmn
     · exact hmn ▸ hself (hg₁ m)
-    · exact re_inner_eq_zero_of_disjoint (hK hmn) (hg m) (hg n)
+    · exact re_inner_eq_zero_of_disjoint_arcs (hK hmn) (hg m) (hg n)
   · split_ifs with hmn
     · exact hmn ▸ hself (hg₁' m)
-    · exact re_inner_eq_zero_of_disjoint (hK hmn) (hg' m) (hg' n)
+    · exact re_inner_eq_zero_of_disjoint_arcs (hK hmn) (hg' m) (hg' n)
   · rcases eq_or_ne m n with rfl | hmn
     · exact hgg' m
-    · exact re_inner_eq_zero_of_disjoint (hK hmn) (hg m) (hg' n)
+    · exact re_inner_eq_zero_of_disjoint_arcs (hK hmn) (hg m) (hg' n)
   · refine (summable_geometric_of_lt_one (r := (1 / 4 : ℝ)) (by norm_num)
       (by norm_num)).of_nonneg_of_le (fun n ↦ sq_nonneg _) fun n ↦ ?_
     calc ‖Complex.I • g n - g' n‖ ^ 2 ≤ ((1 / 2) ^ n) ^ 2 := by gcongr; exact (hd n).le
@@ -187,8 +187,8 @@ private theorem exists_arc_absorption {a a' : ℝ} (h : a < a') (h' : a' < a + 1
   obtain ⟨T, hT, hTs⟩ := exists_absorption (ell2Basis ℕ) g g' h₁ h₂ h₃ hsum
   refine ⟨T, fun L hL x hx ↦ hT x fun n ↦ ?_, hTs⟩
   rw [← ProperArc.coe_ofTurnIoo a a' h h'] at hL hg
-  exact ⟨re_inner_eq_zero_of_disjoint hL.symm (hg n).1 hx,
-    re_inner_eq_zero_of_disjoint hL.symm (hg n).2 hx⟩
+  exact ⟨re_inner_eq_zero_of_disjoint_arcs hL.symm (hg n).1 hx,
+    re_inner_eq_zero_of_disjoint_arcs hL.symm (hg n).2 hx⟩
 
 /-! ### The angle and the rotation -/
 
