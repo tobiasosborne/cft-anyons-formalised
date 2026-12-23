@@ -12,6 +12,7 @@ public import Mathlib.Analysis.InnerProductSpace.StarOrder
 import CftAnyons.ForMathlib.IntertwiningIsometry
 import CftAnyons.Results.Carrier.SectorClockLocal
 import CftAnyons.Results.Carrier.SectorLowerBound.KernelEnergy
+import CftAnyons.Results.Carrier.SectorClockForm
 import CftAnyons.Results.Carrier.SectorPlaceholder
 import CftAnyons.Results.Carrier.SparseProgram
 import CftAnyons.Results.Fusion.NestedBlockBend
