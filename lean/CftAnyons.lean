@@ -994,6 +994,8 @@ import CftAnyons.Results.Nets.MovingVacuumDataFine
 import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.RamondIrreducible
+import CftAnyons.Results.Nets.RamondMobiusRepresentation
+import CftAnyons.Results.Nets.RamondMobiusRepresentation.Action
 import CftAnyons.Results.Nets.RamondOneParticle
 import CftAnyons.Results.Nets.RigidityFromChargeCancellation
 import CftAnyons.Results.Nets.RigidityFromFiniteIndex
