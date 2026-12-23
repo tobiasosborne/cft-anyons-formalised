@@ -34,6 +34,8 @@ database texts leave unsaid. One of them (1) suggests a stronger conclusion that
    number $R_k$ is at least exponential in $n_k$ if $d_k\ge2$. And unlike `lattice-schedule` there is no relation at all between $R_k$ and
    $c_k$; the source says that $R$ "absorbs the strength of the supplied bond". Repair: "Every local term contains all of the
    supplied energy $K_k$. $R_k$ has no upper bound, and the terms have norms up to $2R_k^{36}$."
+   *Added 2026-12-23 by the orchestrator:* the proposed sentence on every local term is false. Only the terms at the two ends of a
+   group of $R_k$ blocks contain $K_k$. See finding 1 of `modules/static-uniform-inverse/review-1.md`, whose words are used now.
 5. **minor**, the module: at this commit no net is known in Lean to satisfy `IsStaticallyRealised`, not even the trivial
    one. The docstring, the module notes and the remark say so honestly. I found no contradiction between the fields (see
    below). Repair: none here; do not count G8 before `static-vacuum-limit` is verified.
