@@ -2,15 +2,17 @@ id = "two-arc-gap-index"
 title = "Two arcs have finite index in the commutant of the two gaps"
 kind = "proposition"
 strand = "nets"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "6ce9f34d6000cbdfd1fd9cd72be6a804f006cd964f3afe73ee6b295a4116d4da"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.TwoArcGapIndex"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.6 (xhigh)"
 notes = '''No upstream row states this module: it belongs to goal G18, strong additivity from finite two-interval index, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-strong-additivity-plan.md, section 2, Setting.
-The dual algebra in our definition of finite index is that of the line, the commutant of the bounded arcs in the gaps. The commutant of the full gaps is smaller, and the expectation is restricted to it. This is the index of Longo and Xu, arXiv:math/0309366v3, p. 2. Neither split nor Haag duality nor strong additivity is used. The arcs I₁, I₂ need not be bounded.'''
+The dual algebra in our definition of finite index is that of the line, the commutant of the bounded arcs in the gaps. The commutant of the full gaps is contained in it, and the expectation is restricted to it. This is the index of Longo and Xu, arXiv:math/0309366v3, p. 2. Neither split nor Haag duality nor strong additivity is used. The arcs I₁, I₂ need not be bounded.
+After the review the Möbius map of step 1.3 was taken from mobius-generators.transitive.'''
 
 [[input]]
 kind = "module"
@@ -34,6 +36,13 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
     (hN : (fun a : H →L[ℂ] H ↦ (u : H →L[ℂ] H) * a * star (u : H →L[ℂ] H)) '' N = N')
     (hM : (fun a : H →L[ℂ] H ↦ (u : H →L[ℂ] H) * a * star (u : H →L[ℂ] H)) '' M = M') :
     HasFiniteIndex N' M''''
+
+[[input]]
+kind = "module"
+name = "transitive"
+ref = "mobius-generators.transitive"
+type = '''(I : ProperArc) :
+    ∃ g : PSL, g • ProperArc.positiveHalfLine = I'''
 
 [[input]]
 kind = "definition"
