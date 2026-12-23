@@ -1,0 +1,167 @@
+id = "point-dilation"
+title = "Dilations and translations near one point of the circle"
+kind = "lemma"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "71412fde4c6373fae04875f91f63bdf3eb68b52b9c2a76e7b1169f9709c56e79"
+rows = []
+source_files = []
+source_commit = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, a665c42f"
+lean_module = "CftAnyons.Results.Nets.PointDilation"
+notes = '''No upstream row states this module: it belongs to goal G18 (audits/2026-12-23-strong-additivity-plan.md, section 2, "Coordinates", and section 5). The statement is by *site* (516378ae) and was approved by the advisor on 2026-12-23. It is an input of point-charge-trivial.
+In the plan p = 0, I = (a, d), J₋ = L₀, J₊ = R₀ and V = (0, ∞). B implements a diffeomorphism b that is the identity on (a, d) and x ↦ x/2 on [0, ∞] and a little to the left of 0. For 0 < t < r, T_t implements a diffeomorphism n_t that is x ↦ x + t near 0 and the identity outside a small neighbourhood of 0.
+(vi): b^k n_t is n_{t/2^k} b^k after a diffeomorphism κ that is the identity near 0, near a and near d. This neighbourhood of 0 depends on t and not on k. The same r serves all k, because t/2^k < r.
+The phases of the implementers cancel in all clauses. Haag duality, the split property and uniqueness of the vacuum are not used.'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "diffeomorphism-covariant-net"
+
+[[input]]
+kind = "definition"
+ref = "net-affine-interval"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "net-positive-half-line"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-dilation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-translation"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "proper-arc-image"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-arc-action"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-projective-continuity"
+
+[[input]]
+kind = "module"
+name = "map_turn_arc"
+ref = "circle-dilations.map_turn_arc"
+type = '''(g : OnePoint ℝ ≃ₜ OnePoint ℝ) {f : ℝ → ℝ} (hf : StrictMono f)
+    (hc : Continuous f) (hg : ∀ t, g (circleTurnPoint t) = circleTurnPoint (f t))
+    {a b : ℝ} (hab : a < b) (hb : b < a + 1) (hfb : f b < f a + 1) :
+    (ProperArc.ofTurnIoo a b hab hb).map g = ProperArc.ofTurnIoo (f a) (f b) (hf hab) hfb'''
+
+[[input]]
+kind = "module"
+name = "compl_turn_arc"
+ref = "circle-dilations.compl_turn_arc"
+type = '''{a b : ℝ} (hab : a < b) (hb : b < a + 1) :
+    (ProperArc.ofTurnIoo a b hab hb).compl = ProperArc.ofTurnIoo b (a + 1) hb (by linarith)'''
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H}
+    (hA : A.IsDiffeomorphismCovariant) {a d : ℝ} (had : a < d) (hd : d < 0) :
+    ∃ (B : unitary (H →L[ℂ] H)) (T : ℝ → unitary (H →L[ℂ] H)) (r : ℝ), 0 < r ∧
+      -- `B` commutes with the algebra of `(a, d)` and is the dilation on the positive half-line
+      (B : H →L[ℂ] H) ∈ (A.algebras (.ofIoo a d had)).commutant ∧
+      (∀ v ∈ A.algebras .positiveHalfLine, (B : H →L[ℂ] H) * v * star (B : H →L[ℂ] H) =
+        (A.U (mobiusDilate (-Real.log 2)) : H →L[ℂ] H) * v *
+          star (A.U (mobiusDilate (-Real.log 2)) : H →L[ℂ] H)) ∧
+      -- `B` preserves `(d, 0)`, the arc from `0` through infinity to `a`, and `(-∞, a)`
+      (∀ K ∈ ({.ofIoo d 0 hd, (ProperArc.ofIoo a 0 (had.trans hd)).compl,
+          (mobiusTranslate a • ProperArc.positiveHalfLine).compl} : Set ProperArc),
+        (fun x : H →L[ℂ] H ↦ (B : H →L[ℂ] H) * x * star (B : H →L[ℂ] H)) ''
+          (A.algebras K : Set (H →L[ℂ] H)) = A.algebras K) ∧
+      -- its inverse stretches `(d, t)`
+      (∀ (t : ℝ) (ht : 0 < t),
+        (fun x : H →L[ℂ] H ↦ star (B : H →L[ℂ] H) * x * (B : H →L[ℂ] H)) ''
+          (A.algebras (.ofIoo d t (hd.trans ht)) : Set (H →L[ℂ] H)) =
+            A.algebras (.ofIoo d (2 * t) (by linarith))) ∧
+      -- `T t` moves the point `0` to `t` and keeps `a` and `d`
+      (∀ (t : ℝ) (ht : 0 < t), t < r →
+        (fun x : H →L[ℂ] H ↦ (T t : H →L[ℂ] H) * x * star (T t : H →L[ℂ] H)) ''
+          (A.algebras (.ofIoo d 0 hd) : Set (H →L[ℂ] H)) =
+            A.algebras (.ofIoo d t (hd.trans ht)) ∧
+        (fun x : H →L[ℂ] H ↦ (T t : H →L[ℂ] H) * x * star (T t : H →L[ℂ] H)) ''
+          (A.algebras (ProperArc.ofIoo a 0 (had.trans hd)).compl : Set (H →L[ℂ] H)) =
+            A.algebras (ProperArc.ofIoo a t (by linarith)).compl) ∧
+      -- the scaling relation, on operators that commute with the algebras of both sides of `0`
+      (∀ t : ℝ, 0 < t → t < r → ∀ k : ℕ,
+        ∀ x ∈ (A.algebras (.ofIoo d 0 hd)).commutant,
+        x ∈ (A.algebras (ProperArc.ofIoo a 0 (had.trans hd)).compl).commutant →
+          (B : H →L[ℂ] H) ^ k * ((T t : H →L[ℂ] H) * x * star (T t : H →L[ℂ] H)) *
+              star (B : H →L[ℂ] H) ^ k =
+            (T (t / 2 ^ k) : H →L[ℂ] H) *
+              ((B : H →L[ℂ] H) ^ k * x * star (B : H →L[ℂ] H) ^ k) *
+              star (T (t / 2 ^ k) : H →L[ℂ] H)) ∧
+      -- the translations are strongly continuous at `0` on operators
+      ∀ (x : H →L[ℂ] H) (ξ : H), Tendsto
+        (fun t ↦ ((T t : H →L[ℂ] H) * x * star (T t : H →L[ℂ] H)) ξ) (𝓝[>] 0) (𝓝 (x ξ))'''
+statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net} with the representation $U_0$ of $\NetMobius$, and let $A$ be diffeomorphism covariant \dref{diffeomorphism-covariant-net}. Let $a<d<0$ be real numbers. For real $x<y$ we write $(x,y)$ also for the arc given by this interval \dref{net-affine-interval}. For $t\ge0$ let $L_t=(d,t)$, and let $R_t$ be the complementary arc \dref{complementary-circle-arc} of $(a,t)$, that is the arc from $t$ through infinity to $a$. There are $r>0$, a unitary $B$ on $H$ \dref{unitary} and unitaries $T_t$ on $H$, $t\in\RR$, such that the following holds.
+
+(i) $B$ lies in the commutant of $A((a,d))$ \dref{commutant}.
+
+(ii) $Bv\adj{B}=U_0(D)v\adj{U_0(D)}$ for every $v$ in the algebra of the positive half-line \dref{net-positive-half-line}, where $D$ is the Möbius dilation with parameter $-\log2$ \dref{net-mobius-dilation}. It maps $x$ to $x/2$.
+
+(iii) $BA(K)\adj{B}=A(K)$ for $K=L_0$, for $K=R_0$, and for $K=(-\infty,a)$, the complementary arc of the image of the positive half-line under the translation by $a$ \dref{net-mobius-translation}.
+
+(iv) $\adj{B}A(L_t)B=A(L_{2t})$ for every $t>0$.
+
+(v) $T_tA(L_0)\adj{T_t}=A(L_t)$ and $T_tA(R_0)\adj{T_t}=A(R_t)$ for $0<t<r$.
+
+(vi) Let $0<t<r$ and $k\in\NN$, and let $x\in\BH{H}$ commute with $A(L_0)$ and with $A(R_0)$. Then $B^k\,T_tx\adj{T_t}\,(\adj{B})^k=T_{t/2^k}\,B^kx(\adj{B})^k\,\adj{T_{t/2^k}}$.
+
+(vii) $T_tx\adj{T_t}\xi\to x\xi$ as $t\to0$, $t>0$, for all $x\in\BH{H}$ and $\xi\in H$.'''
+lean = "CftAnyons.LocalMobiusNet.IsDiffeomorphismCovariant.exists_point_dilation"

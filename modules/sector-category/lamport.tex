@@ -1,0 +1,250 @@
+\modulehead{sector-category}{The monoidal dagger category of sectors of the line}
+\begin{statement}
+Throughout $H$ is a complex Hilbert space and $A$ is a net on the circle on $H$ \dref{circle-net}.
+
+\textbf{tensor\_hom.} Let $A$ have Haag duality on the line \dref{circle-net-line-duality}. The sectors of the line \dref{line-sector} with their morphisms \dref{line-sector-morphism}, the tensor product
+\dref{line-sector-tensor} and the vacuum sector \dref{line-sector-vacuum} as unit are a monoidal category, in which the tensor product of $T\colon(\rho,p)\to(\rho',p')$ and $S\colon(\sigma,q)\to(\sigma',q')$ is the operator
+$T\rho(S)$.
+
+\textbf{dagger.} For every $A$, the sectors of the line \dref{line-sector} with their morphisms \dref{line-sector-morphism} are a linear category over $\CC$ with an adjoint that is additive \dref{additive-dagger}, conjugate linear
+\dref{linear-dagger} and positive \dref{positive-dagger}.
+
+\textbf{monoidal.} Let $A$ have Haag duality on the line \dref{circle-net-line-duality}. The tensor product \dref{line-sector-tensor} of the sectors of the line \dref{line-sector} is bilinear on morphisms, and the category is dagger
+monoidal \dref{dagger-monoidal}: the adjoint is compatible with the tensor product, and the associators and unitors are unitary.
+
+\textbf{equivalence.} Let $X=(\rho,\one)$ and $Y=(\sigma,\one)$ be sectors of the line \dref{line-sector} of $A$. There is a unitary isomorphism \dref{unitary-isomorphism} from $X$ to $Y$ in the category of
+\dref{line-sector-morphism} if and only if there is a unitary \dref{unitary} on $H$ that is an intertwiner from $\rho$ to $\sigma$ on the line \dref{line-intertwiner}.
+\end{statement}
+
+\begin{proof}
+Products of operators are written in the order of operators: the composite of $T\colon X\to Y$ and $S\colon Y\to Z$ is $ST$. In Lean this is \texttt{T \char`\\gg{} S}. For a bounded arc $J$ \dref{bounded-arc}, $A(J)$ is a von Neumann
+algebra: it contains $\one$, is closed under sums, multiples, products and adjoints, and equals its bicommutant \dref{commutant}. Isotony means $A(K)\subseteq A(J)$ for $K\subseteq J$. A map $\rho$ as in \dref{line-sector} is a function on
+$\BH{H}$ that respects the operations only on the algebra of each bounded arc. So every use of such a rule below names an arc $J$ whose algebra contains the operators in question.
+
+\step{1}{1} Let $x\in\BH{H}$ be positive. There is $s\in\BH{H}$ with $s=\adj{s}$ and $s^2=x$ such that $s$ commutes with every $b\in\BH{H}$ that commutes with $x$.
+
+\step{2}{1} There are real $c_n\ge0$ for $n\ge1$ with $\sum_{n\ge1}c_n\le1$ such that $C(t)=\sum_{n\ge1}c_nt^n$ satisfies $(1-C(t))^2=1-t$ as an identity of formal power series.
+\pf The binomial series is $(1-t)^{1/2}=1-\sum_{n\ge1}c_nt^n$ for $|t|<1$ with $c_1=\frac12$ and $c_{n+1}=c_n\frac{2n-1}{2n+2}$, so $c_n>0$. Its square is $1-t$ for $|t|<1$, so the coefficients agree. For $0<t<1$ and every $N$ we
+have $\sum_{n\le N}c_nt^n\le1-(1-t)^{1/2}\le1$. Let $t\to1$, then $N\to\infty$.
+
+\step{2}{2} If $\norm{x}\le1$, then $\norm{\one-x}\le1$.
+\pf $\one-x$ is self-adjoint and $0\le\ip{x\xi}{\xi}\le\norm{\xi}^2$ for every $\xi\in H$, so $0\le\ip{(\one-x)\xi}{\xi}\le\norm{\xi}^2$. The norm of a self-adjoint operator is the supremum of the absolute values of its quadratic form on
+vectors of norm at most one.
+
+\qedstep{2}
+\pf If $x=0$ take $s=0$. If $x\ne0$ and $s'$ is as claimed for $x/\norm{x}$, then $s=\norm{x}^{1/2}s'$ is as claimed for $x$. So let $\norm{x}\le1$ and $y=\one-x$. By $\langle2\rangle1$ and $\langle2\rangle2$ the series $s=\one-\sum_{n\ge1}c_ny^n$ converges absolutely in
+norm. It is self-adjoint since $y$ is and the $c_n$ are real. Absolutely convergent series may be multiplied term by term, so $\langle2\rangle1$ gives $s^2=\one-y=x$. If $b$ commutes with $x$, it commutes with every polynomial in $y$ and with their
+norm limit $s$.
+
+\step{1}{2} Let $\rho$ be localised in the bounded arc $I$ \dref{localised-endomorphism} and let $J$ be a bounded arc with $I\subseteq J$. Then $\rho$ is localised in $J$. For all $a,b\in A(J)$ and $z\in\CC$ we have $\rho(a)\in A(J)$, $\rho(\one)=\one$, $\rho(0)=0$,
+$\rho(a+b)=\rho(a)+\rho(b)$, $\rho(za)=z\rho(a)$, $\rho(ab)=\rho(a)\rho(b)$ and $\rho(\adj{a})=\adj{\rho(a)}$.
+\pf A bounded arc disjoint from $J$ is disjoint from $I$, and one that contains $J$ contains $I$. So the two clauses on arcs in \dref{localised-endomorphism} pass from $I$ to $J$. The clause on representations does not mention $I$. The formulas are
+part of that clause for the bounded arc $J$, $\rho(0)=\rho(0\cdot\one)=0\cdot\rho(\one)=0$, and $\rho(a)\in A(J)$ is the last clause of \dref{localised-endomorphism} for $J\supseteq I$.
+
+\step{1}{3} Let $\rho_1,\dots,\rho_n$ be maps that are each localised in some bounded arc, and $K$ a bounded arc. There is a bounded arc $J\supseteq K$ in which each of $\rho_1,\dots,\rho_n$ is localised.
+\pf Let $\rho_i$ be localised in the image of $(a_i,b_i)$ and let $K$ be the image of $(a_0,b_0)$ \dref{bounded-arc}. The image $J$ of $(\min_{0\le i\le n}a_i,\max_{0\le i\le n}b_i)$ is a bounded arc that contains all these arcs. Apply $\langle1\rangle2$ to each
+$\rho_i$.
+
+\step{1}{4} With the composites, identities, sums, multiples and adjoints of \dref{line-sector-morphism}, the sectors of the line are a $\CC$-linear dagger category, the adjoint is additive and $\adj{(zT)}=\conj{z}\,\adj{T}$ for $z\in\CC$. No duality of $A$ is used.
+
+\step{2}{1} Let $X=(\rho,p)$, $Y=(\sigma,q)$, $Z=(\tau,r)$ be sectors, $T\colon X\to Y$ and $S\colon Y\to Z$ morphisms. Then $ST$ is a morphism $X\to Z$, and $p$ is a morphism $X\to X$.
+\pf For $a\in A(J)$, $J$ bounded, $ST\rho(a)=S\sigma(a)T=\tau(a)ST$. Also $STp=ST$ and $rST=ST$. The projection $p$ is an intertwiner from $\rho$ to $\rho$ \dref{line-sector} and $pp=p$ \dref{projection}.
+
+\step{2}{2} Composition is associative, and $Tp=T=qT$ for every morphism $T\colon(\rho,p)\to(\sigma,q)$, so $p$ is the identity of $(\rho,p)$.
+\pf The product of operators is associative. The equations are part of \dref{line-sector-morphism}.
+
+\step{2}{3} For sectors $X=(\rho,p)$ and $Y=(\sigma,q)$ the morphisms $X\to Y$ are a linear subspace of $\BH{H}$, and composition is bilinear.
+\pf The conditions $T\rho(a)=\sigma(a)T$, $Tp=T$, $qT=T$ are linear in $T$ and hold for $T=0$. Here $\rho(a)$ and $\sigma(a)$ are fixed operators, and no additivity of $\rho$ is used. The product of $\BH{H}$ is bilinear.
+
+\step{2}{4} If $T\colon X\to Y$ is a morphism, then $\adj{T}$ is a morphism $Y\to X$.
+\pf Let $X=(\rho,p)$, $Y=(\sigma,q)$, $J$ bounded and $a\in A(J)$. Then $\adj{a}\in A(J)$ and $T\rho(\adj{a})=\sigma(\adj{a})T$. By \dref{localised-endomorphism} $\rho(\adj{a})=\adj{\rho(a)}$ and $\sigma(\adj{a})=\adj{\sigma(a)}$. The adjoint of the equation is
+$\rho(a)\adj{T}=\adj{T}\sigma(a)$. The adjoints of $qT=T$ and $Tp=T$ are $\adj{T}q=\adj{T}$ and $p\adj{T}=\adj{T}$.
+
+\qedstep{2}
+\pf $\langle2\rangle1$ to $\langle2\rangle3$ give a $\CC$-linear category. By $\langle2\rangle4$ and the rules $\adj{(ST)}=\adj{T}\adj{S}$, $\adj{(\adj{T})}=T$, $\adj{(T+T')}=\adj{T}+\adj{T'}$ and $\adj{(zT)}=\conj{z}\,\adj{T}$ for operators, the adjoint is as in \dref{dagger-category},
+\dref{additive-dagger} and \dref{linear-dagger}.
+
+\step{1}{5} The adjoint of $\langle1\rangle4$ is positive \dref{positive-dagger}: for every morphism $T\colon X\to Y$, (i) $\adj{T}T=0$ implies $T=0$, and (ii) there is a morphism $g\colon X\to X$ with $\adj{g}g=\adj{T}T$. No duality of $A$ is used.
+
+\step{2}{1} (i) holds.
+\pf $\norm{T\xi}^2=\ip{\adj{T}T\xi}{\xi}=0$ for every $\xi\in H$.
+
+\step{2}{2} Let $X=(\rho,p)$ and $x=\adj{T}T$. Then $x\ge0$, $x$ is a morphism $X\to X$, and there is $g=\adj{g}\in\BH{H}$ with $g^2=x$ that commutes with every operator that commutes with $x$.
+\pf $x\ge0$ since $\ip{x\xi}{\xi}=\norm{T\xi}^2$. It is the composite of $T\colon X\to Y$ and $\adj{T}\colon Y\to X$, a morphism by $\langle1\rangle4$. Take $g=s$ from $\langle1\rangle1$.
+
+\step{2}{3} $g$ is an intertwiner from $\rho$ to $\rho$ on the line.
+\pf For $J$ bounded and $a\in A(J)$ we have $x\rho(a)=\rho(a)x$ by $\langle2\rangle2$. So $g\rho(a)=\rho(a)g$ by $\langle2\rangle2$.
+
+\step{2}{4} $gp=g$ and $pg=g$.
+\pf $xp=x$ by $\langle2\rangle2$. For $\xi\in H$ and $\eta=(\one-p)\xi$ we get $\norm{g\eta}^2=\ip{g^2\eta}{\eta}=\ip{x(\one-p)\xi}{\eta}=0$. So $g(\one-p)=0$. The adjoint is $(\one-p)g=0$.
+
+\qedstep{2}
+\pf (i) is $\langle2\rangle1$. By $\langle2\rangle3$ and $\langle2\rangle4$ $g$ is a morphism $X\to X$, and $\adj{g}g=g^2=\adj{T}T$. In the order of Lean this is \texttt{g \char`\\gg{} g† = T \char`\\gg{} T†}.
+
+\step{1}{6} Output \textbf{dagger} holds.
+\pf $\langle1\rangle4$ and $\langle1\rangle5$.
+
+\step{1}{7} Output \textbf{equivalence} holds.
+
+\step{2}{1} Let $u$ be a unitary isomorphism from $X=(\rho,\one)$ to $Y=(\sigma,\one)$. Its operator is a unitary on $H$ and an intertwiner from $\rho$ to $\sigma$ on the line.
+\pf It is an intertwiner by \dref{line-sector-morphism}. The inverse of $u$ is $\adj{u}$ \dref{unitary-isomorphism}. The composites of $u$ and its inverse are the identities of $X$ and $Y$, which are the operator $\one$. So $\adj{u}u=\one=u\adj{u}$, which is \dref{unitary}.
+
+\step{2}{2} Let $u$ be a unitary on $H$ that is an intertwiner from $\rho$ to $\sigma$ on the line. Then $u$ is a unitary isomorphism from $X$ to $Y$.
+\pf $u\one=u=\one u$, so $u$ is a morphism $X\to Y$. By $\langle1\rangle4$ $\adj{u}$ is a morphism $Y\to X$. As $\adj{u}u=\one$ and $u\adj{u}=\one$ are the identities of $X$ and $Y$, $\adj{u}$ is the inverse of $u$.
+
+\qedstep{2}
+\pf $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\step{1}{8} The pair $(\mathrm{id},\one)$ is a sector of the line.
+\pf The identity map is unital, respects all operations and is continuous for every topology. It fixes every operator and maps every $A(J)$ into itself. So it is localised in every bounded arc \dref{localised-endomorphism}, for example in the image of $(0,1)$. It is transportable
+with $\rho'=\mathrm{id}$ and $u=\one$ \dref{transportable-endomorphism}. $\one$ is a projection and $\one a=a\one$.
+
+\step{1}{9} From here on $A$ has Haag duality on the line. Let $X=(\rho,p)$ and $X'=(\rho',p')$ be sectors, $T\colon X\to X'$ a morphism and $J$ a bounded arc in which $\rho$ and $\rho'$ are localised. Then $T\in A(J)$ and $p\in A(J)$, and
+$T\rho(a)=\rho'(a)T$ and $p\rho(a)=\rho(a)p$ for every $a\in A(J)$.
+\pf $T$ is an intertwiner from $\rho$ to $\rho'$ and $p$ one from $\rho$ to $\rho$. \mref{line-intertwiners.local} with $I=K=J$ gives $T\in A(J)$ and $p\in A(J)$. The equations are \dref{line-intertwiner} for the bounded arc $J$.
+
+\step{1}{10} Let $\rho$ and $\sigma$ be localised in the bounded arc $J$. Then $\rho\circ\sigma$ is localised in $J$.
+
+\step{2}{1} Let $L$ be a bounded arc in which $\sigma$ is localised and $a\in A(L)$. Then $\norm{\sigma(a)}\le\norm{a}$.
+\pf $x=\norm{a}^2\one-\adj{a}a$ is positive and in $A(L)$. Take $s=\adj{s}$ with $s^2=x$ from $\langle1\rangle1$. Every operator in $\cmt{A(L)}$ commutes with $x$, hence with $s$. So $s$ is in the bicommutant of $A(L)$, which is $A(L)$. By $\langle1\rangle2$ for $\sigma$ and $L$,
+$\norm{a}^2\one-\adj{\sigma(a)}\sigma(a)=\sigma(x)=\sigma(s)^2=\adj{\sigma(s)}\sigma(s)\ge0$. So $\norm{\sigma(a)\xi}^2\le\norm{a}^2\norm{\xi}^2$ for every $\xi\in H$.
+
+\step{2}{2} $\rho\circ\sigma$ is unital, and on $A(K)$, for every bounded arc $K$, it is additive, complex-linear, multiplicative and preserves adjoints.
+\pf $\rho(\sigma(\one))=\one$. By $\langle1\rangle3$ choose a bounded arc $L\supseteq K$ in which $\rho$ and $\sigma$ are localised. For $a,b\in A(K)\subseteq A(L)$, $\sigma$ respects the operations on $a$, $b$, and $\sigma(a),\sigma(b)\in A(L)$, where $\rho$ respects them
+($\langle1\rangle2$).
+
+\step{2}{3} For every bounded arc $K$ the map $\rho\circ\sigma$ is normal on $A(K)$, in the sense used in \dref{localised-endomorphism}: for every $r$ its restriction to the operators of norm at most $r$ in $A(K)$ is continuous from the strong operator topology to
+the strong operator topology.
+\pf By $\langle1\rangle3$ choose a bounded arc $L\supseteq K$ in which $\rho$ and $\sigma$ are localised. By $\langle2\rangle1$ and $\langle1\rangle2$ $\sigma$ maps the operators of norm at most $r$ in $A(L)$ to such operators, and it is continuous there. $\rho$ is continuous on the same set. So the composite is
+continuous on it, and it contains the operators of norm at most $r$ in $A(K)$.
+
+\step{2}{4} If $K$ is a bounded arc disjoint from $J$, then $\rho(\sigma(a))=a$ for $a\in A(K)$. If $K$ is a bounded arc with $J\subseteq K$, then $\rho(\sigma(A(K)))\subseteq A(K)$.
+\pf In the first case $\sigma(a)=a$ and $\rho(a)=a$. In the second $\sigma(A(K))\subseteq A(K)$ and $\rho(A(K))\subseteq A(K)$.
+
+\qedstep{2}
+\pf $\langle2\rangle2$ to $\langle2\rangle4$ are the clauses of \dref{localised-endomorphism}, and $J$ is bounded.
+
+\step{1}{11} Let $X=(\rho,p)$ and $Y=(\sigma,q)$ be sectors. Then $X\otimes Y=(\rho\circ\sigma,p\rho(q))$ is a sector of the line.
+
+\step{2}{1} $\rho\circ\sigma$ is localised in some bounded arc and transportable.
+\pf $\langle1\rangle3$ gives a bounded arc in which $\rho$ and $\sigma$ are localised. Then $\langle1\rangle10$ gives the first claim and \mref{line-intertwiners.transport_comp} the second.
+
+\step{2}{2} $p\rho(q)$ is a projection.
+\pf Let $J$ be a bounded arc in which $\rho$ and $\sigma$ are localised. By $\langle1\rangle9$ $p,q\in A(J)$ and $p\rho(q)=\rho(q)p$. As $q,q\in A(J)$, $\rho(q)^2=\rho(q^2)=\rho(q)$ and $\adj{\rho(q)}=\rho(\adj{q})=\rho(q)$ ($\langle1\rangle2$). So
+$(p\rho(q))^2=p^2\rho(q)^2=p\rho(q)$ and $\adj{(p\rho(q))}=\rho(q)p=p\rho(q)$.
+
+\step{2}{3} $p\rho(q)$ is an intertwiner from $\rho\circ\sigma$ to $\rho\circ\sigma$ on the line.
+\pf Let $K$ be bounded and $a\in A(K)$. By $\langle1\rangle3$ choose a bounded arc $J\supseteq K$ in which $\rho$ and $\sigma$ are localised. Then $a$, $\sigma(a)$ and $q$ are in $A(J)$ ($\langle1\rangle2$, $\langle1\rangle9$), and $\rho$ is multiplicative there. Hence
+\[p\rho(q)\rho(\sigma(a))=p\rho(q\sigma(a))=p\rho(\sigma(a)q)=p\rho(\sigma(a))\rho(q)=\rho(\sigma(a))p\rho(q)\]
+by $\langle1\rangle9$ for $q$ and $\sigma$ in the second, and for $p$ and $\rho$ in the last equality.
+
+\qedstep{2}
+\pf $\langle2\rangle1$ to $\langle2\rangle3$ and \dref{line-sector}.
+
+\step{1}{12} Let $T\colon(\rho,p)\to(\rho',p')$ and $S\colon(\sigma,q)\to(\sigma',q')$ be morphisms, and $J$ a bounded arc in which $\rho,\rho',\sigma,\sigma'$ are localised. Then $T,p,p',S,q,q'\in A(J)$, $T\rho(S)=\rho'(S)T$, and
+\[T\rho(S)\,p\rho(q)=T\rho(S)=p'\rho'(q')\,T\rho(S).\]
+\pf Membership is $\langle1\rangle9$. $T\rho(S)=\rho'(S)T$ is $\langle1\rangle9$ for $T$ and $a=S\in A(J)$. As $S,q\in A(J)$, $\langle1\rangle9$ and $\langle1\rangle2$ give $T\rho(S)p\rho(q)=Tp\rho(S)\rho(q)=T\rho(Sq)=T\rho(S)$. As $q',S\in A(J)$,
+$p'\rho'(q')T\rho(S)=p'T\rho(q')\rho(S)=T\rho(q'S)=T\rho(S)$.
+
+\step{1}{13} For $T\colon X=(\rho,p)\to X'=(\rho',p')$ and $S\colon Y=(\sigma,q)\to Y'=(\sigma',q')$ the operator $T\rho(S)$ is a morphism $X\otimes Y\to X'\otimes Y'$. We write $T\otimes S$ for it.
+\pf The equations with the projections are $\langle1\rangle12$. Let $K$ be bounded and $a\in A(K)$. By $\langle1\rangle3$ choose a bounded arc $J\supseteq K$ in which $\rho,\rho',\sigma,\sigma'$ are localised. Then $S,a,\sigma(a),\sigma'(a)\in A(J)$ by $\langle1\rangle9$ and
+$\langle1\rangle2$, and
+\[T\rho(S)\rho(\sigma(a))=T\rho(S\sigma(a))=T\rho(\sigma'(a)S)=T\rho(\sigma'(a))\rho(S)=\rho'(\sigma'(a))T\rho(S).\]
+The second equality is $\langle1\rangle9$ for $S$ and $a$, the last is $\langle1\rangle9$ for $T$ and $\sigma'(a)$.
+
+\step{1}{14} For a sector $X=(\rho,p)$ and a morphism $S\colon Y=(\sigma,q)\to Y'$, the left whiskering $X\otimes S$ is the morphism $p\rho(S)$ from $X\otimes Y$ to $X\otimes Y'$. For a morphism $T\colon X=(\rho,p)\to X'$ and a sector $Y=(\sigma,q)$ the right whiskering $T\otimes Y$ is the
+morphism $T\rho(q)$ from $X\otimes Y$ to $X'\otimes Y$.
+\pf These are $\langle1\rangle13$ for the pairs $(p,S)$ and $(T,q)$, since $p$ is a morphism $X\to X$ and $q$ one $Y\to Y$ by $\langle1\rangle4$.
+
+\step{1}{15} (\texttt{tensorHom\_def}) In the notation of $\langle1\rangle13$, $T\otimes S$ is the composite of $T\otimes Y\colon X\otimes Y\to X'\otimes Y$ and $X'\otimes S\colon X'\otimes Y\to X'\otimes Y'$. In particular, if $\otimes$ of morphisms is defined as this
+composite, its operator is $T\rho(S)$.
+\pf Let $J$ be as in $\langle1\rangle12$. The composite is the operator $p'\rho'(S)\,T\rho(q)=p'T\rho(S)\rho(q)=T\rho(Sq)=T\rho(S)$ by $\langle1\rangle12$, $p'T=T$, $S,q\in A(J)$ and $\langle1\rangle2$.
+
+\step{1}{16} (\texttt{id\_tensorHom\_id}) For sectors $X=(\rho,p)$ and $Y=(\sigma,q)$ the tensor product of the identities of $X$ and $Y$ is the identity of $X\otimes Y$.
+\pf Both are the operator $p\rho(q)$.
+
+\step{1}{17} (\texttt{tensorHom\_comp\_tensorHom}) Let $X_i=(\rho_i,p_i)$ and $Y_i=(\sigma_i,q_i)$ for $i=1,2,3$, and let $T_i\colon X_i\to X_{i+1}$ and $S_i\colon Y_i\to Y_{i+1}$ be morphisms for $i=1,2$. Then $(T_2\otimes S_2)(T_1\otimes S_1)=(T_2T_1)\otimes(S_2S_1)$.
+\pf By $\langle1\rangle3$ let $J$ be a bounded arc in which all $\rho_i,\sigma_i$ are localised. Then $S_1,S_2\in A(J)$ and $T_1\rho_1(S_2)=\rho_2(S_2)T_1$ by $\langle1\rangle9$. So
+\[T_2\rho_2(S_2)\,T_1\rho_1(S_1)=T_2T_1\rho_1(S_2)\rho_1(S_1)=T_2T_1\rho_1(S_2S_1)\]
+by $\langle1\rangle2$. This is the operator of $(T_2T_1)\otimes(S_2S_1)$ by $\langle1\rangle13$.
+
+\step{1}{18} (\texttt{whiskerLeft\_id}) For sectors $X$ and $Y$ the left whiskering of the identity of $Y$ by $X$ is the identity of $X\otimes Y$.
+\pf With $X=(\rho,p)$, $Y=(\sigma,q)$ it is the operator $p\rho(q)$ by $\langle1\rangle14$.
+
+\step{1}{19} (\texttt{id\_whiskerRight}) For sectors $X$ and $Y$ the right whiskering of the identity of $X$ by $Y$ is the identity of $X\otimes Y$.
+\pf With $X=(\rho,p)$, $Y=(\sigma,q)$ it is the operator $p\rho(q)$ by $\langle1\rangle14$.
+
+\step{1}{20} Let $Z$ and $Z'$ be sectors with the same map and the same projection $e$. Then $e$ is a morphism $Z\to Z'$ and a morphism $Z'\to Z$, these two are inverse to each other, and $e\colon Z\to Z'$ is a unitary isomorphism \dref{unitary-isomorphism}.
+\pf Let $\zeta$ be the common map. $e$ is an intertwiner from $\zeta$ to $\zeta$ with $ee=e$ \dref{line-sector}. Both composites are $ee=e$, the identity of $Z$ and of $Z'$. The adjoint of $e\colon Z\to Z'$ is $\adj{e}=e\colon Z'\to Z$, the inverse.
+
+\step{1}{21} Let $X=(\rho,p)$, $Y=(\sigma,q)$, $Z=(\tau,r)$ be sectors. $(X\otimes Y)\otimes Z$ and $X\otimes(Y\otimes Z)$ have the same map $\rho\circ\sigma\circ\tau$ and the same projection $p\rho(q)\rho(\sigma(r))=p\rho(q\sigma(r))$. The associator, which is this projection, is a unitary
+isomorphism.
+\pf By \dref{line-sector-tensor} the projections are $p\rho(q)\cdot(\rho\circ\sigma)(r)$ and $p\rho(q\sigma(r))$. Let $J$ be a bounded arc in which $\rho,\sigma,\tau$ are localised. Then $q,r,\sigma(r)\in A(J)$ by $\langle1\rangle9$ and $\langle1\rangle2$, so $\rho(q)\rho(\sigma(r))=\rho(q\sigma(r))$.
+Composition of maps is associative. Apply $\langle1\rangle20$.
+
+\step{1}{22} Let $X=(\rho,p)$ be a sector and $V=(\mathrm{id},\one)$. $V\otimes X$ and $X\otimes V$ have the map $\rho$ and the projection $p$. The left and the right unitor of $X$, which are $p$, are unitary isomorphisms.
+\pf $V$ is a sector by $\langle1\rangle8$. $\mathrm{id}\circ\rho=\rho=\rho\circ\mathrm{id}$, $\one\cdot\mathrm{id}(p)=p$ and $p\rho(\one)=p$. Apply $\langle1\rangle20$.
+
+\step{1}{23} (\texttt{associator\_naturality}) Let $T\colon X\to X'$, $S\colon Y\to Y'$, $R\colon Z\to Z'$ be morphisms of sectors. Then $\alpha'\,((T\otimes S)\otimes R)=(T\otimes(S\otimes R))\,\alpha$, where $\alpha$ is the associator of $X,Y,Z$ and $\alpha'$ that of $X',Y',Z'$.
+\pf Let $\rho,\sigma,\tau$ be the maps of $X,Y,Z$ and $J$ a bounded arc in which the maps of all six sectors are localised. By $\langle1\rangle13$ the operators of $(T\otimes S)\otimes R$ and $T\otimes(S\otimes R)$ are $T\rho(S)\rho(\sigma(R))$ and $T\rho(S\sigma(R))$. They are
+equal, since $S,R,\sigma(R)\in A(J)$ ($\langle1\rangle9$, $\langle1\rangle2$). Call this operator $M$. By $\langle1\rangle21$ $\alpha'$ is the projection of $(X'\otimes Y')\otimes Z'$, the target of the morphism $(T\otimes S)\otimes R$, so $\alpha'M=M$. And $\alpha$ is the projection of $X\otimes(Y\otimes Z)$, the
+source of $T\otimes(S\otimes R)$, so $M\alpha=M$ \dref{line-sector-morphism}.
+
+\step{1}{24} (\texttt{leftUnitor\_naturality}) Let $T\colon X=(\rho,p)\to X'=(\rho',p')$ be a morphism and $V=(\mathrm{id},\one)$. Then the composite of $V\otimes T$ with the left unitor of $X'$ equals the composite of the left unitor of $X$ with $T$.
+\pf $V\otimes T$ is the operator $\one\cdot\mathrm{id}(T)=T$ ($\langle1\rangle14$). The two sides are $p'T=T$ and $Tp=T$.
+
+\step{1}{25} (\texttt{rightUnitor\_naturality}) Let $T$ and $V$ be as in $\langle1\rangle24$. Then the composite of $T\otimes V$ with the right unitor of $X'$ equals the composite of the right unitor of $X$ with $T$.
+\pf $T\otimes V$ is the operator $T\rho(\one)=T$ ($\langle1\rangle14$). The two sides are $p'T=T$ and $Tp=T$.
+
+\step{1}{26} (\texttt{pentagon}) Let $X_i=(\rho_i,p_i)$, $i=0,1,2,3$, be sectors. The composite of $\alpha_{X_0,X_1,X_2}\otimes X_3$, $\alpha_{X_0,X_1\otimes X_2,X_3}$ and $X_0\otimes\alpha_{X_1,X_2,X_3}$ equals the composite of $\alpha_{X_0\otimes X_1,X_2,X_3}$ and
+$\alpha_{X_0,X_1,X_2\otimes X_3}$, where $\alpha$ denotes the associators.
+
+\step{2}{1} Let $e=p_0\,\rho_0(p_1)\,\rho_0(\rho_1(p_2))\,\rho_0(\rho_1(\rho_2(p_3)))$. The projections of the five sectors $((X_0\otimes X_1)\otimes X_2)\otimes X_3$, $(X_0\otimes(X_1\otimes X_2))\otimes X_3$, $X_0\otimes((X_1\otimes X_2)\otimes X_3)$, $X_0\otimes(X_1\otimes(X_2\otimes X_3))$ and
+$(X_0\otimes X_1)\otimes(X_2\otimes X_3)$ are all equal to $e$.
+\pf Let $J$ be a bounded arc in which all $\rho_i$ are localised. All $p_i$ and all their images under composites of the $\rho_j$ are in $A(J)$ ($\langle1\rangle9$, $\langle1\rangle2$). By \dref{line-sector-tensor} the projections are, in this order,
+\begin{align*}
+&p_0\rho_0(p_1)\cdot\rho_0(\rho_1(p_2))\cdot\rho_0(\rho_1(\rho_2(p_3))),&
+&p_0\rho_0\bigl(p_1\rho_1(p_2)\bigr)\cdot\rho_0(\rho_1(\rho_2(p_3))),\\
+&p_0\rho_0\bigl(p_1\rho_1(p_2)\cdot\rho_1(\rho_2(p_3))\bigr),&
+&p_0\rho_0\bigl(p_1\rho_1(p_2\rho_2(p_3))\bigr),\\
+&p_0\rho_0(p_1)\cdot\rho_0\bigl(\rho_1(p_2\rho_2(p_3))\bigr).
+\end{align*}
+Since $\rho_0$ and $\rho_1$ are multiplicative on $A(J)$, each equals $e$.
+
+\step{2}{2} The five morphisms in the claim are all the operator $e$.
+\pf By $\langle1\rangle21$ an associator is the projection of its source. So $\alpha_{X_0,X_1\otimes X_2,X_3}$, $\alpha_{X_0\otimes X_1,X_2,X_3}$ and $\alpha_{X_0,X_1,X_2\otimes X_3}$ are $e$ by $\langle2\rangle1$. By $\langle1\rangle14$ $\alpha_{X_0,X_1,X_2}\otimes X_3$ is the
+projection of $(X_0\otimes X_1)\otimes X_2$ times $\rho_0(\rho_1(\rho_2(p_3)))$, the first projection in $\langle2\rangle1$. And $X_0\otimes\alpha_{X_1,X_2,X_3}$ is $p_0$ times $\rho_0$ of the projection of $(X_1\otimes X_2)\otimes X_3$, the third one.
+
+\qedstep{2}
+\pf The two sides are $eee$ and $ee$ by $\langle2\rangle2$, and $e$ is a projection by $\langle2\rangle1$ and $\langle1\rangle11$. So both are $e$.
+
+\step{1}{27} (\texttt{triangle}) Let $X=(\rho,p)$ and $Y=(\sigma,q)$ be sectors and $V=(\mathrm{id},\one)$. The composite of $\alpha_{X,V,Y}$ and $X\otimes\lambda$, with $\lambda$ the left unitor of $Y$, equals $\kappa\otimes Y$, with $\kappa$ the right unitor of $X$.
+\pf $\alpha_{X,V,Y}$ is the projection $p\rho(\one)\rho(\mathrm{id}(q))=p\rho(q)$ ($\langle1\rangle21$). $X\otimes\lambda$ is $p\rho(q)$, since $\lambda=q$ ($\langle1\rangle14$, $\langle1\rangle22$). $\kappa\otimes Y$ is the operator $\kappa$ times the map $\rho\circ\mathrm{id}$ of $X\otimes V$ at $q$, that
+is $p\rho(q)$. The claim is $p\rho(q)\,p\rho(q)=p\rho(q)$, which holds by $\langle1\rangle11$.
+
+\step{1}{28} Output \textbf{tensor\_hom} holds.
+\pf $\langle1\rangle4$ gives the category, $\langle1\rangle8$ the unit, $\langle1\rangle11$ the tensor product of objects, $\langle1\rangle14$ the whiskerings, $\langle1\rangle21$ and $\langle1\rangle22$ the associators and unitors as isomorphisms. The axioms of a monoidal category are
+$\langle1\rangle15$ to $\langle1\rangle19$ and $\langle1\rangle23$ to $\langle1\rangle27$. The formula $T\rho(S)$ is $\langle1\rangle13$ and $\langle1\rangle15$.
+
+\step{1}{29} The tensor product is bilinear on morphisms: for $z\in\CC$, morphisms $T,T'\colon X=(\rho,p)\to X'$ and $S,S'\colon Y=(\sigma,q)\to Y'$ we have $(T+T')\otimes S=T\otimes S+T'\otimes S$, $T\otimes(S+S')=T\otimes S+T\otimes S'$ and
+$(zT)\otimes S=z(T\otimes S)=T\otimes(zS)$, and $T\otimes S=0$ if $T=0$ or $S=0$. The same holds for the whiskerings in their argument.
+\pf Let $J$ be a bounded arc in which the maps of the four sectors are localised. Then $S,S'\in A(J)$ ($\langle1\rangle9$), so $\rho(S+S')=\rho(S)+\rho(S')$, $\rho(zS)=z\rho(S)$ and $\rho(0)=0$ ($\langle1\rangle2$). In $T$ the operator $T\rho(S)$ is linear without any condition. The
+whiskerings are the cases $T=p$ and $S=q$ ($\langle1\rangle14$).
+
+\step{1}{30} The adjoint is compatible with the tensor product. For a sector $X=(\rho,p)$ and $S\colon Y\to Y'$, $\adj{(X\otimes S)}=X\otimes\adj{S}$. For $T\colon X=(\rho,p)\to X'=(\rho',p')$ and a sector $Y=(\sigma,q)$, $\adj{(T\otimes Y)}=\adj{T}\otimes Y$.
+\pf Let $J$ be a bounded arc in which the maps of the sectors are localised. Then $S,\adj{S},q\in A(J)$ ($\langle1\rangle9$). By $\langle1\rangle14$, $\langle1\rangle2$ and $\langle1\rangle9$, $\adj{(p\rho(S))}=\adj{\rho(S)}p=\rho(\adj{S})p=p\rho(\adj{S})$, which is $X\otimes\adj{S}$. And
+$\adj{(T\rho(q))}=\rho(q)\adj{T}=\adj{T}\rho'(q)$ by $\langle1\rangle9$ for the morphism $\adj{T}\colon X'\to X$ ($\langle1\rangle4$). This is $\adj{T}\otimes Y$, since the source of $\adj{T}$ has the map $\rho'$.
+
+\step{1}{31} Output \textbf{monoidal} holds.
+\pf Bilinearity is $\langle1\rangle29$. The clauses of \dref{dagger-monoidal} are $\langle1\rangle30$, and $\langle1\rangle21$ and $\langle1\rangle22$ for the associators and unitors.
+
+\qedstep{1}
+\pf $\langle1\rangle6$, $\langle1\rangle7$, $\langle1\rangle28$ and $\langle1\rangle31$.
+\end{proof}
+
+\begin{remark}
+Zero projections and zero morphisms are allowed everywhere: if $p=0$, the identity of $(\rho,p)$ is $0$ and all its morphisms are $0$. Nothing is proved on braidings, duals, semisimplicity, subobjects, direct sums or finiteness. Haag duality on the line enters only through
+\mref{line-intertwiners.local} and \mref{line-intertwiners.transport_comp}, from $\langle1\rangle9$ on.
+
+For Lean: $\langle1\rangle1$ is the positive square root of the continuous functional calculus (\texttt{CFC.sqrt}) with \texttt{Commute.cfc}, $\langle1\rangle2$, $\langle1\rangle3$ and $\langle1\rangle10$ exist as \texttt{IsLocalisedIn.mono}, \texttt{ProperArc.exists\_bounded\_superarc} and \texttt{IsLocalisedIn.comp}.
+\end{remark}
