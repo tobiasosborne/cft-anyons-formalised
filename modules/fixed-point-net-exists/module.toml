@@ -1,0 +1,128 @@
+id = "fixed-point-net-exists"
+title = "The net of fixed points of a finite symmetry group"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "4f96aa8879b8a3eea906e0ac3b52b104344265fe4cf5ef37c7cd57f860948828"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.FixedPointNetExists"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G10 (modules/fixed-point-net/plan.md; ruling 1 of briefs/goals-2026-12-23.md covers it, approved by the advisor on 2026-12-23).
+exists: the algebra of I is the set in clause (ii) of fixed-point-net. By fixed-point-commutant.main for M = A(I)′ it is the commutant of the restrictions of A(I)′ ∩ G′, so it is a von Neumann algebra; the vacuum is cyclic for A(I)′ because A(I′) ⊆ A(I)′ and by reeh-schlieder. The representation is the restriction; the vacuum is cyclic because jj* aΩ = E(a)Ω. No Haag duality is needed.
+haag: fixed-point-commutant.main for M = A(I).
+unique: the algebras, the representation and the vacuum of B are determined by the definition.
+heat: j maps the weight spaces of B into those of A, so their dimensions are at most as large.
+vacuum, unique and heat hold for every group G, also infinite.'''
+
+[[input]]
+kind = "module"
+name = "main"
+ref = "fixed-point-commutant.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {M : VonNeumannAlgebra H} {Ω : H}
+    (hΩ : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (M : Set (H →L[ℂ] H))))
+    (G : Subgroup (unitary (H →L[ℂ] H))) [Finite G]
+    (hG : ∀ u ∈ G, ∀ a ∈ M, (u : H →L[ℂ] H) * a * star (u : H →L[ℂ] H) ∈ M)
+    (hGΩ : ∀ u ∈ G, (u : H →L[ℂ] H) Ω = Ω)
+    (j : K →ₗᵢ[ℂ] H) (hj : range j = {ξ | ∀ u ∈ G, (u : H →L[ℂ] H) ξ = ξ}) (T : K →L[ℂ] K) :
+    (∀ (S : K →L[ℂ] K), ∀ a ∈ M, (∀ u ∈ G, Commute a (u : H →L[ℂ] H)) →
+      (∀ ξ, j (S ξ) = a (j ξ)) → Commute S T) ↔
+    ∃ b ∈ M.commutant, (∀ u ∈ G, Commute b (u : H →L[ℂ] H)) ∧ ∀ ξ, j (T ξ) = b (j ξ)'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "reeh-schlieder.cyclic_separating"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) : A.toCircleNet.HasCyclicSeparatingVacuum'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "net-symmetry-group"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "fixed-point-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "net-vacuum-uniqueness"
+
+[[input]]
+kind = "definition"
+ref = "trace-class-rotation-heat"
+
+[[output]]
+name = "exists"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    [Finite G] (hG : A.IsSymmetryGroup G)
+    (hj : range j = {ξ | ∀ u ∈ G, (u : H →L[ℂ] H) ξ = ξ}) :
+    ∃ B : LocalMobiusNet K, IsFixedPointNet A G j B'''
+statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net} and $G$ a finite symmetry group of $A$ \dref{net-symmetry-group}. Let $j\colon K\to H$ be a linear isometry \dref{isometry} with range $\{\xi : u\xi=\xi\text{ for all }u\in G\}$. There is a local Möbius-covariant net on $K$ which is the net of fixed points of $G$ in $A$ along $j$ \dref{fixed-point-net}.'''
+lean = "CftAnyons.LocalMobiusNet.IsSymmetryGroup.exists_isFixedPointNet"
+
+[[output]]
+name = "unique"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    {B : LocalMobiusNet K}
+    {B' : LocalMobiusNet K} (h : IsFixedPointNet A G j B)
+    (h' : IsFixedPointNet A G j B') : B = B''''
+statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net}, and let $B$ and $B'$ be nets of fixed points of a group $G$ of unitaries of $H$ in $A$ along the same isometry $j$ \dref{fixed-point-net}. Then $B=B'$.'''
+lean = "CftAnyons.IsFixedPointNet.unique"
+
+[[output]]
+name = "haag"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    {B : LocalMobiusNet K}
+    [Finite G] (hG : A.IsSymmetryGroup G)
+    (h : IsFixedPointNet A G j B) (hA : A.toCircleNet.IsHaagDual) : B.toCircleNet.IsHaagDual'''
+statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net} and $G$ a finite symmetry group of $A$ \dref{net-symmetry-group}. Let $B$ be the net of fixed points of $G$ in $A$ \dref{fixed-point-net}. If $A$ is Haag dual \dref{circle-net-haag-dual}, so is $B$ (as a net on the circle \dref{local-mobius-net-to-circle-net}).'''
+lean = "CftAnyons.IsFixedPointNet.isHaagDual"
+
+[[output]]
+name = "vacuum"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    {B : LocalMobiusNet K}
+    (h : IsFixedPointNet A G j B) (hA : A.HasUniqueVacuum) :
+    B.HasUniqueVacuum'''
+statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net}, and let $B$ be a net of fixed points of a group $G$ of unitaries of $H$ in $A$ \dref{fixed-point-net}. If the vacuum of $A$ is unique \dref{net-vacuum-uniqueness}, so is that of $B$.'''
+lean = "CftAnyons.IsFixedPointNet.hasUniqueVacuum"
+
+[[output]]
+name = "heat"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    {B : LocalMobiusNet K}
+    (h : IsFixedPointNet A G j B)
+    (hA : HasTraceClassRotationHeat A.U) : HasTraceClassRotationHeat B.U'''
+statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net}, and let $B$ be a net of fixed points of a group $G$ of unitaries of $H$ in $A$ \dref{fixed-point-net}. If the rotations of $A$ have trace-class heat \dref{trace-class-rotation-heat}, so have those of $B$.'''
+lean = "CftAnyons.IsFixedPointNet.hasTraceClassRotationHeat"
