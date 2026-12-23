@@ -26,6 +26,7 @@ import CftAnyons.Defs.SpinGate
 import CftAnyons.ForMathlib.Ell2Basis
 import CftAnyons.ForMathlib.FamilyBlock
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
+import CftAnyons.ForMathlib.HilbertBasisRange
 import CftAnyons.ForMathlib.HilbertBasisSum
 import CftAnyons.ForMathlib.HilbertSchmidtSum
 import CftAnyons.ForMathlib.NearbyOrthogonalUnit
@@ -329,6 +330,7 @@ import CftAnyons.ForMathlib.HeatTrace
 import CftAnyons.ForMathlib.HeatTraceEigenbasis
 import CftAnyons.ForMathlib.HilbertBasisDiagonal
 import CftAnyons.ForMathlib.HilbertBasisDiagonalConj
+import CftAnyons.ForMathlib.HilbertBasisDiagonalUnitary
 import CftAnyons.ForMathlib.HilbertBasisWeightedShift
 import CftAnyons.ForMathlib.IndicatorCfc
 import CftAnyons.ForMathlib.InnerMapIsometry
@@ -862,6 +864,9 @@ import CftAnyons.Results.Nets.MajoranaOddSector.OddHeat
 import CftAnyons.Results.Nets.MajoranaOddSector.OddRotations
 import CftAnyons.Results.Nets.MajoranaImplementers
 import CftAnyons.Results.Nets.MajoranaOneParticle
+import CftAnyons.Results.Nets.MajoranaRingHeat
+import CftAnyons.Results.Nets.MajoranaRingHeat.DiagonalLimit
+import CftAnyons.Results.Nets.MajoranaRingHeat.Modes
 import CftAnyons.Results.Nets.MobiusDiffeo
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension
