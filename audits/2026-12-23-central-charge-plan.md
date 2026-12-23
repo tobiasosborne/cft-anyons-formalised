@@ -1,10 +1,19 @@
 # G21: the central charge of the net of the even part of N real fermions, a plan
 
-Orchestrator *arcs*, 2026-12-23. Definitions and statements in Lean: branch `t3/central-charge`. They compile, the
-lemmas are `sorry`, and the final theorem is derived from them. The proofs below are paper arguments of mine; an
-independent reader checks them before a prover starts. Numerical checks: `scratch/arcs/g21/check_*.py`.
+Orchestrator *arcs*, 2026-12-23.
 
-## Verdict
+**State.** Nothing of G21 is proved, and nobody but the author has read the definition, the statements or the proofs.
+
+- *On paper:* a proof of every module below, by the author. Signs, coefficients and the main formulas of modules 3, 4, 6 and 7
+  agree with short numerical checks (`scratch/arcs/g21/check_*.py`). These are no proofs.
+- *In Lean:* branch `t3/central-charge`, commit 793d7062. The definition and all statements compile. The lemmas are `sorry`,
+  and only the derivation of the final theorem from them is done.
+- *Open:* every lemma, the independent reading, and the decision points at the end. The formulas quoted from the literature
+  were read by one worker in the text layer of the PDFs, not yet compared with the page images.
+- *Next step:* a fresh reader tries to break the definition and the statements (brief ready:
+  `scratch/arcs/g21/READER-BRIEF.md`), then the advisor decides on the definition, and only then do provers start.
+
+## Verdict (the author's, on paper)
 
 | Step | Verdict |
 |---|---|

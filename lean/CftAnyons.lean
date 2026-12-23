@@ -15,9 +15,14 @@ import CftAnyons.Defs.BinRun
 import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.BlockPower
 import CftAnyons.Defs.ChargedGroupCode
+import CftAnyons.Defs.CompleteSectorList
+import CftAnyons.Defs.CoverWeightBasis
 import CftAnyons.Defs.CutLetters
 import CftAnyons.Defs.DisjointRepresentations
+import CftAnyons.Defs.DualityDefect
+import CftAnyons.Defs.EquivalentNetRepresentations
 import CftAnyons.Defs.InterleavedLabels
+import CftAnyons.Defs.IrreducibleNetRepresentation
 import CftAnyons.Defs.LabelCreation
 import CftAnyons.Defs.LabelSpread
 import CftAnyons.Defs.ModularUnitary
@@ -1101,7 +1106,6 @@ import CftAnyons.Results.Nets.LocalisedOddSector
 import CftAnyons.Results.Nets.LocalisedOddSector.ArcCommutant
 import CftAnyons.Results.Nets.LocalisedOddSector.ChargedFamily
 import CftAnyons.Results.Nets.LocalisedOddSector.OddRepresentation
-import CftAnyons.Results.Nets.LocalisedOddSector.Weights
 import CftAnyons.Results.Nets.MajoranaCompletelyRational
 import CftAnyons.Results.Nets.MajoranaDiffeoCovariance
 import CftAnyons.Results.Nets.MajoranaDuality
@@ -1273,3 +1277,7 @@ import CftAnyons.Results.Nets.PointDilation.Dilation
 import CftAnyons.Results.Nets.PointDilation.Scaling
 import CftAnyons.Results.Nets.PointDilation.Translations
 import CftAnyons.Results.Nets.PointDilation
+import CftAnyons.ForMathlib.TensorSlices
+import CftAnyons.Results.Nets.PointChargeTrivial
+import CftAnyons.Results.Nets.StrongAdditivityFromFiniteIndex
+import CftAnyons.Results.Nets.TwoArcGapIndex
