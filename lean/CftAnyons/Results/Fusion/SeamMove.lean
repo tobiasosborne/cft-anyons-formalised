@@ -21,6 +21,7 @@ punctured ring.
 
 * `CategoryTheory.seamMove_apply_eq_sum`: the seam move with any isometric fusion basis.
 * `CategoryTheory.Center.seamMove_seamInsert`: the seam move on the block of a puncture.
+* `CategoryTheory.seamSpace_hom_ext`: the insertions of punctures span the states of the ring.
 * `CategoryTheory.seamMove_unitary`, `CategoryTheory.seamMove_seamMove`: it is unitary, and the
   moves of two strands compose to the move of their tensor product.
 * `CategoryTheory.Center.seamTurn_seamInsert`, `CategoryTheory.Center.seamTurn_pow_seamInsert`,
