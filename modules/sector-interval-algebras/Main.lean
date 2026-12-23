@@ -22,7 +22,7 @@ theorem SectorModel.mem_jointCompression {C : Type u} [Category.{v} C] [Preaddit
     {σ : ∀ s k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G s →L[ℂ] G s)}
     (hJ : ∀ s ξ, Tendsto (fun k ↦ j s k ((𝓛.tower s).Λ k ξ)) atTop (𝓝 (J s ξ)))
     (hσ : ∀ s k x ψ, σ s k x (j s k ψ) = j s k (stagePunctureProjection (ζ s) Y _ x ψ))
-    (hα : ∀ s k x, σ s (k + 1) (𝓛.α k x) = σ s k x) (s₀ : ι) (I : ProperArc)
+    (s₀ : ι) (I : ProperArc)
     {a : H →L[ℂ] H} (ha : a ∈ A.algebras I) : (fun s ↦ π s I a) ∈ 𝓛.jointCompression s₀ J σ I := by
   sorry
 

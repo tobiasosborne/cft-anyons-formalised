@@ -7,6 +7,7 @@ module
 
 public import CftAnyons.Defs.TraceNorm
 public import CftAnyons.ForMathlib.OperatorExponential
+public import CftAnyons.ForMathlib.PartialIsometryCode
 public import CftAnyons.Results.Carrier.TraceNorm
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -19,34 +20,6 @@ open ContinuousLinearMap Filter NormedSpace
 open scoped ComplexOrder InnerProduct InnerProductSpace Topology
 
 namespace CftAnyons
-
-private theorem comp_of_adjoint_comp_eq_projection
-    {H 𝒦 : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    [NormedAddCommGroup 𝒦] [InnerProductSpace ℂ 𝒦] [CompleteSpace 𝒦]
-    (T : H →L[ℂ] 𝒦) (P : H →L[ℂ] H) (hP : IsStarProjection P) (hT : T† ∘L T = P) :
-    T ∘L P = T := by
-  ext x
-  change T (P x) = T x
-  rw [← sub_eq_zero, ← map_sub]
-  have hx : P x - x ∈ T.ker := by
-    rw [← T.ker_adjoint_comp_self, hT]
-    change P (P x - x) = 0
-    rw [map_sub, ← comp_apply]
-    change (P * P) x - P x = 0
-    rw [hP.isIdempotentElem.eq, sub_self]
-  exact hx
-
-private theorem isStarProjection_comp_adjoint
-    {H 𝒦 : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    [NormedAddCommGroup 𝒦] [InnerProductSpace ℂ 𝒦] [CompleteSpace 𝒦]
-    (T : H →L[ℂ] 𝒦) (P : H →L[ℂ] H) (hP : IsStarProjection P) (hT : T† ∘L T = P) :
-    IsStarProjection (T ∘L T†) := by
-  constructor
-  · change (T ∘L T†) ∘L T ∘L T† = T ∘L T†
-    rw [comp_assoc, ← comp_assoc (T†), hT, ← comp_assoc,
-      comp_of_adjoint_comp_eq_projection T P hP hT]
-  · change (T ∘L T†)† = T ∘L T†
-    rw [adjoint_comp, adjoint_adjoint]
 
 /-- The spin-energy exponential splits over the code and its orthogonal complement.
 
@@ -61,7 +34,7 @@ theorem spinEnergy_exp {H 𝒦 : Type*}
   let E := T ∘L T†
   let J := 1 - E
   let K := T ∘L A ∘L T† + (c : ℂ) • J
-  have hTP := comp_of_adjoint_comp_eq_projection T P hP hT
+  have hTP := comp_eq_self_of_adjoint_comp_self hP hT
   have hJT : J ∘L T = 0 := by
     simp [J, E, sub_comp, comp_assoc, hT, hTP, one_def]
   have hAJ : (T ∘L A ∘L T†) ∘L J = 0 := by
@@ -69,7 +42,7 @@ theorem spinEnergy_exp {H 𝒦 : Type*}
       change T ∘L A ∘L (T† ∘L T) ∘L T† = _
       rw [hT, ← comp_assoc A P (T†), hAP]
     simp [J, comp_sub, hAE, one_def]
-  have hJ : IsStarProjection J := (isStarProjection_comp_adjoint T P hP hT).one_sub
+  have hJ : IsStarProjection J := (isStarProjection_comp_adjoint hP hT).one_sub
   have hCode : exp (z • K) ∘L T = T ∘L exp (z • A) := by
     apply exp_comp_eq_comp_exp
     simp only [K, smul_comp, comp_smul, add_comp, hJT, smul_zero, add_zero, comp_assoc,
@@ -99,7 +72,7 @@ theorem spinEnergy_exp_comp {H 𝒦 : Type*}
     (A : H →L[ℂ] H) (hAP : A ∘L P = A) (hPA : P ∘L A = A) (c : ℝ) (z : ℂ) :
     exp (z • (T ∘L A ∘L T† + (c : ℂ) • (1 - T ∘L T†))) ∘L T = T ∘L exp (z • A) := by
   rw [spinEnergy_exp T P hP hT A hAP hPA c z, add_comp, smul_comp, sub_comp]
-  have hTP := comp_of_adjoint_comp_eq_projection T P hP hT
+  have hTP := comp_eq_self_of_adjoint_comp_self hP hT
   have hComm : Commute (exp (z • A)) P := by
     apply Commute.symm
     apply Commute.exp_right
@@ -123,7 +96,7 @@ theorem traceNorm_spinEnergy_exp_sub_le {H 𝒦 : Type*}
   rw [spinEnergy_exp T P hP hT A hAP hPA c (-(t : ℂ)), add_sub_cancel_left]
   let E := T ∘L T†
   let J := 1 - E
-  have hE : IsStarProjection E := isStarProjection_comp_adjoint T P hP hT
+  have hE : IsStarProjection E := isStarProjection_comp_adjoint hP hT
   have hTraceJ := traceNorm_of_nonneg J hE.one_sub_nonneg
   have hTraceE := traceNorm_of_nonneg E hE.nonneg
   have htrace : ((traceNorm J + traceNorm E : ℝ) : ℂ) = Module.finrank ℂ 𝒦 := by
@@ -151,7 +124,7 @@ theorem spinEnergy_nonneg_and_le {H 𝒦 : Type*}
     (A : H →L[ℂ] H) (c : ℝ) (hA0 : 0 ≤ A) (hAc : A ≤ (c : ℂ) • 1) (hc : 0 ≤ c) :
     0 ≤ (T ∘L A ∘L T† + (c : ℂ) • (1 - T ∘L T†)) ∧
       (T ∘L A ∘L T† + (c : ℂ) • (1 - T ∘L T†)) ≤ (c : ℂ) • 1 := by
-  have hE := isStarProjection_comp_adjoint T P hP hT
+  have hE := isStarProjection_comp_adjoint hP hT
   have hB := (nonneg_iff_isPositive.mp hA0).conj_adjoint T
   have hJ := (nonneg_iff_isPositive.mp hE.one_sub_nonneg).smul_of_nonneg
     (by exact_mod_cast hc : (0 : ℂ) ≤ (c : ℂ))

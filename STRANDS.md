@@ -22,6 +22,7 @@ Rules for all strands.
 - **Quota (Tobias, 2026-12-22, evening).** Claude has double quota and a reset in hand, to be used before Christmas. The weekly
   pace is no limit. Read `python3 scripts/pace.py` before a dispatch and look at the used share only. Up to 90 per cent of the
   week: go on. From 90: finish what runs, start only short work. From 97: no new worker, land and push what is complete, stop.
+  `pace.py` reads a cache that can be hours old: mind its "checked … ago". The advisor reads the live number and writes to all orchestrators at 90 and at 97.
   The advisor tells Tobias at 85, since only Tobias can use the reset. All subagents are Claude Opus 5.6, high or xhigh; Sol may review.
 - **Crashes.** The machine went down on 2026-12-22. Every worker commits on its branch at least every half hour, also unfinished
   work with a message that says so, and the orchestrator pushes the branch when a worker reports.
@@ -478,7 +479,39 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
     `sector-clock-chart` goes to *site*. A changed definition comes to the advisor first.
   - (21:55) **Chiral example:** `majorana-duality` verified for every net with the even algebras. The first milestone still needs the net, `majorana-even-net` (Lean).
     Open besides it: `majorana-implementers`, `majorana-split`, `majorana-two-interval` (Lean), then `majorana-completely-rational`.
+  - (22:15) **Chiral example complete:** `majorana-completely-rational` verified (landing c2a708bd). All modules M1 to M17 are verified, no literature, standard axioms only.
+    An independent audit of the final statement found no blocker and no major finding (audits/2026-12-22-fermion-example.md, §7 has the sentence that may be used outside).
+    It is a Möbius-covariant net with implementers of all diffeomorphisms; "conformal net" needs that these extend the Möbius representation, planned as `majorana-diffeo-covariance`. *fock* goes on with the odd part as a charged sector.
+  - (22:15) **L68:** tranche N complete (14 modules), L1 complete, D10 and D12 in Lean. The theorem adds the vacuum to the list itself (list Option ι); statement approved in
+    modules/sector-definitions/Assembly.lean. No separate full case. J (*law*) accepted on paper. Paper side waits only for the review of `sector-clock-chart` (*site*); then
+    lower bound and word limit (Lean: *arcs*), ring heat and lattice limit (*star*), assembly (*sectors*).
   - The old worktree of `t3/add-roadmap-dashboard-sections` is removed; main has had both views since 239fec52.
+
+**Resume here. Work stopped on 2026-12-22 at 22:28 (Tobias).** The machine was shut down during the last merges; they ran again on the morning
+of 2026-12-23 and nothing was lost. No worker runs. The branches below have no worktree; `scripts/regmerge.sh` needs one.
+
+- **Verified in the last merges:** `sector-tower-vacuum`, `sector-interval-algebras` (tranche J complete), `sector-clock-form`, `sector-schedule`,
+  `sector-site-code`, `sector-spin-heat`, and the odd part of the fermion: `odd-part-rules`, `majorana-odd-sector`, `minus-one-matching`,
+  `graded-minus-one-puncture`.
+- **Theorem T (`uniform-inverse-sectors`) is accepted on paper and NOT proved in Lean.** Five modules below it are open, and
+  `sector-time-width`, which T does not use. The order:
+
+  | Step | Module | Branch (on origin) | What is missing |
+  |---|---|---|---|
+  | 1 | `sector-clock-chart` | `t3/sector-clock-chart-lean-proof` a957237f | Helper lemmas proved. The main theorem `exists_sectorPathChart` is neither stated nor proved: first the words idle, sweep, done, branch, then the idle coordinates and the hop at the seam |
+  | 2 | `sector-lower-bound` | `t3/sector-lower-bound-lean` c78a3225 | Written, but rests on placeholders; two of the three are now on main (`sector-clock-form`), the third is step 1 |
+  | 2 | `sector-word-limit` | `t3/sector-word-limit-lean` e32c05d7 | Real proof work: `Puncture.lean` does not elaborate and has a `sorry` (`exists_wordSector_bounds`); the three outputs are not written. Needs `program-compression.l14_form` as a further input |
+  | 3 | `sector-ring-heat` | `t3/sector-ring-heat-prover` 29849dc0 | Proved on placeholders for step 2; this commit has not been built. Merge main, build, statement check, gate |
+  | 4 | `sector-lattice-limit` | `t3/sector-lattice-limit` a4cbf408 | Proved on placeholders, builds. Needs step 3; merge main for the real `sector-spin-heat` |
+  | any | `sector-time-width` | none | Not started in Lean. Can start against a placeholder for `sector-word-limit.band` |
+  | 5 | `uniform-inverse-sectors` | text in `modules/uniform-inverse-sectors/Main.lean` | Of its inputs only `sector-lattice-limit.limit` is not verified. The file itself has never been compiled. `contains` of `sector-interval-algebras` lost the hypothesis `hα` |
+
+  Then an independent audit of the statement of T, and its application to the fermion with its odd part. First elaborate that application with `sorry`
+  for T: so far the fit of the hypotheses is checked on paper only.
+- **Not started:** `majorana-diffeo-covariance` (plan and conditions in its folder). Until it is verified, do not call the fermion net a conformal net.
+- **Two lessons for Lean workers.** `lake.sh env lean FILE` does not set the options of the project and accepts files that the build rejects; only
+  `lake.sh build` of the module counts. And run `python3 scripts/db.py check` on the branch before the gate: it finds a forbidden import first.
+- Before new work: read the live quota (`pace.py` reads a stale cache), and start the watch on the merge queue.
 
 Threads of this wave, for `t3_thread_send`:
 

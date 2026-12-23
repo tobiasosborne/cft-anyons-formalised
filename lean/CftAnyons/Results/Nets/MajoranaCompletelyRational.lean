@@ -26,11 +26,15 @@ import CftAnyons.Results.Nets.MajoranaImplementers
 /-!
 # The even part of the real free fermion is a completely rational vacuum net
 
-The even part of the real free fermion is a local Möbius-covariant net whose arc algebras do not
+The real free fermion is one chiral component of the massless Majorana field, in its Neveu–Schwarz
+vacuum representation. Its even part is a local Möbius-covariant net whose arc algebras do not
 commute. It satisfies every hypothesis that the common vacuum theorem makes on a chiral net: a heat
 with finite trace that generates the rotations, Haag duality, strong additivity, projectively
 continuous local implementers of the diffeomorphisms of the circle, the split property and finite
 two-interval index. No theorem of the literature is a hypothesis.
+
+The implementers of the diffeomorphisms are not asked to agree with the Möbius representation on
+Möbius maps, and this is not stated.
 
 * `CftAnyons.exists_isCompletelyRationalVacuumNet_majorana`: the net of a Fock representation.
 * `CftAnyons.exists_chiral_example`: there is a completely rational chiral net with arc algebras
@@ -51,9 +55,10 @@ namespace CftAnyons
 representation of `ℓ²(ℕ)` with an even part `j` there are a local Möbius-covariant net, whose
 algebra of an arc is the even algebra of the one-particle vectors localised in the arc, and a heat
 `X` such that the net with its rotations and `X` is a completely rational vacuum net and `X`
-generates the rotations. The rotation through `θ` is the restriction of the operator of the Fock
+generates the rotations. The rotation through `θ` is the restriction of every operator of the Fock
 space that fixes the vacuum and implements the phases `exp (i (n + 1 / 2) θ)` of the one-particle
-modes.
+modes. There is exactly one such operator, see `CftAnyons.IsFockRep.exists_unitary` for its
+existence.
 `module: majorana-completely-rational.net` -/
 theorem exists_isCompletelyRationalVacuumNet_majorana {F H : Type u} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] [CompleteSpace F]
@@ -94,7 +99,7 @@ theorem exists_isCompletelyRationalVacuumNet_majorana {F H : Type u} [NormedAddC
 /-- **A completely rational chiral net exists.** There is a local Möbius-covariant net that
 satisfies every hypothesis of the chiral case of
 `CategoryTheory.Center.uniformInverse_completelyRational`, and the algebra of every proper arc is
-not commutative. It is the even part of the real free fermion.
+not commutative. The proof takes the even part of the real free fermion.
 `module: majorana-completely-rational.example` -/
 theorem exists_chiral_example :
     ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
@@ -122,6 +127,10 @@ of `uniformInverse_completelyRational` for the net of
 The category has no relation to the net: the theorem realises every completely rational net on every
 unit site, and the coefficients of the lattice Hamiltonians are computed from the supplied energy
 `-log X`. Nothing is said on the sectors of the net.
+
+The limits of `uniformInverse_completelyRational` stay: one term of the Hamiltonian contains the
+whole matrix of the truncated energy, the couplings grow, and only copies of the unit are used.
+These are not the Hamiltonians of the critical Ising chain or of a free fermion chain.
 `module: majorana-completely-rational.realised` -/
 theorem exists_hasLatticeClauses_majorana {F H : Type w} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] [CompleteSpace F]
