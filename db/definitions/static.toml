@@ -9,3 +9,601 @@ lean = "CftAnyons.IsBandApproximation"
 lean_status = "project"
 uses = ["isometry", "adjoint"]
 lean_form = '''def IsBandApproximation (h : E →L[ℂ] E) (K : X →L[ℂ] X) (J : X →L[ℂ] E) (p q g : ℝ) : Prop'''
+
+[[definition]]
+id = "monomial-operator"
+term = "monomial operator"
+statement = '''Let $I$ be a finite set, $f\colon I\to I$ and $c\colon I\to\CC$. The monomial operator of $f$ and $c$ is the operator on $\ell^2(I)$ that sends the basis vector $\sv x$ to $c(x)\sv{f(x)}$.'''
+notes = '''General notion for the registers of links. A diagonal operator is the case f = id. f need not be injective.'''
+lean = "CftAnyons.monomialOp"
+lean_status = "project"
+lean_form = '''def monomialOp {ι : Type*} [Fintype ι] [DecidableEq ι] (f : ι → ι) (c : ι → ℂ) :
+    EuclideanSpace ℂ ι →L[ℂ] EuclideanSpace ℂ ι :=
+  LinearMap.toContinuousLinearMap ((EuclideanSpace.basisFun ι ℂ).toBasis.constr ℂ fun x ↦
+    c x • EuclideanSpace.single (f x) (1 : ℂ))'''
+uses = []
+
+[[definition]]
+id = "link-label"
+term = "label of a link"
+statement = '''For a finite set $V$ of vertices and $d\ge1$ the labels of a link are the pairs $(h,\epsilon)$ of a function $h\colon V\to(\Zmod d)^2$ and $\epsilon\in\Zmod3$, with componentwise addition.'''
+notes = '''A19 §2: the group G × Z₃ for constant d. The sign ε distinguishes a move from its inverse also for Weyl indices of order two.'''
+lean = "CftAnyons.LinkLabel"
+lean_status = "project"
+lean_form = '''abbrev LinkLabel (V : Type*) (d : ℕ) := (V → Fin d × Fin d) × ZMod 3'''
+uses = []
+
+[[definition]]
+id = "weyl-phase"
+term = "Weyl phase"
+statement = '''For $h=(a,b)\in(\Zmod d)^2$ and $x\in\{0,\dots,d-1\}$ the Weyl phase is $\ee^{2\pi\ii bx/d}$.'''
+notes = '''A19 §2. With the monomial operator it gives W(a,b) δ_x = exp(2πi b x/d) δ_{x+a}.'''
+lean = "CftAnyons.weylPhase"
+lean_status = "project"
+lean_form = '''def weylPhase {d : ℕ} (h : Fin d × Fin d) (x : Fin d) : ℂ :=
+  Complex.exp (2 * Real.pi * Complex.I * (h.2 : ℕ) * (x : ℕ) / d)'''
+uses = []
+
+[[definition]]
+id = "weyl-word"
+term = "Weyl operator of a word"
+statement = '''For $h\colon V\to(\Zmod d)^2$, $h_v=(a_v,b_v)$, the operator $W(h)$ on $\ell^2$ of the words $x\colon V\to\Zmod d$ sends $\sv x$ to $\prod_v\ee^{2\pi\ii b_vx_v/d}\,\sv{x+a}$ (\dref{weyl-phase}, \dref{monomial-operator}).'''
+notes = '''A19 §2: W(h) = ⊗_v W_v(h_v).'''
+lean = "CftAnyons.weylWord"
+lean_status = "project"
+lean_form = '''def weylWord (h : V → Fin d × Fin d) :
+    EuclideanSpace ℂ (V → Fin d) →L[ℂ] EuclideanSpace ℂ (V → Fin d) :=
+  monomialOp (fun x v ↦ x v + (h v).1) fun x ↦ ∏ v, weylPhase (h v) (x v)'''
+uses = ["weyl-phase", "monomial-operator"]
+
+[[definition]]
+id = "weyl-coefficient"
+term = "Weyl coefficient"
+statement = '''For an operator $K$ on $\ell^2$ of the words $V\to\Zmod d$ and $h\colon V\to(\Zmod d)^2$ the Weyl coefficient of $K$ at $h$ is $\Tr(\adj{W(h)}K)/d^{\card V}$ with $W(h)$ from \dref{weyl-word}.'''
+notes = '''A19 §2. K is the sum of its Weyl coefficients times the W(h).'''
+lean = "CftAnyons.weylCoeff"
+lean_status = "project"
+lean_form = '''def weylCoeff (K : EuclideanSpace ℂ (V → Fin d) →L[ℂ] EuclideanSpace ℂ (V → Fin d))
+    (h : V → Fin d × Fin d) : ℂ :=
+  LinearMap.trace ℂ _ (adjoint (weylWord h) ∘L K).toLinearMap / (d : ℂ) ^ Fintype.card V'''
+uses = ["weyl-word"]
+
+[[definition]]
+id = "cut-size"
+term = "cut size"
+statement = '''Let a finite graph have the vertices $V$ and the edges $E$, the edge $e$ from $s(e)$ to $t(e)$. The cut size of $S\subseteq V$ is the number of edges with exactly one end in $S$.'''
+notes = '''A19 §2: b(S). Parallel edges count each, loops count 0. The ring of two vertices has two parallel edges and cut size 2.'''
+lean = "CftAnyons.cutSize"
+lean_status = "project"
+lean_form = '''def cutSize (s t : E → V) (S : Finset V) : ℕ :=
+  (Finset.univ.filter fun e ↦ ¬(s e ∈ S ↔ t e ∈ S)).card'''
+uses = []
+
+[[definition]]
+id = "cut-coefficient"
+term = "cut coefficient"
+statement = '''In the setting of \dref{cut-size} with $n=\card V$, the cut coefficient is $\sum_\pi\prod_{j=1}^{n-1}b(\{\pi_1,\dots,\pi_j\})^{-1}$, the sum over all orders $\pi$ of the vertices, where $b$ is the cut size and $0^{-1}=0$.'''
+notes = '''A19 (2): c_Γ. Positive if every proper nonempty set of vertices has positive cut size.'''
+lean = "CftAnyons.cutCoefficient"
+lean_status = "project"
+lean_form = '''def cutCoefficient (s t : E → V) : ℝ :=
+  ∑ π : Fin (Fintype.card V) ≃ V, ∏ i : Fin (Fintype.card V),
+    if i.val = 0 then 1 else
+      ((cutSize s t (Finset.univ.filter fun v ↦ (π.symm v).val < i.val) : ℝ))⁻¹'''
+uses = ["cut-size"]
+
+[[definition]]
+id = "link-root"
+term = "root of a Weyl coefficient"
+statement = '''For $n\in\NN$, $c\in\RR$ and $k\in\CC$ the principal $n$th root of $(-1)^{n-1}k/(2c)$, with $0^{1/n}=0$ for $n\ge1$.'''
+notes = '''A19 (2): a_h. Equal coefficients get the same root, which the ring needs.'''
+lean = "CftAnyons.linkRoot"
+lean_status = "project"
+lean_form = '''def linkRoot (n : ℕ) (c : ℝ) (k : ℂ) : ℂ :=
+  ((-1) ^ (n - 1) * k / (2 * c)) ^ ((n : ℂ)⁻¹)'''
+uses = []
+
+[[definition]]
+id = "link-space"
+term = "space of spins and links"
+statement = '''For vertices $V$, edges $E$ and $d$ letters, $\ell^2$ of the pairs of a word $V\to\Zmod d$ of spins and a family of labels (\dref{link-label}), one for every edge.'''
+notes = '''A19 §2: the product of the spins and the registers of the edges.'''
+lean = "CftAnyons.LinkSpace"
+lean_status = "project"
+lean_form = '''abbrev LinkSpace (V E : Type*) [Fintype V] [Fintype E] (d : ℕ) :=
+  EuclideanSpace ℂ ((V → Fin d) × (E → LinkLabel V d))'''
+uses = ["link-label"]
+
+[[definition]]
+id = "link-move"
+term = "move of a vertex"
+statement = '''For a vertex $v$ and $h\colon V\to(\Zmod d)^2$, $h_v=(a,b)$, the operator on the space of spins and links (\dref{link-space}) that shifts the spin at $v$ by $a$ with the Weyl phase (\dref{weyl-phase}) of $h_v$, adds the label $(h,1)$ on every edge that leaves $v$ and subtracts it on every edge that enters $v$.'''
+notes = '''A19 §2: T_{v,h}. A loop at v does not change.'''
+lean = "CftAnyons.linkMove"
+lean_status = "project"
+lean_form = '''def linkMove (s t : E → V) (v : V) (h : V → Fin d × Fin d) :
+    LinkSpace V E d →L[ℂ] LinkSpace V E d :=
+  monomialOp (fun x ↦ (Function.update x.1 v (x.1 v + (h v).1), fun e ↦
+      let b := if s e = v then x.2 e + (h, 1) else x.2 e
+      if t e = v then b - (h, 1) else b))
+    fun x ↦ weylPhase (h v) (x.1 v)'''
+uses = ["link-space", "weyl-phase", "monomial-operator"]
+
+[[definition]]
+id = "link-interaction"
+term = "interaction of spins and links"
+statement = '''For an operator $K$ on the words of spins, $\sum_{v,h}(a_hT_{v,h}+\conj{a_h}\adj{T_{v,h}})$, where $T_{v,h}$ is the move (\dref{link-move}) and $a_h$ the root (\dref{link-root}) for $n=\card V$, the cut coefficient (\dref{cut-coefficient}) and the Weyl coefficient of $K$ at $h$ (\dref{weyl-coefficient}).'''
+notes = '''A19 §2: V. Every term at a vertex contains all coefficients of K. K is supplied; nothing here makes K local.'''
+lean = "CftAnyons.linkInteraction"
+lean_status = "project"
+lean_form = '''def linkInteraction (s t : E → V)
+    (K : EuclideanSpace ℂ (V → Fin d) →L[ℂ] EuclideanSpace ℂ (V → Fin d)) :
+    LinkSpace V E d →L[ℂ] LinkSpace V E d :=
+  ∑ v, ∑ h : V → Fin d × Fin d,
+    let a := linkRoot (Fintype.card V) (cutCoefficient s t) (weylCoeff K h)
+    a • linkMove s t v h + (starRingEnd ℂ a) • adjoint (linkMove s t v h)'''
+uses = ["link-move", "link-root", "cut-coefficient", "weyl-coefficient"]
+
+[[definition]]
+id = "link-cost"
+term = "cost of the links"
+statement = '''The diagonal operator on the space of spins and links (\dref{link-space}) whose value is the number of edges with a nonzero label.'''
+notes = '''A19 §2: D. Its kernel is the range of link-insertion, its gap is one.'''
+lean = "CftAnyons.linkCost"
+lean_status = "project"
+lean_form = '''def linkCost (V E : Type*) [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (d : ℕ)
+    [NeZero d] : LinkSpace V E d →L[ℂ] LinkSpace V E d :=
+  monomialOp id fun x ↦ ((Finset.univ.filter fun e ↦ x.2 e ≠ 0).card : ℂ)'''
+uses = ["link-space", "monomial-operator"]
+
+[[definition]]
+id = "link-insertion"
+term = "insertion of empty links"
+statement = '''The isometry from $\ell^2$ of the words of spins to the space of spins and links (\dref{link-space}) that sends $\sv x$ to $\sv{(x,0)}$.'''
+notes = '''A19 §2: J.'''
+lean = "CftAnyons.linkInsert"
+lean_status = "project"
+lean_form = '''def linkInsert (V E : Type*) [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (d : ℕ)
+    [NeZero d] : EuclideanSpace ℂ (V → Fin d) →L[ℂ] LinkSpace V E d :=
+  LinearMap.toContinuousLinearMap ((EuclideanSpace.basisFun (V → Fin d) ℂ).toBasis.constr ℂ
+    fun x ↦ EuclideanSpace.single (x, 0) 1)'''
+uses = ["link-space"]
+
+[[definition]]
+id = "link-letter"
+term = "letter of the ring of links"
+statement = '''For $n$ spins with $d$ letters, the letters of a site of the ring of links are the pairs of a spin letter in $\Zmod d$ and a label (\dref{link-label}) for $V=\Zmod n$.'''
+notes = '''A19 §2, the cycle: each outgoing link is grouped with its spin. There are 3 d^(2n+1) letters.'''
+lean = "CftAnyons.LinkLetter"
+lean_status = "project"
+lean_form = '''abbrev LinkLetter (n d : ℕ) := Fin d × LinkLabel (ZMod n) d'''
+uses = ["link-label"]
+
+[[definition]]
+id = "link-ring-move"
+term = "move on the ring of links"
+statement = '''For $j\in\Zmod n$ and $h\colon\Zmod n\to(\Zmod d)^2$, $h_0=(a,b)$, the operator on $\ell^2$ of the words of $n$ letters (\dref{link-letter}) that shifts the spin at $j$ by $a$ with the Weyl phase of $h_0$, adds $(h,1)$ to the label at $j$ and subtracts $(h(\cdot-1),1)$ from the label at $j-1$.'''
+notes = '''A19 §2, last step: the label on the link from j is stored in the coordinates of j, i ↦ h(j + i). So the move has the same form at every site.'''
+lean = "CftAnyons.linkRingMove"
+lean_status = "project"
+lean_form = '''def linkRingMove (n d : ℕ) [NeZero n] (j : ZMod n) (b : ZMod n → Fin d × Fin d) :
+    EuclideanSpace ℂ (ZMod n → LinkLetter n d) →L[ℂ]
+      EuclideanSpace ℂ (ZMod n → LinkLetter n d) :=
+  monomialOp (fun x ↦
+      let y := Function.update x j ((x j).1 + (b 0).1, (x j).2 + (b, 1))
+      Function.update y (j - 1) ((y (j - 1)).1, (y (j - 1)).2 - (fun i ↦ b (i - 1), 1)))
+    fun x ↦ weylPhase (b 0) (x j).1'''
+uses = ["link-letter", "weyl-phase", "monomial-operator"]
+
+[[definition]]
+id = "link-ring"
+term = "ring of links"
+statement = '''For an operator $K$ on the words of $n$ spins and $\tau\in\RR$, with the moves $T_{j,h}$ (\dref{link-ring-move}), the operator $\tau^{-n}\bigl(D+\tau\sum_{j,h}(a_hT_{j,h}+\conj{a_h}\adj{T_{j,h}})\bigr)$, where $D$ counts the sites with a nonzero label and $a_h$ is the root (\dref{link-root}) for $n$, the cut coefficient (\dref{cut-coefficient}) of the cycle with the edges $j\to j+1$ and the Weyl coefficient (\dref{weyl-coefficient}) of $K$ at $h$.'''
+notes = '''A19 §2 on the cycle, without subtracting the ground energy, which is negative unless K = 0. The terms at all sites are translates of one another for every K. If K commutes with the shift this is the interaction of the cycle graph in rotated coordinates; if not, its low band need not be K (example K = 1 + Z₀ for n = 2, audits/2026-12-23-static-definitions.md).'''
+lean = "CftAnyons.linkRing"
+lean_status = "project"
+lean_form = '''def linkRing {n d : ℕ} [NeZero n] [NeZero d] (K : SpinWords n d →L[ℂ] SpinWords n d) (τ : ℝ) :
+    EuclideanSpace ℂ (ZMod n → LinkLetter n d) →L[ℂ]
+      EuclideanSpace ℂ (ZMod n → LinkLetter n d) :=
+  ((τ⁻¹ ^ n : ℝ) : ℂ) • (monomialOp id
+      (fun x ↦ ((Finset.univ.filter fun j ↦ (x j).2 ≠ 0).card : ℂ)) +
+    (τ : ℂ) • ∑ j, ∑ b : ZMod n → Fin d × Fin d,
+      let a := linkRoot n (cutCoefficient (fun i : ZMod n ↦ i) fun i ↦ i + 1) (weylCoeff K b)
+      a • linkRingMove n d j b + (starRingEnd ℂ a) • adjoint (linkRingMove n d j b))'''
+uses = ["link-ring-move", "link-root", "cut-coefficient", "weyl-coefficient"]
+
+[[definition]]
+id = "link-ring-insertion"
+term = "insertion of empty links on the ring"
+statement = '''The isometry from the spin word space (\dref{spin-word-space}) to $\ell^2$ of the words of letters of the ring of links (\dref{link-letter}) that sends $\sv x$ to the word with the spins $x$ and the labels zero.'''
+notes = '''A19 §2: J on the ring. A product map, one factor for every site.'''
+lean = "CftAnyons.linkRingInsert"
+lean_status = "project"
+lean_form = '''def linkRingInsert (n d : ℕ) [NeZero n] [NeZero d] :
+    SpinWords n d →L[ℂ] EuclideanSpace ℂ (ZMod n → LinkLetter n d) :=
+  LinearMap.toContinuousLinearMap ((EuclideanSpace.basisFun (ZMod n → Fin d) ℂ).toBasis.constr ℂ
+    fun x ↦ EuclideanSpace.single (fun j ↦ (x j, 0)) 1)'''
+uses = ["link-letter", "spin-word-space"]
+
+[[definition]]
+id = "pair-placement"
+term = "product of two neighbouring matrices"
+statement = '''For $n\ge2$, a finite set $X$, matrices $A,B$ on $\ell^2(X)$ and $j\in\Zmod n$, the operator on $\ell^2$ of the words $\Zmod n\to X$ that acts as $A$ on the letter $j$ and as $B$ on the letter $j+1$.'''
+notes = '''A20 §1. The matrices act in the ordinary way, the row is the output. For n = 1 the Lean expression is no product and is not used.'''
+lean = "CftAnyons.pairAt"
+lean_status = "project"
+lean_form = '''def pairAt {n : ℕ} [NeZero n] {X : Type*} [Fintype X] [DecidableEq X] (A B : Matrix X X ℂ)
+    (j : ZMod n) : EuclideanSpace ℂ (ZMod n → X) →L[ℂ] EuclideanSpace ℂ (ZMod n → X) :=
+  Matrix.toEuclideanCLM (𝕜 := ℂ) fun x y ↦
+    if ∀ i, i ≠ j → i ≠ j + 1 → x i = y i then A (x j) (y j) * B (x (j + 1)) (y (j + 1)) else 0'''
+uses = []
+
+[[definition]]
+id = "cyclic-pair-energy"
+term = "cyclic pair energy"
+statement = '''For $n\ge2$ and finite families $A_\alpha,B_\alpha$ of matrices on $\ell^2(X)$ the operator $\sum_{j\in\Zmod n}\sum_\alpha A_\alpha^{(j)}B_\alpha^{(j+1)}$ (\dref{pair-placement}).'''
+notes = '''A20 §1: L. The minimum need not be zero.'''
+lean = "CftAnyons.pairEnergy"
+lean_status = "project"
+lean_form = '''def pairEnergy (n : ℕ) [NeZero n] {X S : Type*} [Fintype X] [DecidableEq X] [Fintype S]
+    (A B : S → Matrix X X ℂ) :
+    EuclideanSpace ℂ (ZMod n → X) →L[ℂ] EuclideanSpace ℂ (ZMod n → X) :=
+  ∑ j, ∑ α, pairAt (A α) (B α) j'''
+uses = ["pair-placement"]
+
+[[definition]]
+id = "chain-letter"
+term = "letter of the chain"
+statement = '''For finite sets $X$ and $S$ the letters of the chain are the elements of $X$, the letters of a spin, the empty letter, and the elements of $S$, an excitation of type $\alpha$.'''
+notes = '''A20 §1. One alphabet for all sites; which letters a site may carry is allowed-chain-letter.'''
+lean = "CftAnyons.ChainLetter"
+lean_status = "project"
+lean_form = '''abbrev ChainLetter (X S : Type*) := X ⊕ Option S'''
+uses = []
+
+[[definition]]
+id = "allowed-chain-letter"
+term = "letter allowed at a site"
+statement = '''At the site $i$ of a group a letter of the chain (\dref{chain-letter}) is allowed if it is a spin letter and $i=0$, or if it is empty or an excitation and $i\ne0$.'''
+notes = '''The spins sit at the first site of every group, the R − 1 other sites are registers.'''
+lean = "CftAnyons.ChainLetter.allowed"
+lean_status = "project"
+lean_form = '''def ChainLetter.allowed (i : ℕ) : ChainLetter X S → Bool
+  | .inl _ => i = 0
+  | .inr _ => i ≠ 0'''
+uses = ["chain-letter"]
+
+[[definition]]
+id = "chain-site-matrix"
+term = "one-site matrix of the chain"
+statement = '''For $R\in\NN$, families $A_\alpha,B_\alpha$, a coupling $\tau$ and a site $i$ of a group, the matrix on one letter (\dref{chain-letter}) that is $\tfrac{\tau^2(R-1)}2\sum_\alpha(A_\alpha^2+B_\alpha^2)$ on the spin letters for $i=0$, twice the identity on the excitations for $i\ne0$, and zero otherwise. The first index is the input.'''
+notes = '''A20 §1: the term t² W and the diagonal 2 of the Dirichlet Laplacian.'''
+lean = "CftAnyons.chainSite"
+lean_status = "project"
+lean_form = '''def chainSite (R : ℕ) (A B : S → Matrix X X ℂ) (τ : ℝ) (i : ℕ) :
+    Matrix (Fin 1 → ChainLetter X S) (Fin 1 → ChainLetter X S) ℂ := fun p q ↦
+  match p 0, q 0 with
+  | .inl x, .inl y => if i = 0 then
+      ((τ ^ 2 * ((R : ℝ) - 1) / 2 : ℝ) : ℂ) * ∑ α, (A α * A α + B α * B α) y x else 0
+  | .inr (some α), .inr (some β) => if i ≠ 0 ∧ α = β then 2 else 0
+  | _, _ => 0'''
+uses = ["chain-letter"]
+
+[[definition]]
+id = "chain-bond-matrix"
+term = "two-site matrix of the chain"
+statement = '''In the setting of \dref{chain-site-matrix}, the matrix on the letters at $i$ and $i+1$ with $g=\tau\sqrt{R/2}$: for $i=0$ it creates and annihilates an excitation $\alpha$ at $1$ with $gA_\alpha$ on the spin at $0$; for $i+1=R$ it creates and annihilates $\alpha$ at $R-1$ with $-gB_\alpha$ on the spin of the next group; for $0<i<R-1$ it moves an excitation to the neighbouring empty site with amplitude $-1$; all other entries are zero. The first index is the input.'''
+notes = '''A20 §1: the coupling t V and the hopping of D. For R = 1 both couplings vanish on allowed letters; R ≥ 2 in all uses.'''
+lean = "CftAnyons.chainBond"
+lean_status = "project"
+lean_form = '''def chainBond (R : ℕ) (A B : S → Matrix X X ℂ) (τ : ℝ) (i : ℕ) :
+    Matrix (Fin 2 → ChainLetter X S) (Fin 2 → ChainLetter X S) ℂ := fun p q ↦
+  let g : ℂ := ((τ * Real.sqrt (R / 2) : ℝ) : ℂ)
+  match p 0, p 1, q 0, q 1 with
+  | .inl x, .inr none, .inl y, .inr (some α) => if i = 0 then g * A α y x else 0
+  | .inl x, .inr (some α), .inl y, .inr none => if i = 0 then g * A α y x else 0
+  | .inr none, .inl x, .inr (some α), .inl y => if i + 1 = R then -g * B α y x else 0
+  | .inr (some α), .inl x, .inr none, .inl y => if i + 1 = R then -g * B α y x else 0
+  | .inr none, .inr (some α), .inr (some β), .inr none =>
+      if i ≠ 0 ∧ i + 1 ≠ R ∧ α = β then -1 else 0
+  | .inr (some α), .inr none, .inr none, .inr (some β) =>
+      if i ≠ 0 ∧ i + 1 ≠ R ∧ α = β then -1 else 0
+  | _, _, _, _ => 0'''
+uses = ["chain-letter"]
+
+[[definition]]
+id = "chain-word-space"
+term = "word space of the chain"
+statement = '''$\ell^2$ of the words $\Zmod N\to$ letters of the chain (\dref{chain-letter}).'''
+notes = '''All letters are kept at every site; the Hamiltonian gives a cost to those that are not allowed.'''
+lean = "CftAnyons.ChainWords"
+lean_status = "project"
+lean_form = '''abbrev ChainWords (N : ℕ) (X S : Type*) [Fintype X] [Fintype S] :=
+  EuclideanSpace ℂ (ZMod N → ChainLetter X S)'''
+uses = ["chain-letter"]
+
+[[definition]]
+id = "chain-placement"
+term = "placed matrix on the chain"
+statement = '''For a matrix $t$ on words of $k\le N$ letters of the chain, its first index the input, and $j\in\Zmod N$, the operator on the word space (\dref{chain-word-space}) that acts by $t$ on the letters $j,\dots,j+k-1$ and leaves the others unchanged.'''
+notes = '''Same convention as word-gate.'''
+lean = "CftAnyons.chainAt"
+lean_status = "project"
+lean_form = '''def chainAt {N : ℕ} [NeZero N] (k : ℕ)
+    (t : Matrix (Fin k → ChainLetter X S) (Fin k → ChainLetter X S) ℂ) (j : ZMod N) :
+    ChainWords N X S →L[ℂ] ChainWords N X S :=
+  Matrix.toEuclideanCLM (𝕜 := ℂ) fun y x ↦
+    if ∀ i, (∀ a : Fin k, i ≠ j + (a.val : ZMod N)) → y i = x i then
+      t (fun a ↦ x (j + (a.val : ZMod N))) (fun a ↦ y (j + (a.val : ZMod N))) else 0'''
+uses = ["chain-word-space"]
+
+[[definition]]
+id = "chain-hamiltonian"
+term = "chain Hamiltonian"
+statement = '''For $n$ groups of $R$ sites and families $A_\alpha,B_\alpha$, with $\tau=R^{-16}$, the operator $R^{32}\sum_{j<nR}(s_j+b_j)+R^{36}F$ on the word space of $nR$ letters (\dref{chain-word-space}), where $s_j$ and $b_j$ are the matrices \dref{chain-site-matrix} and \dref{chain-bond-matrix} for the site $j\bmod R$ placed at $j$ (\dref{chain-placement}) and $F$ counts the letters that are not allowed (\dref{allowed-chain-letter}).'''
+notes = '''A20 §1: t⁻²H with t = R⁻¹⁶, without subtracting the ground energy. The cost R³⁶ is the penalty of A20 §2.'''
+lean = "CftAnyons.chainHamiltonian"
+lean_status = "project"
+lean_form = '''def chainHamiltonian (n R : ℕ) [NeZero (n * R)] (A B : S → Matrix X X ℂ) :
+    ChainWords (n * R) X S →L[ℂ] ChainWords (n * R) X S :=
+  let τ : ℝ := ((R : ℝ) ^ 16)⁻¹
+  ((R : ℝ) ^ 32 : ℂ) • ∑ j : Fin (n * R),
+    (chainAt 1 (chainSite R A B τ (j.val % R)) (j.val : ZMod (n * R)) +
+      chainAt 2 (chainBond R A B τ (j.val % R)) (j.val : ZMod (n * R))) +
+  ((R : ℝ) ^ 36 : ℂ) • monomialOp id fun x ↦
+    ((Finset.univ.filter fun j : ZMod (n * R) ↦ ¬(x j).allowed (j.val % R)).card : ℂ)'''
+uses = ["chain-site-matrix", "chain-bond-matrix", "chain-placement", "allowed-chain-letter"]
+
+[[definition]]
+id = "chain-insertion"
+term = "insertion of empty registers"
+statement = '''The isometry from $\ell^2$ of the words $\Zmod n\to X$ to the word space of $nR$ letters (\dref{chain-word-space}), $R\ge1$, that puts the letter $j$ at the site $jR$ and the empty letter at all other sites.'''
+notes = '''A20 §1: J. A product map, one factor for every group.'''
+lean = "CftAnyons.chainInsert"
+lean_status = "project"
+lean_form = '''def chainInsert (n R : ℕ) (X S : Type*) [Fintype X] [DecidableEq X] [Fintype S] [DecidableEq S]
+    [NeZero n] [NeZero (n * R)] :
+    EuclideanSpace ℂ (ZMod n → X) →L[ℂ] ChainWords (n * R) X S :=
+  LinearMap.toContinuousLinearMap ((EuclideanSpace.basisFun (ZMod n → X) ℂ).toBasis.constr ℂ
+    fun x ↦ EuclideanSpace.single (fun j ↦ if j.val % R = 0 then .inl (x ((j.val / R : ℕ) : ZMod n))
+      else .inr none) 1)'''
+uses = ["chain-word-space"]
+
+[[definition]]
+id = "static-site-term"
+term = "one-block term of the static ring"
+statement = '''Let $b_l\colon\funit\to B$ be indexed by the letters of the chain (\dref{chain-letter}), $P_\alpha,Q_\alpha$ families of matrices, $e\in\RR$ and $i$ a site of a group of $R$ blocks. The endomorphism $R^{36}(\one-\sum_lb_l\adj{b_l})+R^{32}s-e\,\one$ of $B$, the sum over the letters allowed at $i$ (\dref{allowed-chain-letter}) and $s$ the gate (\dref{word-gate}) of \dref{chain-site-matrix} for $P$, $Q$ and $\tau=R^{-16}$.'''
+notes = '''A20 §2: penalty on the unused states, on-site term, and the share e of the subtracted ground energy, the same in every block.'''
+lean = "CategoryTheory.Center.staticSiteTerm"
+lean_status = "project"
+lean_form = '''def staticSiteTerm {B : C} (R : ℕ) (b : ChainLetter X S → (𝟙_ C ⟶ B)) (P Q : S → Matrix X X ℂ)
+    (e : ℝ) (i : ℕ) : tensorPow B 1 ⟶ tensorPow B 1 :=
+  let used : B ⟶ B := ∑ l, if ChainLetter.allowed i l then (b l)† ≫ b l else 0
+  let unused : tensorPow B 1 ⟶ tensorPow B 1 := 𝟙 _ - used ▷ 𝟙_ C
+  ((R : ℂ) ^ 36) • unused +
+    ((R : ℂ) ^ 32) • wordGate b 1 (chainSite R P Q ((R : ℝ) ^ 16)⁻¹ i) - (e : ℂ) • 𝟙 _'''
+uses = ["allowed-chain-letter", "word-gate", "chain-site-matrix"]
+
+[[definition]]
+id = "static-bond-term"
+term = "two-block term of the static ring"
+statement = '''In the setting of \dref{static-site-term}, the endomorphism $R^{32}g$ of $B\otimes B$ with $g$ the gate (\dref{word-gate}) of \dref{chain-bond-matrix} for $P$, $Q$ and $\tau=R^{-16}$.'''
+notes = '''A20 §2.'''
+lean = "CategoryTheory.Center.staticBondTerm"
+lean_status = "project"
+lean_form = '''def staticBondTerm {B : C} (R : ℕ) (b : ChainLetter X S → (𝟙_ C ⟶ B)) (P Q : S → Matrix X X ℂ)
+    (i : ℕ) : tensorPow B 2 ⟶ tensorPow B 2 :=
+  ((R : ℂ) ^ 32) • wordGate b 2 (chainBond R P Q ((R : ℝ) ^ 16)⁻¹ i)'''
+uses = ["word-gate", "chain-bond-matrix"]
+
+[[definition]]
+id = "static-ring-hamiltonian"
+term = "static Hamiltonian of the ring"
+statement = '''For an object $z$ of the centre and $nR\ge2$ blocks $B$, the operator on the ring space (\dref{ring-hilbert-space}) that is the sum over $j\in\{0,\dots,nR-1\}$ of the arc operators (\dref{arc-operator}) from block $j$ of the one-block term (\dref{static-site-term}) and the two-block term (\dref{static-bond-term}) for the site $j\bmod R$.'''
+notes = '''A20 §2, defined once for every half-braiding as ring-clock-hamiltonian. The last bond is the seam. No letter records a time or an order.'''
+lean = "CategoryTheory.Center.staticHamiltonian"
+lean_status = "project"
+lean_form = '''def staticHamiltonian (z : Center C) (a' B B' : C) [ExactPairing z.1 a'] [ExactPairing B B']
+    {n R : ℕ} (h : 2 ≤ n * R) (b : ChainLetter X S → (𝟙_ C ⟶ B)) (P Q : S → Matrix X X ℂ)
+    (e : ℝ) : RingSpace z a' B (n * R) →L[ℂ] RingSpace z a' B (n * R) :=
+  ∑ j : Fin (n * R),
+    (ringOp a' (arcOp z B B' (show 1 + (n * R - 1) = n * R by omega) (j : ℤ)
+        (staticSiteTerm R b P Q e (j.val % R))) +
+      ringOp a' (arcOp z B B' (show 2 + (n * R - 2) = n * R by omega) (j : ℤ)
+        (staticBondTerm R b P Q (j.val % R))))'''
+uses = ["static-site-term", "static-bond-term", "arc-operator", "ring-operator", "ring-hilbert-space"]
+
+[[definition]]
+id = "static-stage-hamiltonian"
+term = "static Hamiltonian on the ring of sites"
+statement = '''Let $M=nRm$, $b$ maps $\funit\to Y^{\otimes m}$ indexed by the letters of the chain (\dref{chain-letter}) with spin letters $X$ those of the ring of links (\dref{link-letter}) and types $X\times X$, $K$ an operator on the words of $n$ spins and $\tau\in\RR$. An element of $\StAlg M$ is a static Hamiltonian of $K$ at $\tau$ if for some families $P_\alpha,Q_\alpha$ of Hermitian matrices with cyclic pair energy (\dref{cyclic-pair-energy}) equal to the ring of links of $K$ at $\tau$ (\dref{link-ring}) and some $e\in\RR$ its block (\dref{stage-star-equivalence}) at every puncture is the static Hamiltonian (\dref{static-ring-hamiltonian}) of $P$, $Q$ and $e$ on blocks $Y^{\otimes m}$, regrouped to sites (\dref{site-regrouping}).'''
+notes = '''A20 §2 and A21 §1. One choice of P, Q and e for all punctures. The element is unique for given P, Q, e. The energies K are supplied; on every site the terms are built from copies of the unit and identities only.'''
+lean = "CategoryTheory.Center.IsStaticHamiltonian"
+lean_status = "project"
+lean_form = '''def IsStaticHamiltonian (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {n R m d M : ℕ} [NeZero n]
+    [NeZero d] (h : 2 ≤ n * R) (e : n * R * m = M)
+    (b : ChainLetter (LinkLetter n d) (LinkLetter n d × LinkLetter n d) → (𝟙_ C ⟶ tensorPow Y m))
+    (K : SpinWords n d →L[ℂ] SpinWords n d) (τ : ℝ) (S : StageAlgebra C Y M) : Prop :=
+  letI := tensorPowExactPairing Y Y' m
+  ∃ (P Q : LinkLetter n d × LinkLetter n d → Matrix (LinkLetter n d) (LinkLetter n d) ℂ) (c : ℝ),
+    (∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) ∧ pairEnergy n P Q = linkRing K τ ∧
+    ∀ p : Puncture C,
+      block ((stageEquiv Y M S : naturalFamilyAlgebra C Y M) : PunctureSum C Y M →L[ℂ] _) p p ∘L
+        siteRegroup p.obj.obj p.dual Y m (n * R) e =
+      siteRegroup p.obj.obj p.dual Y m (n * R) e ∘L
+        staticHamiltonian p.obj.obj p.dual (tensorPow Y m) (dualPow Y' m) h b P Q c'''
+uses = ["cyclic-pair-energy", "link-ring", "static-ring-hamiltonian", "site-regrouping", "stage-algebra"]
+
+[[definition]]
+id = "static-code"
+term = "static code"
+statement = '''For maps $b\colon\funit\to Y^{\otimes m}$ indexed by the letters of the chain over the ring of links (\dref{chain-letter}, \dref{link-letter}) the static code is the group code (\dref{group-code-map}) with one register state and amplitude $1$ whose group letter for the spin $x$ is the word (\dref{unit-word}) of $b$ with the letter $(x,0)$ on the first and the empty letter on the other $R-1$ blocks, regrouped to $Rm$ sites (\dref{block-power-iso}).'''
+notes = '''A21 §1: the map C. A product code, every group is encoded on its own; site-code has a sum over the mark instead.'''
+lean = "CategoryTheory.Center.staticCode"
+lean_status = "project"
+lean_form = '''def staticCode {Y : C} {n R m d : ℕ} [NeZero n] [NeZero d] {S : Type*}
+    (b : ChainLetter (LinkLetter n d) S → (𝟙_ C ⟶ tensorPow Y m)) :
+    SpinWords n d →L[ℂ] NeutralRing C Y (n * (R * m)) :=
+  groupCode (Λ := Unit) (fun p ↦ unitWord b R (fun i ↦
+    if i.val = 0 then .inl (p.1, 0) else .inr none) ≫ (blockPowerIso Y m R).hom) fun _ ↦ 1'''
+uses = ["group-code-map", "chain-letter", "link-letter", "unit-word", "block-power-iso"]
+
+[[definition]]
+id = "static-schedule"
+term = "static schedule"
+statement = '''Given sequences $n_k\ge1$ of groups and $d_k$ of letters and an object $Y$, a static schedule consists of numbers $R_k\ge2$, $m_k>0$ and $\tau_k>0$ and orthonormal copies $b_k$ of the unit in $Y^{\otimes m_k}$ (\dref{unit-copies}), indexed by the letters of the chain over the ring of links (\dref{chain-letter}, \dref{link-letter}) with types the pairs of letters of the ring of links, with $m_kR_k<2m_{k+1}R_{k+1}$ and one constant $L>0$ with $m_k\le L(1+\log(n_kR_k))$ for all $k$.'''
+notes = '''A21 §2, A22 §1. No divisibility of the R_k is needed, in contrast to lattice-schedule. The sizes R_k and the parameters τ_k depend on the energies; static-bands says how good they are.'''
+lean = "CategoryTheory.Center.StaticSchedule"
+lean_status = "project"
+lean_form = '''structure StaticSchedule (Y : C) (n d : ℕ → ℕ) [∀ k, NeZero (n k)] where
+  R : ℕ → ℕ
+  m : ℕ → ℕ
+  τ : ℕ → ℝ
+  two_le_R : ∀ k, 2 ≤ R k
+  m_pos : ∀ k, 0 < m k
+  τ_pos : ∀ k, 0 < τ k
+  size_lt : ∀ k, m k * R k < 2 * m (k + 1) * R (k + 1)
+  logBound : ℝ
+  logBound_pos : 0 < logBound
+  m_le : ∀ k, (m k : ℝ) ≤ logBound * (1 + Real.log (n k * R k : ℕ))
+  copies : ∀ k, ChainLetter (LinkLetter (n k) (d k))
+    (LinkLetter (n k) (d k) × LinkLetter (n k) (d k)) → (𝟙_ C ⟶ tensorPow Y (m k))
+  isUnitCopies : ∀ k, IsUnitCopies (copies k)'''
+uses = ["unit-copies", "chain-letter", "link-letter"]
+
+[[definition]]
+id = "static-schedule-size"
+term = "size of a static ring"
+statement = '''The number $M_k=n_k(R_km_k)$ of sites of the ring at stage $k$ of a static schedule (\dref{static-schedule}).'''
+notes = ''''''
+lean = "CategoryTheory.Center.StaticSchedule.size"
+lean_status = "project"
+lean_form = '''abbrev StaticSchedule.size : ℕ := n k * (W.R k * W.m k)'''
+uses = ["static-schedule"]
+
+[[definition]]
+id = "static-vacuum-model"
+term = "static vacuum model"
+statement = '''Let $Y$ have a standard solution, let $T$ be a finite spin tower (\dref{finite-spin-tower}) for a net on $\Hlim$ with bins $n_k$, encodings $T_k$, energies $K_k$ and refinement circuits $V_k$, and $W$ a static schedule for its numbers with copies $b_k$, parameters $\tau_k$ and ring sizes $M_k$ (\dref{static-schedule-size}). Write $C_k$ for the static code of $b_k$ (\dref{static-code}). A static vacuum model consists of a stage tower on the neutral rings of $M_k$ sites (\dref{stage-tower}, \dref{neutral-ring}), injective star homomorphisms $\alpha_k\colon\StAlg{M_k}\to\StAlg{M_{k+1}}$ intertwined by the isometries $\Step k$ through the stage projections (\dref{stage-projection}), a local structure on the observable tower (\dref{stage-observables}, \dref{local-observable-tower}) and elements $h_k\in\StAlg{M_k}$, such that $\Cmp k=C_kT_k$; $\Step kC_k=C_{k+1}V_k$; the algebra of an arc $I$ is $\LatArc{M_k}I$ (\dref{lattice-arc}); $h_k\ge0$ at all punctures; some unit vector of the neutral ring has energy zero; $h_k$ is a static Hamiltonian of $K_k$ at $\tau_k$ (\dref{static-stage-hamiltonian}); $h_k=\sum_{i<n_kR_k}x_i$ with $x_i$ self-adjoint, $\norm{x_i}\le2R_k^{36}$, in the algebra of the $2m_k$ sites from $im_k$; and at every puncture $h_k$ commutes with the rotation by $R_km_k$ sites.'''
+notes = '''A22 §1, the lattice side. The counterpart of lattice-vacuum-model without a clock. The nonnegativity is exact, by subtracting the ground energy, which is not explicit. The couplings grow with R_k. The model selects no interaction from the category.'''
+lean = "CategoryTheory.Center.StaticVacuumModel"
+lean_status = "project"
+lean_form = '''structure StaticVacuumModel (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
+    (W : StaticSchedule Y T.n T.d) where
+  tower : StageTower (fun k ↦ NeutralRing C Y (W.size k)) H
+  α : ∀ k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] StageAlgebra C Y (W.size (k + 1))
+  injective_α : ∀ k, Function.Injective (α k)
+  intertwine : ∀ k a, stageProjection Y _ (α k a) ∘L (tower.V k).toContinuousLinearMap =
+    (tower.V k).toContinuousLinearMap ∘L stageProjection Y _ a
+  loc : (stageObservables tower α injective_α intertwine).Local
+  h : ∀ k, StageAlgebra C Y (W.size k)
+  Λ_eq : ∀ k, tower.Λ k = staticCode (W.copies k) ∘L T.T k
+  V_comp : ∀ k, (tower.V k).toContinuousLinearMap ∘L staticCode (W.copies k) =
+    staticCode (W.copies (k + 1)) ∘L (T.circuit k).op
+  arc_eq : ∀ k I, haveI : NeZero (W.size k) := ⟨(W.size_pos k).ne'⟩
+    loc.arc k I = latticeArc Y Y' (W.size k) I
+  nonneg : ∀ k, 0 ≤ ((stageEquiv Y _ (h k) : naturalFamilyAlgebra C Y (W.size k)) :
+    PunctureSum C Y (W.size k) →L[ℂ] PunctureSum C Y (W.size k))
+  exists_ground : ∀ k, ∃ ω : NeutralRing C Y (W.size k), ‖ω‖ = 1 ∧ stageProjection Y _ (h k) ω = 0
+  isStaticHamiltonian : ∀ k, IsStaticHamiltonian Y Y' (W.two_le k) (Nat.mul_assoc _ _ _)
+    (W.copies k) (T.K k) (W.τ k) (h k)
+  terms : ∀ k, haveI : NeZero (W.size k) := ⟨(W.size_pos k).ne'⟩
+    ∃ (h2 : 2 * W.m k + (W.size k - 2 * W.m k) = W.size k)
+      (x : Fin (T.n k * W.R k) → StageAlgebra C Y (W.size k)), h k = ∑ i, x i ∧
+      ∀ i, IsSelfAdjoint (x i) ∧ ‖x i‖ ≤ 2 * (W.R k : ℝ) ^ 36 ∧
+        x i ∈ stageArc Y Y' h2 ((i.val * W.m k : ℕ) : ZMod (W.size k))
+  period : ∀ k (p : Puncture C), Commute
+    (ringOp p.dual (ringRotation p.obj.obj Y Y' (W.size k)).toLinearMap ^ (W.R k * W.m k))
+    (block ((stageEquiv Y _ (h k) : naturalFamilyAlgebra C Y (W.size k)) :
+      PunctureSum C Y _ →L[ℂ] _) p p)'''
+uses = ["finite-spin-tower", "static-schedule", "static-schedule-size", "static-code", "static-stage-hamiltonian", "stage-tower", "neutral-ring", "stage-projection", "stage-observables", "local-observable-tower", "lattice-arc"]
+
+[[definition]]
+id = "static-bands"
+term = "low bands of a static model"
+statement = '''A static vacuum model (\dref{static-vacuum-model}) has the spin energies as low bands if there are $\varepsilon_k\to0$ such that for every $k$ the operator of $h_k$ on the neutral ring has the energy $K_k$ as a band (\dref{band-approximation}) with comparison map the static code (\dref{static-code}), both errors $\varepsilon_k$ and energies at least $c_k$ off the band.'''
+notes = '''A19 (3), A20 (1). Not a consequence of the fields of the model: the numbers R_k, τ_k could be badly chosen. Averages over times 1/n_k use it.'''
+lean = "CategoryTheory.Center.StaticVacuumModel.HasBands"
+lean_status = "project"
+lean_form = '''def StaticVacuumModel.HasBands {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} {T : FiniteSpinTower A Rot X}
+    {W : StaticSchedule Y T.n T.d} (𝓛 : StaticVacuumModel Y Y' T W) : Prop :=
+  ∃ ε : ℕ → ℝ, Tendsto ε atTop (𝓝 0) ∧ ∀ k, IsBandApproximation (stageProjection Y _ (𝓛.h k))
+    (T.K k) (staticCode (W.copies k)) (ε k) (ε k) (T.c k)'''
+uses = ["static-vacuum-model", "band-approximation", "static-code"]
+
+[[definition]]
+id = "static-vacuum-model-observables"
+term = "observable tower of a static vacuum model"
+statement = '''The observable tower of the stage algebras (\dref{stage-observables}) of a static vacuum model (\dref{static-vacuum-model}).'''
+notes = ''''''
+lean = "CategoryTheory.Center.StaticVacuumModel.obs"
+lean_status = "project"
+lean_form = '''abbrev StaticVacuumModel.obs {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} {T : FiniteSpinTower A Rot X}
+    {W : StaticSchedule Y T.n T.d} (𝓛 : StaticVacuumModel Y Y' T W) : 𝓛.tower.Observables :=
+  stageObservables 𝓛.tower 𝓛.α 𝓛.injective_α 𝓛.intertwine'''
+uses = ["static-vacuum-model", "stage-observables"]
+
+[[definition]]
+id = "static-realisation"
+term = "statically realised net"
+statement = '''A net on the circle with rotations $R(x)$ and heat $X$ is statically realised on $Y$ if there are a finite spin tower with $n_0\ge2$ and $n_k^2\le c_k$, a static schedule and a static vacuum model (\dref{static-vacuum-model}) that has the spin energies as low bands (\dref{static-bands}) and represents the net, with surjective stage projections, and a vacuum scaling limit (\dref{vacuum-scaling-limit}) of it for the net and $X$, such that the rotations by $q_k$ groups, $q_k/n_k\to u$, converge to $R(u)$ on the rings and in the representation.'''
+notes = '''The clock-free form of lattice-realisation, with the same clause on rotations and the additional clause on bands.'''
+lean = "CategoryTheory.Center.IsStaticallyRealised"
+lean_status = "project"
+lean_form = '''def IsStaticallyRealised (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (A : CircleNet H)
+    (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) : Prop :=
+  ∃ (T : FiniteSpinTower A Rot X) (W : StaticSchedule Y T.n T.d) (𝓛 : StaticVacuumModel Y Y' T W)
+    (G : Type v) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
+    (j : ∀ k, NeutralRing C Y (W.size k) →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G)
+    (σ : ∀ k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)),
+    2 ≤ T.n 0 ∧ (∀ k, (T.n k : ℝ) ^ 2 ≤ T.c k) ∧ 𝓛.HasBands ∧ 𝓛.loc.Represents A ∧
+    (∀ k, Function.Surjective (𝓛.obs.π k)) ∧ IsVacuumScalingLimit 𝓛.loc 𝓛.h A X j J σ ∧
+    ∃ ρ : ∀ k, unitary (StageAlgebra C Y (W.size k)), (∀ k, IsStageRotation Y Y' (W.size k) (ρ k)) ∧
+      ∀ (q : ℕ → ℤ) (u : ℝ), Tendsto (fun k ↦ (q k : ℝ) * (1 / T.n k)) atTop (𝓝 u) → ∀ ξ,
+        let r := fun k ↦ (((ρ k ^ (W.R k * W.m k)) ^ q k : unitary (StageAlgebra C Y (W.size k))) :
+          StageAlgebra C Y (W.size k))
+        Tendsto (fun k ↦ j k
+          (stageProjection Y _ (r k) (adjoint (j k).toContinuousLinearMap (J ξ)))) atTop
+          (𝓝 (J ((Rot u : H →L[ℂ] H) ξ))) ∧
+        Tendsto (fun k ↦ σ k (r k) (J ξ)) atTop (𝓝 (J ((Rot u : H →L[ℂ] H) ξ)))'''
+uses = ["static-vacuum-model", "static-bands", "static-schedule", "finite-spin-tower", "vacuum-scaling-limit", "stage-rotation"]
+
+[[definition]]
+id = "ring-tower-clauses"
+term = "clauses of a tower of rings"
+statement = '''The clauses (1) to (8) of \dref{lattice-clauses} for a tower of neutral rings of $M_k$ sites with embeddings, arcs and Hamiltonians $h_k$ that need not come from a clock, for a given limit space with its isometries and representations: $n_k$ groups of $s_k$ sites, terms on $2m_k$ sites and the constant $L$ are arguments.'''
+notes = '''The body of lattice-clauses with the model replaced by its data. hasLatticeClauses_iff in the same file: a net has the lattice clauses iff the clauses hold for the tower of some clock model, by Iff.rfl.'''
+lean = "CategoryTheory.Center.RingTowerClauses"
+lean_status = "project"
+lean_form = '''def RingTowerClauses (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (A : CircleNet H)
+    (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) (n m s : ℕ → ℕ) (logBound : ℝ) {size : ℕ → ℕ}
+    {S : StageTower (fun k ↦ NeutralRing C Y (size k)) H}
+    {α : ∀ k, StageAlgebra C Y (size k) →⋆ₐ[ℂ] StageAlgebra C Y (size (k + 1))}
+    {hα : ∀ k, Function.Injective (α k)}
+    {hV : ∀ k a, stageProjection Y _ (α k a) ∘L (S.V k).toContinuousLinearMap =
+      (S.V k).toContinuousLinearMap ∘L stageProjection Y _ a}
+    (L : (stageObservables S α hα hV).Local) (h : ∀ k, StageAlgebra C Y (size k))
+    {G : Type v} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    (j : ∀ k, NeutralRing C Y (size k) →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G)
+    (σ : ∀ k, StageAlgebra C Y (size k) →⋆ₐ[ℂ] (G →L[ℂ] G)) : Prop'''
+uses = ["lattice-clauses"]
+
+[[definition]]
+id = "static-clauses"
+term = "static clauses of a net"
+statement = '''A net on the circle with rotations and heat has the static clauses on $Y$ if there are a finite spin tower, a static schedule and a static vacuum model (\dref{static-vacuum-model}) with the spin energies as low bands (\dref{static-bands}) and a limit space, such that the clauses of a tower of rings (\dref{ring-tower-clauses}) hold.'''
+notes = '''The conclusion of the common vacuum theorem with static Hamiltonians: no clock and no history state. The energies come from the supplied net, the couplings grow, and nothing selects an interaction from the category.'''
+lean = "CategoryTheory.Center.HasStaticClauses"
+lean_status = "project"
+lean_form = '''def HasStaticClauses (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (A : CircleNet H)
+    (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) : Prop :=
+  ∃ (T : FiniteSpinTower A Rot X) (W : StaticSchedule Y T.n T.d) (𝓛 : StaticVacuumModel Y Y' T W)
+    (G : Type v) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
+    (j : ∀ k, NeutralRing C Y (W.size k) →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G)
+    (σ : ∀ k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)),
+    𝓛.HasBands ∧
+      RingTowerClauses Y Y' A Rot X T.n W.m (fun k ↦ W.R k * W.m k) W.logBound 𝓛.loc 𝓛.h j J σ'''
+uses = ["ring-tower-clauses", "static-vacuum-model", "static-bands"]
