@@ -124,7 +124,8 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [coherent-mark-gap](modules/coherent-mark-gap/module.toml) | A single mark hopping with an assigned phase has a unique coherent ground line and gap 16/(Zn²) | L10 | none | none | verified |
 | [collar-arithmetic](modules/collar-arithmetic/module.toml) | Turn arithmetic of the angular collars | L41 | none | none | verified (Lamport review waived) |
 | [smeared-convergence](modules/smeared-convergence/module.toml) | One time smearing removes the escape to high energy | L60 | extended-trace-norm, heat-bands, heat-functions, smeared-probe, strip-generator-calculus, trace-in-bases | mathlib-cfc-calculus | verified |
-| [collar-representatives](modules/collar-representatives/module.toml) | A time average over a width that tends to zero turns a weak limit into a full output limit | L83 | output-words, smeared-convergence | none | open |
+| [heat-separability](modules/heat-separability/module.toml) | An injective trace-class heat forces a separable Hilbert space | L94 | none | mathlib-exists-hilbert-basis | verified |
+| [collar-representatives](modules/collar-representatives/module.toml) | A time average over a width that tends to zero turns a weak limit into a full output limit | L83 | heat-separability, output-words, smeared-convergence, smeared-probe, strip-generator-calculus | none | open |
 | [run-operators](modules/run-operators/module.toml) | Operators on the words of a set of bins |  | none | none | verified |
 | [word-fibres](modules/word-fibres/module.toml) | Fibres of the cut code and window operators |  | run-operators | none | verified |
 | [window-lifts](modules/window-lifts/module.toml) | One local operator for operators that only see the labels in a set of bins |  | word-fibres | none | verified |
@@ -154,7 +155,6 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [line-interval-duality](modules/line-interval-duality/module.toml) | Bounded intervals as intersections of half-lines, line duality and irreducibility of the line restriction | L76 | none | none | verified (Lamport review waived) |
 | [two-interval-growth](modules/two-interval-growth/module.toml) | Expectations of the two-interval inclusions extend with the arcs, with the same basis | L94 | arc-generation, arc-lifts, circle-net-consequences, expectation-basis, kaplansky-density, line-interval-duality, tensor-commutation | none | verified |
 | [split-arc-algebras](modules/split-arc-algebras/module.toml) | The arc algebras of a split net contain countably many orthogonal isometries | L94 | arc-lifts | none | verified |
-| [heat-separability](modules/heat-separability/module.toml) | An injective trace-class heat forces a separable Hilbert space | L94 | none | mathlib-exists-hilbert-basis | verified |
 | [spatial-split-from-split-property](modules/spatial-split-from-split-property/module.toml) | The split property of a net on the circle is spatial | L94 | arc-lifts, heat-separability, split-arc-algebras | trace-class-implies-split | verified |
 | [decoupled-representation](modules/decoupled-representation/module.toml) | The canonical endomorphism of the two-interval inclusion gives a transportable localised endomorphism | L94 | arc-generation, circle-net-consequences, expectation-basis, line-interval-duality, short-arc-extension, spatial-split-from-split-property, split-arc-algebras, two-interval-growth | none | verified |
 | [rigidity-from-finite-index](modules/rigidity-from-finite-index/module.toml) | Finite two-interval index gives charge cancellation | L94 | arc-generation, decoupled-representation, expectation-basis, spatial-split-from-split-property, split-arc-algebras | none | verified |
@@ -554,6 +554,7 @@ graph BT
   coherent-mark-gap["coherent-mark-gap<br/>verified"]
   collar-arithmetic["collar-arithmetic<br/>verified"]
   smeared-convergence["smeared-convergence<br/>verified"]
+  heat-separability["heat-separability<br/>verified"]
   collar-representatives["collar-representatives<br/>open"]
   run-operators["run-operators<br/>verified"]
   word-fibres["word-fibres<br/>verified"]
@@ -584,7 +585,6 @@ graph BT
   line-interval-duality["line-interval-duality<br/>verified"]
   two-interval-growth["two-interval-growth<br/>verified"]
   split-arc-algebras["split-arc-algebras<br/>verified"]
-  heat-separability["heat-separability<br/>verified"]
   spatial-split-from-split-property["spatial-split-from-split-property<br/>verified"]
   decoupled-representation["decoupled-representation<br/>verified"]
   rigidity-from-finite-index["rigidity-from-finite-index<br/>verified"]
@@ -1072,8 +1072,11 @@ graph BT
   smeared-probe --> smeared-convergence
   strip-generator-calculus --> smeared-convergence
   trace-in-bases --> smeared-convergence
+  heat-separability --> collar-representatives
   output-words --> collar-representatives
   smeared-convergence --> collar-representatives
+  smeared-probe --> collar-representatives
+  strip-generator-calculus --> collar-representatives
   run-operators --> word-fibres
   word-fibres --> window-lifts
   cut-change --> refinement-gates
