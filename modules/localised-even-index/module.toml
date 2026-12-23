@@ -1,0 +1,236 @@
+id = "localised-even-index"
+title = "Split property and finite two-interval index for the even algebras of a standard localisation"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.LocalisedEvenIndex"
+prover = ""
+reviewer = ""
+notes = '''Exception granted by the advisor, briefs/goals-2026-12-23.md, ruling 1, goal G4: no upstream row.
+The arguments of majorana-split and majorana-two-interval for an abstract family of one-particle spaces. The rotation that separates two arcs (split-rotation.exists for one fermion) is a hypothesis. One Hilbert basis is enough, since the Hilbert–Schmidt sum does not depend on it.
+The constant 1/4 is a bound. No value of an index is claimed.
+In split, F and H lie in one universe, because even-split.split needs it.'''
+
+[[input]]
+kind = "definition"
+ref = "standard-localisation"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "type-i-factor"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-dual"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "finite-index"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[input]]
+kind = "definition"
+ref = "real-orthocomplement"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "module"
+name = "even_split_split"
+ref = "even-split.split"
+type = '''{h : Type*} {F H : Type u} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    (R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h)) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2) {V W : Set h}
+    (hV : ∀ f ∈ V, R f = WithLp.toLp 2 (0, f)) (hW : ∀ f ∈ W, R f = WithLp.toLp 2 (f, 0))
+    {g₀ : h} (hg₀ : ‖g₀‖ = 1) (hg₀V : ∀ f ∈ V, (inner ℂ f g₀).re = 0) :
+    ∃ N : VonNeumannAlgebra H, IsTypeIFactor N ∧ evenAlgebra c j V ≤ N ∧
+      N ≤ (evenAlgebra c j W).commutant'''
+
+[[input]]
+kind = "module"
+name = "duality"
+ref = "even-duality.duality"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    (V : StandardSubspace h) : (evenAlgebra c j V.toClosedSubmodule).commutant =
+      evenAlgebra c j (V.toClosedSubmoduleᗮ : ClosedSubmodule ℝ h)'''
+
+[[input]]
+kind = "module"
+name = "finite_index"
+ref = "even-expectations.finite_index"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    (V₁ V₂ V₃ V₄ : ClosedSubmodule ℝ h) (S : StandardSubspace h)
+    (hS : S.toClosedSubmodule = V₃ ⊔ V₄) (hS' : (S.toClosedSubmoduleᗮ : ClosedSubmodule ℝ h) = V₁ ⊔ V₂)
+    (h₃₄ : ∀ f ∈ V₃, ∀ g ∈ V₄, (inner ℂ f g).re = 0)
+    (h₁ : V₁ ≠ ⊥) (h₂ : V₂ ≠ ⊥) (h₃ : V₃ ≠ ⊥) (h₄ : V₄ ≠ ⊥)
+    (R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h)) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2)
+    (hR₁ : ∀ f ∈ V₁, R f = WithLp.toLp 2 (0, f)) (hR₂ : ∀ f ∈ V₂, R f = WithLp.toLp 2 (f, 0))
+    {N M : VonNeumannAlgebra H} (hN : (N : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      (evenAlgebra c j V₁ ∪ evenAlgebra c j V₂ : Set (H →L[ℂ] H))))
+    (hM : (M : Set (H →L[ℂ] H)) = Set.centralizer
+      (evenAlgebra c j V₃ ∪ evenAlgebra c j V₄ : Set (H →L[ℂ] H))) :
+    ∃ E : (H →L[ℂ] H) → (H →L[ℂ] H), IsNormalExpectation N M E ∧
+      ∀ x ∈ M, 0 ≤ x → (4⁻¹ : ℝ) • x ≤ E x'''
+
+[[input]]
+kind = "module"
+name = "haag"
+ref = "localised-even-duality.haag"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hV : IsStandardLocalisation V) (hc : IsFockRep c Ω)
+    (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I)) : A.IsHaagDual'''
+
+[[input]]
+kind = "module"
+name = "two_arcs"
+ref = "localised-even-duality.two_arcs"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    [Nontrivial h]
+    (hV : IsStandardLocalisation V)
+    (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
+    (hu : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : h),
+      (u g : h →L[ℂ] h) x ∈
+        V ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔ x ∈ V S)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I))
+    {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ)))) :
+    ∃ I₃ I₄ : ProperArc, I₃.IsBounded ∧
+      (closure ((I₁ : Set (OnePoint ℝ)) ∪ I₂))ᶜ = (I₃ : Set (OnePoint ℝ)) ∪ I₄ ∧
+      Disjoint (closure (I₃ : Set (OnePoint ℝ))) (closure (I₄ : Set (OnePoint ℝ))) ∧
+      ∀ x, x ∈ A.twoArcDual I₁ I₂ ↔
+        (∀ a ∈ A.algebras I₃, Commute a x) ∧ ∀ a ∈ A.algebras I₄, Commute a x'''
+
+[[output]]
+name = "split"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type u} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    [Nontrivial h] (hV : IsStandardLocalisation V) {κ : Type*} (e : HilbertBasis κ ℂ h)
+    (hR : ∀ I J : ProperArc, J.CompactlyInside I → ∃ R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h),
+      (∀ x ∈ V I.compl, R x = WithLp.toLp 2 (x, 0)) ∧ (∀ x ∈ V J, R x = WithLp.toLp 2 (0, x)) ∧
+      Summable fun k ↦ ‖R (e k) + Complex.I • R (Complex.I • e k)‖ ^ 2)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I)) : A.HasSplitProperty'''
+statement = '''Let $h$ be a complex Hilbert space, $V$ a standard localisation of $h$ on the circle \dref{standard-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Suppose that $h\ne\{0\}$. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{V(I)}$ for every proper arc $I$ \dref{even-algebra} \dref{proper-circle-arc}. Let $(e_k)$ be a Hilbert basis of $h$. Suppose that for any proper arcs $I$, $J$ with $J$ compactly inside $I$ \dref{compactly-inside} there is a real-linear isometry $R$ of $h$ onto $h\oplus h$ with $Rx=(x,0)$ for $x\in V(\NetArcCompl{I})$ \dref{complementary-circle-arc}, $Rx=(0,x)$ for $x\in V(J)$, and $\sum_k\norm{Re_k+\ii R(\ii e_k)}^2<\infty$. Then $A$ has the split property \dref{split-property}.'''
+lean = "CftAnyons.IsStandardLocalisation.hasSplitProperty"
+
+[[output]]
+name = "bound"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    [Nontrivial h]
+    (hV : IsStandardLocalisation V)
+    (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
+    (hu : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : h),
+      (u g : h →L[ℂ] h) x ∈
+        V ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔ x ∈ V S)
+    {κ : Type*} (e : HilbertBasis κ ℂ h)
+    (hR : ∀ I J : ProperArc, J.CompactlyInside I → ∃ R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h),
+      (∀ x ∈ V I.compl, R x = WithLp.toLp 2 (x, 0)) ∧ (∀ x ∈ V J, R x = WithLp.toLp 2 (0, x)) ∧
+      Summable fun k ↦ ‖R (e k) + Complex.I • R (Complex.I • e k)‖ ^ 2)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I))
+    {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ)))) :
+    ∃ E : (H →L[ℂ] H) → (H →L[ℂ] H),
+      IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E ∧
+        ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → (4⁻¹ : ℝ) • x ≤ E x'''
+statement = '''Let $h$ be a complex Hilbert space, $V$ a standard localisation of $h$ on the circle \dref{standard-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Suppose that $h\ne\{0\}$. Let $u$ be a homomorphism of $SL(2,\RR)$ into the unitary group of $h$ \dref{unitary} such that $u(g)x\in V(gS)$ if and only if $x\in V(S)$, for every $g\in SL(2,\RR)$, every set $S$ of points of the circle and every $x\in h$, where $g$ acts through its class in $\NetMobius$ \dref{net-mobius-group} \dref{net-mobius-action}. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{V(I)}$ for every proper arc $I$ \dref{even-algebra} \dref{proper-circle-arc}. Let $(e_k)$ be a Hilbert basis of $h$. Suppose that for any proper arcs $I$, $J$ with $J$ compactly inside $I$ \dref{compactly-inside} there is a real-linear isometry $R$ of $h$ onto $h\oplus h$ with $Rx=(x,0)$ for $x\in V(\NetArcCompl{I})$ \dref{complementary-circle-arc}, $Rx=(0,x)$ for $x\in V(J)$, and $\sum_k\norm{Re_k+\ii R(\ii e_k)}^2<\infty$. Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures. Then there is a normal conditional expectation $E$ \dref{normal-expectation} of the dual algebra of $I_1,I_2$ \dref{two-arc-dual} onto the algebra of $I_1,I_2$ \dref{two-arc-algebra} with $\frac14x\le E(x)$ for every $x\ge0$ in the dual algebra.'''
+lean = "CftAnyons.IsStandardLocalisation.exists_isNormalExpectation_twoArcDual"

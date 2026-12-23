@@ -126,6 +126,7 @@ import CftAnyons.Defs.LocalisedEndomorphism
 import CftAnyons.Defs.LocallyNormalFamily
 import CftAnyons.Defs.LogResolvent
 import CftAnyons.Defs.LowBand
+import CftAnyons.Defs.MajoranaMultipletSpace
 import CftAnyons.Defs.MajoranaSpace
 import CftAnyons.Defs.MarkWave
 import CftAnyons.Defs.MarkWord
@@ -193,6 +194,7 @@ import CftAnyons.Defs.StageAlgebra
 import CftAnyons.Defs.StageComparison
 import CftAnyons.Defs.StageObservables
 import CftAnyons.Defs.StageRotation
+import CftAnyons.Defs.StandardLocalisation
 import CftAnyons.Defs.StripGenerator
 import CftAnyons.Defs.StripSystem
 import CftAnyons.Defs.StripUnitary
@@ -258,6 +260,7 @@ import CftAnyons.ForMathlib.CfcVanishingSplit
 import CftAnyons.ForMathlib.CircleLift
 import CftAnyons.ForMathlib.CircleLiftHomeomorph
 import CftAnyons.ForMathlib.ClosedRealSubspace
+import CftAnyons.ForMathlib.ClosedSubmodulePiLp
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompletionOperator
