@@ -12,7 +12,8 @@ public import CftAnyons.ForMathlib.HilbertBasisSum
 
 For a bounded real-linear map `R` between complex Hilbert spaces `x ↦ R x + I • R (I • x)` is twice
 the antilinear part. If it is square summable over one complex Hilbert basis, then it is square
-summable over every family that is orthonormal for the real inner product.
+summable over every family that is orthonormal for the real inner product. So `R` maps nearly
+complex pairs of a real orthonormal family to nearly complex pairs.
 -/
 
 @[expose] public section
@@ -42,3 +43,26 @@ theorem HilbertBasis.summable_antilinear_of_orthonormal {ι κ h h₂ : Type*}
     rw [summable_norm_sq_iff_tsum_eNorm_sq_ne_top] at h₁ ⊢
     rwa [A.tsum_eNorm_apply_sq_eq b c]
   simpa [Function.comp_def, hb, hA] using h₂.comp_injective Sum.inl_injective
+
+/-- Let the antilinear part of `R` be Hilbert–Schmidt. Then `R` maps a real orthonormal family `v`
+and a family `v'` that is square summably close to `I • v` to two families of the same kind. -/
+theorem HilbertBasis.summable_norm_I_smul_sub {ι κ h h₂ : Type*}
+    [NormedAddCommGroup h] [InnerProductSpace ℂ h] [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [CompleteSpace h₂] (e : HilbertBasis ι ℂ h) (R : h →L[ℝ] h₂)
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2) {v v' : κ → h}
+    (hv : Orthonormal ℝ v) (hs : Summable fun k ↦ ‖Complex.I • v k - v' k‖ ^ 2) :
+    Summable fun k ↦ ‖Complex.I • R (v k) - R (v' k)‖ ^ 2 := by
+  have hD := e.summable_antilinear_of_orthonormal R hR hv
+  refine ((hD.add (hs.mul_left (‖R‖ ^ 2))).mul_left 2).of_nonneg_of_le (fun k ↦ sq_nonneg _)
+    fun k ↦ ?_
+  have h : Complex.I • R (v k) - R (v' k) = Complex.I • (R (v k) + Complex.I • R (Complex.I • v k))
+      + R (Complex.I • v k - v' k) := by
+    rw [map_sub, smul_add, smul_smul, Complex.I_mul_I, neg_one_smul]
+    abel
+  have hle : ‖Complex.I • R (v k) - R (v' k)‖ ≤
+      ‖R (v k) + Complex.I • R (Complex.I • v k)‖ + ‖R‖ * ‖Complex.I • v k - v' k‖ := by
+    rw [h]
+    refine (norm_add_le _ _).trans (add_le_add ?_ (R.le_opNorm _))
+    rw [norm_smul, Complex.norm_I, one_mul]
+  rw [← mul_pow]
+  exact (pow_le_pow_left₀ (norm_nonneg _) hle 2).trans add_sq_le

@@ -51,8 +51,9 @@ namespace CftAnyons
 
 /-! ### The arcs -/
 
-/-- An arc that does not contain the point at `a` lies over an interval in `[a, a + 1]`. -/
-private theorem exists_turns_of_notMem (I : ProperArc) {a : ℝ}
+/-- An arc that does not contain the point at `a` lies over an interval in `[a, a + 1]`.
+Auxiliary to `module: ramond-local-equivalence.one_particle` -/
+theorem exists_turns_of_notMem (I : ProperArc) {a : ℝ}
     (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ))) :
     ∃ (b c : ℝ) (hbc : b < c) (hc : c < b + 1), a ≤ b ∧ c ≤ a + 1 ∧ I = .ofTurnIoo b c hbc hc := by
   obtain ⟨b, c, hbc, hc, rfl⟩ := I.exists_eq_ofTurnIoo
@@ -73,8 +74,9 @@ private theorem exists_turns_of_notMem (I : ProperArc) {a : ℝ}
       exact ⟨t + k, ⟨by linarith [ht.1], by linarith [ht.2]⟩, circleTurnPoint_add_int t k⟩
 
 /-- An interval `(b, c)` in `[a, a + 1]` lies in an interval `(p, q)` that is shorter than one turn
-and has room for an interval `(l, l')` next to `(b, c)`. -/
-private theorem exists_larger_turns {a b c : ℝ} (hbc : b < c) (hc : c < b + 1) (hab : a ≤ b)
+and has room for an interval `(l, l')` next to `(b, c)`.
+Auxiliary to `module: ramond-local-equivalence.one_particle` -/
+theorem exists_larger_turns {a b c : ℝ} (hbc : b < c) (hc : c < b + 1) (hab : a ≤ b)
     (hca : c ≤ a + 1) :
     ∃ p q l l', a ≤ p ∧ q ≤ a + 1 ∧ q < p + 1 ∧ p ≤ b ∧ c ≤ q ∧ p ≤ l ∧ l < l' ∧ l' ≤ q ∧
       (c ≤ l ∨ l' ≤ b) := by
@@ -89,13 +91,17 @@ section Antilinear
 variable {ι κ h h₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [NormedAddCommGroup h₂]
   [InnerProductSpace ℂ h₂]
 
-private theorem summable_antilinear_symm (e : HilbertBasis ι ℂ h) (e₂ : HilbertBasis κ ℂ h₂)
+/-- The inverse of a real-linear isometry with a Hilbert–Schmidt antilinear part has one as well.
+Auxiliary to `module: ramond-local-equivalence.one_particle` -/
+theorem summable_antilinear_symm (e : HilbertBasis ι ℂ h) (e₂ : HilbertBasis κ ℂ h₂)
     (R : h ≃ₗᵢ[ℝ] h₂) (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2) :
     Summable fun k ↦ ‖R.symm (e₂ k) + Complex.I • R.symm (Complex.I • e₂ k)‖ ^ 2 := by
   rw [summable_norm_sq_iff_tsum_eNorm_sq_ne_top] at hR ⊢
   rwa [tsum_enorm_antilinear_symm e e₂ R]
 
-private theorem summable_antilinear_trans {h₃ : Type*} [NormedAddCommGroup h₃]
+/-- The product of two real-linear isometries with a Hilbert–Schmidt antilinear part has one as
+well. Auxiliary to `module: ramond-local-equivalence.one_particle` -/
+theorem summable_antilinear_trans {h₃ : Type*} [NormedAddCommGroup h₃]
     [InnerProductSpace ℂ h₃] [CompleteSpace h₃] (e : HilbertBasis ι ℂ h) (e₂ : HilbertBasis κ ℂ h₂)
     (R : h ≃ₗᵢ[ℝ] h₂) (S : h₂ ≃ₗᵢ[ℝ] h₃)
     (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2)
@@ -119,30 +125,16 @@ private theorem summable_norm_I_smul_sub [CompleteSpace h]
     refine orthonormal_iff_ite.mpr fun m n ↦ ?_
     rw [ClosedSubmodule.inner_real_eq_re_inner, WithLp.prod_inner_apply]
     simpa using hg m n
-  have hD := d.summable_antilinear_of_orthonormal R.toLinearIsometry.toContinuousLinearMap hR hv
-  refine ((hD.add hs).mul_left 2).of_nonneg_of_le (fun n ↦ sq_nonneg _) fun n ↦ ?_
-  have hfst (x : h) : ‖(WithLp.toLp 2 (x, 0) : WithLp 2 (h × h))‖ = ‖x‖ := by
-    refine (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp ?_
-    rw [WithLp.prod_norm_sq_eq_of_L2]
-    simp
-  have hI (x : h) : Complex.I • (WithLp.toLp 2 (x, 0) : WithLp 2 (h × h)) =
-      .toLp 2 (Complex.I • x, 0) := congrArg (WithLp.toLp 2) (Prod.ext rfl (smul_zero _))
-  have hsub (x y : h) : (WithLp.toLp 2 (x, 0) : WithLp 2 (h × h)) - .toLp 2 (y, 0) =
-      .toLp 2 (x - y, 0) := congrArg (WithLp.toLp 2) (Prod.ext rfl (sub_zero _))
-  let u : WithLp 2 (h × h) := .toLp 2 (g n, 0)
-  let u' : WithLp 2 (h × h) := .toLp 2 (g' n, 0)
-  have hu : Complex.I • R u - R u' =
-      Complex.I • (R u + Complex.I • R (Complex.I • u)) + R (Complex.I • u - u') := by
-    rw [map_sub, smul_add, smul_smul, Complex.I_mul_I, neg_one_smul]
-    abel
-  have hu₁ : ‖Complex.I • R u - R u'‖ = ‖Complex.I • B (g n) - B (g' n)‖ := by
-    rw [h₁, h₂, hI, hsub, hfst]
-  have hu₂ : ‖R (Complex.I • u - u')‖ = ‖Complex.I • g n - g' n‖ := by
-    rw [R.norm_map, hI, hsub, hfst]
-  have hle := norm_add_le (Complex.I • (R u + Complex.I • R (Complex.I • u)))
-    (R (Complex.I • u - u'))
-  rw [← hu, hu₁, hu₂, norm_smul, Complex.norm_I, one_mul] at hle
-  exact (pow_le_pow_left₀ (norm_nonneg _) hle 2).trans add_sq_le
+  have hfst (x y : h) : ‖Complex.I • (WithLp.toLp 2 (x, 0) : WithLp 2 (h × h)) - .toLp 2 (y, 0)‖ =
+      ‖Complex.I • x - y‖ := by
+    rw [← WithLp.norm_toLp_fst 2 h h]
+    exact congrArg (‖WithLp.toLp 2 ·‖) (Prod.ext rfl (by simp))
+  have hs' : Summable fun n ↦ ‖Complex.I • (WithLp.toLp 2 (g n, 0) : WithLp 2 (h × h)) -
+      .toLp 2 (g' n, 0)‖ ^ 2 := by simpa only [hfst] using hs
+  have := d.summable_norm_I_smul_sub R.toLinearIsometry.toContinuousLinearMap hR hv hs'
+  refine this.congr fun n ↦ ?_
+  change ‖Complex.I • R (.toLp 2 (g n, 0)) - R (.toLp 2 (g' n, 0))‖ ^ 2 = _
+  rw [h₁, h₂, hfst]
 
 end Antilinear
 
