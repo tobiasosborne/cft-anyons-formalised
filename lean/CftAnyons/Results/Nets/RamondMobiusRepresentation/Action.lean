@@ -313,6 +313,7 @@ private noncomputable def splitRep :
   map_one' := by
     ext1 p
     simp [realTurnRep_apply]
+    rfl
   map_mul' γ δ := by
     ext1 p
     simp [realTurnRep_apply]
@@ -327,37 +328,38 @@ private theorem exists_vectorRep :
   obtain ⟨z, hz⟩ := exists_isRamondVector.1 _ (conj_turnRep γ (isRamondVector_turnFun y).1)
   exact ⟨z + (y 0).im • zeroMode, (split_eq hz _).trans (splitRep_apply γ _ _).symm⟩
 
-section vectorRep
+/-- The representation on the one-particle vectors. -/
+private noncomputable def vectorRep :
+    mobiusCover →* (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2) :=
+  exists_vectorRep.choose
 
-variable {r : mobiusCover →* (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2)}
-  (hr : ∀ γ y, split (r γ y) = splitRep γ (split y))
-include hr
+private theorem split_vectorRep (γ : mobiusCover) (y : lp (fun _ : ℕ ↦ ℂ) 2) :
+    split (vectorRep γ y) = splitRep γ (split y) :=
+  exists_vectorRep.choose_spec γ y
 
 private theorem vectorRep_apply (γ : mobiusCover) {k : TurnL2} {y z : lp (fun _ : ℕ ↦ ℂ) 2}
     (h : IsRamondVector k y) (h' : IsRamondVector (turnRep γ k) z) (s : ℝ) :
-    r γ (y + s • zeroMode) = z + s • zeroMode :=
-  split.injective (by rw [hr, split_eq h, split_eq h', splitRep_apply])
+    vectorRep γ (y + s • zeroMode) = z + s • zeroMode :=
+  split.injective (by rw [split_vectorRep, split_eq h, split_eq h', splitRep_apply])
 
 private theorem isRamondAction_iff (γ : mobiusCover)
     (s : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2) :
-    IsRamondAction γ s ↔ ∀ y, s y = r γ y := by
+    IsRamondAction γ s ↔ ∀ y, s y = vectorRep γ y := by
   have h₀ : IsRamondVector 0 0 := by
     have h := isRamondVector_turnFun 0
     simpa using (exists_isRamondVector.2.2.2 _ _ _ _ h h).1 0 0
-  have hz : r γ zeroMode = zeroMode := by
-    simpa using vectorRep_apply hr γ h₀ (z := 0) (by rwa [map_zero]) 1
+  have hz : vectorRep γ zeroMode = zeroMode := by
+    simpa using vectorRep_apply γ h₀ (z := 0) (by rwa [map_zero]) 1
   refine ⟨fun h y ↦ ?_, fun h ↦ ⟨(h _).trans hz, fun k k' y y' hy hy' hk ↦ ?_⟩⟩
   · have hy := isRamondVector_turnFun y
     obtain ⟨z, hz'⟩ := exists_isRamondVector.1 _ (conj_turnRep γ hy.1)
     have h₁ := h.2 _ _ _ _ hy hz' ((ae_iff_turnRep γ _ _).mpr rfl)
-    have h₂ := vectorRep_apply hr γ hy hz' (y 0).im
+    have h₂ := vectorRep_apply γ hy hz' (y 0).im
     rw [sub_add_cancel] at h₂
     rw [h₂, ← h₁, map_sub, map_smul, zeroMode, h.1, sub_add_cancel]
   · rw [ae_iff_turnRep] at hk
     subst hk
-    simpa [h] using vectorRep_apply hr γ hy hy' 0
-
-end vectorRep
+    simpa [h] using vectorRep_apply γ hy hy' 0
 
 /-! ### The rotations -/
 
@@ -380,7 +382,7 @@ private theorem fourierCoeff_turnRep_rot (x : ℝ) (k : TurnL2) (m : ℤ) :
   have h := coeFn_pullback (rot x)⁻¹ k
   simp only [rot_inv, hw, hm, one_mul] at h
   change fourierCoeff (pullback (rot x)⁻¹ k) m = _
-  rw [rot_inv, AddCircle.fourierCoeff_congr_volume_ae h, AddCircle.fourierCoeff_comp_add_left,
+  rw [rot_inv, AddCircle.fourierCoeff_congr_volume_ae h, fourierCoeff_comp_add_left,
     fourier_coe_apply]
   congr 2
   push_cast
@@ -423,16 +425,14 @@ theorem exists_isRamondAction :
       (∀ y, Continuous fun g ↦ r g y) ∧
       ∀ (x : ℝ) (n : ℕ), r (rot x) (lp.single 2 n 1) =
         Complex.exp (2 * Real.pi * n * x * Complex.I) • lp.single 2 n 1 := by
-  obtain ⟨r, hr⟩ := exists_vectorRep
-  have hr' := isRamondAction_iff hr
-  refine ⟨r, hr', fun y ↦ ?_, fun x n ↦ ?_⟩
-  · refine LinearIsometryEquiv.continuous_apply_of_symm (U := fun γ ↦ r γ) (fun z ↦ ?_) y
+  refine ⟨vectorRep, isRamondAction_iff, fun y ↦ ?_, fun x n ↦ ?_⟩
+  · refine LinearIsometryEquiv.continuous_apply_of_symm (U := fun γ ↦ vectorRep γ) (fun z ↦ ?_) y
     rw [← split.isometry.comp_continuous_iff]
-    have h (γ : mobiusCover) : split ((r γ).symm z) =
+    have h (γ : mobiusCover) : split ((vectorRep γ).symm z) =
         WithLp.toLp 2 (pullback γ (turnFun z), (z 0).im) := by
       rw [← inv_inv γ]
-      change split ((r γ⁻¹⁻¹)⁻¹ z) = _
-      rw [← map_inv, inv_inv, hr]
+      change split ((vectorRep γ⁻¹⁻¹)⁻¹ z) = _
+      rw [← map_inv, inv_inv, split_vectorRep]
       change WithLp.toLp 2 (pullback γ⁻¹⁻¹ (turnFun z), (z 0).im) = _
       rw [inv_inv]
     refine Continuous.congr ((WithLp.prod_continuous_toLp 2 _ _).comp
@@ -442,8 +442,8 @@ theorem exists_isRamondAction :
     exact AddCircle.continuous_prod_iff.mpr
       ((AddCircle.continuous_mk' 1).comp continuous_lift_uncurry)
   · ext m
-    have h := isRamondAction_rot_apply (s := ((r (rot x)).toContinuousLinearEquiv :
-      lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2)) ((hr' _ _).mpr fun _ ↦ rfl)
+    have h := isRamondAction_rot_apply (s := ((vectorRep (rot x)).toContinuousLinearEquiv :
+      lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2)) ((isRamondAction_iff _ _).mpr fun _ ↦ rfl)
       (lp.single 2 n 1) m
     refine h.trans ?_
     change _ = Complex.exp _ * (lp.single 2 n (1 : ℂ) : lp (fun _ : ℕ ↦ ℂ) 2) m
