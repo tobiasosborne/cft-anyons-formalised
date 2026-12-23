@@ -60,7 +60,7 @@ standard axioms only. Steps 1 to 3, and the proof that its hypotheses hold for a
   step to w also uses Haag duality, which we have.
 
 **Comparison.** GL get conjugates from the modular conjugation, ρ̄ = jρj (Theorem 2.11, p. 12), and KLM use the same (Theorem 9, pp. 10–11). `bridge-rigid`, Route D, gave the first isometry without it. The argument above adds the conjugate equations.
-I have not found it in the sources that I read, and it has to be reviewed as a new argument.
+I have not found it in the sources that I read. The reader recalls that one-sided cancellation giving finite statistics is standard in the theory of Doplicher, Haag and Roberts; this was not looked up. The Lamport proof gets its own review.
 
 ## 3. Verdict per step
 
@@ -114,6 +114,7 @@ theorem LocalMobiusNet.IsCompletelyRational.exists_conjugate
       star R' * ρ R = 1 ∧ star R * σ R' = 1
 ```
 Corrected on 2026-12-23: diffeomorphism covariance was missing here and in §4.2. Complete rationality is the index of one pair of arcs, and `index-from-one-pair.main`, which carries it to all pairs, needs the diffeomorphisms.
+A later module could remove this hypothesis: "one pair gives all pairs without diffeomorphisms", sketched in finding F1 of the reader's report. Only its commutant step would be new in Lean.
 The proof goes through a form for a `CircleNet` with Haag duality, strong additivity, inner continuity, irreducibility and charge cancellation. §2 gives σ in an arc I₂ to the right of I. For an arbitrary C transport σ and R, R' at the end.
 The interface of `sector-conjugate` is stronger than the statement above: it has a form for one ρ, and `hv` is dropped. It no longer needs `sector-subobject`.
 Two modules: `sector-subobject` (row 3) and `sector-conjugate` (row 4, with what it needs of row 2), about 900 lines. Test: the even part of the free fermion with its odd sector, where σ = ρ up to equivalence.
