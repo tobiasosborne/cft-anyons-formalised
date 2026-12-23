@@ -2,13 +2,14 @@ id = "squeezed-heat"
 title = "The conjugates of a squeezing map by dilations, at imaginary time"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "69ffb4b2f86ad0b7f04e4bfa5d849fe75af7c92bd5d2ae10f0c9ba23201e0482"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.SqueezedHeat"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''No upstream row states this module: it belongs to goal G15, the split property from trace-class heat, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-split-from-trace-class-plan.md. Steps 2 and 3 of the plan. h(c,l) maps the positive half-line onto (c, c+l). With the extensions T and T' of the translations and of their conjugates by the half turn, S(z) = T(c₁e^z)T'(-e^{-z}/l₁)T(c₂e^z)T'(-e^{-z}/l₂). The Hilbert–Schmidt property is from ρ(2r) = τ(tan(r/2))τ'(sin r)τ(tan(r/2)) at imaginary r, where the left side is a heat operator; small temperatures are used. In Lean the last clause speaks of every Hilbert basis.'''
 
 [[input]]
@@ -95,5 +96,5 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
         (U (mobiusDilate t) : H →L[ℂ] H) * (X₁ * X₂) * (U (mobiusDilate (-t)) : H →L[ℂ] H)) ∧
       ∀ {ι : Type*} (b : HilbertBasis ι ℂ H),
         (Summable fun i ↦ ‖X₁ (b i)‖ ^ 2) ∧ Summable fun i ↦ ‖(star X₂) (b i)‖ ^ 2'''
-statement = '''Let $U$ be a unitary representation of $\NetMobius$ \dref{net-mobius-action} on a complex Hilbert space $H$ for which every orbit $g\mapsto U(g)\xi$ is continuous, with positive rotation energy \dref{net-positive-energy} and trace-class heat \dref{trace-class-rotation-heat}. Put $\delta_t$ for the dilation with parameter $t$ \dref{net-mobius-dilation}, $T(a)$ for the translations \dref{net-mobius-translation}, and $h(c,l)=T(c)\NetRot{\pi}T(-l^{-1})\NetRot{-\pi}$ \dref{net-mobius-rotation}. Let $c_1,l_1,c_2,l_2>0$ and $k=h(c_1,l_1)h(c_2,l_2)$. There are operators $S(z)\in\BH{H}$, $z\in\CC$, and $X_1,X_2\in\BH{H}$ such that: $S(t)=U(\delta_tk\delta_{-t})$ for every real $t$; $\norm{S(z)}\le1$ for $0\le\operatorname{Im}z\le\pi/2$; for every $\xi\in H$ the function $z\mapsto S(z)\xi$ is continuous there and holomorphic for $0<\operatorname{Im}z<\pi/2$; $S(t+\ii\pi/2)=U(\delta_t)X_1X_2U(\delta_{-t})$ for every real $t$; and for every orthonormal basis $(e_i)$ of $H$ the sums $\sum_i\norm{X_1e_i}^2$ and $\sum_i\norm{\adj{X_2}e_i}^2$ are finite.'''
+statement = '''Let $U$ be a unitary representation of $\NetMobius$ \dref{net-mobius-action} on a complex Hilbert space $H$ for which every orbit $g\mapsto U(g)\xi$ is continuous, with positive rotation energy \dref{net-positive-energy} and trace-class heat \dref{trace-class-rotation-heat}. Put $\delta_t$ for the dilation with parameter $t$ \dref{net-mobius-dilation}, $\tau_a$ for the translation through $a$ \dref{net-mobius-translation}, and $h(c,l)=\tau_c\NetRot{\pi}\tau_{-1/l}\NetRot{-\pi}$ \dref{net-mobius-rotation}. Let $c_1,l_1,c_2,l_2>0$ and $k=h(c_1,l_1)h(c_2,l_2)$. There are operators $S(z)\in\BH{H}$, $z\in\CC$, and $X_1,X_2\in\BH{H}$ such that: $S(t)=U(\delta_tk\delta_{-t})$ for every real $t$; $\norm{S(z)}\le1$ for $0\le\operatorname{Im}z\le\pi/2$; for every $\xi\in H$ the function $z\mapsto S(z)\xi$ is continuous there and holomorphic for $0<\operatorname{Im}z<\pi/2$; $S(t+\ii\pi/2)=U(\delta_t)X_1X_2U(\delta_{-t})$ for every real $t$; and for every orthonormal basis $(e_i)$ of $H$ the sums $\sum_i\norm{X_1e_i}^2$ and $\sum_i\norm{\adj{X_2}e_i}^2$ are finite.'''
 lean = "CftAnyons.exists_extension_dilate_squeeze"
