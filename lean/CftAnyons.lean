@@ -80,6 +80,7 @@ import CftAnyons.Defs.ExponentialMap
 import CftAnyons.Defs.ExtendedTraceNorm
 import CftAnyons.Defs.ExteriorComparison
 import CftAnyons.Defs.FiniteIndex
+import CftAnyons.Defs.FixedPointNet
 import CftAnyons.Defs.FiniteSpinTower
 import CftAnyons.Defs.FermiProjection
 import CftAnyons.Defs.FieldAnnihilation
