@@ -895,6 +895,7 @@ import CftAnyons.Results.Nets.ExponentialVectors
 import CftAnyons.Results.Nets.ExteriorExample
 import CftAnyons.Results.Nets.ExteriorRun
 import CftAnyons.Results.Nets.LocalGateApproximation
+import CftAnyons.Results.Nets.LocalisedEvenCovariance
 import CftAnyons.Results.Nets.LocalisedEvenNet
 import CftAnyons.Results.Nets.LocalisedEvenNet.EvenRepresentation
 import CftAnyons.Results.Nets.OscillatoryFourier
