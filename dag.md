@@ -118,7 +118,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [majorana-one-particle](modules/majorana-one-particle/module.toml) | The localised one-particle vectors of the real fermion are standard subspaces with duality |  | arc-projection-rules, arc-uniqueness | mathlib-fourier-l2-basis, mathlib-addcircle-haar-volume | verified |
 | [fock-representation-rules](modules/fock-representation-rules/module.toml) | Rules of a Fock representation: relations, second quantisation, parity, occupation basis |  | none | mathlib-well-ordering | verified |
 | [even-algebra-rules](modules/even-algebra-rules/module.toml) | Rules of the even algebras: generators, locality, cyclicity, covariance |  | fock-representation-rules | none | verified |
-| [spinor-mobius](modules/spinor-mobius/module.toml) | SL(2,R) acts by unitaries on the one-particle space of the real fermion |  | majorana-one-particle | mathlib-fourier-l2-basis, mathlib-addcircle-haar-volume, mathlib-change-of-variables-real-line, mathlib-addcircle-ioc, mathlib-complex-log | verified |
+| [spinor-mobius](modules/spinor-mobius/module.toml) | SL(2,R) acts by unitaries on the one-particle space of the real fermion |  | majorana-one-particle | mathlib-fourier-l2-basis, mathlib-addcircle-haar-volume, mathlib-change-of-variables-real-line, mathlib-addcircle-ioc, mathlib-complex-log | accepted |
 | [majorana-space-rigidity](modules/majorana-space-rigidity/module.toml) | Complex linear maps that keep all localised subspaces of the real fermion are real scalars |  | majorana-one-particle | none | verified |
 | [majorana-even-net](modules/majorana-even-net/module.toml) | The even part of the real free fermion on the circle is a local Möbius-covariant net |  | even-algebra-rules, fock-representation-rules, majorana-one-particle, majorana-space-rigidity, spinor-mobius | none | verified |
 | [product-correlations](modules/product-correlations/module.toml) | Correlations between disjoint arcs in a vacuum | V2 | even-algebra-rules, majorana-even-net, majorana-one-particle | none | verified |
@@ -383,7 +383,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [fixed-point-commutant](modules/fixed-point-commutant/module.toml) | The commutant of the fixed points of a finite group on the invariant vectors |  | none | none | verified |
 | [fixed-point-diffeos](modules/fixed-point-diffeos/module.toml) | Diffeomorphism covariance of the net of fixed points |  | none | none | verified |
 | [fixed-point-net-exists](modules/fixed-point-net-exists/module.toml) | The net of fixed points of a finite symmetry group |  | fixed-point-commutant, reeh-schlieder | none | verified |
-| [fock-modes](modules/fock-modes/module.toml) | The modes of a Fock representation on the vectors of finite energy |  | fock-representation-rules | none | accepted |
+| [fock-modes](modules/fock-modes/module.toml) | The modes of a Fock representation on the vectors of finite energy |  | fock-representation-rules | none | verified |
 | [fock-generators](modules/fock-generators/module.toml) | Derivatives of second quantised operators on the vectors of finite energy |  | fermion-virasoro, fock-modes | none | accepted |
 | [fock-virasoro](modules/fock-virasoro/module.toml) | The Virasoro algebra on the Fock space of the real free fermion |  | fermion-virasoro, fock-modes, fock-representation-rules | none | accepted |
 | [fourier-injection](modules/fourier-injection/module.toml) | Nested Fourier injections compose, carry low modes exactly and converge in energy at rate n^-2 | W11 | exterior-inner, plane-waves | none | verified |
@@ -622,7 +622,7 @@ graph BT
   majorana-one-particle["majorana-one-particle<br/>verified"]
   fock-representation-rules["fock-representation-rules<br/>verified"]
   even-algebra-rules["even-algebra-rules<br/>verified"]
-  spinor-mobius["spinor-mobius<br/>verified"]
+  spinor-mobius["spinor-mobius<br/>accepted"]
   majorana-space-rigidity["majorana-space-rigidity<br/>verified"]
   majorana-even-net["majorana-even-net<br/>verified"]
   product-correlations["product-correlations<br/>verified"]
@@ -887,7 +887,7 @@ graph BT
   fixed-point-commutant["fixed-point-commutant<br/>verified"]
   fixed-point-diffeos["fixed-point-diffeos<br/>verified"]
   fixed-point-net-exists["fixed-point-net-exists<br/>verified"]
-  fock-modes["fock-modes<br/>accepted"]
+  fock-modes["fock-modes<br/>verified"]
   fock-generators["fock-generators<br/>accepted"]
   fock-virasoro["fock-virasoro<br/>accepted"]
   fourier-injection["fourier-injection<br/>verified"]
