@@ -174,7 +174,8 @@ private theorem sum_site_mul_conj_site (hr : 0 < r) (p q : Fin 2 × Fin r) :
   have hq := modeNumber_lt q
   simp_rw [conj_majoranaPeriodicSite_apply hr, majoranaPeriodicSite_apply hr]
   rw [sum_neighbour hr,
-    ite_eq_right (not_dvd (by omega) (by omega) (by omega) : ¬ 4 * r ∣ 4 * r - modeNumber p + 2 * r),
+    ite_eq_right
+      (not_dvd (by omega) (by omega) (by omega) : ¬ 4 * r ∣ 4 * r - modeNumber p + 2 * r),
     ite_eq_right (not_dvd (by omega) (by omega) (by omega) : ¬ 4 * r ∣ 2 * r + modeNumber q),
     ite_eq_left (show 4 * r ∣ 2 * r + 2 * r from ⟨1, by ring⟩)]
   obtain rfl | hpq := eq_or_ne p q
