@@ -12,7 +12,7 @@ public import CftAnyons.Defs.ClockPathChart
 public import CftAnyons.Defs.InverseTwist
 public import CftAnyons.Defs.SparsePrefixSpace
 
-/-! Placeholders for `sector-clock-form` and `sector-clock-chart` until they are on main. Never merged. -/
+/-! Placeholder for `sector-clock-chart` until it is on main. Never merged. -/
 
 @[expose] public section
 
@@ -24,38 +24,6 @@ open CategoryTheory MonoidalCategory ExactPairing CftAnyons CftAnyons.UnitChart 
 open scoped CategoryTheory.DaggerCategory InnerProductSpace TensorProduct
 
 namespace CategoryTheory.Center
-
-/-- placeholder -/
-theorem sectorHamiltonian_comp_wordSectorMap {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
-    [DaggerCategory C] [IsUnitaryFusionCategory C]
-    {Q : Type*} [Fintype Q] [DecidableEq Q] {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
-    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
-    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
-    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v) (h : 2 ≤ n * R)
-    (p : Q → ℂ) (K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
-      EuclideanSpace ℂ (Fin (n * R) → Option V)) :
-    let J := wordSectorMap z a' X v
-    let s : ℝ := ((n * R : ℕ) : ℝ) ^ 2
-    adjoint J ∘L J = 1 ∧
-      LinearMap.range J.toLinearMap =
-        ⨅ j, LinearMap.ker (unusedSectorAt z a' X X' v (show 1 ≤ n * R by omega) j).toLinearMap ∧
-      sectorHamiltonian z a' X X' v h p K ∘L J = J ∘L
-        (s ^ 54 • clockSelector s⁻¹ (rowSource z a' X X' v h) (rowTarget z a' X X' v h) +
-          s ^ 20 • (markHopping p (sectorHop z a' X X' v h) - (2 * (1 - (clockNorm (n * R))⁻¹)) • 1) +
-          blockDiag (sectorProgram z a' X X' v h K)) := by sorry
-
-/-- placeholder -/
-theorem sectorHop_sectorProgram_bounds {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
-    [DaggerCategory C] [IsUnitaryFusionCategory C]
-    {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
-    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
-    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
-    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v) (h : 2 ≤ n * R)
-    {K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
-      EuclideanSpace ℂ (Fin (n * R) → Option V)} (hK : ∀ q, IsSelfAdjoint (K q)) :
-    (∀ e, ‖sectorHop z a' X X' v h e‖ ≤ 1) ∧ (∀ w, IsSelfAdjoint (sectorProgram z a' X X' v h K w)) ∧
-      ((∀ q, ‖K q‖ ≤ (n * R : ℕ)) →
-        ‖blockDiag (sectorProgram z a' X X' v h K)‖ ≤ 2 * ((n * R : ℕ) : ℝ) ^ 6) := by sorry
 
 /-- placeholder -/
 theorem exists_sectorPathChart {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
