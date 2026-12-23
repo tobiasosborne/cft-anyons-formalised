@@ -612,6 +612,7 @@ import CftAnyons.Results.Fusion.LatticeVacuumLimit
 import CftAnyons.Results.Fusion.LatticeVectorTower
 import CftAnyons.Results.Fusion.LayeredHeat
 import CftAnyons.Results.Fusion.LieProduct
+import CftAnyons.Results.Fusion.MajoranaSectorsRealised
 import CftAnyons.Results.Fusion.MarkTransfer
 import CftAnyons.Results.Fusion.MarkTransfer.Codes
 import CftAnyons.Results.Fusion.MarkTransfer.Cut
