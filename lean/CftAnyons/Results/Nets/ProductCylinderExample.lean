@@ -55,7 +55,7 @@ theorem exists_full_example :
         (∀ O : DoubleCone, ∃ a ∈ A.algebras O, ∃ b ∈ A.algebras O, ¬ Commute a b) ∧
         ∀ O O' : DoubleCone, A.algebras O ≤ A.algebras O' →
           O.leftArc ≤ O'.leftArc ∧ O.rightArc ≤ O'.rightArc := by
-  obtain ⟨H, _, _, _, A, X, hA, hX, hc⟩ := exists_chiral_example
+  obtain ⟨H, _, _, _, A, X, hA, hX, -, -, hc⟩ := exists_chiral_example
   have h := LocalMobiusNet.tensorCylinderNet_hypotheses hA hX hA hX
     (Rot := fun x ↦ ⟨_, HilbertTensor.map_mem_unitary (A.U (mobiusRot (2 * Real.pi * x))).2
       (A.U (mobiusRot (2 * Real.pi * -x))).2⟩) fun _ ↦ rfl
@@ -117,7 +117,7 @@ theorem exists_hasLatticeClauses_majorana_tensor {F H : Type w} [NormedAddCommGr
           IsCentralPairing u.unitaryObj D' ∧
             HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 B.timeZeroNet Rot
               (HilbertTensor.map X X) := by
-  obtain ⟨A, X, hA, hΩ, -, hX, ht⟩ := exists_isCompletelyRationalVacuumNet_majorana hc hj
+  obtain ⟨A, X, hA, hΩ, -, hX, ht, -, -⟩ := exists_isCompletelyRationalVacuumNet_majorana hc hj
   let Rot : ℝ → unitary (H ⊗̂ H →L[ℂ] H ⊗̂ H) := fun x ↦ ⟨_, HilbertTensor.map_mem_unitary
     (A.U (mobiusRot (2 * Real.pi * x))).2 (A.U (mobiusRot (2 * Real.pi * -x))).2⟩
   have h := LocalMobiusNet.tensorCylinderNet_hypotheses hX ht hX ht (Rot := Rot) fun _ ↦ rfl
