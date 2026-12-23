@@ -1033,6 +1033,7 @@ import CftAnyons.Results.Nets.MovingVacuumDataFine
 import CftAnyons.Results.Nets.MultipletCompletelyRational
 import CftAnyons.Results.Nets.MultipletCompletelyRational.Energies
 import CftAnyons.Results.Nets.MultipletDiffeos
+import CftAnyons.Results.Nets.MultipletProductCylinder
 import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.ProductCorrelations
