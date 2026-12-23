@@ -110,8 +110,9 @@ theorem exists_groupStageTower (D D' : (Center.isUnitary C).FullSubcategory)
     (fun k ↦ groupCode_isometry (hg k) (hχ1 k)) fun k ↦ groupStageStep D D' hD i hi (T.n_succ k)
       (ht k) (hg k) (hg (k + 1)) (T.circuit k) (μ k) (hμ k) (χ k) (χ (k + 1)) (hχ k)
 
-/-- The group letters of the product code are orthonormal copies of the unit. -/
-private theorem isUnitCopies_staticLetters {Y : C} {n R m d : ℕ} [NeZero n] [NeZero d] (hR : 0 < R)
+/-- The group letters of the product code are orthonormal copies of the unit.
+Auxiliary to `module: static-stage-tower.isometry`. -/
+theorem isUnitCopies_staticLetters {Y : C} {n R m d : ℕ} [NeZero n] [NeZero d] (hR : 0 < R)
     {S : Type*} {b : ChainLetter (LinkLetter n d) S → (𝟙_ C ⟶ tensorPow Y m)}
     (hb : IsUnitCopies b) :
     IsUnitCopies fun p : Fin d × Unit ↦ unitWord b R (fun i ↦

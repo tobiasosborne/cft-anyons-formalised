@@ -781,6 +781,8 @@ import CftAnyons.Results.Fusion.StageRotation
 import CftAnyons.Results.Fusion.StandardDuals
 import CftAnyons.Results.Fusion.StaticSchedule
 import CftAnyons.Results.Fusion.StaticStageTower
+import CftAnyons.Results.Fusion.StaticVacuumLimit
+import CftAnyons.Results.Fusion.StaticVacuumLimit.ProductCode
 import CftAnyons.Results.Fusion.SupportIteration
 import CftAnyons.Results.Fusion.TubeAction
 import CftAnyons.Results.Fusion.TubeAction.MirrorTrace
