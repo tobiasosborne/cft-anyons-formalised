@@ -136,6 +136,8 @@ import CftAnyons.Defs.MarkWave
 import CftAnyons.Defs.MarkWord
 import CftAnyons.Defs.MinimalProjection
 import CftAnyons.Defs.MobiusAction
+import CftAnyons.Defs.MobiusCover
+import CftAnyons.Defs.MobiusSector
 import CftAnyons.Defs.MomentumProjection
 import CftAnyons.Defs.MovingSector
 import CftAnyons.Defs.MovingVacuum
