@@ -25,7 +25,7 @@ The relations of the linear and antilinear parts of `P` and `Q` then give `X₁ 
 @[expose] public section
 
 open Complex Filter Set
-open scoped ClosedSubmodule InnerProductSpace Topology
+open scoped ClosedSubmodule Topology
 
 namespace CftAnyons
 
@@ -57,7 +57,7 @@ private theorem eq_of_forall_real_eq {E : Type*} [NormedAddCommGroup E] [NormedS
   exact ht.frequently (Frequently.of_forall hc)
 
 /-- An operator that commutes with the unitaries `((1 - X) / X) ^ (i t)` commutes with `X`. -/
-private theorem apply_comm_of_commute_unitaries {X A : H →L[ℂ] H} (h0 : 0 ≤ X) (h1 : X ≤ 1)
+private theorem commute_of_commute_unitaries {X A : H →L[ℂ] H} (h0 : 0 ≤ X) (h1 : X ≤ 1)
     (hi : Function.Injective X) (hi' : Function.Injective (1 - X : H →L[ℂ] H))
     {D : ℝ → H →L[ℂ] H} (hD : ∀ t, D t = stripUnitary (1 - X) (-t) * stripUnitary X t)
     (hinv : ∀ t, D (-t) * D t = 1) (hA : ∀ t, Commute A (D t)) : Commute A X := by
@@ -161,10 +161,10 @@ theorem eq_of_modularUnitary_invariant {K L : StandardSubspace H}
     L = K := by
   obtain ⟨h0, h1, hi, hi', -, B, hP, hBX, hBB⟩ := realProjLinearPart_properties K
   obtain ⟨-, -, hi₁, -, -, B₁, hQ, -, hBB₁⟩ := realProjLinearPart_properties L
-  set X := realProjLinearPart K.toClosedSubmodule with hXdef
-  set X₁ := realProjLinearPart L.toClosedSubmodule with hX₁def
+  set X := realProjLinearPart K.toClosedSubmodule
+  set X₁ := realProjLinearPart L.toClosedSubmodule
   set P := K.toClosedSubmodule.toSubmodule.starProjection
-  set Q := L.toClosedSubmodule.toSubmodule.starProjection with hQdef
+  set Q := L.toClosedSubmodule.toSubmodule.starProjection
   -- the modular unitaries form a group
   have hzero : modularUnitary K 0 = 1 := by
     have h := modularUnitary_add K 0 0
@@ -194,7 +194,7 @@ theorem eq_of_modularUnitary_invariant {K L : StandardSubspace H}
     rw [← (modularUnitary K t).map_smul, hDQ, hDQ, ← Complex.coe_smul, ← Complex.coe_smul,
       (modularUnitary K t).map_smul, (modularUnitary K t).map_sub, (modularUnitary K t).map_smul]
   have hc := DFunLike.congr_fun
-    (apply_comm_of_commute_unitaries h0 h1 hi hi' (fun _ ↦ rfl) hinv hDX).eq
+    (commute_of_commute_unitaries h0 h1 hi hi' (fun _ ↦ rfl) hinv hDX).eq
   -- the linear and antilinear parts of `Q P = P Q = Q`
   have hPQ (x : H) : P (Q x) = Q x :=
     Submodule.starProjection_eq_self_iff.mpr (hLK (Submodule.starProjection_apply_mem _ x))
