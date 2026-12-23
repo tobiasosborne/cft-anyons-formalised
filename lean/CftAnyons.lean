@@ -30,6 +30,7 @@ import CftAnyons.ForMathlib.FamilyBlock
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
 import CftAnyons.ForMathlib.HilbertBasisSum
 import CftAnyons.ForMathlib.HilbertSchmidtSum
+import CftAnyons.ForMathlib.InfiniteRankProjection
 import CftAnyons.ForMathlib.NearbyOrthogonalUnit
 import CftAnyons.ForMathlib.OrthonormalExchange
 import CftAnyons.ForMathlib.PeriodicPlateau
@@ -281,6 +282,7 @@ import CftAnyons.ForMathlib.CentralizerImage
 import CftAnyons.ForMathlib.CfcEigenvector
 import CftAnyons.ForMathlib.CfcFiniteSpectrum
 import CftAnyons.ForMathlib.CfcIntertwining
+import CftAnyons.ForMathlib.CfcInverseSqrt
 import CftAnyons.ForMathlib.CfcIsometryComp
 import CftAnyons.ForMathlib.CfcVanishingSplit
 import CftAnyons.ForMathlib.CircleLift
@@ -289,6 +291,7 @@ import CftAnyons.ForMathlib.ClosedRealSubspace
 import CftAnyons.ForMathlib.ClosedSubmodulePiLp
 import CftAnyons.ForMathlib.CommutantApproximation
 import CftAnyons.ForMathlib.CommutatorCriterion
+import CftAnyons.ForMathlib.CommutingAlgebrasDensity
 import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompactOpenBetween
 import CftAnyons.ForMathlib.CompactErrorSelection
@@ -388,6 +391,7 @@ import CftAnyons.ForMathlib.IteratedDeriv
 import CftAnyons.ForMathlib.IteratedDerivMulBound
 import CftAnyons.ForMathlib.IsometryExtension
 import CftAnyons.ForMathlib.IsometryExtensionExp
+import CftAnyons.ForMathlib.IsometryRestrictCommute
 import CftAnyons.ForMathlib.IsometryPhases
 import CftAnyons.ForMathlib.IsometryRestrictHom
 import CftAnyons.ForMathlib.IsometrySchroederBernstein
@@ -478,6 +482,7 @@ import CftAnyons.ForMathlib.SqrtDerivBound
 import CftAnyons.ForMathlib.StandardSubspaceNonzero
 import CftAnyons.ForMathlib.StarHomLift
 import CftAnyons.ForMathlib.StarProjectionInf
+import CftAnyons.ForMathlib.StarProjectionSeparation
 import CftAnyons.ForMathlib.StrongDensity
 import CftAnyons.ForMathlib.StrongFunctionalCalculus
 import CftAnyons.ForMathlib.StrongOperatorIntegral
@@ -496,6 +501,7 @@ import CftAnyons.ForMathlib.UnitAddCircleDiffeoLiftBounds
 import CftAnyons.ForMathlib.UnitDiscMobiusLift
 import CftAnyons.ForMathlib.UnitaryConjugation
 import CftAnyons.ForMathlib.UnitaryExponential
+import CftAnyons.ForMathlib.UnitaryGroupSum
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.UnitaryListConjugation
 import CftAnyons.ForMathlib.UnitaryOfRealIsometry
@@ -503,6 +509,7 @@ import CftAnyons.ForMathlib.UnitaryTransport
 import CftAnyons.ForMathlib.UpperHalfPlaneUniqueness
 import CftAnyons.ForMathlib.WeakCoefficientLimit
 import CftAnyons.ForMathlib.VonNeumannAlgebra
+import CftAnyons.ForMathlib.VonNeumannAlgebraCut
 import CftAnyons.ForMathlib.VonNeumannAlgebraFactorization
 import CftAnyons.ForMathlib.VonNeumannAlgebraMap
 import CftAnyons.ForMathlib.WedgeRouting
@@ -1013,6 +1020,9 @@ import CftAnyons.Results.Nets.FourPointDiffeo
 import CftAnyons.Results.Nets.HeatWeightSpaces
 import CftAnyons.Results.Nets.IndexFromOnePair
 import CftAnyons.Results.Nets.IntertwinerBernstein
+import CftAnyons.Results.Nets.FixedPointSplit
+import CftAnyons.Results.Nets.FixedPointAdditive
+import CftAnyons.Results.Nets.DualExpectation
 import CftAnyons.Results.Nets.LocalisedEvenCovariance
 import CftAnyons.Results.Nets.LocalisedEvenDuality
 import CftAnyons.Results.Nets.LocalisedEvenDuality.Contraction
@@ -1151,3 +1161,6 @@ import CftAnyons.ForMathlib.InvariantVectors
 import CftAnyons.Results.Nets.FixedPointCommutant
 import CftAnyons.Results.Nets.FixedPointNetExists
 import CftAnyons.Results.Nets.FixedPointDiffeos
+import CftAnyons.Results.Nets.OrthogonalTranslates
+import CftAnyons.Results.Nets.ChargedIsometries
+import CftAnyons.Results.Nets.MultipletProductCylinder
