@@ -66,7 +66,7 @@ def comap (P : HeatLimit l K G 𝓗) {κ : Type*} {l' : Filter κ} (φ : κ → 
 variable {X : Type*} [TopologicalSpace X]
 
 /-- The operators on the limit space that are full output limits of families `B i ∈ 𝓐 i O` for one
-open set `O` with compact closure inside `U`. `db: limit-net` -/
+open set `O` with compact closure inside `U`. `db: local-limits` -/
 def localLimits (P : HeatLimit l K G 𝓗) (𝓐 : ∀ i, Set X → StarSubalgebra ℂ (K i →L[ℂ] K i))
     (U : Set X) : Set (𝓗 →L[ℂ] 𝓗) :=
   {b | ∃ O : Set X, IsOpen O ∧ IsCompact (closure O) ∧ closure O ⊆ U ∧

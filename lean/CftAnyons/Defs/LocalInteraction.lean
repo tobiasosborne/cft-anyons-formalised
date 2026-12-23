@@ -80,7 +80,7 @@ structure IsBoundedBy [PseudoMetricSpace X] (Φ : LocalInteraction X K T) (R b :
   /-- The strength. -/
   norm_term_le : ∀ z, ‖Φ.term z‖ ≤ b
   /-- The number of overlaps. -/
-  card_le : ∀ z, Nat.card {y // (Φ.supp y ∩ Φ.supp z).Nonempty} ≤ g
+  encard_le : ∀ z, {y | (Φ.supp y ∩ Φ.supp z).Nonempty}.encard ≤ g
 
 /-- A family of interactions with mesh `a i → 0` along `l`: range `r * a i`, strength `J / a i`, at
 most `g` overlaps, and a sum of the norms of the terms that grows less than exponentially in

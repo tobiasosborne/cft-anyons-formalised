@@ -19,8 +19,8 @@ namespace CftAnyons
 local instance {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [FiniteDimensional ℂ H] : CompleteSpace H := FiniteDimensional.completeSpace ℂ H
 
-/-- For countably many families of nonempty sets of operators at the stages of a heat limit there is
-one subsequence along which every weak limit point of every family is the weak limit of the whole
+/-- For countably many families of nonempty sets of contractions at the stages of a heat limit there
+is one subsequence along which every weak limit point of every family is the weak limit of the whole
 subsequence. `module: weak-limit-selection.subsequence` -/
 theorem HeatLimit.exists_subseq_hasWeakLimit {K : ℕ → Type*} [∀ n, NormedAddCommGroup (K n)]
     [∀ n, InnerProductSpace ℂ (K n)] [∀ n, FiniteDimensional ℂ (K n)]

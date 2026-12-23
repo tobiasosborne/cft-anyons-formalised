@@ -25,7 +25,7 @@ local instance {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 /-- Finite-dimensional Hamiltonians with lowest energy zero and bounded heat traces at one inverse
 temperature `β` have a subsequence whose heats converge in trace norm at every `t > β`, in one
 comparison of the spaces. The limit Hamiltonian is diagonal with energies `E k ≥ 0` on the
-square-summable functions on a set `S` of indices, and `E 0 = 0`. The limit space may be
+square-summable functions on a set `S` of indices, one of them zero. The limit space may be
 one-dimensional. `module: heat-selection.subsequence` -/
 theorem exists_subseq_heatLimit {K : ℕ → Type*} [∀ n, NormedAddCommGroup (K n)]
     [∀ n, InnerProductSpace ℂ (K n)] [∀ n, FiniteDimensional ℂ (K n)]
