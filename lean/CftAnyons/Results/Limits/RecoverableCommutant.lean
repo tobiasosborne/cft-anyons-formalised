@@ -28,7 +28,8 @@ variable {ι : Type*} {l : Filter ι} {K : ι → Type*}
 /-- An operator on the limit space is a full output limit of operators from the stage algebras `M i`
 if and only if it commutes with every weak limit point of contractions from their commutants.
 `module: recoverable-commutant.main` -/
-theorem HeatLimit.exists_fullOutput_iff_forall_commute (P : HeatLimit l K G 𝓗) (M : ∀ i, StarSubalgebra ℂ (K i →L[ℂ] K i)) (b : 𝓗 →L[ℂ] 𝓗) :
+theorem HeatLimit.exists_fullOutput_iff_forall_commute (P : HeatLimit l K G 𝓗)
+    (M : ∀ i, StarSubalgebra ℂ (K i →L[ℂ] K i)) (b : 𝓗 →L[ℂ] 𝓗) :
     (∃ B : ∀ i, K i →L[ℂ] K i, (∀ i, B i ∈ M i) ∧ P.FullOutput (fun _ : Unit ↦ B) (fun _ ↦ b)) ↔
       ∀ (l' : Filter ι) [l'.NeBot] (hl' : l' ≤ l) (C : ∀ i, K i →L[ℂ] K i) (c : 𝓗 →L[ℂ] 𝓗),
         (∀ i, C i ∈ Set.centralizer (M i : Set (K i →L[ℂ] K i)) ∧ ‖C i‖ ≤ 1) →

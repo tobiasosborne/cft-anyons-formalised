@@ -28,10 +28,10 @@ variable {ι : Type*} {l : Filter ι} {K : ι → Type*}
   {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
   [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗]
 
-/-- Let a heat limit capture the weak limits and let `h` be a continuous function on a compact space.
-If for a dense set of levels `s` the stage algebra of `{h > s}` is the commutant of that of `{h < s}`
-at almost every stage, then the limit algebras of `{h < t}` and `{h > t}` are commutants of each other
-for all but countably many `t`. `module: lattice-limit-duality.levels` -/
+/-- Let a heat limit capture the weak limits and let `h` be a continuous function on a compact
+space. If for a dense set of levels `s` the stage algebra of `{h > s}` is the commutant of that of
+`{h < s}`, eventually along the filter, then the limit algebras of `{h < t}` and `{h > t}` are
+commutants of each other for all but countably many `t`. `module: lattice-limit-duality.levels` -/
 theorem HeatLimit.countable_setOf_limitNet_ne_commutant {X : Type*} [TopologicalSpace X]
     [CompactSpace X] [l.NeBot] (P : HeatLimit l K G 𝓗)
     (𝓐 : ∀ i, Set X → StarSubalgebra ℂ (K i →L[ℂ] K i)) (hmono : ∀ i, Monotone (𝓐 i))

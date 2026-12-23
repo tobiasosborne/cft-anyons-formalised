@@ -27,10 +27,11 @@ variable {ι : Type*} {l : Filter ι} {K : ι → Type*}
   {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
   [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗]
 
-/-- Let contractions `B i` have the weak limit `b`, and let their averages over the times
-`[-s, s]` be approximated in norm by contractions from given closed sets `S i`, for every small width
-`s`. Then `b` is the full output limit of contractions from the sets `S i`. At every stage the proof
-takes a best contraction in `S i`; closedness is needed if a stage lies in every set of the filter. `module: collar-representatives.representatives` -/
+/-- Let contractions `B i` have the weak limit `b`, and let their averages over the times `[-s, s]`
+be approximated in norm by contractions from given closed sets `S i`, for every small width `s`.
+Then `b` is the full output limit of contractions from the sets `S i`. At every stage the proof
+takes a best contraction in `S i`; closedness is needed if a stage lies in every set of the filter.
+`module: collar-representatives.representatives` -/
 theorem HeatLimit.exists_fullOutput_of_average (P : HeatLimit l K G 𝓗)
     (S : ∀ i, Set (K i →L[ℂ] K i)) (hS : ∀ i, IsClosed (S i))
     (B : ∀ i, K i →L[ℂ] K i) (hB : ∀ i, ‖B i‖ ≤ 1)
