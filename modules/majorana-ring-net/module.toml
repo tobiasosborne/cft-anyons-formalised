@@ -1,0 +1,246 @@
+id = "majorana-ring-net"
+title = "The lattice algebras of an arc of the critical Ising ring converge to the algebra of the arc"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = ["F5"]
+source_files = ["research/ising-limit.md", "research/reviews/ising-limit.md"]
+source_commit = "d0661a7"
+lean_module = "CftAnyons.Results.Nets.MajoranaRingNet"
+prover = ""
+reviewer = ""
+notes = '''F5.6 in the form of G3 (c), for even algebras on the even part. weak is new and uses Haag duality of the limit; the source claims no duality. The argument is NOT that of the source, so it gets a normal review.
+limits, from left to right. Let f_1,…,f_{2k} be in the space of I and g_{i,r} their lattice vectors (sampled-fields.dense). The even word in c_r(g_{i,r}) is the compression of the even word P_r in c(w_r g_{i,r}), since V_r intertwines, and P_r tends in norm to the word P in c(f_i) because ‖c(f)‖ = ‖f‖. So V_r A_r V_r† → P strongly with the adjoints, since V_r V_r† → 1 strongly, and limsup ‖A_r‖ ≤ ‖P‖; rescale to get ‖A_r‖ ≤ ‖P‖.
+The even words span a *-algebra whose weak closure is the algebra of I. Kaplansky for the self-adjoint and the anti-self-adjoint part of T gives a sequence of norm at most 2‖T‖ that converges strongly* to T, as H is separable, and a diagonal sequence finishes. T = 0 is trivial. The factor 2 only avoids a matrix trick.
+From right to left, and weak: let f, g be in the space of the complementary arc and g_r, h_r their lattice vectors, which are combinations of sites in that arc. The lattice algebras of disjoint sets of sites commute, so A_r commutes with the pair c_r(g_r)c_r(h_r). In the limit T commutes with the pair c(f)c(g): the weak limit of A_r times a strongly* convergent bounded sequence is the product.
+So T lies in the commutant of the algebra of the complementary arc, which is the algebra of I by two-branch-net.net (Haag duality).
+limits speaks of all r; at a stage where I contains fewer than two sites the lattice algebra consists of scalars.'''
+
+[[input]]
+kind = "module"
+name = "dense"
+ref = "sampled-fields.dense"
+type = '''(I : ProperArc) {f : TwoBranchL2}
+    (hf : f ∈ twoBranchSpace (I : Set (OnePoint ℝ))) :
+    ∃ g : ∀ r, MajoranaRingModes r, (∀ r, g r ∈ Submodule.span ℝ (majoranaSitesIn r I)) ∧
+      Tendsto (fun r ↦ majoranaRingEmbedding r (g r)) atTop (𝓝 f)'''
+
+[[input]]
+kind = "module"
+name = "net"
+ref = "two-branch-net.net"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
+    ∃ B : CircleNet H, (∀ I, B.algebras I = evenAlgebra c j (twoBranchSpace I)) ∧ j B.vacuum = Ω ∧
+      B.IsHaagDual ∧ B.HasCyclicSeparatingVacuum ∧ B.IsInnerContinuous ∧
+      ∀ I, ∃ a ∈ B.algebras I, ∃ b ∈ B.algebras I, ¬ Commute a b'''
+
+[[input]]
+kind = "module"
+name = "basis"
+ref = "fock-isometry.basis"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {ι : Type*} [LinearOrder ι]
+    (e : HilbertBasis ι ℂ h) :
+    ∃ b : HilbertBasis (Finset ι) ℂ F,
+      (∀ S, b S = ((S.sort (· ≤ ·)).map fun i ↦ fieldCreation c (e i)).prod Ω) ∧
+      (∀ S i, fieldCreation c (e i) (fieldAnnihilation c (e i) (b S)) = if i ∈ S then b S else 0) ∧
+      ∀ {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
+          (Even S.card → b S ∈ Set.range j) ∧
+          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)'''
+
+[[input]]
+kind = "module"
+name = "orthonormal"
+ref = "majorana-ring.orthonormal"
+type = '''{r x y : ℕ} (hx : x < 4 * r) (hy : y < 4 * r) :
+    (⟪majoranaSite r x, majoranaSite r y⟫_ℂ).re = if x = y then 1 else 0'''
+
+[[input]]
+kind = "module"
+name = "invariant"
+ref = "even-algebra-rules.invariant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (f g : h) (x : H) :
+    c f (c g (j x)) ∈ Set.range j'''
+
+[[input]]
+kind = "module"
+name = "commute"
+ref = "even-algebra-rules.commute"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) {V W : Set h}
+    (hVW : ∀ f ∈ V, ∀ g ∈ W, (inner ℂ f g).re = 0) :
+    ∀ a ∈ evenAlgebra c j V, ∀ b ∈ evenAlgebra c j W, Commute a b'''
+
+[[input]]
+kind = "module"
+name = "commutant"
+ref = "even-algebra-rules.commutant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (V : Set h) (T : H →L[ℂ] H) :
+    T ∈ (evenAlgebra c j V).commutant ↔
+      ∀ f ∈ V, ∀ g ∈ V, ∀ x, c f (c g (j (T x))) = j (T (adjoint j.toContinuousLinearMap (c f (c g (j x)))))'''
+
+[[input]]
+kind = "module"
+name = "generator"
+ref = "even-algebra-rules.generator"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {j : H →ₗᵢ[ℂ] F} (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (f g : h) (x : H) :
+    j (adjoint j.toContinuousLinearMap (c f (c g (j x)))) = c f (c g (j x))'''
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "even-algebra-rules.mono"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (j : H →ₗᵢ[ℂ] F) {V W : Set h}
+    (hVW : V ⊆ closure (Submodule.span ℝ W : Set h)) : evenAlgebra c j V ≤ evenAlgebra c j W'''
+
+[[input]]
+kind = "module"
+name = "norm"
+ref = "fock-representation-rules.norm"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f : h) :
+    ‖c f‖ = ‖f‖'''
+
+[[input]]
+kind = "module"
+name = "anticommutator"
+ref = "fock-representation-rules.anticommutator"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f g : h) :
+    c f * c g + c g * c f = ((2 * (inner ℂ f g).re : ℝ) : ℂ) • 1'''
+
+[[input]]
+kind = "module"
+name = "selfadjoint"
+ref = "kaplansky-density.selfadjoint"
+type = '''(A : StarSubalgebra ℂ (H →L[ℂ] H)) (hA : IsClosed (A : Set (H →L[ℂ] H))) (T : H →L[ℂ] H) (hT : T ∈ Set.centralizer (Set.centralizer (A : Set _))) (hsa : IsSelfAdjoint T) (h1 : ‖T‖ ≤ 1)
+  {n : ℕ} (ξ : Fin n → H) {ε : ℝ} (hε : 0 < ε) : ∃ a ∈ A, IsSelfAdjoint a ∧ ‖a‖ ≤ 1 ∧ ∀ i, ‖T (ξ i) - a (ξ i)‖ < ε'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-one-particle"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-space"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-basis"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-modes"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-site"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-sites-in"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-embedding"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[output]]
+name = "limits"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} 
+    {F' K : ℕ → Type*} [∀ r, NormedAddCommGroup (F' r)] [∀ r, InnerProductSpace ℂ (F' r)]
+    [∀ r, CompleteSpace (F' r)] [∀ r, NormedAddCommGroup (K r)] [∀ r, InnerProductSpace ℂ (K r)]
+    [∀ r, FiniteDimensional ℂ (K r)] [∀ r, CompleteSpace (K r)]
+    {c' : ∀ r, MajoranaRingModes r →ₗ[ℝ] (F' r →L[ℂ] F' r)} {Ω' : ∀ r, F' r} {j' : ∀ r, K r →ₗᵢ[ℂ] F' r} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (hc' : ∀ r, IsFockRep (c' r) (Ω' r)) (hj' : ∀ r, IsEvenPart (c' r) (Ω' r) (j' r))
+    (U : ∀ r, F' r →ₗᵢ[ℂ] F) (hU : ∀ r, U r (Ω' r) = Ω)
+    (hUc : ∀ r f x, U r (c' r f x) = c (majoranaRingEmbedding r f) (U r x))
+    (V : ∀ r, K r →ₗᵢ[ℂ] H) (hV : ∀ r x, j (V r x) = U r (j' r x))
+    (I : ProperArc) (T : H →L[ℂ] H) :
+    T ∈ evenAlgebra c j (twoBranchSpace (I : Set (OnePoint ℝ))) ↔
+      ∃ A : ∀ r, K r →L[ℂ] K r, (∀ r, A r ∈ evenAlgebra (c' r) (j' r) (majoranaSitesIn r I)) ∧
+        (∀ r, ‖A r‖ ≤ 2 * ‖T‖) ∧
+        (∀ ξ, Tendsto (fun r ↦ V r (A r (adjoint (V r).toContinuousLinearMap ξ))) atTop
+          (𝓝 (T ξ))) ∧
+        ∀ ξ, Tendsto (fun r ↦ V r (adjoint (A r) (adjoint (V r).toContinuousLinearMap ξ))) atTop
+          (𝓝 (adjoint T ξ))'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\TwoBr$ on $F$ with an even part $j\colon H\to F$ \dref{fock-representation} \dref{fock-even-part}. For every $r\in\NN$ let $(c_r,\Omega_r)$ be a Fock representation of $\RingMod{r}$ \dref{majorana-ring-modes} on $F_r$ with an even part $j_r\colon K_r\to F_r$, $K_r$ finite dimensional. Let $U_r\colon F_r\to F$ be isometries with $U_r\Omega_r=\Omega$ and $U_rc_r(f)=c(\RingEmb{r}f)U_r$ \dref{majorana-ring-embedding}, and $V_r\colon K_r\to H$ isometries with $jV_r=U_rj_r$. Let $I$ be a proper arc \dref{proper-circle-arc} and $T\in\BH{H}$. Then $T\in\EvenAlg{c}{\TwoBrSp{I}}$ \dref{even-algebra} \dref{two-branch-space} if and only if there are $A_r\in\EvenAlg{c_r}{\RingSitesIn{r}{I}}$, $r\in\NN$ \dref{majorana-ring-sites-in}, with $\norm{A_r}\le2\norm{T}$, $V_rA_r\adj{V_r}\xi\to T\xi$ and $V_r\adj{A_r}\adj{V_r}\xi\to\adj{T}\xi$ for every $\xi\in H$ as $r\to\infty$.'''
+lean = "CftAnyons.mem_twoBranch_iff_majoranaRingLimit"
+
+[[output]]
+name = "weak"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} 
+    {F' K : ℕ → Type*} [∀ r, NormedAddCommGroup (F' r)] [∀ r, InnerProductSpace ℂ (F' r)]
+    [∀ r, CompleteSpace (F' r)] [∀ r, NormedAddCommGroup (K r)] [∀ r, InnerProductSpace ℂ (K r)]
+    [∀ r, FiniteDimensional ℂ (K r)] [∀ r, CompleteSpace (K r)]
+    {c' : ∀ r, MajoranaRingModes r →ₗ[ℝ] (F' r →L[ℂ] F' r)} {Ω' : ∀ r, F' r} {j' : ∀ r, K r →ₗᵢ[ℂ] F' r} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (hc' : ∀ r, IsFockRep (c' r) (Ω' r)) (hj' : ∀ r, IsEvenPart (c' r) (Ω' r) (j' r))
+    (U : ∀ r, F' r →ₗᵢ[ℂ] F) (hU : ∀ r, U r (Ω' r) = Ω)
+    (hUc : ∀ r f x, U r (c' r f x) = c (majoranaRingEmbedding r f) (U r x))
+    (V : ∀ r, K r →ₗᵢ[ℂ] H) (hV : ∀ r x, j (V r x) = U r (j' r x))
+    (I : ProperArc) {l : Filter ℕ} [l.NeBot] (hl : l ≤ atTop) {M : ℝ} {A : ∀ r, K r →L[ℂ] K r}
+    (hA : ∀ r, A r ∈ evenAlgebra (c' r) (j' r) (majoranaSitesIn r I)) (hM : ∀ r, ‖A r‖ ≤ M)
+    {T : H →L[ℂ] H} (hT : ∀ ξ η, Tendsto (fun r ↦
+      ⟪adjoint (V r).toContinuousLinearMap ξ, A r (adjoint (V r).toContinuousLinearMap η)⟫_ℂ) l
+        (𝓝 ⟪ξ, T η⟫_ℂ)) :
+    T ∈ evenAlgebra c j (twoBranchSpace (I : Set (OnePoint ℝ)))'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\TwoBr$ on $F$ with an even part $j\colon H\to F$ \dref{fock-representation} \dref{fock-even-part}. For every $r\in\NN$ let $(c_r,\Omega_r)$ be a Fock representation of $\RingMod{r}$ \dref{majorana-ring-modes} on $F_r$ with an even part $j_r\colon K_r\to F_r$, $K_r$ finite dimensional. Let $U_r\colon F_r\to F$ be isometries with $U_r\Omega_r=\Omega$ and $U_rc_r(f)=c(\RingEmb{r}f)U_r$ \dref{majorana-ring-embedding}, and $V_r\colon K_r\to H$ isometries with $jV_r=U_rj_r$. Let $I$ be a proper arc, $l$ a filter on $\NN$ that contains no empty set and is finer than the filter of the neighbourhoods of $\infty$, $A_r\in\EvenAlg{c_r}{\RingSitesIn{r}{I}}$ with $\sup_r\norm{A_r}<\infty$ and $T\in\BH{H}$ with $\ip{\adj{V_r}\xi}{A_r\adj{V_r}\eta}\to\ip{\xi}{T\eta}$ along $l$ for all $\xi,\eta\in H$. Then $T\in\EvenAlg{c}{\TwoBrSp{I}}$.'''
+lean = "CftAnyons.mem_twoBranch_of_weakLimit"
