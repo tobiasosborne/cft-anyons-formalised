@@ -2,15 +2,18 @@ id = "static-stage-tower"
 title = "The stage tower for group codes and for product codes"
 kind = "lemma"
 strand = "fusion"
-status = "open"
+status = "verified"
+accepted_sha256 = "27093eef40fe2bfc00f55b4ce6b731fbc0f5d744178e1d26ae3cd2e1531df1e7"
 rows = ["A21"]
 source_files = ["research/static-tower.md", "research/reviews/static-tower.md"]
 source_commit = "ef53f4f"
 lean_module = "CftAnyons.Results.Fusion.StaticStageTower"
 prover = ""
-reviewer = ""
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 4ecaaae1"
 notes = '''A21 §2 ⟨1⟩1 and ⟨1⟩2. Outputs step and tower are one common form for all group codes whose registers split isometrically along a step (ruled by the advisor 2026-12-23): the clock code of refinement-step and lattice-stage-tower has the registers with one mark, the product code has one register state.
-The outputs of refinement-step and lattice-stage-tower stay as they are. No divisibility of the numbers R_k is needed for the product code. Output static is the case of a static schedule, in the form in which static-vacuum-model uses it.'''
+The outputs of refinement-step and lattice-stage-tower stay as they are. No divisibility of the numbers R_k is needed for the product code. Output static is the case of a static schedule, in the form in which static-vacuum-model uses it.
+Output tower gives eventual locality of the arcs, not the total collar bound 2(2+hw)/n_k of the source, which is enough for static-vacuum-model.'''
 
 [[input]]
 kind = "definition"
@@ -39,10 +42,6 @@ ref = "stage-arc-subalgebra"
 [[input]]
 kind = "definition"
 ref = "group-code-map"
-
-[[input]]
-kind = "definition"
-ref = "group-mark-wave"
 
 [[input]]
 kind = "definition"
@@ -127,10 +126,6 @@ ref = "finite-spin-tower"
 [[input]]
 kind = "definition"
 ref = "lattice-arc"
-
-[[input]]
-kind = "definition"
-ref = "sparse-clock-letter"
 
 [[input]]
 kind = "definition"
@@ -435,6 +430,33 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
 
 [[input]]
 kind = "module"
+name = "clock_tower"
+ref = "lattice-stage-tower.tower"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (D D' : (Center.isUnitary C).FullSubcategory)
+    [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
+    (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i)
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
+    (R m : ℕ → ℕ) [∀ k, NeZero (R k)] [∀ k, NeZero (m k)] (hR : ∀ k, R k ∣ R (k + 1))
+    (hm : ∀ k, m k * R k < 2 * m (k + 1) * R (k + 1))
+    (b : ∀ k, Letter (T.n k) (R k) (Fin (T.d k)) → (𝟙_ C ⟶ tensorPow D.obj.1 (m k)))
+    (hb : ∀ k, IsUnitCopies (b k)) :
+    ∃ (S : StageTower (fun k ↦ NeutralRing C D.obj.1 (T.n k * (R k * m k))) H)
+      (α : ∀ k, StageAlgebra C D.obj.1 (T.n k * (R k * m k)) →⋆ₐ[ℂ]
+        StageAlgebra C D.obj.1 (T.n (k + 1) * (R (k + 1) * m (k + 1))))
+      (hα : ∀ k, Function.Injective (α k))
+      (hV : ∀ k a, stageProjection D.obj.1 _ (α k a) ∘L (S.V k).toContinuousLinearMap =
+        (S.V k).toContinuousLinearMap ∘L stageProjection D.obj.1 _ a),
+      (∀ k, S.Λ k = siteCode (b k) ∘L T.T k) ∧
+      (∀ k, (S.V k).toContinuousLinearMap ∘L siteCode (b k) =
+        siteCode (b (k + 1)) ∘L (T.circuit k).op) ∧
+      ∃ L : (stageObservables S α hα hV).Local,
+        ∀ k I, L.arc k I = latticeArc D.obj.1 D'.obj.1 (T.n k * (R k * m k)) I'''
+
+[[input]]
+kind = "module"
 name = "copies_words"
 ref = "neutral-ring-schedule.words"
 type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
@@ -463,7 +485,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
 [[output]]
 name = "step"
 type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D') (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i) {n m t s d d' depth width : ℕ} [NeZero n] [NeZero m] [NeZero (n * t)] [NeZero (m * s)] (hm : m = 2 * n) (hts : t ≤ 2 * s) {Λ Λ' : Type*} [Fintype Λ] [Fintype Λ'] [DecidableEq Λ] {g : Fin d × Λ → (𝟙_ C ⟶ tensorPow D.obj.1 t)} (hg : IsUnitCopies g) {g' : Fin d' × Λ' → (𝟙_ C ⟶ tensorPow D.obj.1 s)} (hg' : IsUnitCopies g') (L : BinCircuit n m hm (spinWordBasis n d) (spinWordBasis m d') depth width) (μ : Λ → Λ' × Λ' → ℂ) (hμ : ∀ r r', ∑ x, starRingEnd ℂ (μ r x) * μ r' x = if r = r' then 1 else 0) (χ : (ZMod n → Λ) → ℂ) (χ' : (ZMod m → Λ') → ℂ) (hχ : ∀ l', ∑ l, χ l * ∏ p, μ (l p) (l' (2 * (p.val : ZMod m)), l' (2 * (p.val : ZMod m) + 1)) = χ' l') : ∃ (V : NeutralRing C D.obj.1 (n * t) →ₗᵢ[ℂ] NeutralRing C D.obj.1 (m * s)) (α : StageAlgebra C D.obj.1 (n * t) →⋆ₐ[ℂ] StageAlgebra C D.obj.1 (m * s)), Function.Injective α ∧ (∀ a, stageProjection D.obj.1 (m * s) (α a) ∘L V.toContinuousLinearMap = V.toContinuousLinearMap ∘L stageProjection D.obj.1 (n * t) a) ∧ V.toContinuousLinearMap ∘L groupCode g χ = groupCode g' χ' ∘L L.op ∧ ∀ (k : ℕ) (j : ℤ), 0 < k → ∀ (hL : s * (2 * k + 2 * (depth * (width - 1))) < m * s) (hold : t * k + (n * t - t * k) = n * t), ∀ a ∈ stageArc D.obj.1 D'.obj.1 hold (((t : ℤ) * j : ℤ) : ZMod (n * t)), α a ∈ stageArc D.obj.1 D'.obj.1 (Nat.add_sub_of_le hL.le) (((s : ℤ) * (2 * j - ((depth * (width - 1) : ℕ) : ℤ)) : ℤ) : ZMod (m * s))'''
-statement = '''Let $D=(Y,e)$ be an object of the unitary centre with a standard solution that is central (\dref{central-solution}) and a central vacancy (\dref{central-vacancy}). Let $m=2n$, $t\le2s$ with $nt,ms>0$, $g$ and $g'$ orthonormal copies of the unit (\dref{unit-copies}) in $Y^{\otimes t}$ and $Y^{\otimes s}$ with register sets $\Lambda$, $\Lambda'$, and $L$ a refinement circuit (\dref{bin-circuit}) of depth $q$ and width $\ell$ with operator $L$. Let $\mu$ be a matrix with orthonormal columns from $\Lambda$ to $\Lambda'^2$ and $\chi,\chi'$ with $\sum_l\chi(l)\prod_p\mu_{(l'_{2p},l'_{2p+1}),l_p}=\chi'(l')$ for every $l'$. There are an isometry $V$ from the neutral ring of $nt$ to that of $ms$ sites and an injective star homomorphism $\alpha\colon\StAlg{nt}\to\StAlg{ms}$ with $\pi(\alpha(a))V=V\pi(a)$ for the stage projections $\pi$ (\dref{stage-projection}) and $V\GCode g\chi=\GCode{g'}{\chi'}L$ (\dref{group-code-map}). For $k>0$, $j\in\ZZ$ and $w=q(\ell-1)$ with $s(2k+2w)<ms$, $\alpha$ maps the algebra of the $tk$ sites from $tj$ (\dref{stage-arc-subalgebra}) into that of the $s(2k+2w)$ sites from $s(2j-w)$.'''
+statement = '''Let $D=(Y,e)$ be an object of the unitary centre with a standard solution that is central (\dref{central-solution}) and a central vacancy (\dref{central-vacancy}). Let $m=2n$, $t\le2s$ with $nt,ms>0$, $g$ and $g'$ orthonormal copies of the unit (\dref{unit-copies}) in $Y^{\otimes t}$ and $Y^{\otimes s}$ with register sets $\Lambda$, $\Lambda'$, and $L$ a refinement circuit (\dref{bin-circuit}) of depth $q$ and width $\ell$ with operator $O_L$. Let $\mu$ be a matrix with orthonormal columns from $\Lambda$ to $\Lambda'^2$ and $\chi,\chi'$ with $\sum_l\chi(l)\prod_p\mu_{(l'_{2p},l'_{2p+1}),l_p}=\chi'(l')$ for every $l'$. There are an isometry $V$ from the neutral ring of $nt$ to that of $ms$ sites and an injective unital star homomorphism $\alpha\colon\StAlg{nt}\to\StAlg{ms}$ with $\pi(\alpha(a))V=V\pi(a)$ for the stage projections $\pi$ (\dref{stage-projection}) and $V\GCode g\chi=\GCode{g'}{\chi'}O_L$ (\dref{group-code-map}). For $k>0$, $j\in\ZZ$ and $c=q(\ell-1)$ with $s(2k+2c)<ms$, $\alpha$ maps the algebra of the $tk$ sites from $tj$ (\dref{stage-arc-subalgebra}) into that of the $s(2k+2c)$ sites from $s(2j-c)$.'''
 lean = "CategoryTheory.Center.groupStageStep"
 
 [[output]]
