@@ -78,11 +78,9 @@ private theorem exists_equiv_tensor (hA : A.HasUniqueVacuum) (hh : HasTraceClass
     (fun z hz hz' ↦ hA.exists_eq_smul_one I (by rwa [VonNeumannAlgebra.commutant_commutant] at hz')
       hz)
     (hcyc J subset_rfl) (hcyc I.compl (A.algebras_le_commutant I.disjoint_compl.symm))
-    (hcyc J.compl (A.algebras_le_commutant J.disjoint_compl.symm)) (hcyc I ?_)
     (hcyc L (subset_inter (A.algebras_le_commutant hLJ) ?_)) χ₁ χ₂ hχ
-  · rw [VonNeumannAlgebra.commutant_commutant]
-  · rw [VonNeumannAlgebra.commutant_commutant]
-    exact A.algebras.monotone hLI
+  rw [VonNeumannAlgebra.commutant_commutant]
+  exact A.algebras.monotone hLI
 
 end LocalMobiusNet
 
