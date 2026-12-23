@@ -28,6 +28,9 @@ isometry of the one-particle vectors that are localised in `I` onto vectors of p
 
 * `CftAnyons.exists_ramond_extension`: the cut extends from the vectors localised in `I` to a
   real-linear isometry of the one-particle space onto itself with a Hilbert–Schmidt antilinear part.
+* `CftAnyons.IsFockRep.exists_even_localisation`: a real-linear isometry between two one-particle
+  spaces with a Hilbert–Schmidt antilinear part gives a unitary between the even parts that respects
+  the products of two fields of vectors that are orthogonal to one unit vector.
 * `CftAnyons.IsFockRep.exists_ramond_localisation`: there is a unitary between the even parts of two
   Fock representations that carries the products of two periodic fields localised in `I` to the
   products of the antiperiodic ones.
@@ -205,6 +208,30 @@ theorem exists_ramond_extension (I : ProperArc) {a : ℝ}
       ((T.trans Q.symm).trans T'.symm).toLinearIsometry.toContinuousLinearMap).trans_ne hS
 
 /-! ### The unitary -/
+
+/-- **An even unitary for the products of two fields.** Let `S` be a real-linear isometry between
+two one-particle spaces with a Hilbert–Schmidt antilinear part, and let `X` be a set of vectors that
+are orthogonal to a unit vector `g` for the real inner product. There is a unitary `W` between the
+even parts that carries the product of the fields of `S x` and `S x'` to that of the fields of `x`
+and `x'` for all `x` and `x'` in `X`.
+`module: ramond-local-equivalence.even_localisation` -/
+theorem IsFockRep.exists_even_localisation {h h₂ F F₂ H H₂ : Type*}
+    [NormedAddCommGroup h] [InnerProductSpace ℂ h] [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₂ : H₂ →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂)
+    (S : h ≃ₗᵢ[ℝ] h₂) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hS : Summable fun i ↦ ‖S (e i) + Complex.I • S (Complex.I • e i)‖ ^ 2) {g : h}
+    (hg : ‖g‖ = 1) {X : Set h} (hX : ∀ x ∈ X, (inner ℂ g x).re = 0) :
+    ∃ W : H₂ ≃ₗᵢ[ℂ] H, ∀ x ∈ X, ∀ x' ∈ X, ∀ ξ η, j₂ η = c₂ (S x) (c₂ (S x') (j₂ ξ)) →
+      j (W η) = c x (c x' (j (W ξ))) := by
+  obtain ⟨U, V, hV, hU⟩ := hc.exists_even_implementer hc₂ hj hj₂ S e hS hg
+  refine ⟨V.symm, fun x hx x' hx' ξ η h ↦ U.injective ?_⟩
+  rw [← hV, V.apply_symm_apply, h, hU x x' (hX x hx) (hX x' hx'), ← hV, V.apply_symm_apply]
 
 /-- **On every arc the periodic fermion is unitarily equivalent to the antiperiodic one.** Let two
 Fock representations with their even parts be given, and let the point at `a` be outside the arc
