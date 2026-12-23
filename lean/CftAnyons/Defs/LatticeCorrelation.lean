@@ -27,7 +27,7 @@ turns, one site being `1 / M` of a turn. A state is any function on the observab
 
 @[expose] public section
 
-open Filter Topology
+open Filter Set Topology
 open scoped InnerProductSpace
 
 namespace CftAnyons
@@ -39,11 +39,53 @@ def ProperArc.IsSeparatedBy (I J : ProperArc) (r : ℝ) : Prop :=
     b + r ≤ c ∧ d + r ≤ a + 1 ∧ I = ProperArc.ofTurnIoo a b hab hb ∧
       J = ProperArc.ofTurnIoo c d hcd hd
 
+namespace ProperArc
+
+/-- Arcs with gaps between them are disjoint. `db: separated-arcs` -/
+theorem IsSeparatedBy.disjoint {I J : ProperArc} {r : ℝ} (h : I.IsSeparatedBy J r) (hr : 0 ≤ r) :
+    Disjoint (I : Set (OnePoint ℝ)) (J : Set (OnePoint ℝ)) := by
+  obtain ⟨a, b, c, d, hab, hb, hcd, hd, hbc, hda, rfl, rfl⟩ := h
+  exact disjoint_ofTurnIoo hab hb hcd hd (by linarith) (by linarith)
+
+/-- The arc over an interval lies compactly inside the arc over an interval that is longer on both
+sides. `db: turn-arc` -/
+theorem ofTurnIoo_compactlyInside {a b a' b' : ℝ} (hab : a < b) (hb : b < a + 1) (hab' : a' < b')
+    (hb' : b' < a' + 1) (ha : a' < a) (hbb : b < b') :
+    (ofTurnIoo a b hab hb).CompactlyInside (ofTurnIoo a' b' hab' hb') := by
+  rw [CompactlyInside, closure_ofTurnIoo, coe_ofTurnIoo]
+  exact image_mono fun t ht ↦ ⟨ha.trans_le ht.1, ht.2.trans_lt hbb⟩
+
+/-- Separated arcs lie compactly inside arcs with slightly smaller gaps. `db: separated-arcs` -/
+theorem IsSeparatedBy.exists_superarcs {I J : ProperArc} {δ δ' : ℝ} (h : I.IsSeparatedBy J δ')
+    (hδ : 0 ≤ δ) (hδ' : δ < δ') :
+    ∃ I' J' : ProperArc, I.CompactlyInside I' ∧ J.CompactlyInside J' ∧ I'.IsSeparatedBy J' δ := by
+  obtain ⟨a, b, c, d, hab, hb, hcd, hd, hbc, hda, rfl, rfl⟩ := h
+  have hη : 0 < (δ' - δ) / 2 := by linarith
+  exact ⟨ofTurnIoo (a - (δ' - δ) / 2) (b + (δ' - δ) / 2) (by linarith) (by linarith),
+    ofTurnIoo (c - (δ' - δ) / 2) (d + (δ' - δ) / 2) (by linarith) (by linarith),
+    ofTurnIoo_compactlyInside _ _ _ _ (by linarith) (by linarith),
+    ofTurnIoo_compactlyInside _ _ _ _ (by linarith) (by linarith),
+    _, _, _, _, _, _, _, _, by linarith, by linarith, rfl, rfl⟩
+
+/-- An arc of at most `w` turns that meets a second arc lies in the second arc made longer by `w` on
+both sides. `db: turn-arc` -/
+theorem ofTurnIoo_le_of_not_disjoint {a b c d w : ℝ} (hab : a < b) (hb : b < a + 1) (hcd : c < d)
+    (hd : d < c + 1) (hw : d - c ≤ w) (hab' : a - w < b + w) (hb' : b + w < a - w + 1)
+    (hm : ¬Disjoint (ofTurnIoo a b hab hb : Set (OnePoint ℝ)) (ofTurnIoo c d hcd hd)) :
+    ofTurnIoo c d hcd hd ≤ ofTurnIoo (a - w) (b + w) hab' hb' := by
+  obtain ⟨p, ⟨s, hs, rfl⟩, ⟨t, ht, he⟩⟩ := not_disjoint_iff.1 hm
+  obtain ⟨k, rfl⟩ := exists_int_of_circleTurnPoint_eq he.symm
+  rintro _ ⟨u, hu, rfl⟩
+  exact ⟨u + k, ⟨by linarith [hu.1, ht.2, hs.1], by linarith [hu.2, ht.1, hs.2]⟩,
+    circleTurnPoint_add_int u k⟩
+
+end ProperArc
+
 /-- The correlations of the state `ω` of a ring of `M` sites decay with the length `ξ`, in units of
 sites: operators on arcs with both gaps at least `r` turns, that is `M r` sites, have a covariance
 of at most `C (1 + M) ^ p e^{-M r / ξ}` times their norms. The usual bound with `(1 + a + b) ^ p`
-for operators on `a` and `b` sites, `p ≥ 0`, implies this one, because the two arcs together have at
-most `M` sites. `C` and `p` are any real numbers. `db: correlation-decay` -/
+for operators on `a` and `b` sites, `C, p ≥ 0`, implies this one, because the two arcs together have
+at most `M` sites. `C` and `p` are any real numbers. `db: correlation-decay` -/
 def HasCorrelationDecay {𝔄 : Type*} [Norm 𝔄] [Mul 𝔄] (loc : ProperArc → Set 𝔄) (ω : 𝔄 → ℂ)
     (M : ℕ) (C p ξ : ℝ) : Prop :=
   ∀ ⦃I J : ProperArc⦄ ⦃r : ℝ⦄, 0 ≤ r → I.IsSeparatedBy J r → ∀ x ∈ loc I, ∀ y ∈ loc J,

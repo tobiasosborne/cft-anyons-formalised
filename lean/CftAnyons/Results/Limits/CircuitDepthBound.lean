@@ -22,6 +22,29 @@ open scoped InnerProductSpace
 
 namespace CftAnyons
 
+/-- One layer of a circuit moves an operator by at most the length of a gate on each side. -/
+private theorem star_layer_mul_mul_mem {𝔄 : Type*} [NormedRing 𝔄] [StarRing 𝔄] [Algebra ℂ 𝔄]
+    [StarModule ℂ 𝔄] {loc : ProperArc → StarSubalgebra ℂ 𝔄} (hmono : Monotone loc)
+    (hcomm : ∀ ⦃I J : ProperArc⦄, Disjoint (I : Set (OnePoint ℝ)) (J : Set (OnePoint ℝ)) →
+      ∀ x ∈ loc I, ∀ y ∈ loc J, Commute x y) {w : ℝ} {E : List (ProperArc × 𝔄)}
+    (hE : E.Pairwise fun g g' ↦ Disjoint (g.1 : Set (OnePoint ℝ)) g'.1)
+    (hg : ∀ g ∈ E, g.2 ∈ unitary 𝔄 ∧ g.2 ∈ loc g.1 ∧
+      ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), b - a ≤ w ∧ g.1 = ProperArc.ofTurnIoo a b hab hb)
+    {a b : ℝ} (hab : a < b) (hb : b < a + 1) (hw : 0 ≤ w) (hb' : b + w < a - w + 1) {x : 𝔄}
+    (hx : x ∈ loc (ProperArc.ofTurnIoo a b hab hb)) :
+    star (E.map Prod.snd).prod * x * (E.map Prod.snd).prod ∈
+      loc (ProperArc.ofTurnIoo (a - w) (b + w) (by linarith) hb') := by
+  set L := ProperArc.ofTurnIoo (a - w) (b + w) (by linarith) hb'
+  -- the gates that miss the arc of `x` can be moved to the left and cancel
+  have key : ∃ u v : 𝔄, (E.map Prod.snd).prod = u * v ∧ star u * u = 1 ∧ Commute u x ∧
+      (∀ z, (∀ g ∈ E, Commute g.2 z) → Commute u z) ∧ v ∈ loc L := by
+    clear_value L
+    induction E with
+    | nil => exact ⟨1, 1, by simp, by simp, Commute.one_left x, fun z _ ↦ Commute.one_left z,
+        one_mem _⟩
+    | cons g E ih => sorry
+  sorry
+
 /-- The light cone of a circuit: every layer moves an operator by at most the length of a gate on
 each side. `module: circuit-depth-bound.light_cone` -/
 theorem IsArcCircuit.star_mul_mul_mem {𝔄 : Type*} [NormedRing 𝔄] [StarRing 𝔄] [Algebra ℂ 𝔄]
@@ -59,7 +82,7 @@ theorem HasVacuumRepresentatives.eventually_circuitDepth_ge
 open CategoryTheory CategoryTheory.Center MonoidalCategory ExactPairing in
 /-- The rings of L94: the ground states of the lattice model of a net are not made by circuits of
 bounded depth. `module: circuit-depth-bound.rings` -/
-theorem _root_.CategoryTheory.Center.LatticeVacuumModel.eventually_circuitDepth_ge
+theorem _root_.CategoryTheory.Center.LatticeVacuumModel.circuitDepth_ge
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {C : Type*} [Category* C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C]
     [IsUnitaryFusionCategory C] {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {A : CircleNet H}

@@ -8,8 +8,8 @@ source_files = ["research/vacuum.md", "research/reviews/vacuum.md"]
 source_commit = "a4781da"
 lean_module = "CftAnyons.Results.Nets.ProductCorrelations"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
-notes = '''Goal G5 (briefs/goals-2026-12-23.md). Lemma R and the step "a fixed pair" of the proof of V2, for the algebras of a net instead of an inductive system: the density comes from cyclicity for the von Neumann algebra itself, so no bicommutant theorem is needed. The unit vector Ω and duality are not used. Which nets of the library satisfy the hypotheses on the net (Ω cyclic for A(I), A(J) not scalar): the net of the even part of the real free fermion, for any two disjoint arcs (product-correlations.fermion). A net with cyclic vacuum for every arc (circle-net-cyclic-separating) satisfies the first. The trivial net on ℂ does not satisfy the second. The ultralocal net is not checked. No general theorem of Reeh and Schlieder is in the library.'''
+reviewer = "Claude Opus 5.6 (xhigh)"
+notes = '''Goal G5 (briefs/goals-2026-12-23.md). Lemma R and the step "a fixed pair" of the proof of V2, for the algebras of a net instead of an inductive system: the density comes from cyclicity for the von Neumann algebra itself, so no bicommutant theorem is needed. That Ω has norm one, and duality, are not used. Only the existence of one correlated pair is claimed, nothing on its size or its decay with the distance. Covariance, irreducibility and uniqueness of the vacuum are not hypotheses, so long-range order is included: ℂ² with Ω = (1,1)/√2 and the diagonal matrices for every arc. Which nets of the library satisfy the hypotheses on the net (Ω cyclic for A(I), A(J) not scalar): the net of the even part of the real free fermion, for any two disjoint arcs (product-correlations.fermion). A net with cyclic vacuum for every arc (circle-net-cyclic-separating) satisfies the first. The trivial net on ℂ does not satisfy the second. The ultralocal net fails the first: its vacuum is a product vector and not cyclic for any arc (notes of ultralocal-net). It is a completely rational vacuum net in the sense of the library, so the hypotheses on the net do not follow from those of L94. For Möbius covariant nets with dim H ≠ 1 the module reeh-schlieder is to prove both.'''
 
 [[input]]
 kind = "module"
@@ -72,7 +72,7 @@ kind = "definition"
 ref = "standard-subspace"
 
 [[output]]
-name = "covariance"
+name = "correlated"
 type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {A : CircleNet H} {I J : ProperArc}
     (hIJ : Disjoint (I : Set (OnePoint ℝ)) (J : Set (OnePoint ℝ)))
@@ -93,5 +93,5 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
     (hΩ : j A.vacuum = Ω) (I : ProperArc) :
     Dense ((fun a : H →L[ℂ] H ↦ a A.vacuum) '' (A.algebras I : Set (H →L[ℂ] H))) ∧
       ∃ b ∈ A.algebras I, ∀ z : ℂ, b ≠ z • 1'''
-statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ (\dref{fock-representation}), $j\colon H\to F$ an even part (\dref{fock-even-part}) and $A$ a net on the circle on $H$ (\dref{circle-net}) whose vacuum is mapped to $\Omega$ by $j$, with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ (\dref{even-algebra}, \dref{majorana-space}). For every proper arc $I$ the set of all $a\omega$, $a\in A(I)$, with $\omega$ the vacuum of $A$, is dense, and $A(I)$ has an element that is not a multiple of $\one$. So the even part of the real free fermion satisfies both hypotheses of \textbf{covariance} for any two disjoint arcs.'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ (\dref{fock-representation}), $j\colon H\to F$ an even part (\dref{fock-even-part}) and $A$ a net on the circle on $H$ (\dref{circle-net}) whose vacuum is mapped to $\Omega$ by $j$, with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ (\dref{even-algebra}, \dref{majorana-space}). For every proper arc $I$ the set of all $a\omega$, $a\in A(I)$, with $\omega$ the vacuum of $A$, is dense, and $A(I)$ has an element that is not a multiple of $\one$. So the even part of the real free fermion satisfies both hypotheses of \textbf{correlated} for any two disjoint arcs.'''
 lean = "CftAnyons.majorana_cyclic_and_nonscalar"

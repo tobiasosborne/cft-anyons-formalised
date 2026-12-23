@@ -5,7 +5,7 @@
 id = "separated-arcs"
 term = "arcs separated by a number of turns"
 statement = '''Two proper arcs $I$ and $J$ of the circle (\dref{proper-circle-arc}) are separated by $r\in\RR$ if there are reals $a<b<a+1$ and $c<d<c+1$ with $I=\TurnArc{a}{b}$, $J=\TurnArc{c}{d}$ (\dref{turn-arc}), $b+r\le c$ and $d+r\le a+1$. For $r\ge0$ this says that the arcs are disjoint and that both gaps between them are at least $r$ turns long.'''
-notes = '''Symmetric in I and J (shift the coordinates of I by one turn). For negative r the arcs may overlap, and the definition is not used.'''
+notes = '''Symmetric in I and J (shift the coordinates of I by one turn). For negative r the arcs may overlap, and the definition is of no interest. If r > 0, both arcs are shorter than 1 - 2r, so r < 1/2. Reader of the five entries of this file: Claude Opus 5.6 (xhigh), modules/correlation-length-bound/review-1.md, ACCEPT.'''
 lean = "CftAnyons.ProperArc.IsSeparatedBy"
 lean_status = "project"
 uses = ["proper-circle-arc", "turn-arc"]
@@ -18,7 +18,7 @@ lean_form = '''def ProperArc.IsSeparatedBy (I J : ProperArc) (r : ℝ) : Prop :=
 id = "correlation-decay"
 term = "decay of the correlations of a lattice state"
 statement = '''Let $\mathfrak A$ be an algebra with a norm, $\mathfrak A(I)\subseteq\mathfrak A$ a set for every proper arc $I$ (\dref{proper-circle-arc}), $\omega\colon\mathfrak A\to\CC$ a function, $M\in\NN$ and $C,p,\xi\in\RR$. The correlations of $\omega$ on the ring of $M$ sites decay with the length $\xi$ and the constants $C,p$ if for all $r\ge0$, all arcs $I,J$ separated by $r$ (\dref{separated-arcs}), all $x\in\mathfrak A(I)$ and all $y\in\mathfrak A(J)$, $$\abs{\omega(xy)-\omega(x)\omega(y)}\le C(1+M)^p\,\ee^{-Mr/\xi}\,\norm x\,\norm y.$$ The length $\xi$ counts sites.'''
-notes = '''A property to be refuted, so the weaker it is the better. The usual bound (H5) of V2, C(1+a+b)^p e^{-r/ξ} for operators on a and b sites at a distance of r sites with C, p ≥ 0, implies it, because two disjoint arcs contain at most M sites and arcs separated by r turns are at least Mr sites apart if a site is a point (if a site is a cell and only the sites in between are counted, Mr - 1, which changes C by the factor e^{1/ξ}). It covers operators on supports of the order of the ring. A bound for supports of bounded size does not imply it, and V2 is false with such a bound (the example after V2 in the source). In Lean ω is any function.'''
+notes = '''A property to be refuted, so the weaker it is the better. The usual bound (H5) of V2, C(1+a+b)^p e^{-d/ξ} for contractions on a and b sites at a distance of d sites with C, p ≥ 0 and linear ω, implies it, because two disjoint arcs contain at most M sites and the positions of sites in arcs separated by r turns differ by at least Mr. If only the sites in between are counted, their number is at least Mr for cells rounded inward (lattice-arc) and more than Mr - 1 for points; in the second case replace ξ by max(ξ,1) first, then C changes by at most the factor e. Product states have the property for every ξ > 0 with C = 0, and every state on a ring has it for ξ of the order M, because r < 1/2. It covers operators on supports of the order of the ring. A bound for supports of bounded size does not imply it, and V2 is false with such a bound (the example after V2 in the source). In Lean ω is any function. For ξ = 0 Lean reads Mr/ξ as 0; the theorems have ξ > 0.'''
 lean = "CftAnyons.HasCorrelationDecay"
 lean_status = "project"
 uses = ["proper-circle-arc", "separated-arcs"]
@@ -32,7 +32,7 @@ lean_form = '''def HasCorrelationDecay {𝔄 : Type*} [Norm 𝔄] [Mul 𝔄] (lo
 id = "vacuum-representatives"
 term = "convergence of lattice states to a vacuum with bounded local representatives"
 statement = '''Let $l$ be a filter on a set of indices $k$. For every $k$ let $\mathfrak A_k$ be an algebra with a norm, $\mathfrak A_k(I)\subseteq\mathfrak A_k$ a set for every proper arc $I$ (\dref{proper-circle-arc}) and $\omega_k\colon\mathfrak A_k\to\CC$ a function. Let $A$ be a net on the circle with vacuum $\Omega$ (\dref{circle-net}). The $\omega_k$ converge along $l$ to the vacuum of $A$ with bounded local representatives if for all proper arcs $I$ \dref{compactly-inside} $I'$ and $J$ \dref{compactly-inside} $J'$, all $a\in A(I)$ and all $b\in A(J)$ there are $x_k,y_k\in\mathfrak A_k$ and $B\in\RR$ such that $x_k\in\mathfrak A_k(I')$, $y_k\in\mathfrak A_k(J')$, $\norm{x_k}\le B$ and $\norm{y_k}\le B$ for all large $k$, and $$\omega_k(x_k)\to\ip{\Omega}{a\Omega},\qquad \omega_k(y_k)\to\ip{\Omega}{b\Omega},\qquad \omega_k(x_ky_k)\to\ip{\Omega}{ab\Omega}.$$'''
-notes = '''The hypothesis on the lattice in V2 and V2'. The source has one local inductive system with states ω_m ∘ α_{m,n} → ω instead; here no connecting maps between the rings are needed, and the operators of the net itself are represented. Every vacuum scaling limit whose tower represents the net has it for its ground states (correlation-length-bound.ground_states), so the lattice models of L94 have it. It says nothing on time evolution, Hamiltonians or energies. l may be the trivial filter; then it holds always, and the theorems that use it say nothing.'''
+notes = '''The hypothesis on the lattice in V2 and V2'. The source has one local inductive system with states ω_m ∘ α_{m,n} → ω instead; here no connecting maps between the rings are needed, and the operators of the net itself are represented. The ground states of a vacuum scaling limit have it if the tower represents the net, the Hamiltonians are self-adjoint, X is a heat of the vacuum and the stage representations are surjective (correlation-length-bound.ground_states); so the lattice models of L94 have it. The hypotheses (H1) and (H2) of the source imply it for one inductive system on the circle with A(I) generated by π_ω(𝔄(I)): by Kaplansky there are a_n in the local algebra with ‖a_n‖ ≤ ‖a‖, a_nΩ → aΩ and a_n*Ω → a*Ω, and a diagonal sequence of their images represents a (argument of the reader, not in Lean). The source has intervals of a line. The representative of a may depend on b, which makes the hypothesis weaker, and the arcs may overlap, which makes it stronger than the proofs need. It says nothing on time evolution, Hamiltonians or energies. l may be the trivial filter; then it holds for all normed rings, and the theorems that use it say nothing.'''
 lean = "CftAnyons.HasVacuumRepresentatives"
 lean_status = "project"
 uses = ["proper-circle-arc", "circle-net", "compactly-inside"]
@@ -50,7 +50,7 @@ lean_form = '''def HasVacuumRepresentatives {κ : Type*} (l : Filter κ) {𝔄 :
 id = "arc-circuit"
 term = "circuit of unitaries on short arcs"
 statement = '''Let $\mathfrak A$ be a unital star algebra with a set $\mathfrak A(I)\subseteq\mathfrak A$ for every proper arc $I$ (\dref{proper-circle-arc}), $D\in\NN$ and $w\in\RR$. An element $W\in\mathfrak A$ is a circuit of depth $D$ with gates of length $w$ if $W=V_1\cdots V_m$ with $m\le D$, where every layer $V_i$ is a finite product of unitary elements $g_1\cdots g_n$ with $g_s\in\mathfrak A(K_s)$ for pairwise disjoint arcs $K_s=\TurnArc{a_s}{b_s}$ (\dref{turn-arc}) with $b_s-a_s\le w$.'''
-notes = '''On a ring of M sites gates on ρ neighbouring sites have w = ρ/M. The gates are arbitrary and may differ from place to place. An empty layer and m < D are allowed. A single phase factor counts as a gate on any arc whose algebra contains it.'''
+notes = '''On a ring of M sites gates on ρ neighbouring sites have w = ρ/M. The gates may differ from place to place. They lie in the algebras of the arcs, so they respect every symmetry that these algebras respect: on the rings of L94 they are natural families, on a ring of Majorana sites even operators. An empty layer and m < D are allowed. A single phase factor counts as a gate on any arc whose algebra contains it.'''
 lean = "CftAnyons.IsArcCircuit"
 lean_status = "project"
 uses = ["proper-circle-arc", "turn-arc"]
@@ -67,7 +67,7 @@ lean_form = '''def IsArcCircuit {𝔄 : Type*} [Ring 𝔄] [StarRing 𝔄] (loc 
 id = "arc-product-state"
 term = "state without correlations between disjoint arcs"
 statement = '''Let $\mathfrak A$ be an algebra with a set $\mathfrak A(I)\subseteq\mathfrak A$ for every proper arc $I$ (\dref{proper-circle-arc}). A function $\omega\colon\mathfrak A\to\CC$ has no correlations between disjoint arcs if $\omega(xy)=\omega(x)\omega(y)$ for all disjoint arcs $I,J$, $x\in\mathfrak A(I)$ and $y\in\mathfrak A(J)$.'''
-notes = '''Product states of a spin chain and the states of the source that factorise on disjoint intervals have it. In Lean ω is any function.'''
+notes = '''Product states of a spin chain and the states of the source that factorise on disjoint intervals have it, and so does the function 0: ω(1) = 1 is not asked. In Lean ω is any function.'''
 lean = "CftAnyons.IsArcProductState"
 lean_status = "project"
 uses = ["proper-circle-arc"]
