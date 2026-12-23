@@ -9,13 +9,17 @@ public import CftAnyons.Defs.LatticeVacuumModel
 public import CftAnyons.Defs.NetDynamics
 public import CftAnyons.Defs.TimeResolutionFamily
 public import CftAnyons.Defs.VacuumScalingLimit
+import CftAnyons.Defs.TimeResolutionCriterion
+import CftAnyons.ForMathlib.CompressedProgram
 import CftAnyons.Results.Carrier.NeutralRingHeat
+import CftAnyons.Results.Carrier.SparseProgram
 import CftAnyons.Results.Fusion.ClockGroupCode
-import CftAnyons.Results.Fusion.LatticeTimeWidth.Code
 import CftAnyons.Results.Fusion.NestedBlockBend
 import CftAnyons.Results.Fusion.SpinTowerRepad
 import CftAnyons.Results.Fusion.StageAlgebra
+import CftAnyons.Results.Limits.OutputWords
 import CftAnyons.Results.Limits.ShortTimeBand
+import CftAnyons.Results.Limits.VectorLimit
 
 /-!
 # The time resolution of the lattice models
@@ -171,24 +175,12 @@ theorem LatticeVacuumModel.isTimeResolution (𝓛 : LatticeVacuumModel Y Y' T W)
     induction k with
     | zero => exact hn
     | succ k ih => rw [T.n_succ]; omega
-  suffices main : ∀ g : ℝ → ℂ, Integrable g → ∫ u, g u = 1 → ∀ ζ : G,
-      Tendsto (fun k ↦ j k (∫ t : ℝ, ((η k : ℂ)⁻¹ * g (t / η k)) •
-        NormedSpace.exp (((t : ℂ) * Complex.I) • stageProjection Y _ (𝓛.h k))
-          (adjoint (j k).toContinuousLinearMap ζ))) atTop
-            (𝓝 (J (adjoint J.toContinuousLinearMap ζ))) by
-    have h1 : Integrable fun t ↦ starRingEnd ℂ (f t) :=
-        Complex.conjCLE.toContinuousLinearMap.integrable_comp hf
-    have h2 : ∫ t, starRingEnd ℂ (f t) = 1 := by rw [integral_conj, hf1, map_one]
-    have m1 := main f hf hf1
-    have m2 := main (fun t ↦ starRingEnd ℂ (f t)) h1 h2
-    intro g hg ζ
-    rcases hg with hg | hg
-    · subst hg; exact m1 ζ
-    · rw [Set.mem_singleton_iff] at hg; subst hg; exact m2 ζ
-  intro g hg hg1 ζ
-  refine tendsto_average_of_late 𝓛.tower Q.emb_step Q.tendsto_emb hdyn.nonneg hdyn.le_one
-      hdyn.injective hg hg1 hη hη0
-    (fun k ↦ stageProjection Y _ (𝓛.h k)) (fun ρ hρ ↦ ?_) ζ
+  obtain ⟨J', hJ', hb⟩ := 𝓛.tower.exists_isometry_tendsto j Q.emb_step
+  obtain rfl : J' = J := LinearIsometry.ext fun ξ ↦ tendsto_nhds_unique (hJ' ξ) (Q.tendsto_emb ξ)
+  refine IsTimeResolution.of_late 𝓛.tower hJ' (fun k ↦ hb k k le_rfl) hdyn.nonneg hdyn.injective
+    (continuous_stripUnitary_apply X hdyn.nonneg hdyn.le_one hdyn.injective)
+    (norm_stripUnitary_apply X hdyn.nonneg hdyn.le_one hdyn.injective) hf hf1 hη hη0 _
+    fun g hg ρ hρ ↦ ?_
   obtain ⟨ε, S, hε, hS, hband⟩ := exists_norm_average_sub_le hg hρ
   obtain ⟨N₀, hN₀⟩ := exists_site_band (C := C) hε
   filter_upwards [eventually_ge_atTop N₀, hη0.eventually (eventually_le_nhds one_pos),
@@ -211,15 +203,18 @@ theorem LatticeVacuumModel.isTimeResolution (𝓛 : LatticeVacuumModel Y Y' T W)
   let Z := sparsePrefixSpace (T.n k) (W.R k) (Fin (T.d k)) (T.n k * W.R k)
   let _ : CompleteSpace Z := FiniteDimensional.completeSpace ℂ _
   let ι : Z →ₗᵢ[ℂ] EuclideanSpace ℂ (Fin (T.n k * W.R k) → Option (Fin (T.d k))) := Z.subtypeₗᵢ
-  have hι (y) : y ∈ sparsePrefixSpace (T.n k) (W.R k) (Fin (T.d k)) (T.n k * W.R k) ↔ ∃ x : Z, ι x =
-      y :=
-    ⟨fun h ↦ ⟨⟨y, h⟩, rfl⟩, fun ⟨x, hx⟩ ↦ hx ▸ x.2⟩
-  obtain ⟨hE, hQ, hQc, hQE, hQg⟩ := FiniteSpinTower.sparse_code (𝒳 := Z) T k hR0 (W.energy_lt k)
-    ι hι
   have h5 (y : EuclideanSpace ℂ (Fin (T.n k * W.R k) → Option (Fin (T.d k)))) :
       (adjoint (𝕜 := ℂ) (E := Z) ι.toContinuousLinearMap) y = Z.orthogonalProjectionOnto y := by
     refine ext_inner_right ℂ fun z ↦ (adjoint_inner_left _ _ _).trans ?_
     exact (Submodule.inner_orthogonalProjectionOnto_eq_of_mem_right z y).symm
+  have hι : ι.toContinuousLinearMap ∘L adjoint (𝕜 := ℂ) (E := Z) ι.toContinuousLinearMap =
+      Z.subtypeL ∘L Z.orthogonalProjectionOnto :=
+    ContinuousLinearMap.ext fun y ↦ congrArg Subtype.val (h5 y)
+  obtain ⟨hI, hIm⟩ := sparseInsert_isometry (d := T.d k) (n := T.n k) (⟨0, hR0⟩ : Fin (W.R k))
+  obtain ⟨hE, hQ, hQc, hQE, hQg⟩ := compressed_code (𝒳 := Z) ι hI (fun s ↦ ⟨⟨_, hIm s⟩, rfl⟩) hK
+    (W.energy_lt k).le (K' := programOnData hR0 (T.K k)) (by rw [hι]; rfl)
+    (T.adjoint_comp_T k ▸ T.isStarProjection k) (A := fun t ↦ X ^ t) (T.exp_neg_K k)
+    (T.exp_K_comp_T k)
   refine hband (stageProjection Y _ (𝓛.h k)) ((𝓛.isSelfAdjoint k).map _) _ hQ V hV1 (fun x y ↦ ?_)
     X hdyn.nonneg
     hdyn.le_one hdyn.injective _ hE hQE (𝓛.tower.Λ k) (𝓛.tower.norm_le_one k) ?_ (T.c k) hQg

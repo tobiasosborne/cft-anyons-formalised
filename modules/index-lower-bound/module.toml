@@ -2,13 +2,15 @@ id = "index-lower-bound"
 title = "Orthogonal unitaries bound the constant of an expectation"
 kind = "lemma"
 strand = "nets"
-status = "draft"
+status = "verified"
+accepted_sha256 = "08946bfdc5cc3bb98d994f92adf57c35248906aa18fd385f8554eecf6c39b605"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.IndexLowerBound"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 66ac944c5c30af6163cf9fcbd313550e898aab13"
 notes = '''No upstream row states this module: it belongs to goal G6 (audits/2026-12-23-next-goals.md §6, ruling 1 of briefs/goals-2026-12-23.md). The last step of Kawahigashi, Longo and Müger, arXiv:math/9903104v2, Lemma 13, pp. 13–14, without the Jones extension: with X = Σ u_i s_i* one has XX* = n and c X*X ≤ E(X*X) = Σ s_i s_i* ≤ 1, and ‖X*X‖ = ‖XX*‖ = n. The isometries of N are a hypothesis; the module does not say when N has them. H ≠ 0 is needed. The constant c is any real number, for c ≤ 0 the claim is trivial.'''
 
 [[input]]
@@ -27,6 +29,10 @@ ref = "unitary"
 kind = "definition"
 ref = "isometry"
 
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
 [[output]]
 name = "main"
 type = '''{H : Type*} [NormedAddCommGroup H]
@@ -37,5 +43,5 @@ type = '''{H : Type*} [NormedAddCommGroup H]
     (hE₀ : ∀ i j, i ≠ j → E (star (u i) * u j) = 0) (hs : ∀ i, s i ∈ N)
     (hss : ∀ i, star (s i) * s i = 1) (hss' : ∀ i j, i ≠ j → star (s i) * s j = 0) :
     Fintype.card ι * c ≤ 1'''
-statement = '''Let $N\subseteq M$ be von Neumann algebras on a Hilbert space $H\ne0$ \dref{von-neumann-algebra}, $E$ a normal conditional expectation of $M$ onto $N$ \dref{normal-expectation} and $c$ a real number with $cx\le E(x)$ for every $x\in M$ with $x\ge0$. Let $\iota$ be a finite set with $n$ elements, $u_i\in M$ unitaries \dref{unitary} with $E(\adj{u_i}u_j)=0$ for $i\ne j$, and $s_i\in N$ isometries \dref{isometry} with $\adj{s_i}s_j=0$ for $i\ne j$. Then $nc\le1$.'''
+statement = '''Let $N\subseteq M$ be von Neumann algebras on a Hilbert space $H\ne0$ \dref{von-neumann-algebra}, $E$ a normal conditional expectation of $M$ onto $N$ \dref{normal-expectation} and $c$ a real number with $cx\le E(x)$ for every $x\in M$ with $x\ge0$ \dref{loewner-order}. Let $\iota$ be a finite set with $n$ elements, $u_i\in M$ unitaries \dref{unitary} with $E(\adj{u_i}u_j)=0$ for $i\ne j$, and $s_i\in N$ isometries \dref{isometry} with $\adj{s_i}s_j=0$ for $i\ne j$. Then $nc\le1$.'''
 lean = "CftAnyons.IsNormalExpectation.card_mul_le_one"
