@@ -141,7 +141,6 @@ import CftAnyons.Defs.NetIntertwiner
 import CftAnyons.Defs.NeutralRing
 import CftAnyons.Defs.NoEscape
 import CftAnyons.Defs.NormalMap
-import CftAnyons.Defs.ObjectWord
 import CftAnyons.Defs.PairWindow
 import CftAnyons.Defs.PairWord
 import CftAnyons.Defs.PastedRepresentation
@@ -204,10 +203,12 @@ import CftAnyons.Defs.TensorPower
 import CftAnyons.Defs.TensorSlots
 import CftAnyons.Defs.ThermalDefect
 import CftAnyons.Defs.ThermallyContinuous
+import CftAnyons.Defs.TimeResolutionCriterion
 import CftAnyons.Defs.TimeResolutionFamily
 import CftAnyons.Defs.TimeTranslate
 import CftAnyons.Defs.TraceFormCore
 import CftAnyons.Defs.TraceNorm
+import CftAnyons.Defs.TraceNormTransport
 import CftAnyons.Defs.TransitionGate
 import CftAnyons.Defs.TransitionProfiles
 import CftAnyons.Defs.TrialTest
@@ -262,6 +263,7 @@ import CftAnyons.ForMathlib.ClosedRealSubspace
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompletionOperator
+import CftAnyons.ForMathlib.CompressedProgram
 import CftAnyons.ForMathlib.CompressionClosed
 import CftAnyons.ForMathlib.CompressionCommute
 import CftAnyons.ForMathlib.CompressionReducing
@@ -324,6 +326,7 @@ import CftAnyons.ForMathlib.HeatReducingSubspace
 import CftAnyons.ForMathlib.HeatTrace
 import CftAnyons.ForMathlib.HeatTraceEigenbasis
 import CftAnyons.ForMathlib.HilbertBasisDiagonal
+import CftAnyons.ForMathlib.HilbertBasisDiagonalConj
 import CftAnyons.ForMathlib.HilbertBasisWeightedShift
 import CftAnyons.ForMathlib.IndicatorCfc
 import CftAnyons.ForMathlib.InnerMapIsometry
@@ -356,6 +359,7 @@ import CftAnyons.ForMathlib.ListProdCommute
 import CftAnyons.ForMathlib.LocallyFiniteInterior
 import CftAnyons.ForMathlib.LpDiagonal
 import CftAnyons.ForMathlib.MomentInterpolation
+import CftAnyons.ForMathlib.MonotoneEigenbasis
 import CftAnyons.ForMathlib.LpAdjoint
 import CftAnyons.ForMathlib.LpAeEqZero
 import CftAnyons.ForMathlib.LpBlochTransform
@@ -412,6 +416,7 @@ import CftAnyons.ForMathlib.ScalarOfCommute
 import CftAnyons.ForMathlib.SelfAdjointParts
 import CftAnyons.ForMathlib.SequenceFromIndex
 import CftAnyons.ForMathlib.ShiftedHeatConvergence
+import CftAnyons.ForMathlib.SimpleFuncUniformApprox
 import CftAnyons.ForMathlib.SincBounds
 import CftAnyons.ForMathlib.SmoothJoining
 import CftAnyons.ForMathlib.SpanClosureDense
@@ -438,6 +443,7 @@ import CftAnyons.ForMathlib.UnitaryExponential
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.UnitaryListConjugation
 import CftAnyons.ForMathlib.UnitaryOfRealIsometry
+import CftAnyons.ForMathlib.UnitaryTransport
 import CftAnyons.ForMathlib.WeakCoefficientLimit
 import CftAnyons.ForMathlib.VonNeumannAlgebra
 import CftAnyons.ForMathlib.VonNeumannAlgebraFactorization
@@ -583,6 +589,7 @@ import CftAnyons.Results.Fermion.EvenSplit
 import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.GradedTensorFock
+import CftAnyons.Results.Fermion.HalfParity
 import CftAnyons.Results.Fermion.ImplementerContinuity
 import CftAnyons.Results.Fermion.MajoranaSplit
 import CftAnyons.Results.Fermion.MajoranaTwoInterval
@@ -633,7 +640,6 @@ import CftAnyons.Results.Fusion.LatticeRingHeat
 import CftAnyons.Results.Fusion.LatticeSchedule
 import CftAnyons.Results.Fusion.LatticeStageTower
 import CftAnyons.Results.Fusion.LatticeTimeWidth
-import CftAnyons.Results.Fusion.LatticeTimeWidth.Code
 import CftAnyons.Results.Fusion.LatticeVacuumLimit
 import CftAnyons.Results.Fusion.LatticeVectorTower
 import CftAnyons.Results.Fusion.LayeredHeat
@@ -657,10 +663,13 @@ import CftAnyons.Results.Fusion.RefinementStep
 import CftAnyons.Results.Fusion.RingLocality
 import CftAnyons.Results.Fusion.RingOfBlocks
 import CftAnyons.Results.Fusion.RingRotation
+import CftAnyons.Results.Fusion.SectorLatticeLimit
+import CftAnyons.Results.Fusion.SectorRingHeat
 import CftAnyons.Results.Fusion.SectorIntervalAlgebras
 import CftAnyons.Results.Fusion.SectorSchedule
 import CftAnyons.Results.Fusion.SectorSiteCode
 import CftAnyons.Results.Fusion.SectorStageTower
+import CftAnyons.Results.Fusion.SectorTimeWidth
 import CftAnyons.Results.Fusion.SiteClockHamiltonian
 import CftAnyons.Results.Fusion.SiteSpinLift
 import CftAnyons.Results.Fusion.SphericalTrace
@@ -722,6 +731,7 @@ import CftAnyons.Results.Limits.HeatBands.Convergence
 import CftAnyons.Results.Limits.HeatBands.LimitTail
 import CftAnyons.Results.Limits.HeatBands.Spectrum
 import CftAnyons.Results.Limits.HeatBands.TraceTail
+import CftAnyons.Results.Limits.HeatSelection
 import CftAnyons.Results.Limits.HeatTrace
 import CftAnyons.Results.Limits.HilbertDirectLimit
 import CftAnyons.Results.Limits.JointCompressionRules
@@ -900,6 +910,7 @@ import CftAnyons.Results.Nets.MajoranaCompletelyRational
 import CftAnyons.Results.Nets.MajoranaDuality
 import CftAnyons.Results.Nets.MajoranaDuality.Contraction
 import CftAnyons.Results.Nets.MajoranaDuality.WeakLimit
+import CftAnyons.Results.Nets.MajoranaSpaceRigidity
 import CftAnyons.Results.Nets.MovingSector
 import CftAnyons.Results.Nets.SectorMoveDefect
 import CftAnyons.Results.Nets.SectorCutCode
