@@ -1,0 +1,248 @@
+id = "localised-even-net"
+title = "The even algebras of a fermionic standard localisation with a representation of SL(2,ℝ) are a local Möbius-covariant net"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.LocalisedEvenNet"
+prover = ""
+reviewer = ""
+notes = '''Exception granted by the advisor, briefs/goals-2026-12-23.md, ruling 1, goal G4: no upstream row.
+The arguments of majorana-even-net for an abstract family of one-particle spaces. The energies E_k are those of the one-particle rotations in the basis e.
+In noncommutative h ≠ 0 is enough, because a fermionic standard localisation of a space of finite dimension exists only for h = 0.
+The last clause of net ties the Möbius representation of the net to the second quantisation of u. For one fermion a stronger clause holds, for every r that is localised as u(g) is. That is false for several fermions: a constant orthogonal matrix that mixes them preserves every localised space.'''
+
+[[input]]
+kind = "definition"
+ref = "fermionic-localisation"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-arc-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[input]]
+kind = "definition"
+ref = "real-orthocomplement"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "module"
+name = "anticommutator"
+ref = "fock-representation-rules.anticommutator"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f g : h) :
+    c f * c g + c g * c f = ((2 * (inner ℂ f g).re : ℝ) : ℂ) • 1'''
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "fock-representation-rules.unitary"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ Γ : unitary (h →L[ℂ] h) →* unitary (F →L[ℂ] F),
+      (∀ u, (Γ u : F →L[ℂ] F) Ω = Ω ∧
+        ∀ f, (Γ u : F →L[ℂ] F) * c f = c ((u : h →L[ℂ] h) f) * (Γ u : F →L[ℂ] F)) ∧
+      ∀ {X : Type*} [TopologicalSpace X] (u : X → unitary (h →L[ℂ] h)),
+        (∀ f, Continuous fun x ↦ (u x : h →L[ℂ] h) f) →
+        ∀ ξ, Continuous fun x ↦ (Γ (u x) : F →L[ℂ] F) ξ'''
+
+[[input]]
+kind = "module"
+name = "parity"
+ref = "fock-representation-rules.parity"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) (x : F) :
+    (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
+
+[[input]]
+kind = "module"
+name = "basis"
+ref = "fock-representation-rules.basis"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {ι : Type*} (e : HilbertBasis ι ℂ h) :
+    ∃ b : HilbertBasis (Finset ι) ℂ F, b ∅ = Ω ∧
+      (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
+          (Even S.card → b S ∈ Set.range j) ∧
+          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)) ∧
+      ∀ (u : h →ₗ[ℂ] h) (z : ι → ℂ) (U : F →L[ℂ] F), (∀ i, u (e i) = z i • e i) → U Ω = Ω →
+        (∀ f, U * c f = c (u f) * U) → ∀ S, U (b S) = (∏ i ∈ S, z i) • b S'''
+
+[[input]]
+kind = "module"
+name = "irreducible"
+ref = "fock-representation-rules.irreducible"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {T : F →L[ℂ] F}
+    (hT : ∀ f, Commute T (c f)) : ∃ z : ℂ, T = z • 1'''
+
+[[input]]
+kind = "module"
+name = "invariant"
+ref = "even-algebra-rules.invariant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (f g : h) (x : H) :
+    c f (c g (j x)) ∈ Set.range j'''
+
+[[input]]
+kind = "module"
+name = "generator"
+ref = "even-algebra-rules.generator"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {j : H →ₗᵢ[ℂ] F} (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (f g : h) (x : H) :
+    j (adjoint j.toContinuousLinearMap (c f (c g (j x)))) = c f (c g (j x))'''
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "even-algebra-rules.mono"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (j : H →ₗᵢ[ℂ] F) {V W : Set h}
+    (hVW : V ⊆ closure (Submodule.span ℝ W : Set h)) : evenAlgebra c j V ≤ evenAlgebra c j W'''
+
+[[input]]
+kind = "module"
+name = "commute"
+ref = "even-algebra-rules.commute"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) {V W : Set h}
+    (hVW : ∀ f ∈ V, ∀ g ∈ W, (inner ℂ f g).re = 0) :
+    ∀ a ∈ evenAlgebra c j V, ∀ b ∈ evenAlgebra c j W, Commute a b'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "even-algebra-rules.cyclic"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {V : Set h}
+    (hV : Dense (Submodule.span ℂ V : Set h)) {ω : H} (hω : j ω = Ω) :
+    Dense ((fun a : H →L[ℂ] H ↦ a ω) '' (evenAlgebra c j V : Set (H →L[ℂ] H)))'''
+
+[[input]]
+kind = "module"
+name = "covariance"
+ref = "even-algebra-rules.covariance"
+type = '''{h h₂ F F₂ H H₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)}
+    {j : H →ₗᵢ[ℂ] F} {j₂ : H₂ →ₗᵢ[ℂ] F₂}
+    {R : h → h₂} (U : F ≃ₗᵢ[ℂ] F₂) (hU : ∀ f x, U (c f x) = c₂ (R f) (U x))
+    (V : H ≃ₗᵢ[ℂ] H₂) (hV : ∀ x, j₂ (V x) = U (j x)) (W : Set h) :
+    V.conjStarAlgEquiv '' (evenAlgebra c j W : Set (H →L[ℂ] H)) =
+      (evenAlgebra c₂ j₂ (R '' W) : Set (H₂ →L[ℂ] H₂))'''
+
+[[output]]
+name = "net"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hV : IsFermionicLocalisation V)
+    (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
+    (hneg : (u (-1) : h →L[ℂ] h) = -1)
+    (hcont : ∀ x, Continuous fun g ↦ (u g : h →L[ℂ] h) x)
+    (hu : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : h),
+      (u g : h →L[ℂ] h) x ∈
+        V ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔ x ∈ V S)
+    {κ : Type*} (e : HilbertBasis κ ℂ h) {E : κ → ℝ} (hE : ∀ k, 0 ≤ E k)
+    (hrot : ∀ (θ : ℝ) (g : Matrix.SpecialLinearGroup (Fin 2) ℝ),
+      (g : Matrix (Fin 2) (Fin 2) ℝ) =
+        !![Real.cos (θ / 2), Real.sin (θ / 2); -Real.sin (θ / 2), Real.cos (θ / 2)] →
+      ∀ k, (u g : h →L[ℂ] h) (e k) = Complex.exp (E k * θ * Complex.I) • e k)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
+    ∃ (A : LocalMobiusNet H) (b : HilbertBasis {S : Finset κ // Even S.card} ℂ H),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I)) ∧
+      j A.vacuum = Ω ∧ b ⟨∅, by simp⟩ = A.vacuum ∧
+      (∀ (θ : ℝ) (S : {S : Finset κ // Even S.card}), (A.U (mobiusRot θ) : H →L[ℂ] H) (b S) =
+        Complex.exp (θ * (∑ k ∈ S.1, E k : ℝ) * Complex.I) • b S) ∧
+      ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (W : F →L[ℂ] F),
+        W Ω = Ω → (∀ f, W * c f = c ((u g : h →L[ℂ] h) f) * W) →
+          ∀ x, j ((A.U (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) : H →L[ℂ] H) x) =
+            W (j x)'''
+statement = '''Let $h$ be a complex Hilbert space, $V$ a fermionic standard localisation of $h$ on the circle \dref{fermionic-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $u$ be a homomorphism of $SL(2,\RR)$ into the unitary group of $h$ \dref{unitary} such that $u(g)x\in V(gS)$ if and only if $x\in V(S)$, for every $g\in SL(2,\RR)$, every set $S$ of points of the circle and every $x\in h$, where $g$ acts through its class in $\NetMobius$ \dref{net-mobius-group} \dref{net-mobius-action}. Suppose that $u(-\one)=-\one$ and that $g\mapsto u(g)x$ is continuous for every $x\in h$. Let $(e_k)_{k\in\kappa}$ be a Hilbert basis of $h$ and $E_k\ge0$ real numbers such that $u(g_\theta)e_k=\ee^{\ii E_k\theta}e_k$ for all $\theta\in\RR$ and $k\in\kappa$, where $g_\theta$ is the matrix with rows $(\cos(\theta/2),\sin(\theta/2))$ and $(-\sin(\theta/2),\cos(\theta/2))$. Then there is a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net}, with representation $U$ and vacuum $\omega$, such that $A(I)=\EvenAlg{c}{V(I)}$ \dref{even-algebra} for every proper arc $I$ \dref{proper-circle-arc} and $j\omega=\Omega$. There is a Hilbert basis $(b_S)$ of $H$, indexed by the finite subsets $S$ of $\kappa$ with an even number of elements, with $b_\emptyset=\omega$ and $U(\NetRot{\theta})b_S=\ee^{\ii\theta\sum_{k\in S}E_k}b_S$ for all $\theta\in\RR$ and all $S$ \dref{net-mobius-rotation}. If $g\in SL(2,\RR)$ and $W\in\BH{F}$ satisfy $W\Omega=\Omega$ and $Wc(f)=c(u(g)f)W$ for all $f\in h$, then $jU(g)=Wj$, where $U(g)$ is the value of $U$ at the class of $g$.'''
+lean = "CftAnyons.IsFermionicLocalisation.exists_localMobiusNet"
+
+[[output]]
+name = "noncommutative"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    [Nontrivial h] (hV : IsFermionicLocalisation V)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) (I : ProperArc) :
+    ∃ a ∈ evenAlgebra c j (V I), ∃ b ∈ evenAlgebra c j (V I), ¬ Commute a b'''
+statement = '''Let $h$ be a complex Hilbert space, $V$ a fermionic standard localisation of $h$ on the circle \dref{fermionic-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Suppose that $h\ne\{0\}$. Let $I$ be a proper arc \dref{proper-circle-arc}. There are two elements of $\EvenAlg{c}{V(I)}$ \dref{even-algebra} that do not commute.'''
+lean = "CftAnyons.IsFermionicLocalisation.exists_not_commute"
