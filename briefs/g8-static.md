@@ -17,11 +17,10 @@ statement of `static-uniform-inverse`. The Lean docstring of the headline takes 
 
 | Module | Rests on | Branch of the Lean proof |
 |---|---|---|
-| `bottom-band`, `band-heat`, `band-composition`, `static-schedule`, `static-stage-tower`, `static-clauses`, `static-chain`, `link-interaction` | | verified on main |
-| `static-ring-code` | | `t3/static-site-hamiltonian` |
+| `bottom-band`, `band-heat`, `band-composition`, `static-schedule`, `static-stage-tower`, `static-clauses`, `static-chain`, `link-interaction`, `static-ring-code` | | verified on main |
 | `static-ring-local` | static-ring-code | not started |
 | `static-spin-band` | link-interaction, static-chain, band-composition, band-heat | not started |
-| `static-site-hamiltonian` | the three modules above | not started; skeleton `lean/CftAnyons/StaticSiteAssemblyDraft.lean` on `t3/static-site-hamiltonian` |
+| `static-site-hamiltonian` | the three modules above | not started; skeleton `lean/CftAnyons/StaticSiteAssemblyDraft.lean` and the statements `StaticSiteHamiltonianDraft.lean` in commit ea53e863 of `t3/static-site-hamiltonian`, no longer at its head |
 | `static-vacuum-limit` | static-site-hamiltonian | `t3/static-vacuum-limit-lean`, one `sorry`: the statement of static-site-hamiltonian |
 | `static-uniform-inverse` | static-vacuum-limit, static-clauses | not started; draft at the end of `StaticDraft.lean` on `t3/static-ring` |
 
@@ -29,7 +28,7 @@ All paper proofs have one review by a fresh Opus, or a waiver, and no finding wa
 
 ## Next steps
 
-1. Finish `static-ring-code`. Its notes name what is missing. Then `static-ring-local`.
+1. `static-ring-local`. Its only new input, `static-ring-code.terms`, is on main.
 2. `static-spin-band`: 14 steps, no categories. It can run beside 1, all its inputs are on
    main. The provers of `link-interaction` and `static-chain` know them best.
 3. `static-site-hamiltonian`: an assembly. The skeleton lists the open places: the thresholds, the numerical bounds, the
