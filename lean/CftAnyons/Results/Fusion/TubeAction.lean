@@ -143,15 +143,18 @@ theorem Center.ring_sectors {m : ℕ} (Z : Fin m → (Center.isUnitary C).FullSu
     have ht : inverseTwist (Z j).obj (Z' j) = ω⁻¹ • 𝟙 (Z j).obj.1 := by
       rw [← hω', smul_smul, inv_mul_cancel₀ hω₀, one_smul]
     simp only [hΨ, seamMap_single]
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | add x y hx hy => rw [map_add, map_add, hx, hy, smul_add]
     | tmul k ψ =>
+      have hk : inverseTwist (Z j).obj (Z' j) ≫ (k : (Z j).obj.1 ⟶ tensorPow Y M) =
+          ω⁻¹ • (k : (Z j).obj.1 ⟶ tensorPow Y M) :=
+        (congrArg (· ≫ (k : (Z j).obj.1 ⟶ tensorPow Y M)) ht).trans
+          ((Linear.smul_comp _ _ _ _ _ _).trans (congrArg _ (Category.id_comp _)))
       refine (seamTurn_pow_seamInsert S S' hS hinj hall d d' (Z j).obj (Z j).property (Z' j) Y M hM
-        k ψ).trans ?_
-      rw [ht, Linear.smul_comp, Category.id_comp]
-      exact (congrArg _ (TensorProduct.smul_tmul' ω⁻¹ (k : HomSpace (Z j).obj.1 (Z' j) _) ψ)).trans
-        (map_smul _ _ _)
+        k ψ).trans ((congrArg (fun l : HomSpace (Z j).obj.1 (Z' j) (tensorPow Y M) ↦
+          seamInsert S S' d d' (Z j).obj (Z' j) (tensorPow Y M) (l ⊗ₜ[ℂ] ψ)) hk).trans ?_)
+      exact (congrArg _ (TensorProduct.smul_tmul' ω⁻¹
+        (k : HomSpace (Z j).obj.1 (Z' j) (tensorPow Y M)) ψ).symm).trans (map_smul _ _ _)
   · intro j ψ
     simp only [hΨ, seamMap_single]
     exact ⟨fun X X₁ t k ↦ seamPost_seamInsert S S' d d' _ _ t k ψ,
