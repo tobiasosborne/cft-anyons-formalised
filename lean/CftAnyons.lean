@@ -672,6 +672,7 @@ import CftAnyons.Results.Fusion.SeamMove
 import CftAnyons.Results.Fusion.SeamPath
 import CftAnyons.Results.Fusion.SectorLatticeLimit
 import CftAnyons.Results.Fusion.SectorRingHeat
+import CftAnyons.Results.Fusion.SeamPath.Average
 import CftAnyons.Results.Fusion.SectorIntervalAlgebras
 import CftAnyons.Results.Fusion.SectorSchedule
 import CftAnyons.Results.Fusion.SectorSiteCode
