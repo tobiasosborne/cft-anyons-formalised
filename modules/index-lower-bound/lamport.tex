@@ -1,0 +1,50 @@
+\modulehead{index-lower-bound}{Orthogonal unitaries bound the constant of an expectation}
+\begin{statement}
+\texttt{main}. Let $N\subseteq M$ be von Neumann algebras on a complex Hilbert space $H\ne0$ \dref{von-neumann-algebra}, $E$ a
+normal conditional expectation of $M$ onto $N$ \dref{normal-expectation} and $c$ a real number with $cx\le E(x)$ for every
+$x\in M$ with $x\ge0$. Let $\iota$ be a finite set with $n$ elements, $u_i\in M$ unitaries \dref{unitary} with
+$E(\adj{u_i}u_j)=0$ for $i\ne j$, and $s_i\in N$ isometries \dref{isometry} with $\adj{s_i}s_j=0$ for $i\ne j$
+($i,j\in\iota$). Then $nc\le1$.
+\end{statement}
+
+\begin{proof}
+Let $X=\sum_{i\in\iota}u_i\adj{s_i}$ and $p=\sum_{i\in\iota}s_i\adj{s_i}$, where an empty sum is $0$.
+
+\step{1}{1} If $n=0$, then $nc\le1$.
+\pf $nc=0$.
+
+\step{1}{2} $X\in M$, $\adj{X}X\in M$ and $\adj{X}X\ge0$.
+\pf $u_i\in M$ and $\adj{s_i}\in N\subseteq M$, and $M$ is an algebra closed under adjoints \dref{von-neumann-algebra}. The
+operator $\adj{X}X$ is self-adjoint with $\ip{\eta}{\adj{X}X\eta}=\norm{X\eta}^2\ge0$ for all $\eta\in H$.
+
+\step{1}{3} $X\adj{X}=n\one$.
+\pf $X\adj{X}=\sum_{i,j}u_i\,\adj{s_i}s_j\,\adj{u_j}$. The terms with $i\ne j$ are $0$ by hypothesis. The term with $i=j$ is
+$u_i\adj{u_i}=\one$ by \dref{isometry} and \dref{unitary}.
+
+\step{1}{4} $E(\adj{X}X)=p$.
+\pf $\adj{X}X=\sum_{i,j}s_i(\adj{u_i}u_j)\adj{s_j}$ with $\adj{u_i}u_j\in M$ and $s_i,\adj{s_j}\in N$. By
+\dref{normal-expectation}, $E$ is linear on $M$ and $E(bxd)=bE(x)d$ for $b,d\in N$, $x\in M$. So
+$E(\adj{X}X)=\sum_{i,j}s_iE(\adj{u_i}u_j)\adj{s_j}$. For $i\ne j$, $E(\adj{u_i}u_j)=0$ by hypothesis. For $i=j$,
+$E(\adj{u_i}u_i)=E(\one)=\one$ by \dref{unitary}, because $\one\in N$ and $E$ fixes $N$.
+
+\step{1}{5} $\ip{\eta}{p\eta}\le\norm{\eta}^2$ for every $\eta\in H$.
+\pf $\adj{p}=p$, and $p^2=\sum_{i,j}s_i\,\adj{s_i}s_j\,\adj{s_j}=\sum_is_i\adj{s_i}=p$ by the hypotheses on the $s_i$. So
+$\norm{(\one-p)\eta}^2=\ip{\eta}{(\one-p)^2\eta}=\ip{\eta}{(\one-p)\eta}=\norm{\eta}^2-\ip{\eta}{p\eta}$, and the left side is
+nonnegative.
+
+\step{1}{6} $c\norm{X\eta}^2\le\norm{\eta}^2$ for every $\eta\in H$.
+\pf By step 2 and the hypothesis on $c$, $c\,\adj{X}X\le E(\adj{X}X)$, which is $p$ by step 4. Hence
+$c\norm{X\eta}^2=\ip{\eta}{c\,\adj{X}X\eta}\le\ip{\eta}{p\eta}\le\norm{\eta}^2$ by step 5.
+
+\step{1}{7} $cn^2\le n$.
+\pf As $H\ne0$, there is $\xi\in H$ with $\norm{\xi}=1$. Let $\eta=\adj{X}\xi$. By step 3, $X\eta=n\xi$ and
+$\norm{\eta}^2=\ip{\xi}{X\adj{X}\xi}=n$. Insert this into step 6.
+
+\qedstep{1}
+\pf If $n=0$ use step 1. If $n\ge1$, divide step 7 by $n>0$.
+\end{proof}
+
+\begin{remark}
+No case distinction on the sign of $c$ is needed. Normality and positivity of $E$ are not used. The module does not say when $N$
+contains such isometries.
+\end{remark}

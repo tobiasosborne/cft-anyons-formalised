@@ -15,7 +15,7 @@ lean_form = '''def rotationWeightSpace (U : Matrix.ProjectiveSpecialLinearGroup 
 id = "trace-class-rotation-heat"
 term = "trace-class heat of the rotations"
 statement = '''Let $U$ be a unitary representation of $\NetMobius$ on a complex Hilbert space. The rotations have trace-class heat if every weight space $\RotWeight{U}{n}$, $n\in\NN$, \dref{rotation-weight-space} has finite dimension and $\sum_{n\in\NN}\dimn{\RotWeight{U}{n}}\,\ee^{-tn}<\infty$ for every real $t>0$.'''
-notes = '''For a strongly continuous U with positive rotation energy the space is the Hilbert sum of the weight spaces with n ≥ 0 (rotation-weights.dense), so the sum is Tr exp(−tL₀) and the condition is Tr exp(−tL₀) < ∞ for every t > 0. This is the trace class condition of Buchholz, D'Antoni and Longo, arXiv:math-ph/0603083v2, Corollary 6.4, at every parameter. The finite dimension is asked separately, because Mathlib gives an infinite-dimensional space the rank zero. The condition is on U only and says nothing on negative weights.'''
+notes = '''For a strongly continuous U with positive rotation energy the space is the Hilbert sum of the weight spaces with n ≥ 0 (rotation-weights.dense), so the sum is Tr exp(−tL₀) and the condition is Tr exp(−tL₀) < ∞ for every t > 0. This is the trace class condition of Buchholz, D'Antoni and Longo, arXiv:math-ph/0603083v2, p. 18, at every parameter. The finite dimension is asked separately, because the finrank of Mathlib is zero for an infinite-dimensional space. That every local conformal net with unique vacuum has it is claimed in a preprint, conformal-net-trace-class, a candidate that nothing here uses. The condition is on U only and says nothing on negative weights.'''
 lean = "CftAnyons.HasTraceClassRotationHeat"
 lean_status = "project"
 uses = ["rotation-weight-space", "rotation-weight-space-symbol", "euler"]
@@ -25,17 +25,32 @@ lean_form = '''structure HasTraceClassRotationHeat (U : Matrix.ProjectiveSpecial
     Summable fun n : ℕ ↦ Module.finrank ℂ (rotationWeightSpace U n) * Real.exp (-(t * n))'''
 
 [[definition]]
+id = "circle-net-one-pair-finite-index"
+term = "finite index for one pair of arcs"
+statement = '''A net on the circle $A$ \dref{circle-net} has finite index for one pair of arcs if there are bounded arcs $I,J$ \dref{bounded-arc} with disjoint closures for which the inclusion $\TwoArcAlg{A}{I}{J}\subseteq\TwoArcDual{A}{I}{J}$ \dref{two-arc-algebra} \dref{two-arc-dual} has finite index \dref{finite-index}.'''
+notes = '''One pair is the definition of Dong and Xu, arXiv:math/0411499v2, Definition 2.3, p. 5: "the index [Â(E) : A(E)] is finite for some E ∈ I₂". circle-net-finite-two-interval-index asks it for every pair; for a net with implementers of the diffeomorphisms the two are equivalent (index-from-one-pair.main).
+The dual algebra is the one of the line, with bounded arcs only, as in Kawahigashi, Longo and Müger, arXiv:math/9903104v2, §3. For a strongly additive local Möbius-covariant net it is the one of the circle, the commutant of A(K) for all arcs K disjoint from I and J, which their §2 and the papers on WZW and lattice nets use: strong additivity cuts the arc through the point at infinity there, and bounded arcs generate the two half-lines by inner continuity. The Lean proof is in the appendix of audits/2026-12-23-conformal-net-statement.md, not in the library. Without strong additivity the dual algebra of the line is the larger one, so finite index in our sense implies finite index on the circle, by restricting the expectation.'''
+lean = "CftAnyons.CircleNet.HasFiniteIndexPair"
+lean_status = "todo"
+uses = ["circle-net", "bounded-arc", "two-arc-algebra", "two-arc-dual", "finite-index", "two-arc-algebra-symbol", "two-arc-dual-symbol"]
+lean_form = '''def CircleNet.HasFiniteIndexPair (A : CircleNet H) : Prop :=
+  ∃ I₁ I₂ : ProperArc, I₁.IsBounded ∧ I₂.IsBounded ∧
+    Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))) ∧
+      HasFiniteIndex (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂)'''
+
+[[definition]]
 id = "completely-rational-mobius-net"
 term = "completely rational local Möbius-covariant net"
-statement = '''A local Möbius-covariant net $A$ \dref{local-mobius-net} is completely rational if its underlying net on the circle \dref{local-mobius-net-to-circle-net} is strongly additive \dref{circle-net-strongly-additive} and has the split property \dref{split-property}, and if there are two bounded arcs $I,J$ \dref{bounded-arc} with disjoint closures for which the inclusion $\TwoArcAlg{A}{I}{J}\subseteq\TwoArcDual{A}{I}{J}$ \dref{two-arc-algebra} \dref{two-arc-dual} has finite index \dref{finite-index}.'''
-notes = '''Kawahigashi, Longo and Müger, arXiv:math/9903104v2, Definition 8, p. 10: Haag duality on the line, split, strong additivity and finite index of the two-interval inclusion. There the index does not depend on the pair (Proposition 5 (a), p. 8), so one pair is enough; for a diffeomorphism covariant net this is index-from-one-pair.main. Their clause (a), Haag duality on the line, is equivalent to strong additivity for the restriction of a local conformal net on the circle, as they remark after the definition. This uses Haag duality on the circle, a theorem for irreducible local Möbius-covariant nets (mobius-net-modular-structure). It is not part of this entry and stands as a hypothesis of its own where it is needed.
+statement = '''A local Möbius-covariant net \dref{local-mobius-net} is completely rational if its underlying net on the circle \dref{local-mobius-net-to-circle-net} is strongly additive \dref{circle-net-strongly-additive}, has the split property \dref{split-property}, and has finite index for one pair of arcs \dref{circle-net-one-pair-finite-index}.'''
+notes = '''Kawahigashi, Longo and Müger, arXiv:math/9903104v2, Definition 8, p. 10: an irreducible local net with Haag duality on the line, strong additivity, split and finite index of the two-interval inclusion. There the index does not depend on the pair (Proposition 5 (a), p. 8).
+Their clause (a), Haag duality on the line, is equivalent to strong additivity for the restriction of a local Möbius-covariant net on the circle (their word is conformal), as they remark after the definition. This uses Haag duality on the circle, a theorem for irreducible local Möbius-covariant nets (mobius-net-modular-structure). It is not part of this entry and stands as a hypothesis of its own where it is needed.
+They ask that the net is irreducible. For a local Möbius-covariant net this is uniqueness of the vacuum (net-vacuum-uniqueness), which is not part of this entry. On paper it follows from split.
+Strong additivity and split on all arcs of the circle, also with the point at infinity, are the same as on the bounded intervals, by Möbius covariance.
 It differs from completely-rational-vacuum-net, which is the list of hypotheses of L94 on a net with rotations and a heat.'''
 lean = "CftAnyons.LocalMobiusNet.IsCompletelyRational"
 lean_status = "todo"
-uses = ["local-mobius-net", "local-mobius-net-to-circle-net", "circle-net-strongly-additive", "split-property", "bounded-arc", "two-arc-algebra", "two-arc-dual", "finite-index", "two-arc-algebra-symbol", "two-arc-dual-symbol"]
+uses = ["local-mobius-net", "local-mobius-net-to-circle-net", "circle-net-strongly-additive", "split-property", "circle-net-one-pair-finite-index"]
 lean_form = '''structure LocalMobiusNet.IsCompletelyRational (A : LocalMobiusNet H) : Prop where
   additive : A.toCircleNet.IsStronglyAdditive
   split : A.toCircleNet.HasSplitProperty
-  index : ∃ I₁ I₂ : ProperArc, I₁.IsBounded ∧ I₂.IsBounded ∧
-    Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))) ∧
-      HasFiniteIndex (A.toCircleNet.twoArcAlgebra I₁ I₂) (A.toCircleNet.twoArcDual I₁ I₂)'''
+  index : A.toCircleNet.HasFiniteIndexPair'''
