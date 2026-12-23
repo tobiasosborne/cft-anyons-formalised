@@ -7,6 +7,8 @@ module
 
 public import CftAnyons.Defs.IsingChain
 public import CftAnyons.Defs.MajoranaRing
+public import CftAnyons.Results.Fermion.IsingChainMajoranas.Pauli
+import CftAnyons.ForMathlib.EuclideanSpaceOperators
 import Mathlib.Data.Finset.Piecewise
 
 /-!
@@ -24,199 +26,11 @@ exactly if it contains the site `i`.
 
 public section
 
-open ContinuousLinearMap Finset
+open ContinuousLinearMap Finset EuclideanSpace
 
 namespace CftAnyons
 
 variable {n : ℕ} [NeZero n]
-
-/-! ### Signs and scalars of operators -/
-
-section smul
-
-/-! The negation and the scalar action that instance search finds for the operators on a
-`EuclideanSpace` agree with those of the algebra of operators only up to unfolding, so `neg_mul` and
-`smul_mul_assoc` do not apply. The few rules needed are shown on vectors. -/
-
-variable (z : ℂ) (S T : SpinWords n 2 →L[ℂ] SpinWords n 2)
-
-private theorem neg_mul_op : -S * T = -(S * T) := rfl
-
-private theorem mul_neg_op : S * -T = -(S * T) :=
-  ContinuousLinearMap.ext fun x ↦ map_neg S (T x)
-
-private theorem smul_mul_op : z • S * T = z • (S * T) := rfl
-
-private theorem mul_smul_op : S * z • T = z • (S * T) :=
-  ContinuousLinearMap.ext fun x ↦ map_smul S z (T x)
-
-private theorem I_smul_I_smul_op : Complex.I • Complex.I • T = -T :=
-  ContinuousLinearMap.ext fun x ↦ show Complex.I • Complex.I • T x = -T x by
-    rw [smul_smul, Complex.I_mul_I, neg_one_smul]
-
-private theorem smul_neg_op : z • -T = -(z • T) :=
-  ContinuousLinearMap.ext fun x ↦ smul_neg z (T x)
-
-private theorem commute_smul_op {S T : SpinWords n 2 →L[ℂ] SpinWords n 2} (h : Commute S T) :
-    Commute S (z • T) := by
-  rw [commute_iff_eq, mul_smul_op, h.eq, smul_mul_op]
-
-private theorem isSelfAdjoint_I_smul_op {T : SpinWords n 2 →L[ℂ] SpinWords n 2}
-    (h : star T = -T) : IsSelfAdjoint (Complex.I • T) := by
-  rw [isSelfAdjoint_iff_isSymmetric]
-  intro x y
-  have h' : inner ℂ (T x) y = -inner ℂ x (T y) := by
-    rw [← adjoint_inner_right, ← star_eq_adjoint, h, neg_apply, inner_neg_right]
-  change inner ℂ (Complex.I • T x) y = inner ℂ x (Complex.I • T y)
-  rw [inner_smul_left, inner_smul_right, h', Complex.conj_I, neg_mul_neg]
-
-end smul
-
-/-! ### The Pauli operators -/
-
-/-- The values of a linear map given on the basis of words. `db: spin-word-space` -/
-private theorem constr_basisFun_apply (f : (ZMod n → Fin 2) → SpinWords n 2) (ξ : SpinWords n 2)
-    (w : ZMod n → Fin 2) :
-    LinearMap.toContinuousLinearMap
-      ((EuclideanSpace.basisFun (ZMod n → Fin 2) ℂ).toBasis.constr ℂ f) ξ w = ∑ v, ξ v * f v w := by
-  rw [LinearMap.coe_toContinuousLinearMap', Module.Basis.constr_apply_fintype, WithLp.ofLp_sum,
-    Finset.sum_apply]
-  simp
-
-/-- The value of `X j ξ` at a word is the value of `ξ` at the word with the letter at `j` changed.
-`db: pauli-x` -/
-theorem pauliX_apply (j : ZMod n) (ξ : SpinWords n 2) (w : ZMod n → Fin 2) :
-    pauliX n j ξ w = ξ (Function.update w j (1 - w j)) := by
-  have hinv (v : ZMod n → Fin 2) :
-      Function.update (Function.update v j (1 - v j)) j (1 - Function.update v j (1 - v j) j) = v := by
-    simp
-  rw [pauliX, constr_basisFun_apply, Finset.sum_eq_single (Function.update w j (1 - w j))]
-  · simp
-  · intro v _ hv
-    have : w ≠ Function.update v j (1 - v j) := fun h ↦ hv (by rw [h, hinv])
-    simp [this]
-  · simp
-
-/-- A string of spin directions multiplies the value at a word by a sign. `db: spin-string` -/
-theorem spinString_apply (m : ℕ) (ξ : SpinWords n 2) (w : ZMod n → Fin 2) :
-    spinString n m ξ w = (-1) ^ (∑ i : ZMod n, if i.val < m then (w i : ℕ) else 0) * ξ w := by
-  rw [spinString, constr_basisFun_apply, Finset.sum_eq_single w]
-  · simp [mul_comm]
-  · intro v _ hv
-    simp [hv.symm]
-  · simp
-
-/-- The operator `Z j` multiplies the value at a word by the sign of the letter at `j`.
-`db: pauli-z` -/
-theorem pauliZ_apply (j : ZMod n) (ξ : SpinWords n 2) (w : ZMod n → Fin 2) :
-    pauliZ n j ξ w = (-1) ^ (w j : ℕ) * ξ w := by
-  rw [pauliZ, constr_basisFun_apply, Finset.sum_eq_single w]
-  · simp [mul_comm]
-  · intro v _ hv
-    simp [hv.symm]
-  · simp
-
-/-- `X j` has the square `1`. `db: pauli-x` -/
-@[simp] theorem pauliX_mul_self (j : ZMod n) : pauliX n j * pauliX n j = 1 := by
-  ext ξ w
-  simp [pauliX_apply]
-
-/-- The operators `X i` commute. `db: pauli-x` -/
-theorem pauliX_mul_comm (i j : ZMod n) : pauliX n i * pauliX n j = pauliX n j * pauliX n i := by
-  obtain rfl | h := eq_or_ne i j
-  · rfl
-  ext ξ w
-  simp only [mul_apply_eq_comp, pauliX_apply, Function.update_of_ne h, Function.update_of_ne h.symm]
-  rw [Function.update_comm h]
-
-/-- `X j` is self-adjoint. `db: pauli-x` -/
-theorem isSelfAdjoint_pauliX (j : ZMod n) : IsSelfAdjoint (pauliX n j) := by
-  rw [isSelfAdjoint_iff_isSymmetric]
-  intro ξ η
-  have hinv : Function.Involutive fun w : ZMod n → Fin 2 ↦ Function.update w j (1 - w j) :=
-    fun w ↦ by simp
-  simp only [PiLp.inner_apply, coe_coe, pauliX_apply]
-  exact Fintype.sum_equiv hinv.toPerm _ _ fun w ↦ by simp
-
-/-- The strings of spin directions commute. `db: spin-string` -/
-theorem spinString_mul_comm (l m : ℕ) :
-    spinString n l * spinString n m = spinString n m * spinString n l := by
-  ext ξ w
-  simp only [mul_apply_eq_comp, spinString_apply]
-  ring
-
-/-- A string of spin directions has the square `1`. `db: spin-string` -/
-@[simp] theorem spinString_mul_self (m : ℕ) : spinString n m * spinString n m = 1 := by
-  ext ξ w
-  simp [spinString_apply, ← mul_assoc, ← mul_pow]
-
-/-- A string of spin directions is self-adjoint. `db: spin-string` -/
-theorem isSelfAdjoint_spinString (m : ℕ) : IsSelfAdjoint (spinString n m) := by
-  rw [isSelfAdjoint_iff_isSymmetric]
-  intro ξ η
-  simp only [PiLp.inner_apply, coe_coe, spinString_apply]
-  exact Finset.sum_congr rfl fun w _ ↦ by simp; ring
-
-/-- The empty string of spin directions is `1`. `db: spin-string` -/
-@[simp] theorem spinString_zero : spinString n 0 = 1 := by
-  ext ξ w
-  simp [spinString_apply]
-
-/-- A string of spin directions with one more site. `db: spin-string` -/
-theorem spinString_succ {m : ℕ} (hm : m < n) :
-    spinString n (m + 1) = spinString n m * pauliZ n (m : ℕ) := by
-  ext ξ w
-  simp only [mul_apply_eq_comp, spinString_apply, pauliZ_apply]
-  rw [← mul_assoc, ← pow_add]
-  congr 2
-  rw [← Finset.add_sum_erase _ _ (mem_univ ((m : ℕ) : ZMod n)),
-    ← Finset.add_sum_erase _ _ (mem_univ ((m : ℕ) : ZMod n)), ZMod.val_natCast_of_lt hm]
-  simp only [lt_add_iff_pos_right, zero_lt_one, ite_true, lt_irrefl, ite_false, zero_add]
-  rw [add_comm]
-  congr 1
-  refine Finset.sum_congr rfl fun i hi ↦ ?_
-  have : i.val ≠ m := fun h ↦ (Finset.ne_of_mem_erase hi) (by rw [← h, ZMod.natCast_zmod_val])
-  simp only [show i.val < m + 1 ↔ i.val < m by omega]
-
-/-- A string passes `X i` with a sign if it contains the site `i`. `db: spin-string` -/
-theorem spinString_mul_pauliX_of_lt {m : ℕ} {i : ZMod n} (h : i.val < m) :
-    spinString n m * pauliX n i = -(pauliX n i * spinString n m) := by
-  have h2 (a : Fin 2) : (-1 : ℂ) ^ (a : ℕ) = -(-1) ^ ((1 - a : Fin 2) : ℕ) := by
-    fin_cases a <;> simp
-  have hs (w : ZMod n → Fin 2) :
-      (∑ k ∈ univ.erase i, if k.val < m then (Function.update w i (1 - w i) k : ℕ) else 0) =
-        ∑ k ∈ univ.erase i, if k.val < m then (w k : ℕ) else 0 :=
-    Finset.sum_congr rfl fun k hk ↦ by rw [Function.update_of_ne (Finset.ne_of_mem_erase hk)]
-  ext ξ w
-  simp only [mul_apply_eq_comp, neg_apply, PiLp.neg_apply, spinString_apply, pauliX_apply]
-  rw [← Finset.add_sum_erase _ _ (mem_univ i), ← Finset.add_sum_erase _ _ (mem_univ i), hs,
-    ite_eq_left h, ite_eq_left h, Function.update_self, pow_add, pow_add, h2 (w i)]
-  ring
-
-/-- A string passes `X i` without a sign if it does not contain the site `i`. `db: spin-string` -/
-theorem spinString_mul_pauliX_of_le {m : ℕ} {i : ZMod n} (h : m ≤ i.val) :
-    spinString n m * pauliX n i = pauliX n i * spinString n m := by
-  have hs (w : ZMod n → Fin 2) :
-      (∑ k, if k.val < m then (Function.update w i (1 - w i) k : ℕ) else 0) =
-        ∑ k, if k.val < m then (w k : ℕ) else 0 :=
-    Finset.sum_congr rfl fun k _ ↦ by
-      split_ifs with hk
-      · rw [Function.update_of_ne (by rintro rfl; omega)]
-      · rfl
-  ext ξ w
-  simp only [mul_apply_eq_comp, spinString_apply, pauliX_apply, hs]
-
-/-- The product of all `Z j` anticommutes with every `X i`. `db: spin-string` -/
-theorem spinString_self_mul_pauliX (i : ZMod n) :
-    spinString n n * pauliX n i = -(pauliX n i * spinString n n) :=
-  spinString_mul_pauliX_of_lt i.val_lt
-
-/-- The product of all `Z j` commutes with every product of two operators `X i`.
-`db: spin-string` -/
-theorem spinString_self_mul_pauliX_mul_pauliX (i j : ZMod n) :
-    spinString n n * (pauliX n i * pauliX n j) = pauliX n i * pauliX n j * spinString n n := by
-  rw [← mul_assoc, spinString_self_mul_pauliX, neg_mul_op, mul_assoc, spinString_self_mul_pauliX,
-    mul_neg_op, neg_neg, mul_assoc]
 
 /-- The product of two operators of the form string times `X`, where the second string contains the
 site of the first `X`. `db: spin-string` -/
