@@ -14,6 +14,7 @@ public import CftAnyons.Defs.LocalMobiusNet
 public import CftAnyons.Defs.MajoranaMultipletSpace
 public import CftAnyons.Defs.PeriodicBank
 public import CftAnyons.Defs.StripUnitary
+public import CftAnyons.Results.Nets.MultipletCompletelyRational.Energies
 import CftAnyons.ForMathlib.Ell2Basis
 import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
@@ -24,7 +25,6 @@ import CftAnyons.Results.Nets.LocalisedEvenIndex
 import CftAnyons.Results.Nets.LocalisedEvenNet
 import CftAnyons.Results.Nets.MajoranaHeat
 import CftAnyons.Results.Nets.MajoranaMultiplet
-import CftAnyons.Results.Nets.MultipletCompletelyRational.Energies
 import CftAnyons.Results.Nets.MultipletDiffeos
 
 /-!

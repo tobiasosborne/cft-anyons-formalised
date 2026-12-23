@@ -24,7 +24,7 @@ import CftAnyons.Results.Nets.LocalisedEvenNet
 import CftAnyons.Results.Nets.MajoranaHeat
 import CftAnyons.Results.Nets.MajoranaMultiplet
 import CftAnyons.Results.Nets.MobiusDiffeo
-import CftAnyons.Results.Nets.MultipletCompletelyRational.Energies
+import CftAnyons.Results.Nets.MultipletCompletelyRational
 import CftAnyons.Results.Nets.MultipletDiffeos
 
 /-!
