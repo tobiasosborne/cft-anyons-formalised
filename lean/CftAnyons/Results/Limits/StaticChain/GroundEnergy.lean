@@ -7,7 +7,7 @@ module
 
 public import CftAnyons.Defs.BandApproximation
 public import CftAnyons.ForMathlib.LoewnerForm
-public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+import CftAnyons.ForMathlib.LowestEigenvalue
 
 /-!
 # Subtraction of the ground energy from a Hamiltonian with a low band
@@ -42,44 +42,12 @@ theorem IsBandApproximation.smul {h : E →L[ℂ] E} {K : X →L[ℂ] X} {J : X 
   · rw [smul_apply, inner_smul_right, Complex.re_ofReal_mul, mul_assoc]
     exact mul_le_mul_of_nonneg_left (hg y hy) hc
 
-/-- The constants of a band approximation can be weakened.
-Auxiliary to `module: static-chain.main`. -/
-theorem IsBandApproximation.mono {h : E →L[ℂ] E}
-    {K : X →L[ℂ] X} {J : X →L[ℂ] E} {p q g p' q' g' : ℝ} (hB : IsBandApproximation h K J p q g)
-    (hp : p ≤ p') (hq : q ≤ q') (hg : g' ≤ g) : IsBandApproximation h K J p' q' g' := by
-  obtain ⟨B, hinv, hp', hq', hg'⟩ := hB
-  exact ⟨B, hinv, hp'.trans hp, hq'.trans hq, fun y hy ↦
-    (mul_le_mul_of_nonneg_right hg (sq_nonneg _)).trans (hg' y hy)⟩
-
 end Scale
 
 private theorem re_inner_smul_self {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     (e : ℝ) (x : E) : (⟪x, (e : ℂ) • x⟫_ℂ).re = e * ‖x‖ ^ 2 := by
   rw [inner_smul_right, inner_self_eq_norm_sq_to_K, Complex.re_ofReal_mul]
   norm_cast
-
-/-- A self-adjoint operator on a nonzero finite-dimensional space has a lowest eigenvalue.
-Auxiliary to `module: static-chain.main`. -/
-theorem exists_lowest_eigenvalue {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [FiniteDimensional ℂ E] [CompleteSpace E] [Nontrivial E] {h : E →L[ℂ] E}
-    (hh : IsSelfAdjoint h) :
-    ∃ e : ℝ, (∃ φ, φ ≠ 0 ∧ h φ = (e : ℂ) • φ) ∧ ∀ x, e * ‖x‖ ^ 2 ≤ (⟪x, h x⟫_ℂ).re := by
-  have hs := hh.isSymmetric
-  obtain ⟨φ, hφ⟩ := hs.hasEigenvalue_iInf_of_finiteDimensional.exists_hasEigenvector
-  refine ⟨_, ⟨φ, hφ.2, hφ.apply_eq_smul⟩, fun x ↦ ?_⟩
-  rcases eq_or_ne x 0 with rfl | hx
-  · simp
-  · have hx' : 0 < ‖x‖ ^ 2 := by positivity
-    rw [← le_div_iff₀ hx', show ⟪x, h x⟫_ℂ = ⟪h x, x⟫_ℂ from (hs x x).symm]
-    refine ciInf_le (f := fun x : { x : E // x ≠ 0 } ↦ RCLike.re ⟪h x, x⟫_ℂ / ‖(x : E)‖ ^ 2)
-      ⟨-‖h‖, ?_⟩ ⟨x, hx⟩
-    rintro _ ⟨y, rfl⟩
-    have hy : 0 < ‖(y : E)‖ ^ 2 := by have := norm_pos_iff.2 y.2; positivity
-    rw [le_div_iff₀ hy]
-    have h1 := (abs_le.1 ((RCLike.abs_re_le_norm _).trans
-      (norm_inner_le_norm (𝕜 := ℂ) (h y) y))).1
-    have h2 := mul_le_mul_of_nonneg_right (h.le_opNorm y) (norm_nonneg (y : E))
-    nlinarith
 
 variable {X E : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X] [CompleteSpace X]
   [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [CompleteSpace E]
@@ -96,7 +64,8 @@ theorem IsBandApproximation.exists_sub_lowest {h : E →L[ℂ] E} {K : X →L[�
   obtain ⟨B, hinv, hp, hq, hgap⟩ := hB
   obtain ⟨ψ, hψ, hKψ⟩ := hK0
   have : Nontrivial E := ⟨⟨B ψ, 0, fun h ↦ hψ (B.injective (h.trans B.map_zero.symm))⟩⟩
-  obtain ⟨e, ⟨φ, hφ, hhφ⟩, he⟩ := exists_lowest_eigenvalue hh
+  obtain ⟨e, he, φ, hφ1, hhφ⟩ := exists_lowest_eigenvalue hh
+  have hφ : φ ≠ 0 := fun h ↦ by simp [h] at hφ1
   set B' := B.toContinuousLinearMap with hB'
   have hBB : adjoint B' ∘L B' = 1 := by
     ext1 x

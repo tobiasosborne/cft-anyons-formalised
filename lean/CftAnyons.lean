@@ -441,6 +441,7 @@ import CftAnyons.ForMathlib.LaurentPolynomialEval
 import CftAnyons.ForMathlib.LinearFractional
 import CftAnyons.ForMathlib.LinearIsometryRestrict
 import CftAnyons.ForMathlib.LoewnerForm
+import CftAnyons.ForMathlib.LowestEigenvalue
 import CftAnyons.ForMathlib.ListProdCommute
 import CftAnyons.ForMathlib.LocallyFiniteInterior
 import CftAnyons.ForMathlib.LpDiagonal

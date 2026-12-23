@@ -36,4 +36,11 @@ def IsBandApproximation (h : E →L[ℂ] E) (K : X →L[ℂ] X) (J : X →L[ℂ]
     ‖adjoint B.toContinuousLinearMap ∘L h ∘L B.toContinuousLinearMap - K‖ ≤ q ∧
     ∀ y ∈ (LinearMap.range B.toLinearMap)ᗮ, g * ‖y‖ ^ 2 ≤ (⟪y, h y⟫_ℂ).re
 
+/-- A band approximation with worse constants. -/
+theorem IsBandApproximation.mono {h : E →L[ℂ] E} {K : X →L[ℂ] X} {J : X →L[ℂ] E}
+    {p q g p' q' g' : ℝ} (hB : IsBandApproximation h K J p q g) (hp : p ≤ p') (hq : q ≤ q')
+    (hg : g' ≤ g) : IsBandApproximation h K J p' q' g' := by
+  obtain ⟨B, h1, h2, h3, h4⟩ := hB
+  exact ⟨B, h1, h2.trans hp, h3.trans hq, fun y hy ↦ le_trans (by gcongr) (h4 y hy)⟩
+
 end CftAnyons
