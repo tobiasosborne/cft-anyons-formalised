@@ -84,7 +84,8 @@ private theorem sectorComparison_single [NeZero n] (z : Center C) (a' X : C) [Ex
 spin words at the offset `0`, mapped to the ring. Of the chart only the idle coordinates of the
 sparse words are used. `module: sector-word-limit.heat` -/
 theorem sectorComparison_eq [Fintype Q] [DecidableEq Q] [NeZero n] (hn : 2 ≤ n) (hR : 2 ≤ R)
-    (z : Center C) (a' X : C) [ExactPairing z.1 a'] {v : ∀ p : SectorLetter Q n R (Fin d), T.obj p.1 ⟶ X}
+    (z : Center C) (a' X : C) [ExactPairing z.1 a']
+    {v : ∀ p : SectorLetter Q n R (Fin d), T.obj p.1 ⟶ X}
     {M : MoveEdge Q (n * R) → Type*} [∀ e, NormedAddCommGroup (M e)]
     [∀ e, InnerProductSpace ℂ (M e)] [∀ e, FiniteDimensional ℂ (M e)] {δ : ℝ}
     {α : ∀ e : MoveEdge Q (n * R), wordSector z a' X v e.src →L[ℂ] M e}
