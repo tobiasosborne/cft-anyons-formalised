@@ -367,11 +367,23 @@ private theorem fourierCoeff_pullback_inv_rotation {θ : ℝ} {g : SL}
   field_simp
   ring
 
+/-- The unitary of `g` on the function `z ^ k` of the turn, with `z = exp (2 π i t)`. -/
+private theorem pullback_inv_fourier_ae_eq (g : SL) {k : ℤ} {e : TurnL2}
+    (he : ∀ᵐ t, e t = fourier k t) :
+    ∀ᵐ t, pullback g⁻¹ e t = (conj (coeffB g⁻¹) * fourier 1 t + conj (coeffA g⁻¹))⁻¹ *
+      ((coeffA g⁻¹ * fourier 1 t + coeffB g⁻¹) /
+        (conj (coeffB g⁻¹) * fourier 1 t + conj (coeffA g⁻¹))) ^ k := by
+  filter_upwards [coeFn_pullback g⁻¹ e, (quasiMeasurePreserving_turnMap g⁻¹).ae he] with t h₁ h₂
+  rw [h₁, h₂, add_comm (conj _ * _), ← denom, ← fourier_turnMap_mul_denom,
+    mul_div_cancel_right₀ _ (denom_ne_zero g⁻¹ t), fourier_apply, toCircle_zsmul, Circle.coe_zpow,
+    fourier_one]
+
 /-- `SL(2, ℝ)` acts by unitaries on the functions of the turn, with weight one half. The
 representation is strongly continuous and `-1` acts by `-1`. It preserves the functions `f` for
 which `exp (π i t) * f t` is real and the functions without negative frequencies. It moves the
 supports as the group moves the points of the circle, and the rotations multiply the Fourier
-coefficients by phases. This is the first part of `module: spinor-mobius.exists`. -/
+coefficients by phases. The last clause is the action on the functions `exp (2 π i k t)`. This is
+the first part of `module: spinor-mobius.exists` and of `module: spinor-mobius.unit_vectors`. -/
 theorem exists_monoidHom_turnL2 : ∃ U : SL →* (TurnL2 ≃ₗᵢ[ℂ] TurnL2),
     (∀ f, U (-1) f = -f) ∧ (∀ f, Continuous fun g ↦ U g f) ∧
     (∀ (g : SL) (f : TurnL2), (∀ᵐ t, conj (f t) = fourier (1 : ℤ) t * f t) →
@@ -381,13 +393,20 @@ theorem exists_monoidHom_turnL2 : ∃ U : SL →* (TurnL2 ≃ₗᵢ[ℂ] TurnL2)
     (∀ (g : SL) (S : Set (OnePoint ℝ)) (f : TurnL2),
       (∀ᵐ t, circleTurnPoint_periodic.lift t ∉ S → f t = 0) →
         ∀ᵐ t, circleTurnPoint_periodic.lift t ∉ (fun p ↦ (g : PSL) • p) '' S → U g f t = 0) ∧
-    ∀ (θ : ℝ) (g : SL), (g : Matrix (Fin 2) (Fin 2) ℝ) =
+    (∀ (θ : ℝ) (g : SL), (g : Matrix (Fin 2) (Fin 2) ℝ) =
         !![Real.cos (θ / 2), Real.sin (θ / 2); -Real.sin (θ / 2), Real.cos (θ / 2)] →
       ∀ (f : TurnL2) (k : ℤ), fourierCoeff (U g f) k =
-        Complex.exp (-((k + 1 / 2) * θ * Complex.I)) * fourierCoeff f k := by
+        Complex.exp (-((k + 1 / 2) * θ * Complex.I)) * fourierCoeff f k) ∧
+    ∀ (g : SL) (α β : ℂ), α = ⟨(g⁻¹ 0 0 + g⁻¹ 1 1) / 2, (g⁻¹ 0 1 - g⁻¹ 1 0) / 2⟩ →
+      β = ⟨(g⁻¹ 1 1 - g⁻¹ 0 0) / 2, (g⁻¹ 0 1 + g⁻¹ 1 0) / 2⟩ → ∀ (k : ℤ) (e : TurnL2),
+      (∀ᵐ t, e t = fourier k t) → ∀ᵐ t, U g e t = (conj β * fourier 1 t + conj α)⁻¹ *
+        ((α * fourier 1 t + β) / (conj β * fourier 1 t + conj α)) ^ k := by
   refine ⟨turnRep, fun f ↦ ?_, continuous_turnRep, fun g _ ↦ conj_pullback g⁻¹,
     fun g _ hf _ ↦ fourierCoeff_pullback_eq_zero g⁻¹ hf, fun g _ _ ↦ pullback_inv_ae_eq_zero g,
-    fun _ _ hg ↦ fourierCoeff_pullback_inv_rotation hg⟩
+    fun _ _ hg ↦ fourierCoeff_pullback_inv_rotation hg, ?_⟩
+  swap
+  · rintro g _ _ rfl rfl k e he
+    exact pullback_inv_fourier_ae_eq g he
   rw [turnRep_apply, inv_neg_one, pullback_neg_one]
 
 end CftAnyons
