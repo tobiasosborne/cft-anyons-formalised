@@ -2,37 +2,17 @@ id = "periodic-ring-energy"
 title = "The Hamiltonian of the critical Majorana ring without a seam in modes"
 kind = "proposition"
 strand = "fermion"
-status = "open"
+status = "accepted"
+accepted_sha256 = "a7b1602dc8c179a726bd8856fe061cc34bd5ab31f33d0864d7f73d7789f3b7d7"
 rows = []
 source_files = []
 source_commit = ""
 review_waived = "briefs/goals-2026-12-23.md @ c4ecd79d"
 lean_module = "CftAnyons.Results.Fermion.PeriodicRingEnergy"
-prover = ""
+prover = "Claude Opus 5.6 (high)"
 reviewer = ""
 notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. The pattern of majorana-ring-energy. The lowest energy is -n/2 - cot(π/n), and 1/sin(π/n) - cot(π/n) = tan(π/2n) with n = 4r. The mode (0,m) has the momentum 2πm/n, the mode (1,m) the momentum π - 2π(m+1)/n, so both formulas are 2 sin(2π(m+β)/n). In Lean the statement holds for r = 0 too, where both sides are 0.
 In units of the rotation, r/π, the difference tends to 1/8 from above. The bounds for one mode are the domination for the heat; m = r is allowed because the second branch has the energies m + 1.'''
-
-[[input]]
-kind = "module"
-name = "period"
-ref = "periodic-majorana-ring.period"
-type = '''(r x : ℕ) :
-    majoranaPeriodicSite r (x + 4 * r) = majoranaPeriodicSite r x'''
-
-[[input]]
-kind = "module"
-name = "orthonormal"
-ref = "periodic-majorana-ring.orthonormal"
-type = '''{r x y : ℕ} (hx : x < 4 * r) (hy : y < 4 * r) :
-    (⟪majoranaPeriodicSite r x, majoranaPeriodicSite r y⟫_ℂ).re = if x = y then 1 else 0'''
-
-[[input]]
-kind = "module"
-name = "span"
-ref = "periodic-majorana-ring.span"
-type = '''(r : ℕ) :
-    Submodule.span ℝ (majoranaPeriodicSite r '' Set.Iio (4 * r)) = ⊤'''
 
 [[input]]
 kind = "module"
@@ -81,7 +61,7 @@ type = '''{F : Type*} [NormedAddCommGroup F]
         ∑ p : Fin 2 × Fin r, (2 * Real.sin (2 * Real.pi * (p.2 + p.1) / (4 * r)) : ℂ) •
           (fieldCreation c (EuclideanSpace.single p 1) *
             fieldAnnihilation c (EuclideanSpace.single p 1))'''
-statement = '''Let $r\ge1$, $n=4r$, let $(c,\Omega)$ be a Fock representation of $\RingMod{r}$ on $F$ \dref{fock-representation}, $\gamma_x=c(\RingPerSite{r}{x})$ \dref{majorana-periodic-site}, and let $a_{\beta,m}$, $a^*_{\beta,m}$ be the annihilation and the creation part of $c$ at the basis vector of the mode $(\beta,m)$ \dref{field-annihilation} \dref{field-creation}. Then $\RingHam{n}{\gamma}=\bigl(\RingGround{n}+\tan(\pi/2n)\bigr)\one+\sum_{\beta\in\{0,1\}}\sum_{m<r}2\sin\bigl(2\pi(m+\beta)/n\bigr)\,a^*_{\beta,m}a_{\beta,m}$ \dref{majorana-ring-hamiltonian} \dref{majorana-ring-ground-energy}.'''
+statement = '''Let $r\ge1$, $n=4r$, let $(c,\Omega)$ be a Fock representation of $\RingMod{r}$ on $F$ \dref{fock-representation}, $\gamma_x=c(\RingPerSite{r}{x})$ \dref{majorana-periodic-site}, and let $a_{\beta,m}$, $\adj{a_{\beta,m}}$ be the annihilation and the creation part of $c$ at the basis vector of the mode $(\beta,m)$ \dref{field-annihilation} \dref{field-creation}. Then $\RingHam{n}{\gamma}=\bigl(\RingGround{n}+\tan(\pi/2n)\bigr)\one+\sum_{\beta\in\{0,1\}}\sum_{m<r}2\sin\bigl(2\pi(m+\beta)/n\bigr)\,\adj{a_{\beta,m}}a_{\beta,m}$ \dref{majorana-ring-hamiltonian} \dref{majorana-ring-ground-energy}.'''
 lean = "CftAnyons.majoranaRingHamiltonian_periodic_eq"
 
 [[output]]

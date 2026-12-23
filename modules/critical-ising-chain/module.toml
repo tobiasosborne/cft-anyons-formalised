@@ -7,11 +7,11 @@ rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.CriticalIsingChain"
-prover = ""
+prover = "Claude Opus 5.6 (high)"
 reviewer = ""
 notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. Stage 1, the final theorem. The number of spins is even, 2(k+1), because the rings have 4r sites. Both values of the spin flip symmetry are treated together, with one scalar subtracted from the Hamiltonian, so the number 1/8 is a statement on the chain and not a choice.
 Words: for even numbers of spins, the heat of the critical Ising spin chain converges to that of the even part of two antiperiodic and the even part of two periodic Majorana branches.
-Proof idea: V maps the eigenvectors of the chain, the words of occupied modes, to words of the limit (fock-isometry.basis), and exists_heatLimit_of_diagonal (Results/Nets/MajoranaRingHeat/DiagonalLimit.lean) is used once, for the disjoint union of the two index sets.
+Proof idea: V maps the eigenvectors of the chain, the words of occupied modes, to words of the limit (fock-isometry.basis), and exists_heatLimit_of_diagonal (Results/Nets/MajoranaRingHeat/DiagonalLimit.lean, the reason for the input majorana-ring-heat.heat) is used once, for the disjoint union of the two index sets.
 Numbers: at t = 1 the limits of the two halves are 2.520359 and 2.484621; the errors at 256 spins are 7e-4.'''
 
 [[input]]
@@ -28,6 +28,13 @@ type = '''{F : Type*} [NormedAddCommGroup F]
 
 [[input]]
 kind = "module"
+name = "span"
+ref = "periodic-majorana-ring.span"
+type = '''(r : ℕ) :
+    Submodule.span ℝ (majoranaPeriodicSite r '' Set.Iio (4 * r)) = ⊤'''
+
+[[input]]
+kind = "module"
 name = "majorana_ring_fock"
 ref = "majorana-ring.fock"
 type = '''{F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
@@ -37,6 +44,13 @@ type = '''{F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     (hirr : ∀ T : F →L[ℂ] F, (∀ x < 4 * r, Commute T (γ x)) → ∃ z : ℂ, T = z • 1) :
     ∃ (c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F), IsFockRep c Ω ∧
       ∀ x < 4 * r, c (majoranaSite r x) = γ x'''
+
+[[input]]
+kind = "module"
+name = "majorana_ring_span"
+ref = "majorana-ring.span"
+type = '''(r : ℕ) :
+    Submodule.span ℝ (majoranaSite r '' Set.Iio (4 * r)) = ⊤'''
 
 [[input]]
 kind = "module"
@@ -178,31 +192,6 @@ type = '''{t : ℝ} (ht : 0 < t) :
 
 [[input]]
 kind = "module"
-name = "diagonal"
-ref = "majorana-heat.diagonal"
-type = '''{ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [CompleteSpace H] (b : HilbertBasis ι ℂ H) (o : ι) (E : ι → ℝ) (hE : ∀ i, 0 ≤ E i)
-    (ho : ∀ i, E i = 0 ↔ i = o) (hs : ∀ t : ℝ, 0 < t → Summable fun i ↦ Real.exp (-(t * E i)))
-    (R : ℝ → unitary (H →L[ℂ] H))
-    (hR : ∀ t i, (R t : H →L[ℂ] H) (b i) = Complex.exp (t * E i * Complex.I) • b i) :
-    ∃ X : H →L[ℂ] H, (∀ i, X (b i) = (Real.exp (-E i) : ℂ) • b i) ∧
-      NetDynamics (b o) (fun x ↦ R (2 * Real.pi * x)) X ∧
-      ∀ t, (R t : H →L[ℂ] H) = stripUnitary X t'''
-
-[[input]]
-kind = "module"
-name = "isometry"
-ref = "fock-isometry.isometry"
-type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
-    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc : IsFockRep c Ω) (hc₂ : IsFockRep c₂ Ω₂)
-    (u : h →ₗᵢ[ℂ] h₂) :
-    ∃! U : F →ₗᵢ[ℂ] F₂, U Ω = Ω₂ ∧ ∀ f x, U (c f x) = c₂ (u f) (U x)'''
-
-[[input]]
-kind = "module"
 name = "basis"
 ref = "fock-isometry.basis"
 type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
@@ -216,34 +205,6 @@ type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
         (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
           (Even S.card → b S ∈ Set.range j) ∧
           (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)'''
-
-[[input]]
-kind = "module"
-name = "parity"
-ref = "fock-representation-rules.parity"
-type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
-    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
-    {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) (x : F) :
-    (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
-
-[[input]]
-kind = "module"
-name = "fock_representation_rules_basis"
-ref = "fock-representation-rules.basis"
-type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
-    {ι : Type*} (e : HilbertBasis ι ℂ h) :
-    ∃ b : HilbertBasis (Finset ι) ℂ F, b ∅ = Ω ∧
-      (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
-          (Even S.card → b S ∈ Set.range j) ∧
-          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)) ∧
-      ∀ (u : h →ₗ[ℂ] h) (z : ι → ℂ) (U : F →L[ℂ] F), (∀ i, u (e i) = z i • e i) → U Ω = Ω →
-        (∀ f, U * c f = c (u f) * U) → ∀ S, U (b S) = (∏ i ∈ S, z i) • b S'''
 
 [[input]]
 kind = "definition"

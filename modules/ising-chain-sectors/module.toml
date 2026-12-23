@@ -7,7 +7,7 @@ rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Fermion.IsingChainSectors"
-prover = ""
+prover = "Claude Opus 5.6 (high)"
 reviewer = ""
 notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. One chain, no limit. The space of the chain is the sum of the eigenspaces of the spin flip symmetry. Each is mapped to the even part H of the Fock space of the two branches: the value 1 by the second quantisation for the ring with the seam, the value -1 by that for the ring without a seam. That both land in the even part is ising-chain-vacua.'''
 
@@ -25,6 +25,13 @@ type = '''{F : Type*} [NormedAddCommGroup F]
 
 [[input]]
 kind = "module"
+name = "span"
+ref = "periodic-majorana-ring.span"
+type = '''(r : ℕ) :
+    Submodule.span ℝ (majoranaPeriodicSite r '' Set.Iio (4 * r)) = ⊤'''
+
+[[input]]
+kind = "module"
 name = "majorana_ring_fock"
 ref = "majorana-ring.fock"
 type = '''{F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
@@ -34,6 +41,13 @@ type = '''{F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     (hirr : ∀ T : F →L[ℂ] F, (∀ x < 4 * r, Commute T (γ x)) → ∃ z : ℂ, T = z • 1) :
     ∃ (c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F), IsFockRep c Ω ∧
       ∀ x < 4 * r, c (majoranaSite r x) = γ x'''
+
+[[input]]
+kind = "module"
+name = "majorana_ring_span"
+ref = "majorana-ring.span"
+type = '''(r : ℕ) :
+    Submodule.span ℝ (majoranaSite r '' Set.Iio (4 * r)) = ⊤'''
 
 [[input]]
 kind = "module"
