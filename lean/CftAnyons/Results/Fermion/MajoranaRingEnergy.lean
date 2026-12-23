@@ -12,7 +12,7 @@ import CftAnyons.ForMathlib.AntiperiodicRoots
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!
-# The Hamiltonian of the critical Ising ring in modes
+# The Hamiltonian of the critical Majorana ring in modes
 
 In a Fock representation of the modes the Hamiltonian of the ring with `4 r` sites is its lowest
 energy plus the sum of the number operators of the modes, with the energies

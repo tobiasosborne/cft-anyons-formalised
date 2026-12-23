@@ -1,0 +1,146 @@
+id = "periodic-sampled-fields"
+title = "One set of lattice coefficients for both seams"
+kind = "proposition"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.PeriodicSampledFields"
+prover = ""
+reviewer = ""
+notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. The pattern of sampled-fields: Riemann sums of continuous functions with compact support in the arc, convergence of each component and of the norms. New: the same real coefficients serve the ring with a seam and the ring without one, because the sites are counted in the turn that begins at a. The site x belongs to the spin with the number x/2 rounded down; the statement puts both points into the arc, since the local algebra of the chain is defined by the points of the spins.
+Numbers: error 7e-11 at 64 sites for a smooth bump.'''
+
+[[input]]
+kind = "module"
+name = "period"
+ref = "periodic-majorana-ring.period"
+type = '''(r x : ℕ) :
+    majoranaPeriodicSite r (x + 4 * r) = majoranaPeriodicSite r x'''
+
+[[input]]
+kind = "module"
+name = "orthonormal"
+ref = "periodic-majorana-ring.orthonormal"
+type = '''{r x y : ℕ} (hx : x < 4 * r) (hy : y < 4 * r) :
+    (⟪majoranaPeriodicSite r x, majoranaPeriodicSite r y⟫_ℂ).re = if x = y then 1 else 0'''
+
+[[input]]
+kind = "module"
+name = "seam"
+ref = "majorana-ring.seam"
+type = '''{r : ℕ} (hr : 0 < r) (x : ℕ) : majoranaSite r (x + 4 * r) = -majoranaSite r x'''
+
+[[input]]
+kind = "module"
+name = "majorana_ring_orthonormal"
+ref = "majorana-ring.orthonormal"
+type = '''{r x y : ℕ} (hx : x < 4 * r) (hy : y < 4 * r) :
+    (⟪majoranaSite r x, majoranaSite r y⟫_ℂ).re = if x = y then 1 else 0'''
+
+[[input]]
+kind = "module"
+name = "map"
+ref = "two-branch-periodic-cut.map"
+type = '''(a : ℝ) :
+    ∃ R : TwoBranchL2 ≃ₗᵢ[ℝ] TwoBranchL2, ∀ p q, IsTwoBranchPeriodicCut a p q ↔ R p = q'''
+
+[[input]]
+kind = "module"
+name = "function"
+ref = "ramond-one-particle.function"
+type = ''':
+    (∀ k : TurnL2, (∀ᵐ t, starRingEnd ℂ (k t) = k t) → ∃ y, IsRamondVector k y) ∧
+    (∀ y : lp (fun _ : ℕ ↦ ℂ) 2, (y 0).im = 0 → ∃ k, IsRamondVector k y) ∧
+    (∀ (k : TurnL2) (y : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondVector k y → (y 0).im = 0) ∧
+    ∀ (k k' : TurnL2) (y y' : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondVector k y → IsRamondVector k' y' →
+      (∀ a b : ℝ, IsRamondVector ((a : ℂ) • k + (b : ℂ) • k') (a • y + b • y')) ∧
+        (inner ℂ y y').re = (inner ℂ k k').re'''
+
+[[input]]
+kind = "module"
+name = "majorana_one_particle_function"
+ref = "majorana-one-particle.function"
+type = ''': ∃ ι : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] TurnL2, (∀ f x, IsMajoranaVector f x ↔ ι x = f) ∧
+    ∀ f : TurnL2, (∀ᵐ t, starRingEnd ℂ (f t) = fourier (1 : ℤ) t * f t) → ∃ x, ι x = f'''
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-modes"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-site"
+
+[[input]]
+kind = "definition"
+ref = "majorana-periodic-site"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-embedding"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-one-particle"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-basis"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-space"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-periodic-cut"
+
+[[input]]
+kind = "definition"
+ref = "ramond-cut"
+
+[[input]]
+kind = "definition"
+ref = "ramond-vector"
+
+[[input]]
+kind = "definition"
+ref = "majorana-vector"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[output]]
+name = "samples"
+type = '''(I : ProperArc) {a : ℝ} (ha₀ : 0 ≤ a)
+    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ))) {p q : TwoBranchL2}
+    (hp : p ∈ twoBranchSpace (I : Set (OnePoint ℝ))) (hpq : IsTwoBranchPeriodicCut a p q) :
+    ∃ s : ∀ _ : ℕ, ℕ →₀ ℝ,
+      (∀ r, ∀ x ∈ (s r).support, 4 * r * a < x ∧ (x : ℝ) < 4 * r * (a + 1) ∧
+        circleTurnPoint (x / (4 * r)) ∈ (I : Set (OnePoint ℝ)) ∧
+        circleTurnPoint (((x / 2 : ℕ) : ℝ) / (2 * r)) ∈ (I : Set (OnePoint ℝ))) ∧
+      Tendsto (fun r ↦ majoranaRingEmbedding r ((s r).sum fun x t ↦ t • majoranaSite r x))
+        atTop (𝓝 p) ∧
+      Tendsto (fun r ↦ majoranaRingEmbedding r ((s r).sum fun x t ↦ t • majoranaPeriodicSite r x))
+        atTop (𝓝 q)'''
+statement = '''Let $I$ be a proper arc \dref{proper-circle-arc}, $a\ge0$ with $\TurnPt{a}\notin I$ \dref{circle-turn-point}, $p\in\TwoBrSp{I}$ \dref{two-branch-space} and $q$ the periodic vector of $p$ cut at $a$ \dref{two-branch-periodic-cut}. For every $r\in\NN$ there are real numbers $s_{r,x}$, $x\in\NN$, only finitely many of them not zero for each $r$, such that:
+
+(i) if $s_{r,x}\ne0$, then $4ra<x<4r(a+1)$, $\TurnPt{x/4r}\in I$ and $\TurnPt{i/2r}\in I$ for the largest integer $i\le x/2$;
+
+(ii) $\RingEmb{r}\sum_xs_{r,x}\RingSite{r}{x}\to p$ and $\RingEmb{r}\sum_xs_{r,x}\RingPerSite{r}{x}\to q$ in $\TwoBr$ as $r\to\infty$ \dref{majorana-ring-embedding} \dref{majorana-ring-site} \dref{majorana-periodic-site}.'''
+lean = "CftAnyons.exists_tendsto_periodic_sample"

@@ -1,0 +1,76 @@
+id = "ising-chain-majoranas"
+title = "The critical Ising spin chain as two Majorana rings"
+kind = "proposition"
+strand = "fermion"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+review_waived = "briefs/goals-2026-12-23.md @ c4ecd79d"
+lean_module = "CftAnyons.Results.Fermion.IsingChainMajoranas"
+prover = ""
+reviewer = ""
+notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. The Jordan–Wigner transformation, for every number n of spins. With the signs of chain-majorana nothing depends on the parity of n. The scalar n in split is the difference of the two conventions for the energy. For n = 1 and n = 2 the pairs clauses hold as they stand; the sites are counted modulo n. Tested with matrices for n = 2, 3, 4, 5, 6 and 8.'''
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "pauli-x"
+
+[[input]]
+kind = "definition"
+ref = "pauli-z"
+
+[[input]]
+kind = "definition"
+ref = "spin-string"
+
+[[input]]
+kind = "definition"
+ref = "chain-majorana"
+
+[[input]]
+kind = "definition"
+ref = "ising-chain-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-hamiltonian"
+
+[[output]]
+name = "relations"
+type = '''(n : ℕ) [NeZero n] :
+    (∀ x < 2 * n, IsSelfAdjoint (chainMajorana n x)) ∧
+    (∀ x < 2 * n, ∀ y < 2 * n, chainMajorana n x * chainMajorana n y +
+      chainMajorana n y * chainMajorana n x = if x = y then 2 else 0) ∧
+    (∀ T : SpinWords n 2 →L[ℂ] SpinWords n 2, (∀ x < 2 * n, Commute T (chainMajorana n x)) →
+      ∃ z : ℂ, T = z • 1) ∧
+    IsSelfAdjoint (spinString n n) ∧ spinString n n * spinString n n = 1 ∧
+    ∀ x < 2 * n, spinString n n * chainMajorana n x = -(chainMajorana n x * spinString n n)'''
+statement = '''Let $n\ge1$, $\gamma_x=\ChainMaj{n}{x}$ \dref{chain-majorana} and $P=\SpinString{n}{n}$ \dref{spin-string}. For $0\le x,y<2n$: $\adj{\gamma_x}=\gamma_x$ and $\gamma_x\gamma_y+\gamma_y\gamma_x=2\kron{x}{y}\one$. An operator that commutes with all $\gamma_x$, $0\le x<2n$, is a multiple of $\one$. $\adj P=P$, $P^2=\one$ and $P\gamma_x=-\gamma_xP$ for $0\le x<2n$.'''
+lean = "CftAnyons.chainMajorana_relations"
+
+[[output]]
+name = "pairs"
+type = '''(n : ℕ) [NeZero n] :
+    (∀ i < n, Complex.I • (chainMajorana n (2 * i) * chainMajorana n (2 * i + 1)) =
+      pauliZ n (i : ℕ)) ∧
+    (∀ i, i + 1 < n → Complex.I • (chainMajorana n (2 * i + 1) * chainMajorana n (2 * i + 2)) =
+      pauliX n (i : ℕ) * pauliX n (i + 1 : ℕ)) ∧
+    Complex.I • (chainMajorana n (2 * n - 1) * chainMajorana n 0) =
+      -(spinString n n * (pauliX n (n - 1 : ℕ) * pauliX n 0))'''
+statement = '''Let $n\ge1$, $\gamma_x=\ChainMaj{n}{x}$ and $P=\SpinString{n}{n}$. Then $\ii\gamma_{2i}\gamma_{2i+1}=\PauliZ{i}$ for $0\le i<n$ \dref{pauli-z}, $\ii\gamma_{2i+1}\gamma_{2i+2}=\PauliX{i}\PauliX{i+1}$ for $0\le i<n-1$ \dref{pauli-x}, and $\ii\gamma_{2n-1}\gamma_0=-P\,\PauliX{n-1}\PauliX{0}$.'''
+lean = "CftAnyons.chainMajorana_pairs"
+
+[[output]]
+name = "split"
+type = '''(n : ℕ) [NeZero n]
+    {γ : ℕ → SpinWords n 2 →L[ℂ] SpinWords n 2} (hγ : ∀ x < 2 * n, γ x = chainMajorana n x)
+    {σ : ℂ} (hσ : σ = 1 ∨ σ = -1) (hs : γ (2 * n) = -σ • γ 0) {ξ : SpinWords n 2}
+    (hξ : spinString n n ξ = σ • ξ) :
+    isingChainHamiltonian n ξ = majoranaRingHamiltonian (2 * n) γ ξ + (n : ℂ) • ξ'''
+statement = '''Let $n\ge1$, $\sigma\in\{1,-1\}$, and let $\gamma_x$, $x\in\NN$, be operators on the spin word space of $n$ letters with two values \dref{spin-word-space} with $\gamma_x=\ChainMaj{n}{x}$ for $0\le x<2n$ and $\gamma_{2n}=-\sigma\gamma_0$. If $\SpinString{n}{n}\xi=\sigma\xi$, then $\IsingHam{n}\xi=\RingHam{2n}{\gamma}\xi+n\xi$ \dref{ising-chain-hamiltonian} \dref{majorana-ring-hamiltonian}.'''
+lean = "CftAnyons.isingChainHamiltonian_apply_eq"

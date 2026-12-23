@@ -15,7 +15,7 @@ import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.MajoranaRing
 
 /-!
-# The critical Ising ring as a local interaction on the circle
+# The critical Majorana ring as a local interaction on the circle
 
 The site `x` of the ring with `n = 4 r` sites sits at the point `x / n` of the circle of
 circumference one, and the term of `x` is supported at `x / n` and `(x + 1) / n`. The last term
@@ -75,8 +75,8 @@ private theorem isSelfAdjoint_bond (hc : IsFockRep c Ω) {x : ℕ} (hx : x < 4 *
     (hc.isSelfAdjoint _).star_eq, eq_neg_of_add_eq_zero_right ha, Complex.star_def, Complex.conj_I,
     neg_smul_neg]
 
-/-- **The critical Ising ring as a local interaction on the circle.** The algebra of a set of points
-is the even algebra of the sites in it, and the term of the site `x` is the compression of
+/-- **The critical Majorana ring as a local interaction on the circle.** The algebra of a set of
+points is the even algebra of the sites in it, and the term of the site `x` is the compression of
 `-(r / 2π) (1 + i γ_x γ_{x+1})` with the support `{x / n, (x + 1) / n}`, `n = 4 r`. The successor
 `x + 1` is taken in `ℕ`, so the last term carries the sign of the seam. The sum of the terms minus
 `r / π` times the lowest energy of the ring is the generator of the ring. The hypothesis `0 < r` is

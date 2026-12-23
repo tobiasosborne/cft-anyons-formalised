@@ -1,0 +1,209 @@
+id = "ising-chain-vacua"
+title = "The spin flip symmetry on the two vacua of the critical Ising spin chain"
+kind = "proposition"
+strand = "fermion"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.IsingChainVacua"
+prover = ""
+reviewer = ""
+notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. The two signs decide which half of each ring belongs to the chain. The proof by positivity is section 2 of the plan: replacing the coefficients of a vector by their absolute values does not raise the energy of the chain, in the basis of words and in the basis of the common eigenvectors of the first Pauli operators. No determinant and no induction on the number of spins.
+Both statements hold for 2, 4, 6 and 8 spins by exact diagonalisation (error 1e-14). The number of spins is even because the rings have 4r sites.'''
+
+[[input]]
+kind = "module"
+name = "period"
+ref = "periodic-majorana-ring.period"
+type = '''(r x : ℕ) :
+    majoranaPeriodicSite r (x + 4 * r) = majoranaPeriodicSite r x'''
+
+[[input]]
+kind = "module"
+name = "orthonormal"
+ref = "periodic-majorana-ring.orthonormal"
+type = '''{r x y : ℕ} (hx : x < 4 * r) (hy : y < 4 * r) :
+    (⟪majoranaPeriodicSite r x, majoranaPeriodicSite r y⟫_ℂ).re = if x = y then 1 else 0'''
+
+[[input]]
+kind = "module"
+name = "hamiltonian"
+ref = "periodic-ring-energy.hamiltonian"
+type = '''{F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F] {r : ℕ}
+    {c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    majoranaRingHamiltonian (4 * r) (fun x ↦ c (majoranaPeriodicSite r x)) =
+      ((majoranaRingGroundEnergy (4 * r) + Real.tan (Real.pi / (8 * r)) : ℝ) : ℂ) • 1 +
+        ∑ p : Fin 2 × Fin r, (2 * Real.sin (2 * Real.pi * (p.2 + p.1) / (4 * r)) : ℂ) •
+          (fieldCreation c (EuclideanSpace.single p 1) *
+            fieldAnnihilation c (EuclideanSpace.single p 1))'''
+
+[[input]]
+kind = "module"
+name = "relations"
+ref = "ising-chain-majoranas.relations"
+type = '''(n : ℕ) [NeZero n] :
+    (∀ x < 2 * n, IsSelfAdjoint (chainMajorana n x)) ∧
+    (∀ x < 2 * n, ∀ y < 2 * n, chainMajorana n x * chainMajorana n y +
+      chainMajorana n y * chainMajorana n x = if x = y then 2 else 0) ∧
+    (∀ T : SpinWords n 2 →L[ℂ] SpinWords n 2, (∀ x < 2 * n, Commute T (chainMajorana n x)) →
+      ∃ z : ℂ, T = z • 1) ∧
+    IsSelfAdjoint (spinString n n) ∧ spinString n n * spinString n n = 1 ∧
+    ∀ x < 2 * n, spinString n n * chainMajorana n x = -(chainMajorana n x * spinString n n)'''
+
+[[input]]
+kind = "module"
+name = "pairs"
+ref = "ising-chain-majoranas.pairs"
+type = '''(n : ℕ) [NeZero n] :
+    (∀ i < n, Complex.I • (chainMajorana n (2 * i) * chainMajorana n (2 * i + 1)) =
+      pauliZ n (i : ℕ)) ∧
+    (∀ i, i + 1 < n → Complex.I • (chainMajorana n (2 * i + 1) * chainMajorana n (2 * i + 2)) =
+      pauliX n (i : ℕ) * pauliX n (i + 1 : ℕ)) ∧
+    Complex.I • (chainMajorana n (2 * n - 1) * chainMajorana n 0) =
+      -(spinString n n * (pauliX n (n - 1 : ℕ) * pauliX n 0))'''
+
+[[input]]
+kind = "module"
+name = "split"
+ref = "ising-chain-majoranas.split"
+type = '''(n : ℕ) [NeZero n]
+    {γ : ℕ → SpinWords n 2 →L[ℂ] SpinWords n 2} (hγ : ∀ x < 2 * n, γ x = chainMajorana n x)
+    {σ : ℂ} (hσ : σ = 1 ∨ σ = -1) (hs : γ (2 * n) = -σ • γ 0) {ξ : SpinWords n 2}
+    (hξ : spinString n n ξ = σ • ξ) :
+    isingChainHamiltonian n ξ = majoranaRingHamiltonian (2 * n) γ ξ + (n : ℂ) • ξ'''
+
+[[input]]
+kind = "module"
+name = "seam"
+ref = "majorana-ring.seam"
+type = '''{r : ℕ} (hr : 0 < r) (x : ℕ) : majoranaSite r (x + 4 * r) = -majoranaSite r x'''
+
+[[input]]
+kind = "module"
+name = "majorana_ring_orthonormal"
+ref = "majorana-ring.orthonormal"
+type = '''{r x y : ℕ} (hx : x < 4 * r) (hy : y < 4 * r) :
+    (⟪majoranaSite r x, majoranaSite r y⟫_ℂ).re = if x = y then 1 else 0'''
+
+[[input]]
+kind = "module"
+name = "majorana_ring_energy_hamiltonian"
+ref = "majorana-ring-energy.hamiltonian"
+type = '''{F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {r : ℕ} {c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hr : 0 < r) (hc : IsFockRep c Ω) :
+    majoranaRingHamiltonian (4 * r) (fun x ↦ c (majoranaSite r x)) = (majoranaRingGroundEnergy (4 * r) : ℂ) • 1 +
+      ∑ p : Fin 2 × Fin r, (2 * Real.sin (2 * Real.pi * (p.2 + 1 / 2) / (4 * r)) : ℂ) •
+        (fieldCreation c (EuclideanSpace.single p 1) *
+          fieldAnnihilation c (EuclideanSpace.single p 1))'''
+
+[[input]]
+kind = "module"
+name = "anticommutator"
+ref = "fock-representation-rules.anticommutator"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f g : h) :
+    c f * c g + c g * c f = ((2 * (inner ℂ f g).re : ℝ) : ℂ) • 1'''
+
+[[input]]
+kind = "module"
+name = "irreducible"
+ref = "fock-representation-rules.irreducible"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {T : F →L[ℂ] F}
+    (hT : ∀ f, Commute T (c f)) : ∃ z : ℂ, T = z • 1'''
+
+[[input]]
+kind = "module"
+name = "basis"
+ref = "fock-representation-rules.basis"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {ι : Type*} (e : HilbertBasis ι ℂ h) :
+    ∃ b : HilbertBasis (Finset ι) ℂ F, b ∅ = Ω ∧
+      (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
+          (Even S.card → b S ∈ Set.range j) ∧
+          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)) ∧
+      ∀ (u : h →ₗ[ℂ] h) (z : ι → ℂ) (U : F →L[ℂ] F), (∀ i, u (e i) = z i • e i) → U Ω = Ω →
+        (∀ f, U * c f = c (u f) * U) → ∀ S, U (b S) = (∏ i ∈ S, z i) • b S'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "field-annihilation"
+
+[[input]]
+kind = "definition"
+ref = "field-creation"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-modes"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-site"
+
+[[input]]
+kind = "definition"
+ref = "majorana-periodic-site"
+
+[[input]]
+kind = "definition"
+ref = "chain-majorana"
+
+[[input]]
+kind = "definition"
+ref = "spin-string"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "pauli-x"
+
+[[input]]
+kind = "definition"
+ref = "pauli-z"
+
+[[input]]
+kind = "definition"
+ref = "ising-chain-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-ground-energy"
+
+[[output]]
+name = "antiperiodic"
+type = '''{r : ℕ} [NeZero (2 * r)]
+    {c : MajoranaRingModes r →ₗ[ℝ] (SpinWords (2 * r) 2 →L[ℂ] SpinWords (2 * r) 2)}
+    {Ω : SpinWords (2 * r) 2} (hc : IsFockRep c Ω)
+    (h : ∀ x < 4 * r, c (majoranaSite r x) = chainMajorana (2 * r) x) :
+    spinString (2 * r) (2 * r) Ω = Ω'''
+statement = '''Let $r\ge1$, and let $(c,\Omega)$ be a Fock representation of $\RingMod{r}$ on the spin word space of $2r$ letters with two values \dref{fock-representation} \dref{majorana-ring-modes} \dref{spin-word-space} with $c(\RingSite{r}{x})=\ChainMaj{2r}{x}$ for $0\le x<4r$ \dref{majorana-ring-site} \dref{chain-majorana}. Then $\SpinString{2r}{2r}\Omega=\Omega$ \dref{spin-string}.'''
+lean = "CftAnyons.spinString_vacuum"
+
+[[output]]
+name = "periodic"
+type = '''{r : ℕ} [NeZero (2 * r)]
+    {c : MajoranaRingModes r →ₗ[ℝ] (SpinWords (2 * r) 2 →L[ℂ] SpinWords (2 * r) 2)}
+    {Ω : SpinWords (2 * r) 2} (hc : IsFockRep c Ω)
+    (h : ∀ x < 4 * r, c (majoranaPeriodicSite r x) = chainMajorana (2 * r) x) :
+    spinString (2 * r) (2 * r) Ω = -Ω'''
+statement = '''Let $r\ge1$, and let $(c,\Omega)$ be a Fock representation of $\RingMod{r}$ on the spin word space of $2r$ letters with two values with $c(\RingPerSite{r}{x})=\ChainMaj{2r}{x}$ for $0\le x<4r$ \dref{majorana-periodic-site}. Then $\SpinString{2r}{2r}\Omega=-\Omega$.'''
+lean = "CftAnyons.spinString_periodicVacuum"

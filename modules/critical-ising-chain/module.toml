@@ -1,0 +1,350 @@
+id = "critical-ising-chain"
+title = "The heat of the critical Ising spin chain converges"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.CriticalIsingChain"
+prover = ""
+reviewer = ""
+notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. Stage 1, the final theorem. The number of spins is even, 2(k+1), because the rings have 4r sites. Both values of the spin flip symmetry are treated together, with one scalar subtracted from the Hamiltonian, so the number 1/8 is a statement on the chain and not a choice.
+Words: for even numbers of spins, the heat of the critical Ising spin chain converges to that of the even part of two antiperiodic and the even part of two periodic Majorana branches.
+Proof idea: V maps the eigenvectors of the chain, the words of occupied modes, to words of the limit (fock-isometry.basis), and exists_heatLimit_of_diagonal (Results/Nets/MajoranaRingHeat/DiagonalLimit.lean) is used once, for the disjoint union of the two index sets.
+Numbers: at t = 1 the limits of the two halves are 2.520359 and 2.484621; the errors at 256 spins are 7e-4.'''
+
+[[input]]
+kind = "module"
+name = "fock"
+ref = "periodic-majorana-ring.fock"
+type = '''{F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F] [Nontrivial F] {r : ℕ} {γ : ℕ → F →L[ℂ] F}
+    (hsa : ∀ x < 4 * r, IsSelfAdjoint (γ x))
+    (hγ : ∀ x < 4 * r, ∀ y < 4 * r, γ x * γ y + γ y * γ x = if x = y then 2 else 0)
+    (hirr : ∀ T : F →L[ℂ] F, (∀ x < 4 * r, Commute T (γ x)) → ∃ z : ℂ, T = z • 1) :
+    ∃ (c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F), IsFockRep c Ω ∧
+      ∀ x < 4 * r, c (majoranaPeriodicSite r x) = γ x'''
+
+[[input]]
+kind = "module"
+name = "majorana_ring_fock"
+ref = "majorana-ring.fock"
+type = '''{F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+    [CompleteSpace F] [Nontrivial F] {r : ℕ} {γ : ℕ → F →L[ℂ] F}
+    (hsa : ∀ x < 4 * r, IsSelfAdjoint (γ x))
+    (hγ : ∀ x < 4 * r, ∀ y < 4 * r, γ x * γ y + γ y * γ x = if x = y then 2 else 0)
+    (hirr : ∀ T : F →L[ℂ] F, (∀ x < 4 * r, Commute T (γ x)) → ∃ z : ℂ, T = z • 1) :
+    ∃ (c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F), IsFockRep c Ω ∧
+      ∀ x < 4 * r, c (majoranaSite r x) = γ x'''
+
+[[input]]
+kind = "module"
+name = "relations"
+ref = "ising-chain-majoranas.relations"
+type = '''(n : ℕ) [NeZero n] :
+    (∀ x < 2 * n, IsSelfAdjoint (chainMajorana n x)) ∧
+    (∀ x < 2 * n, ∀ y < 2 * n, chainMajorana n x * chainMajorana n y +
+      chainMajorana n y * chainMajorana n x = if x = y then 2 else 0) ∧
+    (∀ T : SpinWords n 2 →L[ℂ] SpinWords n 2, (∀ x < 2 * n, Commute T (chainMajorana n x)) →
+      ∃ z : ℂ, T = z • 1) ∧
+    IsSelfAdjoint (spinString n n) ∧ spinString n n * spinString n n = 1 ∧
+    ∀ x < 2 * n, spinString n n * chainMajorana n x = -(chainMajorana n x * spinString n n)'''
+
+[[input]]
+kind = "module"
+name = "split"
+ref = "ising-chain-majoranas.split"
+type = '''(n : ℕ) [NeZero n]
+    {γ : ℕ → SpinWords n 2 →L[ℂ] SpinWords n 2} (hγ : ∀ x < 2 * n, γ x = chainMajorana n x)
+    {σ : ℂ} (hσ : σ = 1 ∨ σ = -1) (hs : γ (2 * n) = -σ • γ 0) {ξ : SpinWords n 2}
+    (hξ : spinString n n ξ = σ • ξ) :
+    isingChainHamiltonian n ξ = majoranaRingHamiltonian (2 * n) γ ξ + (n : ℂ) • ξ'''
+
+[[input]]
+kind = "module"
+name = "embedding"
+ref = "ising-chain-sectors.embedding"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (r : ℕ) [NeZero (2 * r)] :
+    ∃ V : SpinWords (2 * r) 2 →ₗᵢ[ℂ] WithLp 2 (H × H), IsIsingChainEmbedding c Ω j r V'''
+
+[[input]]
+kind = "module"
+name = "period"
+ref = "periodic-majorana-ring.period"
+type = '''(r x : ℕ) :
+    majoranaPeriodicSite r (x + 4 * r) = majoranaPeriodicSite r x'''
+
+[[input]]
+kind = "module"
+name = "seam"
+ref = "majorana-ring.seam"
+type = '''{r : ℕ} (hr : 0 < r) (x : ℕ) : majoranaSite r (x + 4 * r) = -majoranaSite r x'''
+
+[[input]]
+kind = "module"
+name = "hamiltonian"
+ref = "periodic-ring-energy.hamiltonian"
+type = '''{F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F] {r : ℕ}
+    {c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    majoranaRingHamiltonian (4 * r) (fun x ↦ c (majoranaPeriodicSite r x)) =
+      ((majoranaRingGroundEnergy (4 * r) + Real.tan (Real.pi / (8 * r)) : ℝ) : ℂ) • 1 +
+        ∑ p : Fin 2 × Fin r, (2 * Real.sin (2 * Real.pi * (p.2 + p.1) / (4 * r)) : ℂ) •
+          (fieldCreation c (EuclideanSpace.single p 1) *
+            fieldAnnihilation c (EuclideanSpace.single p 1))'''
+
+[[input]]
+kind = "module"
+name = "ground"
+ref = "periodic-ring-energy.ground"
+type = ''':
+    (∀ r : ℕ, 0 < r → 1 / 8 ≤ r / Real.pi * Real.tan (Real.pi / (8 * r))) ∧
+      Tendsto (fun r : ℕ ↦ r / Real.pi * Real.tan (Real.pi / (8 * r))) atTop (𝓝 (1 / 8))'''
+
+[[input]]
+kind = "module"
+name = "bounds"
+ref = "periodic-ring-energy.bounds"
+type = ''':
+    (∀ r m : ℕ, m ≤ r → 2 / Real.pi * m ≤
+        r / Real.pi * (2 * Real.sin (2 * Real.pi * m / (4 * r))) ∧
+      r / Real.pi * (2 * Real.sin (2 * Real.pi * m / (4 * r))) ≤ m) ∧
+    ∀ m : ℕ, Tendsto (fun r : ℕ ↦ r / Real.pi * (2 * Real.sin (2 * Real.pi * m / (4 * r)))) atTop
+      (𝓝 (m : ℝ))'''
+
+[[input]]
+kind = "module"
+name = "majorana_ring_energy_hamiltonian"
+ref = "majorana-ring-energy.hamiltonian"
+type = '''{F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {r : ℕ} {c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hr : 0 < r) (hc : IsFockRep c Ω) :
+    majoranaRingHamiltonian (4 * r) (fun x ↦ c (majoranaSite r x)) = (majoranaRingGroundEnergy (4 * r) : ℂ) • 1 +
+      ∑ p : Fin 2 × Fin r, (2 * Real.sin (2 * Real.pi * (p.2 + 1 / 2) / (4 * r)) : ℂ) •
+        (fieldCreation c (EuclideanSpace.single p 1) *
+          fieldAnnihilation c (EuclideanSpace.single p 1))'''
+
+[[input]]
+kind = "module"
+name = "majorana_ring_energy_bounds"
+ref = "majorana-ring-energy.bounds"
+type = '''{r m : ℕ} (hm : m < r) :
+    2 / Real.pi * (m + 1 / 2) ≤
+        r / Real.pi * (2 * Real.sin (2 * Real.pi * (m + 1 / 2) / (4 * r))) ∧
+      r / Real.pi * (2 * Real.sin (2 * Real.pi * (m + 1 / 2) / (4 * r))) ≤ m + 1 / 2 ∧
+      (m + 1 / 2 : ℝ) - r / Real.pi * (2 * Real.sin (2 * Real.pi * (m + 1 / 2) / (4 * r))) ≤
+        Real.pi ^ 2 * (m + 1 / 2) ^ 3 / (24 * r ^ 2)'''
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "majorana-ring-heat.heat"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
+    ∃ X : H →L[ℂ] H, 0 ≤ X ∧ X ≤ 1 ∧ Function.Injective X ∧
+      (∀ t : ℝ, 0 < t → extendedTraceNorm (X ^ t) ≠ ⊤) ∧
+      (∀ ξ, X ξ = ξ ↔ ∃ z : ℂ, j ξ = z • Ω) ∧
+      (∀ s : ℝ, ∃ (u : unitary (TwoBranchL2 →L[ℂ] TwoBranchL2)) (V : unitary (F →L[ℂ] F)),
+        (∀ p, (u : TwoBranchL2 →L[ℂ] TwoBranchL2) (twoBranchBasisVector p) =
+          Complex.exp (s * (p.2 + 1 / 2) * Complex.I) • twoBranchBasisVector p) ∧
+        (V : F →L[ℂ] F) Ω = Ω ∧ (∀ f, (V : F →L[ℂ] F) * c f = c ((u : _ →L[ℂ] _) f) * V) ∧
+        ∀ ξ, j (stripUnitary X s ξ) = (V : F →L[ℂ] F) (j ξ)) ∧
+      ∀ {F' : ℕ → Type u} {K : ℕ → Type v} [∀ r, NormedAddCommGroup (F' r)]
+        [∀ r, InnerProductSpace ℂ (F' r)] [∀ r, CompleteSpace (F' r)]
+        [∀ r, NormedAddCommGroup (K r)] [∀ r, InnerProductSpace ℂ (K r)]
+        [∀ r, FiniteDimensional ℂ (K r)] [∀ r, CompleteSpace (K r)]
+        {c' : ∀ r, MajoranaRingModes r →ₗ[ℝ] (F' r →L[ℂ] F' r)} {Ω' : ∀ r, F' r}
+        {j' : ∀ r, K r →ₗᵢ[ℂ] F' r}
+        (hc' : ∀ r, IsFockRep (c' r) (Ω' r)) (hj' : ∀ r, IsEvenPart (c' r) (Ω' r) (j' r))
+        (U : ∀ r, F' r →ₗᵢ[ℂ] F) (hU : ∀ r, U r (Ω' r) = Ω)
+        (hUc : ∀ r f x, U r (c' r f x) = c (majoranaRingEmbedding r f) (U r x))
+        (V : ∀ r, K r →ₗᵢ[ℂ] H) (hV : ∀ r x, j (V r x) = U r (j' r x)) (t : ℝ), 0 < t →
+        (∃ C : NNReal, ∀ r, extendedTraceNorm
+          (NormedSpace.exp ((-t : ℂ) • majoranaRingGenerator r (c' r) (j' r))) ≤ C) ∧
+        ∃ P : HeatLimit atTop K H H,
+          (∀ r, P.heat r = NormedSpace.exp ((-t : ℂ) • majoranaRingGenerator r (c' r) (j' r))) ∧
+          P.limitHeat = X ^ t ∧ P.emb = V ∧ P.limitEmb = LinearIsometry.id'''
+
+[[input]]
+kind = "module"
+name = "sum"
+ref = "majorana-heat.sum"
+type = '''{t : ℝ} (ht : 0 < t) :
+    Summable fun S : Finset ℕ ↦ Real.exp (-(t * ∑ n ∈ S, ((n : ℝ) + 1 / 2)))'''
+
+[[input]]
+kind = "module"
+name = "diagonal"
+ref = "majorana-heat.diagonal"
+type = '''{ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (b : HilbertBasis ι ℂ H) (o : ι) (E : ι → ℝ) (hE : ∀ i, 0 ≤ E i)
+    (ho : ∀ i, E i = 0 ↔ i = o) (hs : ∀ t : ℝ, 0 < t → Summable fun i ↦ Real.exp (-(t * E i)))
+    (R : ℝ → unitary (H →L[ℂ] H))
+    (hR : ∀ t i, (R t : H →L[ℂ] H) (b i) = Complex.exp (t * E i * Complex.I) • b i) :
+    ∃ X : H →L[ℂ] H, (∀ i, X (b i) = (Real.exp (-E i) : ℂ) • b i) ∧
+      NetDynamics (b o) (fun x ↦ R (2 * Real.pi * x)) X ∧
+      ∀ t, (R t : H →L[ℂ] H) = stripUnitary X t'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "fock-isometry.isometry"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc : IsFockRep c Ω) (hc₂ : IsFockRep c₂ Ω₂)
+    (u : h →ₗᵢ[ℂ] h₂) :
+    ∃! U : F →ₗᵢ[ℂ] F₂, U Ω = Ω₂ ∧ ∀ f x, U (c f x) = c₂ (u f) (U x)'''
+
+[[input]]
+kind = "module"
+name = "basis"
+ref = "fock-isometry.basis"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {ι : Type*} [LinearOrder ι]
+    (e : HilbertBasis ι ℂ h) :
+    ∃ b : HilbertBasis (Finset ι) ℂ F,
+      (∀ S, b S = ((S.sort (· ≤ ·)).map fun i ↦ fieldCreation c (e i)).prod Ω) ∧
+      (∀ S i, fieldCreation c (e i) (fieldAnnihilation c (e i) (b S)) = if i ∈ S then b S else 0) ∧
+      ∀ {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
+          (Even S.card → b S ∈ Set.range j) ∧
+          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)'''
+
+[[input]]
+kind = "module"
+name = "parity"
+ref = "fock-representation-rules.parity"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) (x : F) :
+    (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_basis"
+ref = "fock-representation-rules.basis"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {ι : Type*} (e : HilbertBasis ι ℂ h) :
+    ∃ b : HilbertBasis (Finset ι) ℂ F, b ∅ = Ω ∧
+      (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
+          (Even S.card → b S ∈ Set.range j) ∧
+          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)) ∧
+      ∀ (u : h →ₗ[ℂ] h) (z : ι → ℂ) (U : F →L[ℂ] F), (∀ i, u (e i) = z i • e i) → U Ω = Ω →
+        (∀ f, U * c f = c (u f) * U) → ∀ S, U (b S) = (∏ i ∈ S, z i) • b S'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "field-creation"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-one-particle"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-basis"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-string"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-sum-two"
+
+[[input]]
+kind = "definition"
+ref = "ising-chain-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "ising-chain-generator"
+
+[[input]]
+kind = "definition"
+ref = "ising-chain-embedding"
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[output]]
+name = "heat"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
+    ∃ (b : HilbertBasis {S : Finset (Fin 2 ×ₗ ℕ) // Even S.card} ℂ H) (X X' : H →L[ℂ] H)
+      (Y : WithLp 2 (H × H) →L[ℂ] WithLp 2 (H × H))
+      (V : ∀ k : ℕ, SpinWords (2 * (k + 1)) 2 →ₗᵢ[ℂ] WithLp 2 (H × H)),
+      -- the energies of the two summands
+      (∀ S, j (b S) = ((S.1.sort (· ≤ ·)).map fun p ↦
+        fieldCreation c (twoBranchBasisVector (ofLex p))).prod Ω) ∧
+      (∀ S, X (b S) = (Real.exp (-∑ p ∈ S.1, (((ofLex p).2 : ℝ) + 1 / 2)) : ℂ) • b S) ∧
+      (∀ S, X' (b S) =
+        (Real.exp (-(1 / 8 + ∑ p ∈ S.1, (((ofLex p).2 : ℝ) + (ofLex p).1))) : ℂ) • b S) ∧
+      (∀ ξ, Y ξ = WithLp.toLp 2 (X ξ.fst, X' ξ.snd)) ∧
+      0 ≤ Y ∧ Y ≤ 1 ∧ Function.Injective Y ∧
+      -- the comparison isometries
+      (∀ k, IsIsingChainEmbedding c Ω j (k + 1) (V k)) ∧
+      -- the heats and the partition functions
+      ∀ t : ℝ, 0 < t →
+        (∃ P : HeatLimit atTop (fun k : ℕ ↦ SpinWords (2 * (k + 1)) 2)
+            (WithLp 2 (H × H)) (WithLp 2 (H × H)),
+          (∀ k, P.heat k = NormedSpace.exp ((-t : ℂ) • isingChainGenerator (2 * (k + 1)))) ∧
+          P.limitHeat = Y ^ t ∧ P.emb = V ∧ P.limitEmb = LinearIsometry.id) ∧
+        (Summable fun S : {S : Finset (Fin 2 ×ₗ ℕ) // Even S.card} ↦
+          Real.exp (-(t * ∑ p ∈ S.1, (((ofLex p).2 : ℝ) + 1 / 2)))) ∧
+        (Summable fun S : {S : Finset (Fin 2 ×ₗ ℕ) // Even S.card} ↦
+          Real.exp (-(t * (1 / 8 + ∑ p ∈ S.1, (((ofLex p).2 : ℝ) + (ofLex p).1))))) ∧
+        Tendsto (fun k : ℕ ↦ LinearMap.trace ℂ _
+            (NormedSpace.exp ((-t : ℂ) • isingChainGenerator (2 * (k + 1)))).toLinearMap) atTop
+          (𝓝 ((∑' S : {S : Finset (Fin 2 ×ₗ ℕ) // Even S.card}, Real.exp (-(t * ∑ p ∈ S.1, (((ofLex p).2 : ℝ) + 1 / 2))) +
+            ∑' S : {S : Finset (Fin 2 ×ₗ ℕ) // Even S.card}, Real.exp
+              (-(t * (1 / 8 + ∑ p ∈ S.1, (((ofLex p).2 : ℝ) + (ofLex p).1)))) : ℝ) : ℂ))'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\TwoBr$ on $F$ with an even part $j\colon H\to F$ \dref{fock-representation} \dref{fock-even-part} \dref{two-branch-one-particle}. In the following $S$ runs through the finite subsets of $\{0,1\}\times\NN$ with an even number of elements, and $H\oplus H$ is the Hilbert direct sum \dref{hilbert-sum-two}. There are a Hilbert basis $(b_S)$ of $H$, operators $X,X'\in\BH{H}$ and $Y\in\BH{H\oplus H}$, and for every $k\in\NN$ a linear isometry $V_k$ of the spin word space of $2(k+1)$ letters with two values \dref{spin-word-space} into $H\oplus H$ such that:
+
+(i) $jb_S$ is the product of the creation parts of $c$ at the $\TwoBrVec{\beta}{m}$, $(\beta,m)\in S$, in lexicographic order, applied to $\Omega$ \dref{field-creation} \dref{two-branch-basis};
+
+(ii) $Xb_S=\exp\bigl(-\sum_{(\beta,m)\in S}(m+\frac12)\bigr)b_S$ and $X'b_S=\exp\bigl(-\frac18-\sum_{(\beta,m)\in S}(m+\beta)\bigr)b_S$;
+
+(iii) $Y(\xi,\eta)=(X\xi,X'\eta)$, $0\le Y\le\one$ \dref{loewner-order} and $Y$ is injective;
+
+(iv) $V_k$ compares the chain of $2(k+1)$ spins with the two branches \dref{ising-chain-embedding};
+
+(v) for every $t>0$ the heats $\ee^{-t\IsingGen{2(k+1)}}$ \dref{ising-chain-generator} \dref{operator-exponential} with the isometries $V_k$ form a heat limit as $k\to\infty$ with limit heat $Y^t$ on $H\oplus H$ \dref{heat-limit}. The comparison space is $H\oplus H$ and the isometry of the limit is the identity;
+
+(vi) for every $t>0$ the two sums over $S$ that follow are finite, and $$\Tr\ee^{-t\IsingGen{2(k+1)}}\to\sum_S\exp\Bigl(-t\sum_{(\beta,m)\in S}(m+\tfrac12)\Bigr)+\sum_S\exp\Bigl(-t\bigl(\tfrac18+\sum_{(\beta,m)\in S}(m+\beta)\bigr)\Bigr)$$ as $k\to\infty$.'''
+lean = "CftAnyons.exists_criticalIsingChain_limit"
