@@ -1,0 +1,212 @@
+import CftAnyons.Defs.FermionicLocalisation
+import CftAnyons.Defs.EvenAlgebra
+import CftAnyons.Defs.FockRepresentation
+import CftAnyons.Defs.MobiusSector
+import CftAnyons.Defs.MajoranaMultipletSpace
+import CftAnyons.Defs.RamondVector
+import CftAnyons.Defs.RamondAction
+import CftAnyons.Defs.LocalMobiusNet
+import CftAnyons.Results.Nets.MobiusSectorsRealised
+import CftAnyons.Results.Fusion.CyclicPunctures
+
+open ContinuousLinearMap
+namespace CftAnyons
+open mobiusCover
+universe w
+local notation "PSL" => Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ
+local notation "ℓ" => lp (fun _ : ℕ ↦ ℂ) 2
+local notation "ℓ^" ι => PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2
+
+/-- new definition: `B` puts the vectors of the real periodic functions of several fermions into a complex
+Hilbert space, complex linear away from the mean values, and leaves out at most one real direction. -/
+structure IsRamondFrame {ι : Type*} [Fintype ι] {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    (B : (ℓ^ ι) →L[ℝ] h) : Prop where
+  norm_map : ∀ y : ℓ^ ι, (∀ i, (y i 0).im = 0) → ‖B y‖ = ‖y‖
+  map_I_smul : ∀ y : ℓ^ ι, (∀ i, y i 0 = 0) → B (Complex.I • y) = Complex.I • B y
+  defect : ∀ u v : h, (∀ y : ℓ^ ι, (∀ i, (y i 0).im = 0) → (inner ℂ (B y) u).re = 0 ∧ (inner ℂ (B y) v).re = 0) →
+    ∃ s t : ℝ, (s ≠ 0 ∨ t ≠ 0) ∧ s • u + t • v = 0
+
+section frame
+variable {ι : Type} [Fintype ι]
+
+theorem exists_isRamondFrame (ι : Type) [Fintype ι] [Nonempty ι] :
+    ∃ (κ : Type) (B : (ℓ^ ι) →L[ℝ] lp (fun _ : κ ↦ ℂ) 2), IsRamondFrame B := sorry
+
+theorem IsRamondFrame.even_card_iff {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {B : (ℓ^ ι) →L[ℝ] h} (hB : IsRamondFrame B) :
+    Even (Fintype.card ι) ↔ ∀ v, ∃ y : ℓ^ ι, (∀ i, (y i 0).im = 0) ∧ B y = v := sorry
+
+/-- the frame is adapted to the energies: a basis of `h` with natural energies. -/
+theorem IsRamondFrame.exists_representation [Nonempty ι] {h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [CompleteSpace h] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {B : (ℓ^ ι) →L[ℝ] h} (hB : IsRamondFrame B)
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ V : mobiusCover →* unitary (F →L[ℂ] F),
+      (∀ ξ : F, Continuous fun g ↦ (V g : F →L[ℂ] F) ξ) ∧
+      (∀ (g : mobiusCover) (r : ℓ →L[ℝ] ℓ), IsRamondAction g r →
+        ∀ y y' : ℓ^ ι, (∀ i, (y i 0).im = 0) → (∀ i, y' i = r (y i)) →
+          (V g : F →L[ℂ] F) * c (B y) = c (B y') * (V g : F →L[ℂ] F)) ∧
+      (∀ P : F →L[ℂ] F, P Ω = Ω → (∀ f, P * c f = -(c f * P)) → ∀ g, Commute P (V g : F →L[ℂ] F)) ∧
+      HasTraceClassHeat V ∧ HasConformalWeight V (Fintype.card ι / 16) ∧
+      ∀ x : ℝ, (V (rot x) : F →L[ℂ] F) Ω =
+        Complex.exp (2 * Real.pi * (Fintype.card ι / 16) * x * Complex.I) • Ω := sorry
+
+theorem IsRamondFrame.exists_extension {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [CompleteSpace h] [Nonempty ι] {B : (ℓ^ ι) →L[ℝ] h} (hB : IsRamondFrame B) (I : ProperArc) {a : ℝ}
+    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ))) :
+    ∃ S : (ℓ^ ι) ≃ₗᵢ[ℝ] h,
+      (∀ x ∈ majoranaMultipletSpace ι I, ∀ y : ℓ^ ι, (∀ i, IsRamondCut a (x i) (y i)) → S x = B y) ∧
+      ∀ (κ : Type) (e : HilbertBasis κ ℂ (ℓ^ ι)),
+        Summable fun k ↦ ‖S (e k) + Complex.I • S (Complex.I • e k)‖ ^ 2 := sorry
+
+/-- `T` commutes with the pairs of fields of every arc. -/
+theorem IsRamondFrame.eq_smul_add_smul {h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] [Nonempty ι]
+    {B : (ℓ^ ι) →L[ℝ] h} (hB : IsRamondFrame B)
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {P : F →L[ℂ] F}
+    (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) {T : F →L[ℂ] F} (hTP : Commute P T)
+    (hT : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+      ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I, ∀ y y' : ℓ^ ι,
+        (∀ i, IsRamondCut a (x i) (y i)) → (∀ i, IsRamondCut a (x' i) (y' i)) → Commute T (c (B y) * c (B y'))) :
+    ∃ z w : ℂ, T = z • 1 + w • P := sorry
+
+theorem exists_isMobiusSector_ramondMultiplet (ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {F H h₂ F₂ K : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [CompleteSpace h₂]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : (ℓ^ ι) →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {B : (ℓ^ ι) →L[ℝ] h₂} (hB : IsRamondFrame B)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂) {P : F₂ →L[ℂ] F₂}
+    (hP : P Ω₂ = Ω₂) (hPc : ∀ f, P * c₂ f = -(c₂ f * P)) {j₂ : K →ₗᵢ[ℂ] F₂} {σ : ℤˣ}
+    (hj₂ : ∀ ξ, ξ ∈ Set.range j₂ ↔ P ξ = σ • ξ) (hσ : σ = 1 ∨ Even (Fintype.card ι))
+    {A : LocalMobiusNet H} (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaMultipletSpace ι I))
+    (hU : ∀ (m : PSL) (s : ℓ →L[ℂ] ℓ) (r : (ℓ^ ι) →L[ℂ] (ℓ^ ι)) (W : F →L[ℂ] F),
+      (∀ (S : Set (OnePoint ℝ)) (x : ℓ), s x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
+      (∀ x i, r x i = s (x i)) →
+      W Ω = Ω → (∀ f, W * c f = c (r f) * W) → ∀ x, j ((A.U m : H →L[ℂ] H) x) = W (j x)) :
+    ∃ (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (V : mobiusCover →* unitary (K →L[ℂ] K)),
+      A.IsMobiusSector π V ∧ HasTraceClassHeat V ∧ HasConformalWeight V (Fintype.card ι / 16) ∧
+      ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+        ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I, ∀ y y' : ℓ^ ι,
+          (∀ i, IsRamondCut a (x i) (y i)) → (∀ i, IsRamondCut a (x' i) (y' i)) → ∀ ξ,
+            j₂ (π I (adjoint j.toContinuousLinearMap ∘L (c x * c x') ∘L j.toContinuousLinearMap) ξ) =
+              c₂ (B y) (c₂ (B y') (j₂ ξ)) := sorry
+
+/-- circle sign: `π` acts by pairs of periodic fields, `π'` by pairs of the original fields. -/
+theorem eq_zero_of_ramond_of_multiplet {ι : Type} [Fintype ι] [Nonempty ι]
+    {F H h₂ F₂ K K' : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [CompleteSpace h₂]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [CompleteSpace K']
+    {c : (ℓ^ ι) →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {B : (ℓ^ ι) →L[ℝ] h₂} (hB : IsRamondFrame B)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j₂ : K →ₗᵢ[ℂ] F₂} {j' : K' →ₗᵢ[ℂ] F} {q : (ℓ^ ι) → (ℓ^ ι) → (H →L[ℂ] H)}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {π' : ProperArc → (H →L[ℂ] H) → (K' →L[ℂ] K')}
+    (hπ : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+      ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I, ∀ y y' : ℓ^ ι,
+        (∀ i, IsRamondCut a (x i) (y i)) → (∀ i, IsRamondCut a (x' i) (y' i)) → ∀ ξ,
+          j₂ (π I (q x x') ξ) = c₂ (B y) (c₂ (B y') (j₂ ξ)))
+    (hπ' : ∀ I : ProperArc, ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I, ∀ ξ,
+      j' (π' I (q x x') ξ) = c x (c x' (j' ξ)))
+    {T : K →L[ℂ] K'} (hT : ∀ I : ProperArc, ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I,
+      T ∘L π I (q x x') = π' I (q x x') ∘L T) : T = 0 := sorry
+
+/-- even number of fermions: the two parts are not equivalent. -/
+theorem IsRamondFrame.eq_zero_of_even_of_odd {ι : Type} [Fintype ι] [Nonempty ι] (hι : Even (Fintype.card ι))
+    {H h₂ F₂ K K' : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [CompleteSpace h₂]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [CompleteSpace K']
+    {B : (ℓ^ ι) →L[ℝ] h₂} (hB : IsRamondFrame B)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j₂ : K →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂) {j₃ : K' →ₗᵢ[ℂ] F₂}
+    (hj₃ : LinearMap.range j₃.toLinearMap = (LinearMap.range j₂.toLinearMap)ᗮ)
+    {q : (ℓ^ ι) → (ℓ^ ι) → (H →L[ℂ] H)}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {π' : ProperArc → (H →L[ℂ] H) → (K' →L[ℂ] K')}
+    (hπ : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+      ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I, ∀ y y' : ℓ^ ι,
+        (∀ i, IsRamondCut a (x i) (y i)) → (∀ i, IsRamondCut a (x' i) (y' i)) →
+          (∀ ξ, j₂ (π I (q x x') ξ) = c₂ (B y) (c₂ (B y') (j₂ ξ))) ∧
+          ∀ ξ, j₃ (π' I (q x x') ξ) = c₂ (B y) (c₂ (B y') (j₃ ξ)))
+    {T : K →L[ℂ] K'} (hT : ∀ I : ProperArc, ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I,
+      T ∘L π I (q x x') = π' I (q x x') ∘L T) : T = 0 := sorry
+
+/-- two frames give the same pair of parts up to a unitary: nothing depends on the choice of the frame. -/
+theorem IsRamondFrame.exists_equiv [Nonempty ι] {h h' F F' : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup h'] [InnerProductSpace ℂ h'] [CompleteSpace h']
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F'] [InnerProductSpace ℂ F'] [CompleteSpace F']
+    {B : (ℓ^ ι) →L[ℝ] h} (hB : IsRamondFrame B) {B' : (ℓ^ ι) →L[ℝ] h'} (hB' : IsRamondFrame B')
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c' : h' →ₗ[ℝ] (F' →L[ℂ] F')} {Ω' : F'} (hc' : IsFockRep c' Ω')
+    {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P))
+    {P' : F' →L[ℂ] F'} (hP' : P' Ω' = Ω') (hPc' : ∀ f, P' * c' f = -(c' f * P')) :
+    ∃ (U : F ≃ₗᵢ[ℂ] F') (σ : ℤˣ), (¬ Even (Fintype.card ι) → σ = 1) ∧ (∀ y : ℓ^ ι, (∀ i, (y i 0).im = 0) → ∀ ξ, U (c (B y) ξ) = c' (B' y) (U ξ)) ∧
+      ∀ ξ, U (P ξ) = σ • P' (U ξ) := sorry
+end frame
+
+open CategoryTheory CategoryTheory.Center GradedHilb CategoryTheory.ExactPairing in
+theorem realised (ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι] :
+    ∃ (u : UnitSite (GradedHilb (Multiplicative (ZMod 16))))
+      (D' : (Center.isUnitary (GradedHilb (Multiplicative (ZMod 16)))).FullSubcategory)
+      (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1) (_ : @IsStandard _ _ _ _ _ _ P)
+      (ζ : Option {σ : ℤˣ // σ = 1 ∨ Even (Fintype.card ι)} → Puncture (GradedHilb (Multiplicative (ZMod 16)))),
+      u.power = 1 ∧ IsGeneratingSite u.unitaryObj.obj.1 ∧ IsCentralPairing u.unitaryObj D' ∧
+      (ζ none).obj.obj.1 = GradedHilb.point (Multiplicative.ofAdd 8) ∧
+      (∀ σ, (ζ (some σ)).obj.obj.1 = GradedHilb.point (Multiplicative.ofAdd ((σ.1 : ℤ) : ZMod 16))) ∧
+      IsTwistMatching (fun o : Option (Option {σ : ℤˣ // σ = 1 ∨ Even (Fintype.card ι)}) ↦ o.elim Puncture.unit ζ)
+        (fun o ↦ o.elim 0 fun o ↦ o.elim (1 / 2 : ℝ) fun _ ↦ Fintype.card ι / 16) ∧
+      ∀ {F H K₁ F₂ : Type w} {K₂ : {σ : ℤˣ // σ = 1 ∨ Even (Fintype.card ι)} → Type w} {h₂ : Type*}
+        [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+        [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        [NormedAddCommGroup K₁] [InnerProductSpace ℂ K₁] [CompleteSpace K₁]
+        [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+        [∀ σ, NormedAddCommGroup (K₂ σ)] [∀ σ, InnerProductSpace ℂ (K₂ σ)] [∀ σ, CompleteSpace (K₂ σ)]
+        [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [CompleteSpace h₂]
+        {c : (ℓ^ ι) →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}, IsFockRep c Ω →
+        ∀ {j : H →ₗᵢ[ℂ] F}, IsEvenPart c Ω j → ∀ {j₁ : K₁ →ₗᵢ[ℂ] F},
+        LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ →
+        ∀ {B : (ℓ^ ι) →L[ℝ] h₂}, IsRamondFrame B →
+        ∀ {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂}, IsFockRep c₂ Ω₂ →
+        ∀ {Q : F₂ →L[ℂ] F₂}, Q Ω₂ = Ω₂ → (∀ f, Q * c₂ f = -(c₂ f * Q)) →
+        ∀ {j₂ : ∀ σ, K₂ σ →ₗᵢ[ℂ] F₂}, (∀ σ ξ, ξ ∈ Set.range (j₂ σ) ↔ Q ξ = σ.1 • ξ) →
+        ∃ (A : LocalMobiusNet H) (X₀ : H →L[ℂ] H)
+          (π₁ : ProperArc → (H →L[ℂ] H) → (K₁ →L[ℂ] K₁)) (V₁ : mobiusCover →* unitary (K₁ →L[ℂ] K₁))
+          (X₁ : K₁ →L[ℂ] K₁)
+          (π₂ : ∀ σ, ProperArc → (H →L[ℂ] H) → (K₂ σ →L[ℂ] K₂ σ))
+          (V₂ : ∀ σ, mobiusCover →* unitary (K₂ σ →L[ℂ] K₂ σ)) (X₂ : ∀ σ, K₂ σ →L[ℂ] K₂ σ),
+          let Rot : ℝ → unitary (H →L[ℂ] H) := fun x ↦ A.U (mobiusRot (2 * Real.pi * x))
+          let q : (ℓ^ ι) → (ℓ^ ι) → (H →L[ℂ] H) := fun x x' ↦
+            adjoint j.toContinuousLinearMap ∘L (c x * c x') ∘L j.toContinuousLinearMap
+          (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaMultipletSpace ι I)) ∧
+          j A.vacuum = Ω ∧
+          (A.HasUniqueVacuum ∧ A.IsDiffeomorphismCovariant ∧ A.IsCompletelyRational ∧
+            HasTraceClassRotationHeat A.U ∧ A.toCircleNet.IsHaagDual) ∧
+          (∀ x : ℝ, (Rot x : H →L[ℂ] H) = stripUnitary X₀ (2 * Real.pi * x)) ∧
+          (A.IsMobiusSector π₁ V₁ ∧ HasTraceClassHeat V₁ ∧ HasConformalWeight V₁ (1 / 2) ∧
+            ∀ x : ℝ, (V₁ (rot x) : K₁ →L[ℂ] K₁) = stripUnitary X₁ (2 * Real.pi * x)) ∧
+          (∀ I : ProperArc, ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I, ∀ ξ,
+              j₁ (π₁ I (q x x') ξ) = c x (c x' (j₁ ξ))) ∧
+          (∀ σ, A.IsMobiusSector (π₂ σ) (V₂ σ) ∧ HasTraceClassHeat (V₂ σ) ∧
+            HasConformalWeight (V₂ σ) (Fintype.card ι / 16) ∧
+            ∀ x : ℝ, (V₂ σ (rot x) : K₂ σ →L[ℂ] K₂ σ) = stripUnitary (X₂ σ) (2 * Real.pi * x)) ∧
+          (∀ (σ) (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+            ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I, ∀ y y' : ℓ^ ι,
+              (∀ i, IsRamondCut a (x i) (y i)) → (∀ i, IsRamondCut a (x' i) (y' i)) → ∀ ξ,
+                j₂ σ (π₂ σ I (q x x') ξ) = c₂ (B y) (c₂ (B y') (j₂ σ ξ))) ∧
+          (∀ T : K₁ →L[ℂ] H, (∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L π₁ I a = a ∘L T) → T = 0) ∧
+          (∀ (σ) (T : K₂ σ →L[ℂ] H), (∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L π₂ σ I a = a ∘L T) → T = 0) ∧
+          (∀ (σ) (T : K₂ σ →L[ℂ] K₁),
+            (∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L π₂ σ I a = π₁ I a ∘L T) → T = 0) ∧
+          (∀ (σ τ) (T : K₂ σ →L[ℂ] K₂ τ), σ ≠ τ →
+            (∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L π₂ σ I a = π₂ τ I a ∘L T) → T = 0) ∧
+          SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet Rot X₀
+            (fun o ↦ o.elim (⟨K₁, π₁, fun x ↦ V₁ (rot x), X₁, 1 / 2⟩ : SectorData H)
+              fun σ ↦ ⟨K₂ σ, π₂ σ, fun x ↦ V₂ σ (rot x), X₂ σ, Fintype.card ι / 16⟩) ζ := sorry
+end CftAnyons
