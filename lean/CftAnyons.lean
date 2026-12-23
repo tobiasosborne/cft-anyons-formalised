@@ -1048,6 +1048,7 @@ import CftAnyons.Results.Nets.MajoranaRingLimitNet.Interaction
 import CftAnyons.Results.Nets.MajoranaRingLimitNet.UniformlyLocal
 import CftAnyons.Results.Nets.MajoranaRingNet
 import CftAnyons.Results.Nets.MajoranaSpaceRigidity
+import CftAnyons.Results.Nets.MajoranaVirasoro
 import CftAnyons.Results.Nets.MobiusCover
 import CftAnyons.Results.Nets.MobiusGenerators
 import CftAnyons.Results.Nets.MobiusSectorUnique
@@ -1105,6 +1106,7 @@ import CftAnyons.Results.Nets.SpinorDiffeos.HalfDensity
 import CftAnyons.Results.Nets.SpinorDiffeos.MobiusLinear
 import CftAnyons.Results.Nets.SpinorMobius
 import CftAnyons.Results.Nets.SpinorMobius.TurnRepresentation
+import CftAnyons.Results.Nets.SpinorMobiusGenerators
 import CftAnyons.Results.Nets.SplitArcAlgebras
 import CftAnyons.Results.Nets.StrongGateApproximation
 import CftAnyons.Results.Nets.TensorCommutation
