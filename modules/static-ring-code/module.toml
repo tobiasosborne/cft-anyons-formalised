@@ -235,7 +235,7 @@ name = "code"
 type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
     (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C)
-    [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing B B'] [IsStandard B B'] {n R : ℕ}
+    [ExactPairing z.1 a'] [ExactPairing B B'] [IsStandard B B'] {n R : ℕ}
     [NeZero (n * R)] {X S : Type*} [Fintype X] [DecidableEq X] [Fintype S] [DecidableEq S]
     {b : ChainLetter X S → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) (h : 2 ≤ n * R)
     (P Q : S → Matrix X X ℂ) (c : ℝ) (f : z.1 ⟶ 𝟙_ C) (u : ZMod (n * R) → ChainLetter X S) :
@@ -244,7 +244,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
         (chainHamiltonian n R P Q - (((n * R : ℕ) * c : ℝ) : ℂ) • 1)
           (EuclideanSpace.single u 1)⟫_ℂ •
         (f ≫ unitWord b (n * R) (w ∘ ZMod.finEquiv (n * R)))'''
-statement = '''Let $z$ be an object of the centre with unitary half-braiding and $B$ an object, both with standard solutions, $N=nR\ge2$, $b$ orthonormal copies of the unit in $B$ (\dref{unit-copies}) indexed by the letters of the chain over finite sets $X$ and $S$ (\dref{chain-letter}), $P_\alpha,Q_\alpha$, $\alpha\in S$, matrices on $\ell^2(X)$, $c\in\RR$, $H$ the static Hamiltonian of $P$, $Q$ and $c$ on the ring of $N$ blocks $B$ (\dref{static-ring-hamiltonian}) and $L$ the chain Hamiltonian of $P$, $Q$ with $R$ sites per group (\dref{chain-hamiltonian}) minus $Nc\one$. For every $f$ from the underlying object of $z$ to $\funit$ and every word $u$ of $N$ letters, $H(b_uf)=\sum_w\ip{\sv w}{L\sv u}\,b_wf$, with the unit words $b_w$ (\dref{unit-word}).'''
+statement = '''Let $z$ be an object of the centre with unitary half-braiding and $B$ an object, both with standard solutions (for $z$ any solution is enough here), $N=nR\ge2$, $b$ orthonormal copies of the unit in $B$ (\dref{unit-copies}) indexed by the letters of the chain over finite sets $X$ and $S$ (\dref{chain-letter}), $P_\alpha,Q_\alpha$, $\alpha\in S$, matrices on $\ell^2(X)$, $c\in\RR$, $H$ the static Hamiltonian of $P$, $Q$ and $c$ on the ring of $N$ blocks $B$ (\dref{static-ring-hamiltonian}) and $L$ the chain Hamiltonian of $P$, $Q$ with $R$ sites per group (\dref{chain-hamiltonian}) minus $Nc\one$. For every $f$ from the underlying object of $z$ to $\funit$ and every word $u$ of $N$ letters, $H(b_uf)=\sum_w\ip{\sv w}{L\sv u}\,b_wf$, with the unit words $b_w$ (\dref{unit-word}).'''
 lean = "CategoryTheory.Center.staticHamiltonian_comp_unitWord"
 
 [[output]]
@@ -281,7 +281,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     (hx : ∀ (f : z.1 ⟶ 𝟙_ C) (w : Fin (n * R) → ChainLetter X S),
       inner ℂ (E := RingSpace z a' B (n * R)) (f ≫ unitWord b (n * R) w) x = 0) :
     (R : ℝ) ^ 36 / 2 * ‖x‖ ^ 2 ≤ (⟪x, staticHamiltonian z a' B B' h b P Q c x⟫_ℂ).re'''
-statement = '''In the setting of \textbf{code} let $\kappa$ bound the norms of the matrices \dref{chain-site-matrix} and \dref{chain-bond-matrix} for $P$, $Q$ and the coupling $R^{-16}$ at every site, and let $N(2\kappa R^{32}+\abs c)\le\frac12R^{36}$. If $x$ is orthogonal to all vectors $b_wf$, then $\RePart\ip x{Hx}\ge\frac12R^{36}\norm x^2$.'''
+statement = '''In the setting of \textbf{code} let $\kappa$ bound the norms of the matrices \dref{chain-site-matrix} and \dref{chain-bond-matrix} for $P$, $Q$ and the coupling $R^{-16}$ for every $i\in\NN$, and let $N(2\kappa R^{32}+\abs c)\le\frac12R^{36}$. If $x$ is orthogonal to all vectors $b_wf$, then $\RePart\ip x{Hx}\ge\frac12R^{36}\norm x^2$.'''
 lean = "CategoryTheory.Center.staticHamiltonian_ge_of_orthogonal"
 
 [[output]]
