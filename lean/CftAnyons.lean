@@ -587,6 +587,7 @@ import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.EvenDuality
 import CftAnyons.Results.Fermion.EvenExpectations
 import CftAnyons.Results.Fermion.EvenSplit
+import CftAnyons.Results.Fermion.FockIsometry
 import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.GradedTensorFock
