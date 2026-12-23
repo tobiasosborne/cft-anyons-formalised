@@ -1,14 +1,14 @@
 # G20: all sectors of the even part of n real fermions, and a net whose sectors match a whole centre
 
-*sectors*, 2026-12-23. **A plan. Nothing here is proved in Lean.** The statements stand in `briefs/g20-statements.lean`, with `sorry`. Next: a fresh reader tries to break them, then the advisor
-decides (section 7).
+*sectors*, 2026-12-23. **A plan. No module of it is verified.** The statements stand in `briefs/g20-statements.lean`, with `sorry`. The advisor approved the plan on 2026-12-23. A fresh reader found
+no counterexample (`audits/2026-12-23-complete-sector-list-review.md`); the corrections are worked in here. The state and the next steps are in section 8.
 
 ## 1. Result of the test
 
 | Question | Verdict |
 |---|---|
 | (a) n even: exactly four | **Yes, on paper.** The bound of `disjoint-endomorphism-bound` with c = 1/4 and the four sectors of G17 exclude a fifth. One step is missing in the library and has a short proof: a locally normal representation is locally equivalent to the vacuum (3.1). |
-| (b) n = 16m: the list matches all simple objects of a centre | **Yes, on paper**, for the centre of the ℤ/2-graded Hilbert spaces. Missing: that the known punctures are all simple objects (3.5). |
+| (b) n = 16m: the list matches all simple objects of a centre | **Yes, on paper**, for the unitary centre of the ℤ/2-graded Hilbert spaces. Missing: that the known punctures are all simple objects (3.5). |
 | (c) n odd: exactly three | **Yes, on paper, and easier than expected.** A sector that violates Haag duality uses up one more place in the bound (3.2). So 3 + 1 = 4 for odd n. |
 
 **For n = 1 every input is on main today.** So the first complete list of the library can be the one of G12: the even part of one real fermion, with the weights 0, 1/2, 1/16. It does not wait for G17.
@@ -72,7 +72,7 @@ E(v_i* v_j) = 0 for i ≠ j. Let ρ = ρ₁ be irreducible and violate duality a
 2. For j ≠ 1, E(v_j* y) = E(v_j* b v) − E(v_j* v)E(x) = 0. Indeed b commutes with A(I₁), so v_j* b v intertwines ρ' and ρ_j' on A(I₁), and so does its expectation, which is 0 by `intertwiner-slices.vanish`.
 3. **Some b gives y ≠ 0.** Otherwise v*A(I₂)v ⊆ N. Each v*bv commutes with v*A(I₁)v = ρ'(A(I₁)). By the spatial split N is a tensor product. Every slice of v*bv in A(I₁) commutes with ρ'(A(I₁)), so with the
    whole representation (strong additivity), and is a scalar by irreducibility. So v*bv ∈ A(I₂), and b = v(v*bv)v* = σ(v*bv). Hence σ(A(I₂)) = A(I₂). But an operator that commutes with σ(A(J)) = A(J) for all
-   bounded J disjoint from I₂ lies in A(I₂), by strong additivity and Haag duality of A. So σ, and with it ρ, satisfies duality at I₂, a contradiction.
+   bounded J disjoint from I₂ lies in A(I₂), by Haag duality, strong additivity and inner continuity of A (`line-interval-duality.line_dual`). So σ, and with it ρ, satisfies duality at I₂, a contradiction.
 4. cy*y ≤ E(y*y), so E(y*y) ≠ 0. Scale y so that ‖E(y*y)‖ = 1. Then ‖y‖ ≥ 1. The index inequality for v₁, …, v_N, y gives c(N + yy*) ≤ 1, so **c(N + 1) ≤ 1**.
 
 **What it does not give.** One extra place in all, not one for each such sector, and not Σd² ≤ 1/c. For two or more sectors without duality one would have to add up whole isotypic parts. That is enough for one
@@ -84,7 +84,7 @@ chiral half, not for the product of two halves with n = 1, whose nine sectors ha
 
 Let π_i, i ∈ ι, be pairwise inequivalent irreducible representations of the net and σ another one that is equivalent to none. By 3.1 all are locally equivalent to the vacuum. By `sector-localisation.exists` each gives a
 transportable endomorphism of the line. Irreducibility and inequivalence pass from the circle to the bounded arcs, because an operator that intertwines on the bounded arcs intertwines on all proper arcs
-(`intertwiner-slices.extend`, strong additivity at the point ∞). So they are pairwise disjoint, and N + 1 sectors satisfy (N + 1)c ≤ 1, or (N + 2)c ≤ 1 if one violates duality at I₂. For c = 1/4 this excludes σ if
+(`intertwiner-slices.extend`, strong additivity at the point ∞, and inner continuity for the arcs that end at ∞; `circle-net-consequences.inner` gives it). So they are pairwise disjoint, and N + 1 sectors satisfy (N + 1)c ≤ 1, or (N + 2)c ≤ 1 if one violates duality at I₂. For c = 1/4 this excludes σ if
 
 - N = 4, or
 - N = 3 and one of the three violates Haag duality at I₂.
@@ -93,7 +93,8 @@ transportable endomorphism of the line. Irreducibility and inequivalence pass fr
 
 Let d be the unit vector of the one-particle space that is real-orthogonal to all periodic vectors: for n = 1 it is iδ₀, for odd n it is `ramond-frame-rules.missing`. Take unit vectors y from the arc I and y' from
 I', cut at the same end point of I, which lies in neither arc. On the even part of the Fock space let x = c₂(d)c₂(y) and x' = c₂(d)c₂(y').
-- x commutes with all products of two fields of I', because it anticommutes with each field. So it commutes with π(A(I')).
+- x commutes with each field of I', because both of its factors anticommute with it. So x commutes with the products of two fields of I'. With the unitary V that identifies π on I' with the
+  vacuum, V x V* commutes with the generators of A(I'), so with A(I'), and x commutes with π(A(I')).
 - In the same way x' commutes with π(A(I)).
 - xx' = −c₂(y)c₂(y') and x'x = −c₂(y')c₂(y) = c₂(y)c₂(y'). So x and x' anticommute, and they are unitary on a nonzero space. If x were in π(A(I)), it would commute with x'.
 
@@ -110,12 +111,13 @@ eigenvector in a component X_g, with a character χ. It is a nonzero morphism z_
 Weights 0, 1/2, m, m, so twists 1, −1, 1, 1. For G = ℤ/2 the four pairs (g, χ) have the twists χ(g) = 1, 1, 1, −1. The vacuum goes to the unit, the odd part to the pair with twist −1, the two periodic sectors to the two other
 pairs. Theorem T (`mobius-sectors-realised`) applies with the ℤ/2-graded spaces. It gives one sequence of lattice models for the whole list.
 
-- **The match is by twists alone.** The twists fix the odd part. They do not tell the vacuum from the two periodic sectors, and not those two from each other. The vacuum goes to the unit by construction.
+- **The match is one with equal twists, no more.** The twists fix the odd part. They do not tell the vacuum from the two periodic sectors, and not those two from each other. The vacuum goes to the unit by construction.
+- **Unitary centre.** The simple objects are those with a unitary half-braiding.
 - **Why 16.** For other even n the four twists are 1, −1, ζ, ζ with ζ = exp(2πin/16) ≠ 1. By the Gauss sum of the literature this is not the list of twists of a centre. This is an explanation, not a claim of a module.
 
 ## 4. Statements
 
-All in `briefs/g20-statements.lean`. New definitions, to be named in the database:
+All in `briefs/g20-statements.lean`. The four definitions are in the library since 2026-12-23 (merge c47470ed, `db/definitions/sector-lists.toml`):
 
 | Definition | Lean |
 |---|---|
@@ -123,46 +125,76 @@ All in `briefs/g20-statements.lean`. New definitions, to be named in the databas
 | equivalence of two representations on all proper arcs | `CircleNet.AreEquivalent` |
 | violation of Haag duality at an arc | `CircleNet.HasDualityDefect` |
 | complete list: irreducible, pairwise inequivalent, and every irreducible representation is equivalent to a member | `CircleNet.IsCompleteSectorList` |
-| `IsRamondFrame` | belongs to G17, only copied |
+
+`IsRamondFrame` belongs to G17 and is only copied into the statement file.
+
+**Corrected after the reading:**
+- The two final statements had lost the clauses that tie the heats to the rotations: `Rot x = stripUnitary X₀ (2πx)`, the spin, and `(S i).U x = stripUnitary (S i).X (2πx)`. Without them the energies of the lattice limit need not be those of
+  the rotations, and the words "the whole list is the scaling limit" would not be covered. They are back.
+- Module 6 has a second statement, `exists_completeSectorList_multiplet`: for every n ≥ 1 the net exists, with the complete list and the weights. Before, no single statement had the number and the weights together.
+- Module 4 has a third output, `defect`, for any number of fermions. Its hypothesis is local equivalence with the vacuum, so normality of π is not needed there.
 
 ## 5. Modules
 
-| | Module | Outputs | Rests on | Can start |
-|---|---|---|---|---|
-| 1 | `locally-vacuum-representation` | `separable`, `factor`, `equivalent` (3.1) | split-arc-algebras | now |
-| 2 | `defect-endomorphism-bound` | `index`, `main` (3.2) | disjoint-endomorphism-bound, intertwiner-slices, index-lower-bound | now |
-| 3 | `complete-sector-list` | `count`, `count_defect`, `complete` (3.3) | 1, 2, sector-localisation | now, against 1 and 2 |
-| 4 | `periodic-duality-defect` | `algebra`, `one` (3.4, n = 1) | ramond-one-particle, fock-representation-rules | now |
-| 5 | `majorana-sector-list` | `main`, `example` (n = 1, exactly three) | 3, 4, majorana-two-interval, ramond-sector, ramond-sectors-realised | after 3 and 4 |
-| 6 | `multiplet-sector-list` | `main` (every n ≥ 1) | 3, 4, localised-even-index, G17 stage 2 | after G17 |
-| 7 | `graded-centre-simples` | `main` (3.5) | cyclic-punctures, centre-semisimple | now |
-| 8 | `centre-matched-sectors` | `main` (n = 16m) | 6, 7, multiplet-sectors-realised, mobius-sectors-realised | last |
+| | Module | Outputs | Rests on |
+|---|---|---|---|
+| 1 | `locally-vacuum-representation` | `separable`, `factor`, `equivalent` (3.1) | split-arc-algebras |
+| 2 | `defect-endomorphism-bound` | `index`, `main` (3.2) | `disjoint-endomorphism-bound.orthogonal`, `intertwiner-slices.second` (both added), split-arc-algebras, spatial-split-from-split-property, line-interval-duality, circle-net-consequences |
+| 3 | `sector-list-bound` | `count`, `count_defect`, `complete` (3.3) | 1, 2, sector-localisation, disjoint-endomorphism-bound, intertwiner-slices, circle-net-consequences |
+| 4 | `periodic-duality-defect` | `algebra`, `defect`, `one` (3.4) | ramond-one-particle, fock-representation-rules, even-algebra-rules |
+| 5 | `majorana-sector-list` | `main`, `example` (n = 1, exactly three) | 3, 4, majorana-two-interval, ramond-sector, ramond-sectors-realised |
+| 6 | `multiplet-sector-list` | `main`, `exists` (every n ≥ 1) | 3, 4, localised-even-index, G17 stage 2 |
+| 7 | `graded-centre-simples` | `main` (3.5) | cyclic-punctures, centre-semisimple |
+| 8 | `centre-matched-sectors` | `main` (n = 16m) | 6, 7, multiplet-sectors-realised, mobius-sectors-realised |
 
-Four provers can start at once: 1, 2, 4 and 7. *index* knows of 2 and 3 and may need them for G19.
+**The two added outputs** (approved by the advisor on 2026-12-23; the old outputs and inputs stay word for word):
+- `disjoint-endomorphism-bound.orthogonal`: steps 2 to 7 of the proof there, with E(v_i* b v_j) = 0 for i ≠ j and every b ∈ A(I₂) instead of b = 1.
+- `intertwiner-slices.second`: ρ localised in I₁ and irreducible on the line, T ∈ A(I₁) ∨ A(I₂) commutes with ρ(A(I₁)). Then T ∈ A(I₂).
+
+Both modules are verified. So interface, Lamport proof and Lean proof of the new outputs reach main in one step, with the merge of module 2. Until then they stay on the branch t3/defect-endomorphism-bound.
 
 ## 6. Words
 
 Allowed once verified, each time with the class:
 - n = 1: "Up to unitary equivalence the net of the even part of one real chiral free fermion has exactly three irreducible locally normal representations on the circle. Their conformal weights are 0, 1/2 and 1/16."
 - n even: the same with "exactly four" and 0, 1/2, n/16, n/16. n odd: "exactly three", with 0, 1/2, n/16.
-- n = 16m: "Its four irreducible locally normal representations are matched one to one, by their twists, with all simple objects of the centre of the ℤ/2-graded Hilbert spaces, and the whole list is the scaling limit of one
-  sequence of lattice models for every ℓ < 1", with the meaning of ℓ as in G12.
+- n = 16m: "Its four irreducible locally normal representations are matched one to one, with equal twists, with all simple objects of the unitary centre of the ℤ/2-graded Hilbert spaces. The twists alone do not fix the match. For every ℓ
+  with 0 < ℓ < 1 the whole list is together the scaling limit of one sequence of lattice models", with the meaning of ℓ as in G12.
 
-Not allowed: fusion, braiding, "realises the centre", "equivalent to the centre", "the Ising category", "all representations", so(n) or a lattice theory.
+Not allowed: fusion, braiding, "realises the centre", "equivalent to the centre", "the Ising category", "all representations", "all sectors" without the class, so(n) or a lattice theory.
 
-## 7. Decisions for the advisor
+## 7. Decisions of the advisor, 2026-12-23
 
-1. **The four definitions** of section 4. The alternative is to write them out in every statement. I propose the definitions, because `IsCompleteSectorList` is what will be quoted.
-2. **Order.** I propose to bring n = 1 (modules 1 to 5) to main first, then 7, then 6 and 8 when G17 stage 2 is verified.
-3. **Reviews.** One review for each module. Module 7 is short general algebra; I would still have it reviewed, because the final sentence rests on "all simple objects".
-4. **Old notes.** When module 5 is verified, the notes of G12 that say "not all sectors" stay true for the modules they describe, and get a pointer to module 5. I would not change verified statements.
+1. The four definitions as written, with the class named in the notes.
+2. The order: n = 1 (modules 1 to 5) first, then 7, then 6 and 8 when G17 stage 2 is on main.
+3. The words of section 6.
+4. One review for each module, also for 7. The reading of the plan does not replace the review of a Lamport proof.
+5. `factor` keeps its form; *index* uses it in G19 and waits for a message when module 1 is on main.
+6. Before module 5 lands as verified, its final Lean statement goes to the advisor.
 
-## 8. Where it could break
+## 8. State on the evening of 2026-12-23, and the next steps
 
-For the reader, in my order of suspicion:
-1. 3.2, step 3: the slices of v*bv and the passage from A(I₁) to the whole representation.
-2. 3.1, step 1: that J, I₀, L and I can always be chosen, also for J close to the whole circle.
-3. Whether condition 3 of section 2 hides a commutation of far arcs. `sector-localisation` derives it from strong additivity.
-4. The cut at an end point of I in 3.4, and the sign when the cut changes.
-5. 3.5: the order of T_h and T_k in the hexagon, and that the eigenvalues form a character into the circle.
-6. `IsCompleteSectorList` quantifies over K in the universe of H. By 3.1 every irreducible representation lives on a separable space, so nothing is lost; module 3 states it for every universe.
+| | Module | State |
+|---|---|---|
+| | the four definitions of section 4 | in the library, merge c47470ed |
+| 1 | `locally-vacuum-representation` | **draft**: Lamport proof complete, unreviewed. On main. |
+| 2 | `defect-endomorphism-bound`, with the two added outputs | **draft, on the branch t3/defect-endomorphism-bound only**: Lamport proofs of all three complete, unreviewed. |
+| 3 | `sector-list-bound` | statements only. No interface yet. |
+| 4 | `periodic-duality-defect` | **draft**: Lamport proof complete, unreviewed. On main. |
+| 5 | `majorana-sector-list` | statements only |
+| 6 | `multiplet-sector-list` | statements only; waits for G17 stage 2 |
+| 7 | `graded-centre-simples` | **draft**: Lamport proof complete, unreviewed. On main. |
+| 8 | `centre-matched-sectors` | statements only; waits for 6 and 7 |
+
+No module of G20 is accepted or verified. So no sentence of section 6 may be used yet.
+
+**Lean experiments of the reader** for modules 2 and 3 are on the branch t3/sector-list-bound, in `briefs/g20-reader/`. The reader reports proofs without `sorry` of both outputs of module 2 and of the two counts of module 3, the latter with
+local equivalence to the vacuum as a hypothesis. They are not modules, and nobody has run them a second time. A prover may start from them.
+
+**Next steps, in this order:**
+1. One review each for modules 1, 2 and 4. The review of 2 also covers the added steps of `intertwiner-slices` (11 to 16) and of `disjoint-endomorphism-bound` (6, 7 and 13).
+2. Then the Lean proofs of 1, 2 and 4. For 4 decide first on the two inputs the prover asks for (`majorana-one-particle.arc_compl` and `.standard`); they shorten the Lean proof. Tell *index* when module 1 is on main.
+3. Module 2: accept all three modules on the branch, with the note "output added, approved by the advisor 2026-12-23", and merge interface, Lamport and Lean proofs together.
+4. Interface and proof of module 3; then module 5. Its final Lean statement goes to the advisor before it lands.
+5. Review and Lean proof of module 7.
+6. Modules 6 and 8 when G17 stage 2 is on main.

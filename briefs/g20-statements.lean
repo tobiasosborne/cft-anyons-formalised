@@ -1,3 +1,5 @@
+import CftAnyons.Defs.CompleteSectorList
+import CftAnyons.Defs.DualityDefect
 import CftAnyons.Defs.MajoranaMultipletSpace
 import CftAnyons.Defs.RamondAction
 import CftAnyons.Results.Fusion.CyclicPunctures
@@ -5,7 +7,9 @@ import CftAnyons.Results.Fusion.RamondSectorsRealised
 import CftAnyons.Results.Nets.DisjointEndomorphismBound
 import CftAnyons.Results.Nets.MobiusSectorsRealised
 
-/-! Statements of G20 (audits/2026-12-23-complete-sector-list-plan.md). No proofs. -/
+/-! Statements of G20 (audits/2026-12-23-complete-sector-list-plan.md). No proofs: every `sorry` is open.
+The definitions `CircleNet.IsIrreducibleRep`, `CircleNet.AreEquivalent`, `CircleNet.HasDualityDefect` and
+`CircleNet.IsCompleteSectorList` are in the library (db/definitions/sector-lists.toml). -/
 
 open ContinuousLinearMap Set
 namespace CftAnyons
@@ -14,57 +18,18 @@ universe w
 local notation "ℓ" => lp (fun _ : ℕ ↦ ℂ) 2
 local notation "ℓ^" ι => PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2
 
-/-! ### Definitions -/
+/-! ### Module 1: `locally-vacuum-representation` (separable, factor, equivalent) -/
 
-section defs
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-  {K K₁ K₂ : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-  [NormedAddCommGroup K₁] [InnerProductSpace ℂ K₁] [CompleteSpace K₁]
-  [NormedAddCommGroup K₂] [InnerProductSpace ℂ K₂] [CompleteSpace K₂]
-
-/-- new definition `irreducible-net-representation`: a locally normal family on all proper arcs, on a
-nonzero space, with trivial commutant. No covariance, no positivity, no separability, no localisation. -/
-structure CircleNet.IsIrreducibleRep (A : CircleNet H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) :
-    Prop where
-  nontrivial : Nontrivial K
-  family : A.IsLocallyNormalFamily univ π
-  irreducible : ∀ T : K →L[ℂ] K, (∀ I, ∀ a ∈ A.algebras I, Commute T (π I a)) → ∃ c : ℂ, T = c • 1
-
-/-- new definition `equivalent-net-representations` -/
-def CircleNet.AreEquivalent (A : CircleNet H) (π₁ : ProperArc → (H →L[ℂ] H) → (K₁ →L[ℂ] K₁))
-    (π₂ : ProperArc → (H →L[ℂ] H) → (K₂ →L[ℂ] K₂)) : Prop :=
-  ∃ V : K₁ ≃ₗᵢ[ℂ] K₂, ∀ I : ProperArc, ∀ a ∈ A.algebras I, ∀ ξ, V (π₁ I a ξ) = π₂ I a (V ξ)
-
-/-- new definition `duality-defect`: `π` violates Haag duality at the arc `I`. -/
-def CircleNet.HasDualityDefect (A : CircleNet H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
-    (I : ProperArc) : Prop :=
-  ∃ x : K →L[ℂ] K, (∀ a ∈ A.algebras I.compl, Commute x (π I.compl a)) ∧ ∀ a ∈ A.algebras I, x ≠ π I a
-end defs
-
-/-- new definition `complete-sector-list`: every irreducible locally normal representation of the net on the
-circle is equivalent to exactly one member. Of the data only `K` and `π` are used. -/
-structure CircleNet.IsCompleteSectorList {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [CompleteSpace H] (A : CircleNet H) {ι : Type*} (S : ι → SectorData H) : Prop where
-  rep : ∀ i, A.IsIrreducibleRep (S i).π
-  inequivalent : ∀ i k, A.AreEquivalent (S i).π (S k).π → i = k
-  complete : ∀ {K : Type w} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)), A.IsIrreducibleRep π → ∃ i, A.AreEquivalent π (S i).π
-
-/-! ### Module 1: `locally-vacuum-representation` -/
-
-section general
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-  [TopologicalSpace.SeparableSpace H] {A : CircleNet H}
-
-theorem CircleNet.IsIrreducibleRep.separableSpace {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
-    [CompleteSpace K] {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (hπ : A.IsIrreducibleRep π) :
+theorem CircleNet.IsIrreducibleRep.separableSpace {H K : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] {A : CircleNet H}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (hπ : A.IsIrreducibleRep π) :
     TopologicalSpace.SeparableSpace K := sorry
 
-/-- the common core, also for G19: two representations of one type I factor `F` on separable spaces, both with
-infinitely many orthogonal isometries in the commutant, are unitarily equivalent. One of them is the identity. -/
-theorem IsTypeIFactor.exists_equiv {F : VonNeumannAlgebra H} (hF : IsTypeIFactor F) {K : Type*}
-    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] [TopologicalSpace.SeparableSpace K]
-    [Nontrivial K] {π : (H →L[ℂ] H) → (K →L[ℂ] K)} (h₁ : π 1 = 1)
+theorem IsTypeIFactor.exists_equiv {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] [NormedAddCommGroup K]
+    [InnerProductSpace ℂ K] [CompleteSpace K] [TopologicalSpace.SeparableSpace K] [Nontrivial K]
+    {F : VonNeumannAlgebra H} (hF : IsTypeIFactor F) {π : (H →L[ℂ] H) → (K →L[ℂ] K)} (h₁ : π 1 = 1)
     (hadd : ∀ a ∈ F, ∀ b ∈ F, π (a + b) = π a + π b) (hsmul : ∀ z : ℂ, ∀ a ∈ F, π (z • a) = z • π a)
     (hmul : ∀ a ∈ F, ∀ b ∈ F, π (a * b) = π a * π b) (hstar : ∀ a ∈ F, π (star a) = star (π a))
     (hn : IsNormalOn F π) {s : ℕ → H →L[ℂ] H} (hs : ∀ m n, star (s m) * s n = if m = n then 1 else 0)
@@ -72,62 +37,123 @@ theorem IsTypeIFactor.exists_equiv {F : VonNeumannAlgebra H} (hF : IsTypeIFactor
     (ht : ∀ m n, star (t m) * t n = if m = n then 1 else 0) (htF : ∀ n, ∀ a ∈ F, Commute (t n) (π a)) :
     ∃ V : K ≃ₗᵢ[ℂ] H, ∀ a ∈ F, ∀ ξ, V (π a ξ) = a (V ξ) := sorry
 
-theorem CircleNet.IsLocallyNormalFamily.exists_equiv_vacuum (hs : A.HasSplitProperty)
-    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) {K : Type*} [NormedAddCommGroup K]
-    [InnerProductSpace ℂ K] [CompleteSpace K] [TopologicalSpace.SeparableSpace K] [Nontrivial K]
+theorem CircleNet.IsLocallyNormalFamily.exists_equiv_vacuum {H K : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [TopologicalSpace.SeparableSpace K] [Nontrivial K] {A : CircleNet H} (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1)
     {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (hπ : A.IsLocallyNormalFamily univ π) (J : ProperArc) :
     ∃ V : K ≃ₗᵢ[ℂ] H, ∀ a ∈ A.algebras J, ∀ ξ, V (π J a ξ) = a (V ξ) := sorry
 
-/-! ### Module 2: `defect-endomorphism-bound` -/
+/-! ### Added outputs, approved by the advisor: `intertwiner-slices.second` and
+`disjoint-endomorphism-bound.orthogonal`. They reach main only together with their Lean proofs. -/
 
-omit [TopologicalSpace.SeparableSpace H] in
-theorem IsNormalExpectation.smul_sum_mul_star_le_one {N M : VonNeumannAlgebra H}
+theorem CircleNet.IsLocalisedIn.mem_of_commute {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H} (hadd : A.IsStronglyAdditive)
+    (hs : A.HasSpatialSplit) {I₁ I₂ : ProperArc}
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    {ρ : (H →L[ℂ] H) → (H →L[ℂ] H)} (hρ : A.IsLocalisedIn ρ I₁)
+    (hirr : ∀ T : H →L[ℂ] H, (∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, Commute T (ρ a)) →
+      ∃ z : ℂ, T = z • 1) {T : H →L[ℂ] H} (hT : T ∈ A.twoArcAlgebra I₁ I₂)
+    (hTi : ∀ a ∈ A.algebras I₁, Commute T (ρ a)) : T ∈ A.algebras I₂ := sorry
+
+theorem CircleNet.exists_orthogonal_transporters {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] {A : CircleNet H}
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hs : A.HasSplitProperty) {I₁ I₂ : ProperArc}
+    (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)}
+    (hE : IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E) {ι : Type*}
+    {ρ : ι → (H →L[ℂ] H) → (H →L[ℂ] H)} (hρ : ∀ i, A.IsTransportable (ρ i))
+    (hd : Pairwise fun i j ↦ A.AreDisjoint (ρ i) (ρ j)) :
+    ∃ (σ τ : ι → (H →L[ℂ] H) → (H →L[ℂ] H)) (u v : ι → unitary (H →L[ℂ] H)),
+      (∀ i, A.IsLocalisedIn (σ i) I₁ ∧ A.IsLocalisedIn (τ i) I₂ ∧ (v i : H →L[ℂ] H) ∈ A.twoArcDual I₁ I₂ ∧
+        ∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J,
+          (u i : H →L[ℂ] H) * ρ i a = σ i a * (u i : H →L[ℂ] H) ∧
+            (v i : H →L[ℂ] H) * σ i a = τ i a * (v i : H →L[ℂ] H)) ∧
+      ∀ i j, i ≠ j → ∀ b ∈ A.algebras I₂, E (star (v i : H →L[ℂ] H) * b * (v j : H →L[ℂ] H)) = 0 := sorry
+
+/-! ### Module 2: `defect-endomorphism-bound` (index, main) -/
+
+theorem IsNormalExpectation.smul_sum_mul_star_le_one {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] {N M : VonNeumannAlgebra H}
     {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {c : ℝ}
     (hb : ∀ x ∈ M, 0 ≤ x → c • x ≤ E x) {ι : Type*} [Fintype ι] {u s : ι → H →L[ℂ] H}
     (hu : ∀ i, u i ∈ M) (hE₀ : ∀ i j, i ≠ j → E (star (u i) * u j) = 0)
     (hE₁ : ∀ i, E (star (u i) * u i) ≤ 1) (hs : ∀ i, s i ∈ N) (hss : ∀ i, star (s i) * s i = 1)
     (hss' : ∀ i j, i ≠ j → star (s i) * s j = 0) : c • ∑ i, u i * star (u i) ≤ 1 := sorry
 
-variable {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hH : A.IsHaagDual)
-  (hadd : A.IsStronglyAdditive) (hs : A.HasSplitProperty)
-  (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1)
-  {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
-  (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
-  {E : (H →L[ℂ] H) → (H →L[ℂ] H)}
-  (hE : IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E) {c : ℝ} (hc : 0 < c)
-  (hb : ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → c • x ≤ E x)
-include hR hH hadd hs hA h₁ h₂ h₁₂ hE hc hb
-
-theorem CircleNet.card_add_one_mul_le_one {ι : Type*} {ρ : ι → (H →L[ℂ] H) → (H →L[ℂ] H)}
-    (hρ : ∀ i, A.IsTransportable (ρ i)) (hd : Pairwise fun i j ↦ A.AreDisjoint (ρ i) (ρ j)) (i₀ : ι)
+theorem CircleNet.card_add_one_mul_le_one {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] {A : CircleNet H}
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) {I₁ I₂ : ProperArc}
+    (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)}
+    (hE : IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → c • x ≤ E x) {ι : Type*}
+    {ρ : ι → (H →L[ℂ] H) → (H →L[ℂ] H)} (hρ : ∀ i, A.IsTransportable (ρ i))
+    (hd : Pairwise fun i j ↦ A.AreDisjoint (ρ i) (ρ j)) (i₀ : ι)
     (hirr : ∀ T : H →L[ℂ] H, (∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, Commute T (ρ i₀ a)) →
       ∃ z : ℂ, T = z • 1)
     (hx : ∃ x : H →L[ℂ] H, (∀ J : ProperArc, J.IsBounded → Disjoint (J : Set (OnePoint ℝ)) I₂ →
       ∀ a ∈ A.algebras J, Commute x (ρ i₀ a)) ∧ ∀ a ∈ A.algebras I₂, x ≠ ρ i₀ a) :
     Finite ι ∧ (Nat.card ι + 1) * c ≤ 1 := sorry
 
-/-! ### Module 3: `complete-sector-list` -/
+/-! ### Module 3: `sector-list-bound` (count, count_defect, complete) -/
 
-variable {ι : Type*} {K : ι → Type*} [∀ i, NormedAddCommGroup (K i)] [∀ i, InnerProductSpace ℂ (K i)]
-  [∀ i, CompleteSpace (K i)] {π : ∀ i, ProperArc → (H →L[ℂ] H) → (K i →L[ℂ] K i)}
-  (hπ : ∀ i, A.IsIrreducibleRep (π i)) (hne : ∀ i k, A.AreEquivalent (π i) (π k) → i = k)
-include hπ hne
+theorem CircleNet.card_sectors_mul_le_one {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] {A : CircleNet H}
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) {I₁ I₂ : ProperArc}
+    (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)}
+    (hE : IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → c • x ≤ E x) {ι : Type*} {K : ι → Type*}
+    [∀ i, NormedAddCommGroup (K i)] [∀ i, InnerProductSpace ℂ (K i)] [∀ i, CompleteSpace (K i)]
+    {π : ∀ i, ProperArc → (H →L[ℂ] H) → (K i →L[ℂ] K i)} (hπ : ∀ i, A.IsIrreducibleRep (π i))
+    (hne : ∀ i k, A.AreEquivalent (π i) (π k) → i = k) : Finite ι ∧ Nat.card ι * c ≤ 1 := sorry
 
-theorem CircleNet.card_sectors_mul_le_one : Finite ι ∧ Nat.card ι * c ≤ 1 := sorry
+theorem CircleNet.card_sectors_add_one_mul_le_one {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] {A : CircleNet H}
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) {I₁ I₂ : ProperArc}
+    (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)}
+    (hE : IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → c • x ≤ E x) {ι : Type*} {K : ι → Type*}
+    [∀ i, NormedAddCommGroup (K i)] [∀ i, InnerProductSpace ℂ (K i)] [∀ i, CompleteSpace (K i)]
+    {π : ∀ i, ProperArc → (H →L[ℂ] H) → (K i →L[ℂ] K i)} (hπ : ∀ i, A.IsIrreducibleRep (π i))
+    (hne : ∀ i k, A.AreEquivalent (π i) (π k) → i = k)
+    (hx : ∃ i, A.HasDualityDefect (π i) I₂) : Finite ι ∧ (Nat.card ι + 1) * c ≤ 1 := sorry
 
-theorem CircleNet.card_sectors_add_one_mul_le_one (hx : ∃ i, A.HasDualityDefect (π i) I₂) :
-    Finite ι ∧ (Nat.card ι + 1) * c ≤ 1 := sorry
-
-theorem CircleNet.exists_areEquivalent (hcard : 1 < (Nat.card ι + 1) * c ∨
-      (∃ i, A.HasDualityDefect (π i) I₂) ∧ 1 < (Nat.card ι + 2) * c) [Finite ι]
+theorem CircleNet.exists_areEquivalent {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] {A : CircleNet H}
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) {I₁ I₂ : ProperArc}
+    (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)}
+    (hE : IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → c • x ≤ E x) {ι : Type*} {K : ι → Type*}
+    [∀ i, NormedAddCommGroup (K i)] [∀ i, InnerProductSpace ℂ (K i)] [∀ i, CompleteSpace (K i)]
+    {π : ∀ i, ProperArc → (H →L[ℂ] H) → (K i →L[ℂ] K i)} (hπ : ∀ i, A.IsIrreducibleRep (π i))
+    (hne : ∀ i k, A.AreEquivalent (π i) (π k) → i = k)
+    (hcard : 1 < (Nat.card ι + 1) * c ∨
+      (∃ i, A.HasDualityDefect (π i) I₂) ∧ 1 < (Nat.card ι + 2) * c)
     {L : Type*} [NormedAddCommGroup L] [InnerProductSpace ℂ L] [CompleteSpace L]
     {σ : ProperArc → (H →L[ℂ] H) → (L →L[ℂ] L)} (hσ : A.IsIrreducibleRep σ) :
     ∃ i, A.AreEquivalent σ (π i) := sorry
-end general
 
-/-! ### Module 4: `periodic-duality-defect` -/
+/-! ### Module 4: `periodic-duality-defect` (algebra, defect, one) -/
 
-/-- the algebra: two orthogonal sets of vectors and one unit vector `d` orthogonal to both. -/
 theorem IsFockRep.exists_missing_mode {h F K : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
@@ -139,17 +165,38 @@ theorem IsFockRep.exists_missing_mode {h F K : Type*} [NormedAddCommGroup h] [In
       (∀ y₁ ∈ Y, ∀ y₂ ∈ Y, ∀ q : K →L[ℂ] K, (∀ ξ, j (q ξ) = c y₁ (c y₂ (j ξ))) → Commute x' q) ∧
       x * x' = -(x' * x) ∧ x * x' ≠ 0 := sorry
 
+theorem CircleNet.hasDualityDefect_of_missing_mode {h F H h₂ F₂ K : Type*}
+    [NormedAddCommGroup h] [InnerProductSpace ℂ h] [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂) {j₂ : K →ₗᵢ[ℂ] F₂}
+    (hj₂ : IsEvenPart c₂ Ω₂ j₂) {A : CircleNet H} {I : ProperArc} {M M' : Set h}
+    (hA : A.algebras I = evenAlgebra c j M) (hA' : A.algebras I.compl = evenAlgebra c j M')
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (hloc : ∀ J : ProperArc, ∃ V : K ≃ₗᵢ[ℂ] H, ∀ a ∈ A.algebras J, ∀ ξ, V (π J a ξ) = a (V ξ))
+    {B : h → h₂} (hB : ∀ x ∈ M, ∀ x' ∈ M', (inner ℂ (B x) (B x')).re = 0)
+    (hπ : ∀ x ∈ M, ∀ x' ∈ M, ∀ ξ, j₂ (π I (adjoint j.toContinuousLinearMap ∘L (c x * c x') ∘L
+      j.toContinuousLinearMap) ξ) = c₂ (B x) (c₂ (B x') (j₂ ξ)))
+    (hπ' : ∀ x ∈ M', ∀ x' ∈ M', ∀ ξ, j₂ (π I.compl (adjoint j.toContinuousLinearMap ∘L (c x * c x') ∘L
+      j.toContinuousLinearMap) ξ) = c₂ (B x) (c₂ (B x') (j₂ ξ)))
+    {d : h₂} (hd : ‖d‖ = 1) (hdB : ∀ x ∈ M ∪ M', (inner ℂ d (B x)).re = 0)
+    (h₁ : ∃ x ∈ M, ‖B x‖ = 1) (h₂ : ∃ x ∈ M', ‖B x‖ = 1) : A.HasDualityDefect π I := sorry
+
 theorem CircleNet.hasDualityDefect_ramond {F H F₂ K : Type*}
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
     [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    {c : ℓ →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
-    {c₂ : ℓ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂) {j₂ : K →ₗᵢ[ℂ] F₂}
-    (hj₂ : IsEvenPart c₂ Ω₂ j₂) {A : CircleNet H}
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : IsEvenPart c Ω j) {c₂ : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂}
+    (hc₂ : IsFockRep c₂ Ω₂) {j₂ : K →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂) {A : CircleNet H}
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
-    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (hπ : A.IsLocallyNormalFamily univ π)
-    (hπq : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (hloc : ∀ J : ProperArc, ∃ V : K ≃ₗᵢ[ℂ] H, ∀ a ∈ A.algebras J, ∀ ξ, V (π J a ξ) = a (V ξ))
+    (hπ : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
       ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x' ∈ majoranaSpace (I : Set (OnePoint ℝ)),
         ∀ y y', IsRamondCut a x y → IsRamondCut a x' y' → ∀ ξ,
           j₂ (π I (adjoint j.toContinuousLinearMap ∘L (c x * c x') ∘L j.toContinuousLinearMap) ξ) =
@@ -201,8 +248,11 @@ theorem exists_completeSectorList_majorana :
           ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
       (A.HasUniqueVacuum ∧ A.IsDiffeomorphismCovariant ∧ A.IsCompletelyRational ∧
         HasTraceClassRotationHeat A.U ∧ A.toCircleNet.IsHaagDual) ∧
+      (∀ x : ℝ, (Rot x : H →L[ℂ] H) = stripUnitary X₀ (2 * Real.pi * x)) ∧
       (∀ i, A.IsMobiusSector (S i).π (V i) ∧ HasTraceClassHeat (V i) ∧
-        HasConformalWeight (V i) (![1 / 2, 1 / 16] i) ∧ ∀ x, (S i).U x = V i (rot x)) ∧
+        HasConformalWeight (V i) (![1 / 2, 1 / 16] i) ∧ (S i).spin = ![1 / 2, 1 / 16] i ∧
+        (∀ x, (S i).U x = V i (rot x)) ∧
+        ∀ x : ℝ, ((S i).U x : (S i).K →L[ℂ] (S i).K) = stripUnitary (S i).X (2 * Real.pi * x)) ∧
       A.toCircleNet.IsCompleteSectorList (SectorData.withVacuum Rot X₀ S) ∧
       IsGeneratingSite u.unitaryObj.obj.1 ∧ IsCentralPairing u.unitaryObj D' ∧
       IsTwistMatching (fun o : Option (Fin 2) ↦ o.elim Puncture.unit ζ)
@@ -248,6 +298,27 @@ theorem CircleNet.isCompleteSectorList_multiplet (ι : Type) [Fintype ι] [Decid
                 c₂ (B y) (c₂ (B y') (j₂ ξ))) :
     A.IsCompleteSectorList (SectorData.withVacuum Rot X₀ S) := sorry
 
+/-- The headline for every `n ≥ 1`: a net of the even part of `n` real free fermions exists, with a complete
+list of its irreducible locally normal representations. The weights are `0`, `1/2` and `n/16`, the last one twice
+for even `n` and once for odd `n`. -/
+theorem exists_completeSectorList_multiplet (n : ℕ) (hn : 0 < n) :
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (A : LocalMobiusNet H) (X₀ : H →L[ℂ] H) (S : Option {σ : ℤˣ // σ = 1 ∨ Even n} → SectorData H)
+      (V : ∀ o, mobiusCover →* unitary ((S o).K →L[ℂ] (S o).K)),
+      let Rot : ℝ → unitary (H →L[ℂ] H) := fun x ↦ A.U (mobiusRot (2 * Real.pi * x))
+      let h : Option {σ : ℤˣ // σ = 1 ∨ Even n} → ℝ := fun o ↦ o.elim (1 / 2) fun _ ↦ n / 16
+      (∃ (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℂ F) (_ : CompleteSpace F)
+        (c : (ℓ^ (Fin n)) →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F) (j : H →ₗᵢ[ℂ] F), IsFockRep c Ω ∧ IsEvenPart c Ω j ∧
+          j A.vacuum = Ω ∧
+          ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaMultipletSpace (Fin n) I)) ∧
+      (A.HasUniqueVacuum ∧ A.IsDiffeomorphismCovariant ∧ A.IsCompletelyRational ∧
+        HasTraceClassRotationHeat A.U ∧ A.toCircleNet.IsHaagDual) ∧
+      (∀ x : ℝ, (Rot x : H →L[ℂ] H) = stripUnitary X₀ (2 * Real.pi * x)) ∧
+      (∀ o, A.IsMobiusSector (S o).π (V o) ∧ HasTraceClassHeat (V o) ∧ HasConformalWeight (V o) (h o) ∧
+        (S o).spin = h o ∧ (∀ x, (S o).U x = V o (rot x)) ∧
+        ∀ x : ℝ, ((S o).U x : (S o).K →L[ℂ] (S o).K) = stripUnitary (S o).X (2 * Real.pi * x)) ∧
+      A.toCircleNet.IsCompleteSectorList (SectorData.withVacuum Rot X₀ S) := sorry
+
 end CftAnyons
 
 /-! ### Module 7: `graded-centre-simples` -/
@@ -268,7 +339,7 @@ theorem existsUnique_character_of_simple {G : Type*} [CommGroup G] [Finite G]
 /-! ### Module 8: `centre-matched-sectors` -/
 
 /-- The even part of `16 m` real free fermions: the list of sectors is complete, and it is matched one to one
-with all simple objects of the centre, twist for twist. -/
+with all simple objects of the unitary centre, with equal twists. The twists alone do not fix the match. -/
 theorem exists_completeSectorList_centre (m : ℕ) (hm : 0 < m) :
     ∃ (u : UnitSite (GradedHilb (Multiplicative (ZMod 2))))
       (D' : (Center.isUnitary (GradedHilb (Multiplicative (ZMod 2)))).FullSubcategory)
@@ -286,11 +357,14 @@ theorem exists_completeSectorList_centre (m : ℕ) (hm : 0 < m) :
           ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaMultipletSpace (Fin (16 * m)) I)) ∧
       (A.HasUniqueVacuum ∧ A.IsDiffeomorphismCovariant ∧ A.IsCompletelyRational ∧
         HasTraceClassRotationHeat A.U ∧ A.toCircleNet.IsHaagDual) ∧
+      (∀ x : ℝ, (Rot x : H →L[ℂ] H) = stripUnitary X₀ (2 * Real.pi * x)) ∧
       -- the sectors, and that they are all
       (∀ i, A.IsMobiusSector (S i).π (V i) ∧ HasTraceClassHeat (V i) ∧
-        HasConformalWeight (V i) (![1 / 2, (m : ℝ), (m : ℝ)] i) ∧ ∀ x, (S i).U x = V i (rot x)) ∧
+        HasConformalWeight (V i) (![1 / 2, (m : ℝ), (m : ℝ)] i) ∧ (S i).spin = ![1 / 2, (m : ℝ), (m : ℝ)] i ∧
+        (∀ x, (S i).U x = V i (rot x)) ∧
+        ∀ x : ℝ, ((S i).U x : (S i).K →L[ℂ] (S i).K) = stripUnitary (S i).X (2 * Real.pi * x)) ∧
       A.toCircleNet.IsCompleteSectorList (SectorData.withVacuum Rot X₀ S) ∧
-      -- the punctures, and that they are all simple objects of the centre
+      -- the punctures, and that they are all simple objects of the unitary centre
       (∀ o, Simple (z o).obj) ∧
       (∀ Z : (Center.isUnitary (GradedHilb (Multiplicative (ZMod 2)))).FullSubcategory, Simple Z →
         ∃! o, Nonempty (Z ≅ (z o).obj)) ∧
