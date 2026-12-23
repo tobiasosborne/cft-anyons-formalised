@@ -89,9 +89,9 @@ private theorem parityVector_ne_zero : parityVector N σ ≠ 0 := by
   rw [parityVector, map_add, map_smul, pauliX_ones, map_zero, ← neg_eq_iff_eq_neg.mpr h2, smul_neg]
     at h1
   rw [parityVector] at h
-  have h3 := congrArg (fun ξ : SpinWords N 2 ↦ ξ 0) (congrArg₂ (· + ·) h h1)
-  simp at h3
-  exact two_ne_zero (α := ℂ) (by linear_combination h3)
+  have h3 : (2 : ℂ) • (WithLp.toLp 2 fun _ ↦ 1 : SpinWords N 2) = 0 := by
+    linear_combination (norm := module) h + h1
+  exact two_ne_zero (by simpa using congrArg (fun ξ : SpinWords N 2 ↦ ξ 0) h3)
 
 end words
 
@@ -100,7 +100,8 @@ end words
 /-- Let the values of the vectors `s x` at the mode `p` be `ρ * w ^ x`, and the conjugates of those
 at the mode `q` be `ρ * (-w) ^ x`. Then the combinations that belong to the annihilation operator of
 `p` are multiples of those that belong to the creation operator of `q`. -/
-private theorem exists_partner {r : ℕ} {s : ℕ → MajoranaRingModes r} {p q : Fin 2 × Fin r} {ρ w : ℂ}
+private theorem exists_partner {r : ℕ} {s : ℕ → MajoranaRingModes r} {p q : Fin 2 × Fin r}
+    {ρ w : ℂ}
     (hw : w ≠ I) (hp : ∀ x, s x p = ρ * w ^ x) (hq : ∀ x, conj (s x q) = ρ * (-w) ^ x) :
     ∃ g, ∀ j : ℕ, I * s (2 * j + 1) p + s (2 * j + 2) p =
       I * ⟪s (2 * j + 1), g⟫_ℂ + ⟪s (2 * j + 2), g⟫_ℂ := by
@@ -143,7 +144,8 @@ private theorem exists_partner_majoranaSite {r : ℕ} (p : Fin 2 × Fin r) :
 annihilation operators give `0`. -/
 private theorem exists_partner_majoranaPeriodicSite {r : ℕ} (p : Fin 2 × Fin r) :
     ∃ g, ∀ j : ℕ, I * majoranaPeriodicSite r (2 * j + 1) p + majoranaPeriodicSite r (2 * j + 2) p =
-      I * ⟪majoranaPeriodicSite r (2 * j + 1), g⟫_ℂ + ⟪majoranaPeriodicSite r (2 * j + 2), g⟫_ℂ := by
+      I * ⟪majoranaPeriodicSite r (2 * j + 1), g⟫_ℂ +
+        ⟪majoranaPeriodicSite r (2 * j + 2), g⟫_ℂ := by
   obtain ⟨β, m, hm⟩ := p
   have hr : (0 : ℝ) < r := by exact_mod_cast (by omega : 0 < r)
   -- the angle of the momentum number `k`
@@ -252,7 +254,8 @@ private theorem spinString_apply_vacuum {Ω : SpinWords (2 * r) 2} (hc : IsFockR
   -- Every annihilation operator acts on the sum of all words with `P = σ` as a creation operator.
   set G := parityVector (2 * r) σ with hG
   have hG0 : ⟪Ω, G⟫_ℂ ≠ 0 := by
-    refine fun h0 ↦ parityVector_ne_zero (2 * r) (hc.eq_zero_of_fieldAnnihilation_eq (fun f ↦ ?_) h0)
+    refine fun h0 ↦ parityVector_ne_zero (2 * r)
+      (hc.eq_zero_of_fieldAnnihilation_eq (fun f ↦ ?_) h0)
     choose g hg using hmode
     refine ⟨∑ p, conj (f p) • g p, ?_⟩
     have hv (j : ℕ) (hj : j < 2 * r) := field_odd_parityVector hσ h hend hj
@@ -296,9 +299,9 @@ theorem spinString_vacuum {r : ℕ} [NeZero (2 * r)]
     (by simpa using majoranaSite_add hr 0) exists_partner_majoranaSite
   simpa using this
 
-/-- In a Fock representation of the modes of the critical Majorana ring without a seam whose fields of
-the sites are the Jordan–Wigner operators of the chain, the product of all `Z j` maps the vacuum to
-its negative. `module: ising-chain-vacua.periodic` -/
+/-- In a Fock representation of the modes of the critical Majorana ring without a seam whose fields
+of the sites are the Jordan–Wigner operators of the chain, the product of all `Z j` maps the vacuum
+to its negative. `module: ising-chain-vacua.periodic` -/
 theorem spinString_periodicVacuum {r : ℕ} [NeZero (2 * r)]
     {c : MajoranaRingModes r →ₗ[ℝ] (SpinWords (2 * r) 2 →L[ℂ] SpinWords (2 * r) 2)}
     {Ω : SpinWords (2 * r) 2} (hc : IsFockRep c Ω)
