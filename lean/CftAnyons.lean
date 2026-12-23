@@ -687,6 +687,7 @@ import CftAnyons.Results.Fermion.HalfParity
 import CftAnyons.Results.Fermion.ImplementerContinuity
 import CftAnyons.Results.Fermion.IsingChainMajoranas
 import CftAnyons.Results.Fermion.IsingChainMajoranas.Pauli
+import CftAnyons.Results.Fermion.IsingChainSectors
 import CftAnyons.Results.Fermion.IsingChainVacua
 import CftAnyons.Results.Fermion.IsingChainVacua.VacuumOverlap
 import CftAnyons.Results.Fermion.MajoranaIndexFour
