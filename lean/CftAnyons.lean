@@ -27,6 +27,7 @@ import CftAnyons.Defs.RunOperator
 import CftAnyons.Defs.SpinArc
 import CftAnyons.Defs.SpinGate
 import CftAnyons.ForMathlib.Ell2Basis
+import CftAnyons.ForMathlib.Ell2Shift
 import CftAnyons.ForMathlib.FamilyBlock
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
 import CftAnyons.ForMathlib.HilbertBasisSum
@@ -1212,6 +1213,7 @@ import CftAnyons.Results.Nets.VectorStateTransport
 import CftAnyons.Results.Nets.WindowLifts
 import CftAnyons.Results.Nets.WordFibres
 import CftAnyons.Results.Nets.TwoBranchNet
+import CftAnyons.Results.Nets.TwoBranchPeriodicCut
 import CftAnyons.Results.Nets.TwoBranchSpace
 import CftAnyons.Results.Reconstruction.DefectIdentities
 import CftAnyons.Results.Reconstruction.DetailNumberOperator
