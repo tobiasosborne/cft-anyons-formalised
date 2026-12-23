@@ -167,8 +167,8 @@ namespace CategoryTheory.Center
 /-- **Finitely many sectors of a conformal net.** `uniformInverse_sectors_conformalNet` without the
 hypothesis of Haag duality. All that its docstring says is not claimed holds here too: a sector is
 tied to its puncture only by the full turn of the supplied rotations, and nothing is said on fusion,
-on braiding or on an identification of the sectors of the net with `Z(𝒞)`. `module:
-mobius-net-corollaries.sectors` -/
+on braiding or on an identification of the sectors of the net with `Z(𝒞)`.
+`module: mobius-net-corollaries.sectors` -/
 theorem uniformInverse_sectors_mobiusNet
     {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
@@ -227,8 +227,8 @@ theorem uniformInverse_mobiusSectors_mobiusNet
 
 /-- **The common vacuum theorem for the fixed points of a finite group.**
 `uniformInverse_fixedPointNet` without the hypothesis that `A` is Haag dual. The theorem is on the
-vacuum of the net of fixed points. Its sectors are not compared with `Z(𝒞)`. `module:
-mobius-net-corollaries.fixed_points_uniform` -/
+vacuum of the net of fixed points. Its sectors are not compared with `Z(𝒞)`.
+`module: mobius-net-corollaries.fixed_points_uniform` -/
 theorem uniformInverse_fixedPoints_mobiusNet
     {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
     [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (s : UnitSite C) :
