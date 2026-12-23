@@ -15,7 +15,7 @@ import CftAnyons.Results.Fermion.MajoranaRing
 import CftAnyons.Results.Nets.MajoranaOneParticle
 
 /-!
-# Sampled functions on the critical Ising ring
+# Sampled functions on the critical Majorana ring
 
 Every one-particle vector of two branches that is localised in a proper arc is a limit of vectors of
 the rings with `4 r` sites that are real combinations of the sites in the same arc.

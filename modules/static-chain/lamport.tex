@@ -1,0 +1,163 @@
+\modulehead{static-chain}{A chain of registers between neighbouring spins}
+\begin{statement}
+\textbf{main.} Let $n\ge2$, $X$ a finite nonempty set, $S$ a finite set and $P_\alpha,Q_\alpha$, $\alpha\in S$, Hermitian matrices on $\ell^2(X)$ with cyclic
+pair energy $L=\sum_{k\in\Zmod n}\sum_\alpha P_\alpha^{(k)}Q_\alpha^{(k+1)}$ (\dref{cyclic-pair-energy}). Let $e_0\in\RR$ be such that $L-e_0\one\ge0$
+(\dref{loewner-order}) and $(L-e_0\one)\psi=0$ for some $\psi\ne0$. There is $R_0\in\NN$ such that for every $R\ge R_0$ with $nR\ne0$ there is $e\in\RR$ for which
+the chain Hamiltonian $h$ of $P$, $Q$ with $R$ sites per group (\dref{chain-hamiltonian}) satisfies: $h-e\one\ge0$, $(h-e\one)\phi=0$ for some $\phi\ne0$, and $h-e\one$
+has the energy $L-e_0\one$ as a band (\dref{band-approximation}) with the insertion $J$ of \dref{chain-insertion} as comparison map, errors $32R^{-12}$ and $16384R^{-6}$, and
+energies at least $\tfrac34R^{30}$ off the band.
+\end{statement}
+\begin{proof}
+\textbf{Conventions.} Matrices have the output as their first index and the input as their second, so $ae_q=\sum_pa(p,q)e_p$ in the standard basis. The
+matrices of \dref{chain-site-matrix} and \dref{chain-bond-matrix} have the input first and are transposed when they are placed (\dref{chain-placement}).
+
+Let $\kappa=\sum_\alpha(\norm{P_\alpha}+\norm{Q_\alpha}+\norm{P_\alpha}^2+\norm{Q_\alpha}^2)$ and let $R_0$ be an integer with $R_0\ge4$, $R_0\ge n\kappa$ and
+$R_0\ge\abs{e_0}$. Fix $R\ge R_0$. Let $t=R^{-16}$, $g=R^{-2}$, $r=\tfrac1{16}R^{-4}$ and $\delta=8192R^{-6}$. Let $H=\ell^2(\Zmod n\to X)$ and let $E$ be the word space of
+$nR$ letters (\dref{chain-word-space}), both with their standard bases $e_x$ and $e_w$.
+
+Write $o$ for the empty letter and $Y=X\cup\{o\}\cup S$ for the letters of the chain (\dref{chain-letter}). Let $a_\alpha$ be the matrix on $\ell^2(Y)$ with
+$a_\alpha e_\alpha=e_o$ and $a_\alpha e_q=0$ for $q\ne\alpha$. For a matrix $M$ on $\ell^2(X)$ let $\iota(M)$ be the matrix on $\ell^2(Y)$ that is $M$ on the letters of $X$ and has
+all other entries zero.
+
+\step{1}{1} Let $I$, $Z$ be finite sets. For $i\in I$ and a matrix $a$ on $\ell^2(Z)$ let $\pi_i(a)$ be the operator on $\ell^2(I\to Z)$ with
+$\pi_i(a)e_x=\sum_{p\in Z}a(p,x_i)e_{x[i\to p]}$, where $x[i\to p]$ is $x$ with the letter at $i$ replaced by $p$. Then
+(a) $\pi_i$ is linear, $\pi_i(\one)=\one$, $\pi_i(ab)=\pi_i(a)\pi_i(b)$ and $\pi_i(\adj a)=\adj{\pi_i(a)}$;
+(b) for $i\ne j$, $\pi_i(a)\pi_j(b)=\pi_j(b)\pi_i(a)$, and the matrix entry of this operator at $(y,x)$ is $a(y_i,x_i)b(y_j,x_j)$ if $y_l=x_l$ for all $l\notin\{i,j\}$, and $0$ otherwise;
+(c) $\norm{\pi_i(a)}\le\norm a$.
+\pf (a) Linearity and $\pi_i(\one)=\one$ are read off. $\pi_i(a)\pi_i(b)e_x=\sum_{q}b(q,x_i)\sum_pa(p,q)e_{x[i\to p]}=\pi_i(ab)e_x$. The entry of $\pi_i(a)$ at $(y,x)$ is
+$a(y_i,x_i)$ if $y$ and $x$ agree off $i$, and $0$ otherwise, so conjugating and exchanging $x$ and $y$ gives the entry of $\pi_i(\adj a)$.
+(b) For $i\ne j$ both products send $e_x$ to $\sum_{p,q}a(p,x_i)b(q,x_j)e_{x[i\to p][j\to q]}$.
+(c) $\ell^2(I\to Z)$ is the orthogonal sum, over the words $z$ on $I\setminus\{i\}$, of the spans of the $e_x$ with $x$ extending $z$. Each is a copy of $\ell^2(Z)$, invariant under
+$\pi_i(a)$, which acts there as $a$.
+
+\textbf{Notation.} Let $\rho_k(M)$, $k\in\Zmod n$, be the operators $\pi_k(M)$ of $\langle1\rangle1$ on $H$ and $\sigma_j(a)$, $j\in\Zmod{nR}$, the operators $\pi_j(a)$ on $E$.
+For $k\in\Zmod n$, with representative $0\le k<n$, and $0\le i<R$ let $[k,i]=kR+i\in\Zmod{nR}$. For $1\le i\le R-1$ let $a_{k,i,\alpha}=\sigma_{[k,i]}(a_\alpha)$ and
+$x_{k,i,\alpha}=a_{k,i,\alpha}+\adj{a_{k,i,\alpha}}$, and let $a_{k,0,\alpha}=a_{k,R,\alpha}=0$. Let $p_{k,\alpha}=\sigma_{[k,0]}(\iota(P_\alpha))$ and
+$q_{k,\alpha}=\sigma_{[k+1,0]}(\iota(Q_\alpha))$, where $k+1$ is taken in $\Zmod n$. Sums over $k$ and $\alpha$ run over $\Zmod n$ and $S$.
+
+\step{1}{2} $(k,i)\mapsto[k,i]$ is a bijection of $\Zmod n\times\{0,\dots,R-1\}$ onto $\Zmod{nR}$. The representative of $[k,i]$ in $\{0,\dots,nR-1\}$ has the remainder $i$ and the quotient $k$
+modulo $R$. For $i\le R-2$, $[k,i]+1=[k,i+1]$, and $[k,R-1]+1=[k+1,0]$.
+\pf Division with remainder by $R\ge1$ of the numbers below $nR$. For the last claim, $kR+R-1+1=(k+1)R$, which is $0=[0,0]$ in $\Zmod{nR}$ if $k=n-1$.
+
+\step{1}{3} $L=\sum_{k,\alpha}\rho_k(P_\alpha)\rho_{k+1}(Q_\alpha)$.
+\pf As $n\ge2$, $k\ne k+1$ in $\Zmod n$. So $\langle1\rangle1$(b) gives the matrix of \dref{pair-placement}. Sum as in \dref{cyclic-pair-energy}. For $n=2$ the pairs $(0,1)$ and $(1,0)$ both
+occur, for $k=0$ and $k=1$.
+
+\step{1}{4} Let
+\[ T=\sum_{k,\alpha}\Bigl(2\sum_{i=1}^{R-1}\adj{a_{k,i,\alpha}}a_{k,i,\alpha}-\sum_{i=1}^{R-2}(\adj{a_{k,i,\alpha}}a_{k,i+1,\alpha}+\adj{a_{k,i+1,\alpha}}a_{k,i,\alpha})\Bigr), \]
+\[ V=\sqrt{R/2}\sum_{k,\alpha}(p_{k,\alpha}x_{k,1,\alpha}-q_{k,\alpha}x_{k,R-1,\alpha}),\qquad W=\frac{R-1}2\sum_{k,\alpha}(p_{k,\alpha}^2+q_{k,\alpha}^2), \]
+let $C$ be the diagonal operator on $E$ with $Ce_w=c(w)e_w$, where $c(w)$ is the number of sites at which the letter of $w$ is not allowed (\dref{allowed-chain-letter}), and let
+$D=T+R^4C$. Then $h=R^{32}(D+tV+t^2W)$.
+\step{2}{1} The site term of \dref{chain-hamiltonian} at $[k,0]$ is $t^2\frac{R-1}2\sum_\alpha(p_{k,\alpha}^2+\sigma_{[k,0]}(\iota(Q_\alpha))^2)$. At $[k,i]$ with $1\le i\le R-1$ it is
+$2\sum_\alpha\adj{a_{k,i,\alpha}}a_{k,i,\alpha}$.
+\pf By $\langle1\rangle2$ the site of the group is $i$. After the transposition the matrix of \dref{chain-site-matrix} is $\frac{t^2(R-1)}2\sum_\alpha\iota(P_\alpha^2+Q_\alpha^2)$ for $i=0$ and
+$2\sum_\alpha\adj{a_\alpha}a_\alpha$ for $i\ne0$, since $\adj{a_\alpha}a_\alpha$ is the projection onto $e_\alpha$. On one letter \dref{chain-placement} at the site $j$ is $\sigma_j$ of this matrix. Use $\iota(M^2)=\iota(M)^2$ and
+$\langle1\rangle1$(a).
+\step{2}{2} The bond term of \dref{chain-hamiltonian} at $[k,i]$ is $t\sqrt{R/2}\sum_\alpha p_{k,\alpha}x_{k,1,\alpha}$ for $i=0$,
+$-\sum_\alpha(\adj{a_{k,i,\alpha}}a_{k,i+1,\alpha}+a_{k,i,\alpha}\adj{a_{k,i+1,\alpha}})$ for $1\le i\le R-2$, and $-t\sqrt{R/2}\sum_\alpha x_{k,R-1,\alpha}q_{k,\alpha}$ for $i=R-1$.
+\pf As $R\ge4$, exactly one of the conditions $i=0$, $0<i<R-1$, $i+1=R$ of \dref{chain-bond-matrix} holds. A two-letter matrix whose entry from the input $(q_0,q_1)$ to the output $(p_0,p_1)$ is
+$a(p_0,q_0)b(p_1,q_1)$ is placed at $j$ as $\sigma_j(a)\sigma_{j+1}(b)$, by \dref{chain-placement} and $\langle1\rangle1$(b), since $j\ne j+1$ in $\Zmod{nR}$. With $G_0=t\sqrt{R/2}$ the entries of the
+definition are, for $x,y\in X$:
+for $i=0$, $(x,o)\to(y,\alpha)$ and $(x,\alpha)\to(y,o)$, both $G_0P_\alpha(y,x)$, which is $G_0\sum_\alpha\iota(P_\alpha)\otimes(\adj{a_\alpha}+a_\alpha)$;
+for $i+1=R$, $(o,x)\to(\alpha,y)$ and $(\alpha,x)\to(o,y)$, both $-G_0Q_\alpha(y,x)$, which is $-G_0\sum_\alpha(\adj{a_\alpha}+a_\alpha)\otimes\iota(Q_\alpha)$;
+for $0<i<R-1$, $(o,\alpha)\to(\alpha,o)$ and $(\alpha,o)\to(o,\alpha)$, both $-1$, which is $-\sum_\alpha(\adj{a_\alpha}\otimes a_\alpha+a_\alpha\otimes\adj{a_\alpha})$. The site after $[k,i]$ is
+given by $\langle1\rangle2$.
+\qedstep{2} \pf Sum $\langle2\rangle1$ and $\langle2\rangle2$ over all sites with $\langle1\rangle2$. Factors at different sites commute by $\langle1\rangle1$(b), and
+$\sum_k\sigma_{[k,0]}(\iota(Q_\alpha))^2=\sum_kq_{k,\alpha}^2$ by the shift $k\to k+1$ of $\Zmod n$. So $\sum_j(s_j+b_j)=T+tV+t^2W$. The last term of $h$ in \dref{chain-hamiltonian} is $R^{36}C=R^{32}\cdot R^4C$.
+
+\step{1}{5} $D$, $V$, $W$ are self-adjoint, $\norm V\le R^2$ and $\norm W\le R^2$.
+\pf $C$ is diagonal with real entries, and $T$ is a sum of $\adj zz$ and $\adj zz'+\adj{z'}z$. As $P_\alpha$, $Q_\alpha$ are Hermitian, $p_{k,\alpha}$, $q_{k,\alpha}$ are self-adjoint
+($\langle1\rangle1$(a)). They act at sites $[l,0]$ and commute with $x_{k,i,\alpha}$, $1\le i\le R-1$, by $\langle1\rangle1$(b) and $\langle1\rangle2$. So $V$ and $W$ are self-adjoint.
+The matrix $a_\alpha+\adj{a_\alpha}$ exchanges $e_o$ and $e_\alpha$ and kills the other basis vectors, so $\norm{x_{k,i,\alpha}}\le1$ by $\langle1\rangle1$(c). The matrix $\iota(M)$ is $M$ on
+$\ell^2(X)$ and $0$ on its complement in $\ell^2(Y)$, so $\norm{\iota(M)}=\norm M$, and placing a matrix at a site does not increase its norm. Hence $\norm{p_{k,\alpha}}\le\norm{P_\alpha}$ and
+$\norm{q_{k,\alpha}}\le\norm{Q_\alpha}$. Hence $\norm V\le\sqrt{R/2}\,n\sum_\alpha(\norm{P_\alpha}+\norm{Q_\alpha})\le\sqrt{R/2}\,R\le R^2$ and
+$\norm W\le\frac{R-1}2n\sum_\alpha(\norm{P_\alpha}^2+\norm{Q_\alpha}^2)\le\frac{R-1}2R\le R^2$, by $n\kappa\le R$.
+
+\step{1}{6} For $x\colon\Zmod n\to X$ let $w(x)$ be the word with $w(x)_{[k,0]}=x_k$ and $w(x)_{[k,i]}=o$ for $1\le i\le R-1$. Then $J$ is an isometry with $Je_x=e_{w(x)}$. For all $k,l\in\Zmod n$,
+$1\le i,m\le R-1$, $\alpha,\beta\in S$ and matrices $M$ on $\ell^2(X)$:
+(a) $\sigma_{[k,0]}(\iota(M))J=J\rho_k(M)$, in particular $p_{k,\alpha}J=J\rho_k(P_\alpha)$ and $q_{k,\alpha}J=J\rho_{k+1}(Q_\alpha)$;
+(b) $a_{k,i,\alpha}J=0$ and $a_{k,i,\alpha}\adj{a_{l,m,\beta}}J=\kron kl\kron im\kron\alpha\beta J$, so also $\adj Ja_{k,i,\alpha}\adj{a_{l,m,\beta}}J=\kron kl\kron im\kron\alpha\beta\one$;
+(c) $CJ=0$ and $C\adj{a_{k,i,\alpha}}J=0$.
+\pf $Je_x=e_{w(x)}$ is \dref{chain-insertion} with $\langle1\rangle2$. The map $x\mapsto w(x)$ is injective, as $x_k=w(x)_{[k,0]}$. So $J$ maps an orthonormal basis to an orthonormal family and is an isometry
+(\dref{isometry}).
+(a) Both sides send $e_x$ to $\sum_{y\in X}M(y,x_k)e_{w(x[k\to y])}$, as $w(x)[[k,0]\to y]=w(x[k\to y])$.
+(b) $a_\alpha e_o=0$ gives $a_{k,i,\alpha}e_{w(x)}=0$. If $[k,i]\ne[l,m]$, the two operators commute ($\langle1\rangle1$(b)) and $a_{k,i,\alpha}J=0$. If $[k,i]=[l,m]$, then
+$a_\alpha\adj{a_\beta}e_o=a_\alpha e_\beta=\kron\alpha\beta e_o$, and all letters of $w(x)$ at $[k,i]$ are $o$. Multiply by $\adj J$ and use $\adj JJ=\one$ for the last formula.
+(c) All letters of $w(x)$ are allowed, and so are those of $w(x)[[k,i]\to\alpha]$, since an excitation is allowed at $i\ne0$ (\dref{allowed-chain-letter}).
+
+\step{1}{7} If $v_0,\dots,v_R\in E$ and $v_0=v_R=0$, then
+$2\sum_{i=1}^{R-1}\norm{v_i}^2-2\sum_{i=1}^{R-2}\RePart\ip{v_i}{v_{i+1}}=\sum_{i=1}^R\norm{v_i-v_{i-1}}^2\ge R^{-2}\sum_{i=1}^{R-1}\norm{v_i}^2$.
+\pf Expand the squares: every $\norm{v_i}^2$ with $1\le i\le R-1$ occurs twice, and the mixed terms with $v_0$ or $v_R$ vanish. Let $s$ be the sum on the right. For $1\le i\le R-1$,
+$v_i=\sum_{l=1}^i(v_l-v_{l-1})$, so $\norm{v_i}^2\le i\sum_{l=1}^i\norm{v_l-v_{l-1}}^2\le Rs$ by the Cauchy--Schwarz inequality. Sum over the $R-1$ values of $i$: $\sum_i\norm{v_i}^2\le(R-1)Rs\le R^2s$.
+
+\step{1}{8} $DJ=0$, and $\RePart\ip y{Dy}\ge g\norm y^2$ for all $y\in\orth{(\ran J)}$.
+\step{2}{1} $DJ=0$.
+\pf Every term of $T$ has a factor $a_{k,i,\alpha}$ on the right, so $TJ=0$ by $\langle1\rangle6$(b), and $CJ=0$ by $\langle1\rangle6$(c).
+\step{2}{2} $\RePart\ip y{Ty}\ge R^{-2}\sum_{k,\alpha}\sum_{i=1}^{R-1}\norm{a_{k,i,\alpha}y}^2$ for all $y\in E$.
+\pf For fixed $k$ and $\alpha$ let $v_i=a_{k,i,\alpha}y$, $0\le i\le R$. By the definition of $T$ in $\langle1\rangle4$ the contribution of $k$, $\alpha$ to $\ip y{Ty}$ is
+$2\sum_{i=1}^{R-1}\norm{v_i}^2-\sum_{i=1}^{R-2}(\ip{v_i}{v_{i+1}}+\ip{v_{i+1}}{v_i})$, the left side of $\langle1\rangle7$. Sum over $k$ and $\alpha$.
+\step{2}{3} For a word $w$ let $m(w)$ be the number of pairs $(k,i)$ with $1\le i\le R-1$ and $w_{[k,i]}\in S$. If $y=\sum_wy_we_w$, then
+$\sum_{k,\alpha}\sum_{i=1}^{R-1}\norm{a_{k,i,\alpha}y}^2=\sum_wm(w)\abs{y_w}^2$ and $\ip y{Cy}=\sum_wc(w)\abs{y_w}^2$.
+\pf $\sum_\alpha\adj{a_\alpha}a_\alpha$ is diagonal with entry $1$ at the letters of $S$ and $0$ at the others. So $\sum_{k,i,\alpha}\adj{a_{k,i,\alpha}}a_{k,i,\alpha}$ is diagonal with entries $m(w)$, by
+$\langle1\rangle1$(a) and the formula for $\pi_i$ there. $C$ is diagonal by definition.
+\step{2}{4} If $m(w)=c(w)=0$, then $w=w(x)$ for some $x\colon\Zmod n\to X$.
+\pf All letters are allowed. So $w_{[k,0]}\in X$ for every $k$, and for $1\le i\le R-1$ the letter $w_{[k,i]}$ is $o$ or in $S$ (\dref{allowed-chain-letter}), and not in $S$ as $m(w)=0$. Let $x_k=w_{[k,0]}$ and use
+$\langle1\rangle2$.
+\qedstep{2} \pf $\langle2\rangle1$ is the first claim. Let $y\in\orth{(\ran J)}$. Then $y_{w(x)}=\ip{Je_x}y=0$ for every $x$. By $\langle2\rangle4$ $m(w)+c(w)\ge1$ whenever $y_w\ne0$, so
+$R^{-2}m(w)+R^4c(w)\ge R^{-2}$. By $\langle2\rangle2$ and $\langle2\rangle3$ $\RePart\ip y{Dy}\ge\sum_w(R^{-2}m(w)+R^4c(w))\abs{y_w}^2\ge R^{-2}\norm y^2$.
+
+\step{1}{9} Let
+\[ G=\sqrt{R/2}\sum_{k,\alpha}\sum_{i=1}^{R-1}\adj{a_{k,i,\alpha}}J\bigl((1-\tfrac iR)\rho_k(P_\alpha)-\tfrac iR\rho_{k+1}(Q_\alpha)\bigr)\colon H\to E. \]
+Then $DG=VJ$, $\adj JG=0$ and
+\[ VJ=\sqrt{R/2}\sum_{k,\alpha}(\adj{a_{k,1,\alpha}}J\rho_k(P_\alpha)-\adj{a_{k,R-1,\alpha}}J\rho_{k+1}(Q_\alpha)). \]
+\step{2}{1} The formula for $VJ$ holds.
+\pf $p_{k,\alpha}$ and $q_{k,\alpha}$ commute with $x_{k,1,\alpha}$ and $x_{k,R-1,\alpha}$ ($\langle1\rangle1$(b)). Move them to the right, to $J$, and use $\langle1\rangle6$(a). Then
+$x_{k,i,\alpha}J=\adj{a_{k,i,\alpha}}J$ by $\langle1\rangle6$(b).
+\step{2}{2} $T\adj{a_{k,m,\alpha}}J=(2\adj{a_{k,m,\alpha}}-\adj{a_{k,m-1,\alpha}}-\adj{a_{k,m+1,\alpha}})J$ for $1\le m\le R-1$, where $a_{k,0,\alpha}=a_{k,R,\alpha}=0$.
+\pf By $\langle1\rangle6$(b) only the terms of $T$ for the same $k$, $\alpha$ whose right factor is $a_{k,m,\alpha}$ contribute. These are $2\adj{a_{k,m,\alpha}}a_{k,m,\alpha}$,
+$-\adj{a_{k,m-1,\alpha}}a_{k,m,\alpha}$ if $m\ge2$, and $-\adj{a_{k,m+1,\alpha}}a_{k,m,\alpha}$ if $m\le R-2$.
+\step{2}{3} $T\sum_{i=1}^{R-1}(1-\tfrac iR)\adj{a_{k,i,\alpha}}J=\adj{a_{k,1,\alpha}}J$ and $T\sum_{i=1}^{R-1}\tfrac iR\adj{a_{k,i,\alpha}}J=\adj{a_{k,R-1,\alpha}}J$.
+\pf Let $u_0,\dots,u_R$ be real with $2u_i-u_{i-1}-u_{i+1}=0$ for $1\le i\le R-1$. By $\langle2\rangle2$ the coefficient of $\adj{a_{k,i,\alpha}}J$ in $T\sum_{m=1}^{R-1}u_m\adj{a_{k,m,\alpha}}J$ is $2u_i$ minus those of
+$u_{i-1}$, $u_{i+1}$ whose index lies in $\{1,\dots,R-1\}$. That is $u_0$ for $i=1$, $u_R$ for $i=R-1$ and $0$ otherwise, as $1\ne R-1$. For $u_i=1-\frac iR$, $u_0=1$ and $u_R=0$. For $u_i=\frac iR$, $u_0=0$ and $u_R=1$.
+\qedstep{2} \pf Multiply the identities of $\langle2\rangle3$ on the right by $\sqrt{R/2}\rho_k(P_\alpha)$ and $-\sqrt{R/2}\rho_{k+1}(Q_\alpha)$ and sum: $TG=VJ$ by $\langle2\rangle1$. $CG=0$ by $\langle1\rangle6$(c). So
+$DG=VJ$. $\adj J\adj{a_{k,i,\alpha}}=\adj{(a_{k,i,\alpha}J)}=0$ by $\langle1\rangle6$(b), so $\adj JG=0$.
+
+\step{1}{10} $\adj JVJ=0$ and $\adj J(WJ-VG)=L$.
+\pf The first claim follows from the formula for $VJ$ in $\langle1\rangle9$ and $\adj J\adj{a_{k,i,\alpha}}=0$ ($\langle1\rangle6$(b)). As $V$, $P_\alpha$, $Q_\alpha$ are self-adjoint, $\adj JV=\adj{(VJ)}$ is
+$\sqrt{R/2}\sum_{k,\alpha}(\rho_k(P_\alpha)\adj Ja_{k,1,\alpha}-\rho_{k+1}(Q_\alpha)\adj Ja_{k,R-1,\alpha})$. Write $P=\rho_k(P_\alpha)$ and $Q=\rho_{k+1}(Q_\alpha)$ in the summand of $k$, $\alpha$. By
+$\langle1\rangle6$(b) only the terms of $G$ with the same $k$, $\alpha$ and $i=1$ or $i=R-1$ contribute, and
+\[ \adj JVG=\frac R2\sum_{k,\alpha}\Bigl(P\bigl(\tfrac{R-1}RP-\tfrac1RQ\bigr)-Q\bigl(\tfrac1RP-\tfrac{R-1}RQ\bigr)\Bigr)=\sum_{k,\alpha}\Bigl(\frac{R-1}2(P^2+Q^2)-\frac12(PQ+QP)\Bigr). \]
+By $\langle1\rangle6$(a) and $\adj JJ=\one$, $\adj JWJ=\frac{R-1}2\sum_{k,\alpha}(P^2+Q^2)$. As $k\ne k+1$ in $\Zmod n$, $PQ=QP$ by $\langle1\rangle1$(b). So the difference is $\sum_{k,\alpha}PQ=L$ by $\langle1\rangle3$.
+
+\step{1}{11} There is an isometry $B\colon H\to E$ with $h\,\ran B\subseteq\ran B$, $\norm{B-J}\le32R^{-12}$, $\norm{\adj BhB-L}\le\delta$ and $\RePart\ip y{hy}\ge\tfrac78R^{30}\norm y^2$ for all $y\in\orth{(\ran B)}$.
+\pf Apply \mref{bottom-band.main} to the spaces $H$ and $E$ and the operators $D,V,W$, $J$, $g$, $r$. Its hypotheses hold by $\langle1\rangle5$, $\langle1\rangle6$ and $\langle1\rangle8$, and
+$r\norm V+r^2\norm W\le\frac1{16}R^{-2}+\frac1{256}R^{-6}\le\frac18R^{-2}=\frac g8$. It gives $F_0=0$, and $F_1=\adj JVJ=0$ by $\langle1\rangle10$, so $F_2=\adj J(WJ-VG)=L$ by $\langle1\rangle9$ and $\langle1\rangle10$. As
+$R^{12}\ge32$, $0<t\le\frac r2$. For $k=2$ the operator $D+tV+t^2W$ has the energy $F_0+tF_1+t^2F_2=t^2L$ as a band with comparison map $J$, errors $2t/r=32R^{-12}$ and
+$2g(t/r)^3=2R^{-2}(16R^{-12})^3=8192R^{-38}$, and energies at least $\frac78R^{-2}$ off the band. Let $B$ be the isometry of \dref{band-approximation}. By $\langle1\rangle4$
+$h=R^{32}(D+tV+t^2W)$, and $R^{32}t^2=1$. Multiply the invariance, the second error and the energies off the band by $R^{32}$.
+
+\step{1}{12} There are $e\in\RR$ and $\phi\in E$, $\phi\ne0$, with $h\phi=e\phi$ and $h-e\one\ge0$.
+\pf $h$ is self-adjoint by $\langle1\rangle4$ and $\langle1\rangle5$, and $E\ne0$, since $X\neq\emptyset$ and so $H\ne0$, and $J$ is injective. Let $(v_i)$ be an orthonormal basis of $E$ with $hv_i=\lambda_iv_i$,
+$\lambda_i\in\RR$ (\tref{mathlib-selfadjoint-eigenbasis}). Let $e$ be the least $\lambda_i$ and $\phi$ the vector $v_i$ for it. Then $\ip x{(h-e\one)x}=\sum_i(\lambda_i-e)\abs{\ip{v_i}x}^2\ge0$ for $x\in E$ (\dref{loewner-order}).
+
+\step{1}{13} The number $e$ of $\langle1\rangle12$ satisfies $e_0-\delta\le e\le e_0+\delta$.
+\step{2}{1} $e\le e_0+\delta$.
+\pf Let $\psi\in H$ with $\norm\psi=1$ and $L\psi=e_0\psi$, by the hypothesis on $e_0$. By $\langle1\rangle12$ and $\langle1\rangle11$ $e\le\RePart\ip{B\psi}{hB\psi}=\RePart\ip\psi{\adj BhB\psi}\le\RePart\ip\psi{L\psi}+\delta=e_0+\delta$.
+\step{2}{2} $e\ge e_0-\delta$.
+\pf Let $\norm\phi=1$ in $\langle1\rangle12$, $z=\adj B\phi$ and $y=\phi-Bz$. Then $\adj By=0$, so $y\in\orth{(\ran B)}$ and $\norm z^2+\norm y^2=1$. As $hBz\in\ran B$ and $h$ is self-adjoint, $\ip y{hBz}=0=\ip{Bz}{hy}$. So
+$e=\ip\phi{h\phi}=\RePart\ip z{\adj BhBz}+\RePart\ip y{hy}\ge(e_0-\delta)\norm z^2+\frac78R^{30}\norm y^2$ by $\langle1\rangle11$ and $L\ge e_0\one$. As $\abs{e_0}\le R$ and $R\ge4$, $\frac78R^{30}\ge R\ge e_0-\delta$. So
+$e\ge(e_0-\delta)(\norm z^2+\norm y^2)=e_0-\delta$.
+\qedstep{2} \pf $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\step{1}{14} $h-e\one$ has the energy $L-e_0\one$ as a band with comparison map $J$, errors $32R^{-12}$ and $16384R^{-6}$, and energies at least $\frac34R^{30}$ off the band.
+\pf Use the isometry $B$ of $\langle1\rangle11$ in \dref{band-approximation}. $(h-e\one)Bx=hBx-eBx\in\ran B$, and $\norm{B-J}\le32R^{-12}$. As $\adj BB=\one$,
+$\adj B(h-e\one)B-(L-e_0\one)=(\adj BhB-L)-(e-e_0)\one$, whose norm is at most $2\delta=16384R^{-6}$ by $\langle1\rangle11$ and $\langle1\rangle13$. As $R\ge4$, $\delta\le2$, so by $\langle1\rangle13$
+$e\le R+2\le2R\le\frac18R^{30}$. For $y\in\orth{(\ran B)}$ therefore $\RePart\ip y{(h-e\one)y}\ge(\frac78R^{30}-e)\norm y^2\ge\frac34R^{30}\norm y^2$.
+
+\qedstep{1} \pf $R_0$ was chosen before $R$ and does not depend on it. For $R\ge R_0$ the number $e$ and the vector $\phi$ of $\langle1\rangle12$ and the band of $\langle1\rangle14$ are the claims.
+\end{proof}
+\begin{remark} The cost of the letters that are not allowed is part of the unperturbed operator $D$, so \mref{bottom-band.main} is applied on the whole word space. No splitting into allowed words and their complement
+and no comparison of the cost with the norms of the other terms is needed. The operator $T$ satisfies the lower bound of $\langle1\rangle8$ also on the words with letters that are not allowed.
+The condition $R_0\ge\abs{e_0}$ is implied by $R_0\ge n\kappa$, since $\abs{e_0}\le\norm L\le n\sum_\alpha\norm{P_\alpha}\norm{Q_\alpha}\le n\kappa/2$. So $R_0$ depends only on $n$ and the norms. The set $S$ may be empty. Then $L=0$ and
+$V=W=0$. That the terms repeat after $R$ sites and that $B$ commutes with the translation by $R$ sites, as in the source, is not claimed.
+\end{remark}

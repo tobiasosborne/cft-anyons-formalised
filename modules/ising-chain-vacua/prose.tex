@@ -1,0 +1,38 @@
+Let $r\ge1$, $N=2r$ and $n=2N=4r$. Both statements are one statement for a sign $\sigma\in\{1,-1\}$. Let $s_x=\RingSite{r}{x}$ if $\sigma=1$ \dref{majorana-ring-site} and $s_x=\RingPerSite{r}{x}$ if $\sigma=-1$ \dref{majorana-periodic-site}. Let $h=\RingMod{r}$, let $F$ be the spin word space of $N$ letters with two values \dref{spin-word-space}, $\gamma_x=\ChainMaj{N}{x}$ for $0\le x<n$ \dref{chain-majorana}, $\gamma_n=-\sigma\gamma_0$ and $P=\SpinString{N}{N}$ \dref{spin-string}. Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ with $c(s_x)=\gamma_x$ for $0\le x<n$ \dref{fock-representation}. We show $P\Omega=\sigma\Omega$.
+
+The idea is to find a vector $G$ with $PG=\sigma G$ that is not orthogonal to $\Omega$. We take the sum of all words with $P=\sigma$. It is fixed by all bonds $\PauliX{j}\PauliX{j+1}$, which gives linear relations between the vectors $\gamma_xG$. They say that every annihilation operator acts on $G$ like some creation operator, and a vector $G\ne0$ with this property has a component along the vacuum.
+
+\emph{A vector with a component along the vacuum.} Let $a(f)$ be the annihilation part and $a^+(f)$ the creation part of $c$ at $f\in h$ \dref{field-annihilation} \dref{field-creation}. Then $c(f)=a(f)+a^+(f)$, $\adj{a^+(f)}=a(f)$, $a(f)\Omega=0$, and $a(f)a^+(g)+a^+(g)a(f)=\ip fg\one$ by \mref{fock-representation-rules.anticommutator}. We claim:
+
+\begin{quote}
+Let $G\in F$ be such that for every $f\in h$ there is $g\in h$ with $a(f)G=a^+(g)G$. If $\ip\Omega G=0$, then $G=0$.
+\end{quote}
+
+Let $W_k$ be the complex span of the vectors $a^+(f_1)\cdots a^+(f_k)\Omega$. By the relation between $a(g)$ and $a^+(f)$, and by induction on $k$, $a(g)$ maps $W_{k+1}$ into $W_k$, and it maps $W_0=\CC\Omega$ to $0$. So the span of all $W_k$ is invariant under all $c(f)$. It contains $\Omega$, hence it is dense by the definition of a Fock representation. We show $W_k\perp G$ by induction on $k$. For $k=0$ this is the assumption. Let $k\ge1$ and $\eta=a^+(f)\eta'$ with $\eta'\in W_{k-1}$, and let $a(f)G=a^+(g)G$. Then
+$$\ip\eta G=\ip{\eta'}{a(f)G}=\ip{\eta'}{a^+(g)G}=\ip{a(g)\eta'}G .$$
+For $k=1$ the vector $a(g)\eta'$ is $0$. For $k\ge2$ it lies in $W_{k-2}$, and the inner product is $0$ by induction. So $G$ is orthogonal to a dense subspace, and $G=0$.
+
+\emph{The vacuum is an eigenvector of $P$.} The $n$ vectors $s_x$, $0\le x<n$, are orthonormal for the real part of the inner product, by \mref{majorana-ring.orthonormal} and \mref{periodic-majorana-ring.orthonormal}, and $h$ has the real dimension $4r=n$ \dref{majorana-ring-modes}. So $f=\sum_x\RePart\ip{s_x}f\,s_x$ and $c(f)=\sum_x\RePart\ip{s_x}f\,\gamma_x$ for $f\in h$. With the same formula for $\ii f$, where $\RePart(\ii z)=-\ImPart z$,
+$$a(f)=\tfrac12\sum_{0\le x<n}\ip f{s_x}\gamma_x,\qquad a^+(f)=\tfrac12\sum_{0\le x<n}\ip{s_x}f\gamma_x .$$
+By \mref{ising-chain-majoranas.relations}, $P$ anticommutes with all $\gamma_x$, so with all $a(f)$. So $a(f)P\Omega=-Pa(f)\Omega=0$ for all $f$. The vector $\xi=P\Omega-\ip\Omega{P\Omega}\Omega$ satisfies $a(f)\xi=0=a^+(0)\xi$ and $\ip\Omega\xi=0$. By the claim above, $\xi=0$. So $P\Omega=z\Omega$ with some $z\in\CC$.
+
+\emph{The vector $G$.} Let $u$ be the sum of the basis vectors of all words and $G=u+\sigma Pu$. The coefficient of $G$ at the word $w$ is $1+\sigma(-1)^{\sum_iw_i}$, so it is $2$ for the words with $P=\sigma$ and $0$ for the others. There is such a word: all letters $0$ for $\sigma=1$, and one letter $1$ for $\sigma=-1$. So $G\ne0$, and $PG=\sigma G$ since $P^2=\one$. Each $\PauliX{j}$ permutes the words \dref{pauli-x}, so $\PauliX{j}u=u$, and it anticommutes with $P$, since it changes one letter. So $\PauliX{i}\PauliX{j}G=G$ for all sites $i,j$. By \mref{ising-chain-majoranas.pairs}, $\ii\gamma_{2j+1}\gamma_{2j+2}G=\PauliX{j}\PauliX{j+1}G=G$ for $0\le j<N-1$, and at the end of the chain
+$$\ii\gamma_{n-1}\gamma_nG=-\sigma\,\ii\gamma_{2N-1}\gamma_0G=\sigma P\,\PauliX{N-1}\PauliX{0}G=\sigma PG=G .$$
+Since $\gamma_{2j+1}^2=\one$, we get $\gamma_{2j+1}G=\ii\gamma_{2j+2}G$ for all $0\le j<N$.
+
+Also $s_n=-\sigma s_0$, by \mref{majorana-ring.seam} and \mref{periodic-majorana-ring.period}. So $\ip f{s_n}\gamma_n=\ip f{s_0}\gamma_0$, and in the formula for $a(f)$ the sum may run over $1\le x\le n$. The same holds for $a^+(f)$. We collect the terms $x=2j+1$ and $x=2j+2$:
+$$a(f)G=\tfrac12\sum_{0\le j<N}A_j(f)\gamma_{2j+2}G,\qquad A_j(f)=\ii\ip f{s_{2j+1}}+\ip f{s_{2j+2}},$$
+$$a^+(f)G=\tfrac12\sum_{0\le j<N}B_j(f)\gamma_{2j+2}G,\qquad B_j(f)=\ii\ip{s_{2j+1}}f+\ip{s_{2j+2}}f .$$
+
+\emph{The modes come in pairs.} Let $e_p$ be the basis vector of the mode $p$. We show that for every $p$ there are a mode $q$ and $\kappa\in\CC$ with $A_j(e_p)=\kappa B_j(e_q)$ for all $j$. Let $0<\theta\le\frac\pi2$, $\rho\in\RR$, $U_x=\rho\,\ee^{-\ii\theta x}$ and $V_x=\rho\,(-1)^x\ee^{\ii\theta x}$. For odd $x$
+$$\ii U_x+U_{x+1}=\rho\,\ee^{-\ii\theta(x+1)}(1+\ii\ee^{\ii\theta}),\qquad\ii\conj{V_x}+\conj{V_{x+1}}=\rho\,\ee^{-\ii\theta(x+1)}(1-\ii\ee^{\ii\theta}),$$
+$$\ii V_x+V_{x+1}=\rho\,\ee^{\ii\theta(x+1)}(1-\ii\ee^{-\ii\theta}),\qquad\ii\conj{U_x}+\conj{U_{x+1}}=\rho\,\ee^{\ii\theta(x+1)}(1+\ii\ee^{-\ii\theta}).$$
+The last factor in each formula on the right has the real part $1+\sin\theta>0$. So on each line the left expression is a multiple of the right one, with a factor that does not depend on $x$. For $\theta=\frac\pi2$ we have $\ii\ee^{-\ii\theta}=1$, so $\ii V_x+V_{x+1}=0$.
+
+Let $\sigma=1$, $0\le m<r$ and $\theta=2\pi(m+\frac12)/n\in(0,\frac\pi2)$. With $\rho=\sqrt{2/n}$, $\ip{e_{0,m}}{s_x}=U_x$ and $\ip{e_{1,m}}{s_x}=V_x$. So the modes $(0,m)$ and $(1,m)$ are partners of each other.
+
+Let $\sigma=-1$. For $1\le m<r$ and $\theta=2\pi m/n\in(0,\frac\pi2)$ we have $\ip{e_{0,m}}{s_x}=U_x$ and $\ip{e_{1,m-1}}{s_x}=V_x$, so $(0,m)$ and $(1,m-1)$ are partners. Two modes are left. For $(1,r-1)$ the values of $s_x$ are the $V_x$ with $\theta=2\pi r/n=\frac\pi2$, so $A_j(e_{1,r-1})=0$. For $(0,0)$ the value of $s_x$ is $\sqrt{1/n}\,(1-(-1)^x\ii)$, and $A_j(e_{0,0})=\sqrt{1/n}\,(\ii(1+\ii)+1-\ii)=0$. In both cases $\kappa=0$ will do. If $r=1$, these two are all modes.
+
+\emph{Conclusion.} For every mode $p$ we have $a(e_p)G=\kappa_pa^+(e_{q(p)})G$. Since $a$ is antilinear and $a^+$ is complex linear, for $f=\sum_pf_pe_p$ the vector $g=\sum_p\conj{f_p}\kappa_pe_{q(p)}$ satisfies $a(f)G=a^+(g)G$. As $G\ne0$, the claim gives $\ip\Omega G\ne0$. Since $\adj P=P$,
+$$\conj z\,\ip\Omega G=\ip{P\Omega}G=\ip\Omega{PG}=\sigma\ip\Omega G ,$$
+so $z=\sigma$. For $\sigma=1$ this is \textbf{antiperiodic}, and for $\sigma=-1$ it is \textbf{periodic}.
