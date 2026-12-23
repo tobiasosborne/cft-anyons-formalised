@@ -18,7 +18,8 @@ one-particle Reeh–Schlieder property and inner continuity. These are the prope
 one-particle vectors of the real free fermion, and of finite direct sums of them. The even algebras
 of the spaces of the arcs then form a net on the circle with Haag duality.
 
-No covariance is part of the notion.
+The duality is the one for fermions, with the real orthogonal complement, and not the one with the
+symplectic complement for nets of standard subspaces of bosons. No covariance is part of the notion.
 -/
 
 @[expose] public section

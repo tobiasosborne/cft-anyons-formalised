@@ -1,0 +1,45 @@
+\modulehead{majorana-ring-energy}{The Hamiltonian of the critical Ising ring in modes}
+\begin{statement}
+\textbf{hamiltonian.} Let $r\ge1$, $n=4r$, let $(c,\Omega)$ be a Fock representation of $\RingMod{r}$ on $F$ \dref{fock-representation}, $\gamma_x=c(\RingSite{r}{x})$ \dref{majorana-ring-site}, and let $a_{\beta,m}$, $\adj{a_{\beta,m}}$ be the annihilation and the creation part of $c$ at the basis vector of the mode $(\beta,m)$ \dref{field-annihilation} \dref{field-creation}. Then
+$$\RingHam{n}{\gamma}=\RingGround{n}\one+\sum_{\beta\in\{0,1\}}\sum_{m<r}2\sin\bigl(2\pi(m+\tfrac12)/n\bigr)\,\adj{a_{\beta,m}}a_{\beta,m}$$
+\dref{majorana-ring-hamiltonian} \dref{majorana-ring-ground-energy}.
+
+\textbf{bounds.} Let $0\le m<r$, $n=4r$ and $\varepsilon=\frac{n}{4\pi}\,2\sin\bigl(2\pi(m+\frac12)/n\bigr)$. Then $\frac2\pi(m+\frac12)\le\varepsilon\le m+\frac12$ and $m+\frac12-\varepsilon\le\frac{\pi^2}{24r^2}(m+\frac12)^3$.
+\end{statement}
+\begin{proof}
+Let $r\ge1$ and $n=4r$. For $0\le m<r$ let $\theta_m=2\pi(m+\frac12)/n$. For a mode $p=(\beta,m)$ let $e_p$ be its basis vector and $k_p$ its momentum, so $k_{0,m}=\theta_m$ and $k_{1,m}=\pi-\theta_m$ \dref{majorana-ring-modes}. In steps $\langle1\rangle3$ to $\langle1\rangle8$ let $(c,\Omega)$, $F$, $\gamma_x$ and $a_p$, $\adj{a_p}$ be as in \textbf{hamiltonian}. Sums over $p$ and $q$ run over all $2r$ modes.
+
+\step{1}{1} $k_p=2\pi j_p/n$ with $j_{0,m}=m+\frac12$ and $j_{1,m}=2r-m-\frac12$. For all modes $p,q$, $j_p+j_q$ is an integer with $0<j_p+j_q<n$. If $p\ne q$, then $j_p-j_q$ is an integer with $0<\abs{j_p-j_q}<n$.
+\pf $\pi=2\pi\cdot2r/n$ gives the formula. All $j_p$ lie in $\ZZ+\frac12$, so sums and differences are integers. As $0\le m<r$, $0<j_{0,m}<r<j_{1,m}<2r$. This gives $0<j_p+j_q<4r=n$ and $\abs{j_p-j_q}<2r<n$. It also gives $j_{0,m}\ne j_{1,m'}$, and for equal $\beta$ different $m$ give different $j$. So $j_p\ne j_q$ for $p\ne q$.
+
+\step{1}{2} For all modes $p,q$ and both signs, $\sum_{x<n}\ee^{\pm\ii(k_p+k_q)x}=0$ and $\sum_{x<n}\ee^{\pm\ii(k_p-k_q)x}=n\,\kron{p}{q}$.
+\pf Let $l\in\ZZ$ with $0<\abs{l}<n$ and $w=\ee^{2\pi\ii l/n}$. Then $w\ne1$ and $w^n=1$, so $\sum_{x<n}w^x=(w^n-1)/(w-1)=0$. By $\langle1\rangle1$ this applies to $l=\pm(j_p+j_q)$, and to $l=\pm(j_p-j_q)$ if $p\ne q$. For $p=q$ all $n$ terms of the second sum are $1$.
+
+\step{1}{3} $\gamma_x=\sqrt{2/n}\sum_p\bigl(\ee^{-\ii k_px}\adj{a_p}+\ee^{\ii k_px}a_p\bigr)$ for every $x\in\NN$.
+\pf Let $z=u+\ii v$ with $u,v\in\RR$. By \dref{field-annihilation} and \dref{field-creation}, $z\,\adj{a_p}+\conj{z}\,a_p=\frac12\bigl((z+\conj{z})c(e_p)+\ii(\conj{z}-z)c(\ii e_p)\bigr)=u\,c(e_p)+v\,c(\ii e_p)=c(ze_p)$, since $c$ is real linear. By \dref{majorana-ring-site}, $\RingSite{r}{x}=\sum_p\sqrt{2/n}\,\ee^{-\ii k_px}e_p$. Apply $c$, which is additive, and use the identity with $z=\sqrt{2/n}\,\ee^{-\ii k_px}$.
+
+\step{1}{4} $a_p\adj{a_p}=\one-\adj{a_p}a_p$ for every mode $p$.
+\pf By \dref{field-annihilation} and \dref{field-creation}, $a_p\adj{a_p}+\adj{a_p}a_p=\frac12\bigl(c(e_p)^2+c(\ii e_p)^2\bigr)$, since the mixed products cancel. By \mref{fock-representation-rules.anticommutator} with $f=g$, $c(e_p)^2=\norm{e_p}^2\one=\one$ and $c(\ii e_p)^2=\norm{\ii e_p}^2\one=\one$.
+
+\step{1}{5} $\sum_{x<n}\gamma_x\gamma_{x+1}=2\sum_p\bigl(\ee^{\ii k_p}\adj{a_p}a_p+\ee^{-\ii k_p}a_p\adj{a_p}\bigr)$.
+\pf Insert $\langle1\rangle3$ for $x$ and for $x+1$, which is allowed also for $x+1=n$, and exchange the finite sums. The left side is $\frac2n\sum_{p,q}$ of the following four terms.
+$$\ee^{-\ii k_q}\sum_{x<n}\ee^{-\ii(k_p+k_q)x}\,\adj{a_p}\adj{a_q},\quad \ee^{\ii k_q}\sum_{x<n}\ee^{-\ii(k_p-k_q)x}\,\adj{a_p}a_q,\quad \ee^{-\ii k_q}\sum_{x<n}\ee^{\ii(k_p-k_q)x}\,a_p\adj{a_q},\quad \ee^{\ii k_q}\sum_{x<n}\ee^{\ii(k_p+k_q)x}\,a_pa_q .$$
+By $\langle1\rangle2$ the first and the last are $0$, and the other two are $n\,\kron{p}{q}\,\ee^{\ii k_q}\adj{a_p}a_q$ and $n\,\kron{p}{q}\,\ee^{-\ii k_q}a_p\adj{a_q}$.
+
+\step{1}{6} $\sum_{x<n}\gamma_x\gamma_{x+1}=4\ii\sum_{\beta,m}\sin\theta_m\,\adj{a_{\beta,m}}a_{\beta,m}-4\ii\sum_{m<r}\sin\theta_m\,\one$.
+\pf By $\langle1\rangle5$ and $\langle1\rangle4$ the left side is $\sum_p\bigl(2(\ee^{\ii k_p}-\ee^{-\ii k_p})\adj{a_p}a_p+2\ee^{-\ii k_p}\one\bigr)$. Here $\ee^{\ii k_p}-\ee^{-\ii k_p}=2\ii\sin k_p$, and $\sin k_{0,m}=\sin k_{1,m}=\sin\theta_m$ since $\sin(\pi-\theta_m)=\sin\theta_m$. Also $\ee^{-\ii k_{0,m}}+\ee^{-\ii k_{1,m}}=\ee^{-\ii\theta_m}-\ee^{\ii\theta_m}=-2\ii\sin\theta_m$. Sum the last identity over $m<r$ and multiply by $2$.
+
+\step{1}{7} $2\sum_{m<r}\sin\theta_m=1/\sin(\pi/n)$.
+\pf Let $\alpha=\pi/n$. Then $\theta_m=(2m+1)\alpha$, and $2\sin\alpha\sin((2m+1)\alpha)=\cos(2m\alpha)-\cos((2m+2)\alpha)$. The sum over $m<r$ telescopes to $1-\cos(2r\alpha)=1-\cos\frac\pi2=1$. As $n\ge4$, $0<\alpha<\pi$ and $\sin\alpha>0$. Divide by $\sin\alpha$.
+
+\step{1}{8} \textbf{hamiltonian} holds.
+\pf By \dref{majorana-ring-hamiltonian}, $\RingHam{n}{\gamma}=-\frac n2\one-\frac\ii2\sum_{x<n}\gamma_x\gamma_{x+1}$. By $\langle1\rangle6$ and $-\frac\ii2\cdot4\ii=2$ this is $\bigl(-\frac n2-2\sum_{m<r}\sin\theta_m\bigr)\one+\sum_{\beta,m}2\sin\theta_m\,\adj{a_{\beta,m}}a_{\beta,m}$. By $\langle1\rangle7$ the coefficient of $\one$ is $-\frac n2-\frac1{\sin(\pi/n)}$, which is $\RingGround{n}$ \dref{majorana-ring-ground-energy}.
+
+\step{1}{9} $\sin y\ge\frac2\pi y$ for $0\le y\le\frac\pi2$, and $\sin y\le y$ and $y-\sin y\le\frac16y^3$ for $y\ge0$.
+\pf The sine is concave on $[0,\frac\pi2]$, so its graph lies above the chord from $(0,0)$ to $(\frac\pi2,1)$. Let $y\ge0$. Integrating $\cos t\le1$ over $[0,y]$ gives $\sin y\le y$. Integrating $\sin t\le t$ gives $1-\cos y\le\frac12y^2$. Integrating $1-\cos t\le\frac12t^2$ gives $y-\sin y\le\frac16y^3$.
+
+\step{1}{10} \textbf{bounds} holds.
+\pf Let $0\le m<r$, so $r\ge1$, and let $M=m+\frac12$ and $y=\theta_m$. As $n=4r$, $y=\frac{\pi M}{2r}$, $M=\frac{2r}\pi y$ and $\varepsilon=\frac{2r}\pi\sin y$. From $0<M<r$ we get $0<y<\frac\pi2$. By $\langle1\rangle9$, $\varepsilon\ge\frac{2r}\pi\cdot\frac2\pi y=\frac2\pi M$ and $\varepsilon\le\frac{2r}\pi y=M$. Also $M-\varepsilon=\frac{2r}\pi(y-\sin y)\le\frac{2r}\pi\cdot\frac16\cdot\frac{\pi^3M^3}{8r^3}=\frac{\pi^2}{24r^2}M^3$.
+
+\qedstep{1} \pf $\langle1\rangle8$ and $\langle1\rangle10$.
+\end{proof}

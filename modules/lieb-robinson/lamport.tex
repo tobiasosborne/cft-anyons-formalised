@@ -1,0 +1,177 @@
+\modulehead{lieb-robinson}{The Lieb-Robinson bound and the local approximation of the dynamics}
+\begin{statement}
+\texttt{commutator}. Let $\Phi$ be a local interaction \dref{local-interaction} on a pseudometric space $X$ with finitely
+many labels, of range $R>0$, strength $b$ and overlap $g$ \dref{interaction-bounds}. Let $O,U\subseteq X$, $z$ a label,
+$d\in\RR$ with $d(x,y)\ge d$ for all $x\in\sigma(z)$, $y\in O$. For $A\in M(O)$, $B\in M(\sigma(z))$ and $t\in\RR$,
+\[\norm{\comm{\tau^U_t(B)}{A}}\le2\norm A\norm B\exp(2\ee gb\abs t-d/R).\]
+
+\par\texttt{collar}. Let $\Phi$ be as in \texttt{commutator}, $O,U\subseteq X$ and $\ell\in\RR$ with $d(x,y)\ge\ell$ for
+all $x\in O$, $y\notin U$. For $A\in M(O)$ and $t\in\RR$,
+\[\norm{\tau_t(A)-\tau^U_t(A)}\le2\abs t\Bigl(\sum_z\norm{h_z}\Bigr)\norm A\exp(1-\ell/R+2\ee gb\abs t).\]
+
+\par\texttt{uniform}. Let $(\Phi_i)$ be uniformly local along a filter with mesh $a_i$ and constants $r,J,g$
+\dref{uniformly-local-family}, $O,U\subseteq X$, $\ell\in\RR$ with $d(x,y)\ge\ell$ for all $x\in O$, $y\notin U$, and
+$S\in\RR$ with $2\ee rgJS<\ell$. For every $\varepsilon>0$, eventually along the filter,
+$\norm{\tau_{i,t}(A)-\tau^U_{i,t}(A)}<\varepsilon$ for all $\abs t\le S$ and all $A\in M_i(O)$ with $\norm A\le1$.
+
+\par The numbers $d$, $\ell$ and $S$ may be negative, and $O$, the supports and the set of labels may be empty.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Let $S\in\BH K$ be self-adjoint and $W(t)=\ee^{\ii tS}$ for $t\in\RR$. Then $W(0)=\one$, $W(t)$ is unitary with
+$\adj{W(t)}=W(-t)$, and $W$ is continuously differentiable with $W'(t)=\ii SW(t)=\ii W(t)S$. If $C\in\BH K$ and $CS=SC$, then
+$CW(t)=W(t)C$ for all $t$.
+\pf The value at $0$ and unitarity are in \dref{operator-exponential}. Taking adjoints in the series gives
+$\adj{W(t)}=W(-t)$. An operator that commutes with $S$ commutes with the partial sums of the series, hence with $W(t)$. The
+derivative is step 2.1, and it is continuous because $W$ is.
+
+\step{2}{1} $W'(t)=\ii SW(t)=\ii W(t)S$ for all $t\in\RR$.
+\pf Let $Y=\ii S$. By \tref{mathlib-exp-series-calculus} and the binomial formula, $W(t+h)=W(t)W(h)$ for real $t,h$. By the
+absolute convergence in \tref{mathlib-exp-series-calculus},
+$\norm{W(h)-\one-hY}\le\sum_{k\ge2}\abs h^k\norm Y^k/k!\le h^2\norm Y^2\ee^{\abs h\norm Y}$. So
+$(W(t+h)-W(t))/h=W(t)(W(h)-\one)/h\to W(t)Y$ as $h\to0$. Finally $W(t)Y=YW(t)$, since $Y$ commutes with the partial sums.
+
+\step{1}{2} Let $q\ge0$, let $f\colon[0,q]\to\BH K$ and $\beta\colon[0,q]\to\RR$ be continuously differentiable,
+$\norm{f(0)}\le\beta(0)$ and $\norm{f'(u)}\le\beta'(u)$ for all $u\in[0,q]$. Then $\norm{f(q)}\le\beta(q)$.
+\pf $f(q)=f(0)+\int_0^qf'(u)\,du$, so $\norm{f(q)}\le\norm{f(0)}+\int_0^q\norm{f'(u)}\,du\le\beta(0)+\int_0^q\beta'(u)\,du
+=\beta(q)$.
+
+\step{1}{3} Let $\Phi$ be a local interaction with finitely many labels, $V\subseteq X$, $C\in\BH K$, $s\in\RR$. Then
+$H^V$ is self-adjoint, $\tau^V_0(C)=C$, $\norm{\tau^V_t(C)}=\norm C$ for all $t\in\RR$, and $c(u)=\tau^V_{su}(C)$ is
+continuously differentiable on $\RR$ with $c'(u)=\ii s\comm{H^V}{c(u)}$.
+\pf $H^V$ is a finite sum of self-adjoint terms (\dref{interaction-hamiltonian}, \dref{local-interaction}). With $W$ of step 1
+for $S=H^V$ we have $\tau^V_t(C)=W(t)CW(-t)$ by \dref{interaction-evolution}. This gives the value at $0$ and, as $W(t)$ is
+unitary with inverse $W(-t)$, the norm. By step 1 and the product and chain rules,
+$c'(u)=\ii sH^Vc(u)-c(u)\ii sH^V$, which is continuous.
+
+\step{1}{4} From here to step 9 fix $\Phi$, $R>0$, $b$, $g$ as in \texttt{commutator}, sets $O,U\subseteq X$ and $A\in M(O)$. For
+a label $z$ let $D_z$ be the set of all $d\in\RR$ with $d(x,y)\ge d$ for all $x\in\sigma(z)$, $y\in O$. Let $\mu=2gb$ and
+$\lambda=2\ee gb=\ee\mu$. Then the following hold.
+(a) If there is a label, then $b\ge0$, $\mu\ge0$ and $\lambda\ge0$.
+(b) If $y,z$ are labels with $\sigma(y)\cap\sigma(z)\ne\emptyset$ and $d\in D_z$, then $d-R\in D_y$.
+(c) If $\ell\in\RR$, $d(x,y)\ge\ell$ for all $x\in O$, $y\notin U$, and $z$ is a label with $\sigma(z)\not\subseteq U$, then
+$\ell-R\in D_z$.
+(d) If $z$ is a label, $d\in D_z$ and $B\in M(\sigma(z))$, then $\norm{\comm BA}\le2\norm A\norm B\ee^{-d/R}$.
+\pf (a) $0\le\norm{h_z}\le b$ for a label $z$ by \dref{interaction-bounds}, and $g\ge0$. The others are steps 2.2 to 2.4.
+
+\step{2}{2} (b) holds.
+\pf Let $p\in\sigma(y)\cap\sigma(z)$, $x\in\sigma(y)$ and $w\in O$. Then $d\le d(p,w)\le d(p,x)+d(x,w)\le R+d(x,w)$, by
+$d\in D_z$, the triangle inequality and the range (\dref{interaction-bounds}).
+
+\step{2}{3} (c) holds.
+\pf Let $p\in\sigma(z)$ with $p\notin U$, and let $x\in\sigma(z)$, $w\in O$. Then
+$\ell\le d(w,p)\le d(w,x)+d(x,p)\le d(x,w)+R$, by the hypothesis, the triangle inequality and the range.
+
+\step{2}{4} (d) holds.
+\pf If $d\le0$, then $\ee^{-d/R}\ge1$ since $R>0$, and $\norm{\comm BA}\le2\norm A\norm B$. If $d>0$, then
+$\sigma(z)\cap O=\emptyset$, since a common point $x$ would give $0=d(x,x)\ge d$. So $\comm BA=0$ by \dref{local-interaction},
+and the right side is not negative.
+
+\step{1}{5} Let $z$ be a label, $B\in M(\sigma(z))$, $s\in\{1,-1\}$ and $a(u)=\tau^U_{su}(A)$ for $u\in\RR$. Let $N$ be the set
+of labels $y$ with $\sigma(y)\subseteq U$ and $\sigma(y)\cap\sigma(z)\ne\emptyset$. Then $\card N\le g$, and there is a continuously
+differentiable $E\colon\RR\to\BH K$ with $E(0)=\comm BA$ and, for all $u\in\RR$, $\norm{E(u)}=\norm{\comm B{a(u)}}$ and
+$\norm{E'(u)}\le2\norm B\sum_{y\in N}\norm{\comm{h_y}{a(u)}}$.
+\pf $\card N\le g$ by \dref{interaction-bounds}. The function $E$ is constructed in steps 2.5 to 2.8.
+
+\step{2}{5} Let $H_1=\sum_{y\in N}h_y$ and $H_0=H^U-H_1$. Then $H_0$ is self-adjoint and $BH_0=H_0B$.
+\pf By \dref{interaction-hamiltonian}, $H_0$ is the sum of the $h_y$ with $\sigma(y)\subseteq U$ and
+$\sigma(y)\cap\sigma(z)=\emptyset$. Each is self-adjoint and lies in $M(\sigma(y))$, so it commutes with $B$ by
+\dref{local-interaction}.
+
+\step{2}{6} $\comm B{\comm{H_0}C}=\comm{H_0}{\comm BC}$ for every $C\in\BH K$.
+\pf By step 2.5, $B(H_0C-CH_0)-(H_0C-CH_0)B=H_0BC-BCH_0-H_0CB+CBH_0=H_0(BC-CB)-(BC-CB)H_0$.
+
+\step{2}{7} Let $W(u)=\ee^{\ii uH_0}$, $F(u)=\comm B{a(u)}$ and $E(u)=W(-su)F(u)W(su)$. Then $E$ is continuously
+differentiable, $E(0)=\comm BA$, $\norm{E(u)}=\norm{F(u)}$ and $E'(u)=\ii s\,W(-su)\comm B{\comm{H_1}{a(u)}}W(su)$ for all $u$.
+\pf By step 1 for $S=H_0$ (step 2.5), $W(\pm su)$ is unitary, $W(-su)$ is the inverse of $W(su)$ and $W(0)=\one$, and
+$a(0)=A$ by step 3. This gives $E(0)$ and the norm. By step 3, $F$ is continuously differentiable with
+$F'(u)=\ii s\comm B{\comm{H^U}{a(u)}}$. By $H^U=H_0+H_1$ and step 2.6 this is
+$\ii s\comm{H_0}{F(u)}+\ii s\comm B{\comm{H_1}{a(u)}}$. By step 1 and the product rule
+$E'(u)=W(-su)\bigl(-\ii sH_0F(u)+F'(u)+F(u)\ii sH_0\bigr)W(su)$, and the terms with $H_0$ cancel.
+
+\step{2}{8} $\norm{E'(u)}\le2\norm B\sum_{y\in N}\norm{\comm{h_y}{a(u)}}$ for all $u\in\RR$.
+\pf By step 2.7, unitarity and $\abs s=1$, $\norm{E'(u)}=\norm{\comm B{\comm{H_1}{a(u)}}}$. Now
+$\comm B{\comm{H_1}{a(u)}}=\sum_{y\in N}\comm B{\comm{h_y}{a(u)}}$, and $\norm{\comm BC}\le2\norm B\norm C$ for every $C$.
+
+\step{1}{6} Let $s\in\{1,-1\}$. For all $k\in\NN$, all labels $z$, all $d\in D_z$, all $B\in M(\sigma(z))$ and all $u\ge0$,
+\[\norm{\comm B{\tau^U_{su}(A)}}\le2\norm A\norm B\Bigl(\ee^{\lambda u-d/R}+\frac{(\mu u)^k}{k!}\Bigr).\]
+\pf Induction on $k$ for all $z,d,B,u$ at once, by steps 2.9 and 2.10.
+
+\step{2}{9} The claim holds for $k=0$.
+\pf The bracket is at least $1$, and the left side is at most $2\norm A\norm B$ since $\norm{\tau^U_{su}(A)}=\norm A$ by step 3.
+
+\step{2}{10} If the claim holds for $k$, then it holds for $k+1$.
+\pf Let $z,d,B$ and $q\ge0$ be given. Take $a$, $N$ and $E$ of step 5, and let
+$\beta(u)=2\norm A\norm B\bigl(\ee^{\lambda u-d/R}+(\mu u)^{k+1}/(k+1)!\bigr)$. By steps 3.1 and 3.2, step 2 applies to $E$ and
+$\beta$ on $[0,q]$. It gives $\norm{\comm B{a(q)}}=\norm{E(q)}\le\beta(q)$, which is the claim for $k+1$ at $u=q$.
+
+\step{3}{1} $\norm{E(0)}\le\beta(0)$.
+\pf $E(0)=\comm BA$ by step 5, and $\beta(0)=2\norm A\norm B\ee^{-d/R}$ since $k+1\ge1$. Use step 4(d).
+
+\step{3}{2} $\norm{E'(u)}\le\beta'(u)$ for all $u\in[0,q]$.
+\pf Let $y\in N$. Then $h_y\in M(\sigma(y))$ by \dref{local-interaction}, $\norm{h_y}\le b$ by \dref{interaction-bounds} and
+$d-R\in D_y$ by step 4(b). As $R\ne0$, $\ee^{\lambda u-(d-R)/R}=\ee\,\ee^{\lambda u-d/R}$. Let
+$G(u)=\ee\,\ee^{\lambda u-d/R}+(\mu u)^k/k!$, which is not negative by step 4(a). The assumption for $k$, with the label $y$, the
+number $d-R$ and the operator $h_y$, gives $\norm{\comm{h_y}{a(u)}}\le2\norm A\norm{h_y}G(u)\le2\norm A\,b\,G(u)$. The last
+number is not negative and $\card N\le g$, so step 5 gives
+$\norm{E'(u)}\le2\norm B\cdot g\cdot2\norm A\,b\,G(u)=2\norm A\norm B\,\mu G(u)$. This is $\beta'(u)$, since $\mu\ee=\lambda$ and
+the derivative of $(\mu u)^{k+1}/(k+1)!$ is $\mu(\mu u)^k/k!$.
+
+\step{1}{7} For all labels $z$, all $d\in D_z$, all $B\in M(\sigma(z))$ and all $t\in\RR$,
+$\norm{\comm B{\tau^U_t(A)}}\le2\norm A\norm B\exp(\lambda\abs t-d/R)$.
+\pf Write $t=su$ with $s\in\{1,-1\}$ and $u=\abs t$. In step 6 the left side does not depend on $k$, and
+$(\mu u)^k/k!\to0$ as $k\to\infty$ as the general term of a convergent series (\tref{mathlib-exp-series-calculus}).
+
+\step{1}{8} \texttt{commutator} holds.
+\pf Let $z,d,B,t$ be as there, so $d\in D_z$. Let $W(t)=\ee^{\ii tH^U}$. By \dref{interaction-evolution} and steps 1 and 3,
+$\tau^U_t(B)A-A\tau^U_t(B)=W(t)\bigl(B\,W(-t)AW(t)-W(-t)AW(t)\,B\bigr)W(-t)=W(t)\comm B{\tau^U_{-t}(A)}W(-t)$. By unitarity its norm is
+that of $\comm B{\tau^U_{-t}(A)}$. Apply step 7 at the time $-t$, with $\lambda=2\ee gb$.
+
+\step{1}{9} \texttt{collar} holds.
+\pf Let $\ell$ and $t$ be as there. Write $t=sq$ with $s\in\{1,-1\}$ and $q=\abs t$. Let $c(u)=\tau^U_{su}(A)$ and
+$f(u)=\tau_{s(q-u)}(c(u))$ for $u\in[0,q]$, and let $M=2\bigl(\sum_z\norm{h_z}\bigr)\norm A\exp(1-\ell/R+\lambda q)$. By steps
+2.11 and 2.12, step 2 applies to $u\mapsto f(u)-f(0)$ and $\beta(u)=Mu$. So $\norm{f(q)-f(0)}\le Mq$. By step 3,
+$f(0)=\tau_{sq}(A)=\tau_t(A)$ and $f(q)=\tau_0(\tau^U_{sq}(A))=\tau^U_t(A)$.
+
+\step{2}{11} $f$ is continuously differentiable on $[0,q]$, and
+$\norm{f'(u)}\le\sum_{\sigma(z)\not\subseteq U}\norm{\comm{h_z}{c(u)}}$.
+\pf Let $W(t)=\ee^{\ii tH}$, so that $f(u)=W(s(q-u))\,c(u)\,W(-s(q-u))$ by \dref{interaction-evolution}. By step 1 for $S=H$,
+step 3 for $c$ and the product rule, $f$ is continuously differentiable with
+$f'(u)=W(s(q-u))\bigl(-\ii s\comm H{c(u)}+\ii s\comm{H^U}{c(u)}\bigr)W(-s(q-u))$. By unitarity and $\abs s=1$,
+$\norm{f'(u)}=\norm{\comm{H-H^U}{c(u)}}$. By \dref{interaction-hamiltonian}, $H-H^U=\sum_{\sigma(z)\not\subseteq U}h_z$.
+
+\step{2}{12} $\norm{f'(u)}\le M$ for all $u\in[0,q]$.
+\pf Let $z$ be a label with $\sigma(z)\not\subseteq U$. Then $\ell-R\in D_z$ by step 4(c), and $h_z\in M(\sigma(z))$. Step 7
+gives $\norm{\comm{h_z}{c(u)}}\le2\norm A\norm{h_z}\exp(\lambda u-(\ell-R)/R)\le2\norm A\norm{h_z}\exp(1-\ell/R+\lambda q)$, since
+$\lambda\ge0$ by step 4(a) and $u\le q$. Sum over these $z$ with step 2.11, and add the terms $\norm{h_z}\ge0$ of the other
+labels. If there is no $z$ with $\sigma(z)\not\subseteq U$, then $f'(u)=0\le M$.
+
+\step{1}{10} \texttt{uniform} holds.
+\pf If $S<0$, there is no $t$ with $\abs t\le S$. Let $S\ge0$. Take $\kappa$, $L_i$ and $m_i$ of step 2.13. By steps 2.13 and 2.14,
+eventually along the filter the norm in question is at most $m_i<\varepsilon$ for all $t$ and $A$ as in the claim.
+
+\step{2}{13} Let $S\ge0$, $\kappa=(\ell-2\ee rgJS)/r$, $L_i=\log\bigl(1+\sum_z\norm{h_{i,z}}\bigr)$, where $h_{i,z}$ are the terms of
+$\Phi_i$, and $m_i=2S\exp\bigl(1+(a_iL_i-\kappa)/a_i\bigr)$. For every $i$, all $\abs t\le S$ and all $A\in M_i(O)$ with $\norm A\le1$,
+$\norm{\tau_{i,t}(A)-\tau^U_{i,t}(A)}\le m_i$.
+\pf By \dref{uniformly-local-family}, $\Phi_i$ has range $ra_i>0$, strength $J/a_i$ and overlap $g$, with $J>0$. So step 9 bounds
+the norm by $2\abs t\bigl(\sum_z\norm{h_{i,z}}\bigr)\norm A\exp\bigl(1-\ell/(ra_i)+2\ee gJ\abs t/a_i\bigr)$. Here $\abs t\le S$,
+$\norm A\le1$, $\sum_z\norm{h_{i,z}}\le\ee^{L_i}$ and $2\ee gJ\abs t/a_i\le2\ee gJS/a_i$. So the norm is at most
+$2S\exp\bigl(1+L_i-\ell/(ra_i)+2\ee gJS/a_i\bigr)$, and $-\ell/(ra_i)+2\ee gJS/a_i=-\kappa/a_i$.
+
+\step{2}{14} In step 2.13, $m_i<\varepsilon$ eventually along the filter.
+\pf $\kappa>0$ since $r>0$ and $2\ee rgJS<\ell$. By \dref{uniformly-local-family}, $a_iL_i\to0$, so eventually
+$a_iL_i\le\kappa/2$ and then $m_i\le2S\exp\bigl(1-\kappa/(2a_i)\bigr)$, as $a_i>0$ and $S\ge0$. Also $a_i\to0$ with $a_i>0$, so
+$\kappa/(2a_i)\to\infty$ and this bound tends to $0$.
+
+\qedstep{1} \pf Steps 8, 9 and 10 are the three outputs.
+\end{proof}
+
+\begin{remark}
+In Lean, step 2 is the lemma
+\par\noindent\texttt{image\_norm\_le\_of\_norm\_deriv\_right\_le\_deriv\_boundary}
+\par\noindent of \texttt{Mathlib/Analysis/Calculus/MeanValue.lean}, step 2.1 is \texttt{hasDerivAt\_exp\_smul\_const}, and the limit in step 7 is
+\par\noindent\texttt{FloorSemiring.tendsto\_pow\_div\_factorial\_atTop}. No integral, no supremum over $B$ or over labels and no distance
+between sets occurs. The induction of step 6 replaces Grönwall's inequality for a weighted supremum: it holds for every
+admissible number $d$, so an empty $O$ and an empty support need no separate case. The free part of the evolution in step 5 is
+generated by the terms of $H^U$ that commute with $B$, so it does not depend on time.
+\end{remark}
