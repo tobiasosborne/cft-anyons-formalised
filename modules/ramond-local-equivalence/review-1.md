@@ -29,3 +29,34 @@ that change too. The proof files are the same, and `db.py check` is now ok.
   - Control with a jump ($\kappa=0$, $\abs\sigma=1$): 4.499633, 5.074784, 5.643157, 6.208331, 6.772257, 7.336851. This grows by about 0.565 with every doubling, that is like the logarithm of the cutoff.
   - $Q(Bx,0)=(x,0)$ up to $2\cdot10^{-16}$ for a smooth bump $x$ in $J$, for $a=0$ and $(b,c)=(0,0.6)$, $(0.3,1)$, $(0.2,0.7)$, $(0,0.98)$. The first, second and fourth have $\TurnPt a$ as an endpoint of $I$.
   - For pairs made from a bump by multiplication with $\cos2\pi Nt$ and $\sin2\pi Nt$, $\norm{\ii g-g'}$ and $\norm{\ii Bg-Bg'}$ agree up to $2\cdot10^{-4}$ and go to $0$ together, as ⟨1⟩22 says.
+
+## Addendum: even_localisation
+
+Reviewer: Claude Opus 5.6 (high). Prover: Claude Opus 5.6 (high). Date: 2026-12-23. Read at 76168fd7: the new output, ⟨1⟩25–⟨1⟩28, the remark and the last paragraph of `prose.tex`. Steps ⟨1⟩1–⟨1⟩24 were read only where the new steps cite them.
+
+Verdict: ACCEPT
+
+### Findings
+
+1. **nit**, `prose.tex`, last paragraph. The displayed argument above it is written with $y=Sx$ and $y'=Sx'$, which are the cut vectors. Say that $Sx$ and $Sx'$ take the place of $y$ and $y'$ in the general case. The paragraph is right.
+
+No blocker, major or minor.
+
+### Checked
+
+- **The statement is true, and the text and the Lean type say the same.** In the text $K$ is `H₂`.
+  - Completeness: $h$ and $h_2$ are only inner product spaces in the type. The Hilbert basis makes $h$ complete, and $S$ then makes $h_2$ complete, so nothing is missing. $F,F_2,H,H_2$ are complete, as the cited outputs ask. The index set of the basis is any type, as in `shale-stinespring.exists`.
+  - The sum is asked for one basis, which is all that `shale-stinespring.exists` needs. In Lean it is `Summable`, for squares of norms the same as a finite sum.
+  - $h=0$ is excluded by $\norm g=1$. $H$ and $K$ are never $0$, because the vacuum lies in the range of the even part. For empty $X$ the statement says that $H$ and $K$ are unitarily equivalent, and $V$ gives that.
+  - $\RePart\ip gx$ is symmetric, so it does not matter which variable is conjugate linear.
+  - The hypothesis on $g$ is needed. For $h=h_2=\CC$, $Sz=\conj z$ and $X=h$, the products $c(1)c(\ii)$ and $c_2(1)c_2(-\ii)$ act on the one-dimensional even parts as $\ii$ and $-\ii$, so there is no $W$.
+- **⟨1⟩25, ⟨1⟩26.** Derived again.
+  - `shale-stinespring.exists` is used with $R=S$ and the given basis.
+  - `even_or_odd` is used twice, with $R=S$ and with $R=Sr$. It needs no sum for $R$, so nothing about the antilinear part of $Sr$ is missing. $K$ is its $H_2$.
+  - $r$ is real-linear, $r^2=\one$ and $\norm{rf}=\norm f$ by $\norm g=1$. $c(g)c(f)=c(rf)c(g)$ uses $c(g)^2=\one$. The sign of $P_2$ on $U'jz$ is right.
+  - The second alternative for $U'$ would give $j=0$, but $\Omega=P\Omega$ is in the range of $j$.
+- **⟨1⟩27.** $U'jW=j_2$ and the injectivity of $U'$ give the claim, with $W$ from $K$ to $H$.
+- **⟨1⟩28.** `unitary` is proved completely. Its statement is unchanged against 8d40e4be, in the interface and in `lamport.tex`. `pairs` for $\NetArcCompl I$ and $\varepsilon=1$ gives $g$ with $\norm g=1$, and `arc_compl` gives $\RePart\ip gx=0$ on $\MajSp I$. ⟨1⟩24 gives the finite sum over $(\delta_n)$, and $Sx=y$, $Sx'=y'$.
+- **Step numbers.** All citations in ⟨1⟩25–⟨1⟩28, in both QED steps and in the remark point to the right steps after the renumbering. No $e$ for the unit vector is left in `lamport.tex`, so it does not clash with $(e_i)$.
+- **By script.** The types of all cited module inputs are the types of the outputs of their modules, and all of these modules are verified now. This includes ramond-one-particle, which was only accepted at the time of the first part of this review. The three statements in `lamport.tex` are those of the interface. The three types stand literally in the Lean file at 76168fd7. I did not run `lake`, so I do not report on the build. `db.py check` is ok.
+- **Numerical check** (own code, $h=h_2=\CC^n$, $n=1,2,3$, Jordan–Wigner fields, a random real orthogonal $S$ of each determinant, a random $g$, 20 random pairs in $\rperp{(\RR g)}$ each). For determinant $1$ the implementer is even, for $-1$ it is odd. With $U'$ and $W$ as in the proof the identity holds up to $3\cdot10^{-14}$ in all six cases. In the odd cases the same $W$ fails for vectors that are not orthogonal to $g$, with errors from $4$ to $29$.

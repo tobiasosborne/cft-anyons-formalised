@@ -22,10 +22,10 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 # The Virasoro algebra on the Fock space of the real free fermion
 
 On the vectors of finite energy in the Fock space the quadratic operators of the half-integer modes
-satisfy the Virasoro relations with the central element `1 / 2`. The operator `L 0` is the generator
-of the second quantised rotations, for which the vector `e n` of the Hilbert basis has the energy
-`n + 1 / 2`. Its lowest eigenvalue is `0` on the even part, with the vacuum as the only eigenvector
-up to a factor, and `1 / 2` on the orthogonal complement of the even part.
+satisfy the Virasoro relations with the central element `1 / 2`. The eigenvectors of `L 0` are the
+common eigenvectors of the second quantised rotations, for which the vector `e n` of the Hilbert
+basis has the energy `n + 1 / 2`. The lowest eigenvalue is `0` on the even part, with the vacuum as
+the only eigenvector up to a factor, and `1 / 2` on the orthogonal complement of the even part.
 
 This is a representation of the Virasoro algebra on the Fock space. It is not a statement on the
 central charge of the net of the even part.
@@ -273,10 +273,10 @@ private theorem eq_of_forall_exp_eq {z E : ℂ}
   · have h₃ : (1 : ℝ) ≤ |(n : ℝ)| := by exact_mod_cast Int.one_le_abs hn₀
     nlinarith [Real.pi_gt_three]
 
-/-- **`L 0` is the generator of the rotations.** Let `W θ` be the second quantised rotations, for
-which the vector `e n` of the Hilbert basis has the energy `n + 1 / 2`. Every `W θ` multiplies a
-vector of the Fock space by `exp (i E θ)` if and only if the vector has finite energy and is an
-eigenvector of `L 0` with the eigenvalue `E`. `module: fock-virasoro.rotation` -/
+/-- **The eigenvectors of `L 0` are those of the rotations.** Let `W θ` be the second quantised
+rotations, for which the vector `e n` of the Hilbert basis has the energy `n + 1 / 2`. Every `W θ`
+multiplies a vector of the Fock space by `exp (i E θ)` if and only if the vector has finite energy
+and is an eigenvector of `L 0` with the eigenvalue `E`. `module: fock-virasoro.rotation` -/
 theorem virasoro_zero_eq_smul_iff (hc : IsFockRep c Ω) (hψ : IsFermionModes 1 ψ)
     (hψc : ∀ k v, (ψ k v : F) = fieldMode c e k v) {r : ℝ → h →L[ℂ] h} {W : ℝ → F →L[ℂ] F}
     (hr : ∀ (θ : ℝ) (n : ℕ), r θ (e n) = Complex.exp ((n + 1 / 2) * θ * Complex.I) • e n)

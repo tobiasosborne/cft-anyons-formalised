@@ -1,0 +1,235 @@
+id = "static-vacuum-limit"
+title = "Every net with a finite spin tower is statically realised on every unit site"
+kind = "theorem"
+strand = "fusion"
+status = "open"
+rows = ["A22", "A21"]
+source_files = ["research/static-limit.md", "research/reviews/static-limit.md", "research/static-tower.md", "research/reviews/static-tower.md"]
+source_commit = "ef53f4f"
+lean_module = "CftAnyons.Results.Fusion.StaticVacuumLimit"
+prover = ""
+reviewer = ""
+notes = '''A22.1 with A21.2, for a net with a finite spin tower, which is a hypothesis; the headline module gets it from complete rationality. The counterpart of lattice-vacuum-limit without a clock.
+Order of the choices: the site constant a (static-schedule), then the finite spin tower with its numbers and energies K_k, then for each k the tolerance ε_k, the gap c_k and the time T = k + 1, which give τ_k and the threshold R₀_k from static-site-hamiltonian for this a, then the static schedule with R_k ≥ R₀_k and
+m_k ≤ a(1 + log(n_k R_k)). So R₀_k may depend on a.
+The module static-site-hamiltonian (output main) is an input as soon as its interface is on main.
+The review of A22 is conditional on the continuum inputs, which are hypotheses here. The couplings grow with R_k without a bound, the energies come from the supplied net, and nothing selects an interaction from the category.'''
+
+[[input]]
+kind = "definition"
+ref = "stage-rotation"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-scaling-limit"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "local-representatives"
+
+[[input]]
+kind = "definition"
+ref = "neutral-ring"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-projection"
+
+[[input]]
+kind = "definition"
+ref = "stage-observables"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "central-vacancy"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-site-object"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "static-realisation"
+
+[[input]]
+kind = "definition"
+ref = "static-vacuum-model"
+
+[[input]]
+kind = "definition"
+ref = "static-bands"
+
+[[input]]
+kind = "definition"
+ref = "static-vacuum-model-observables"
+
+[[input]]
+kind = "definition"
+ref = "static-schedule"
+
+[[input]]
+kind = "definition"
+ref = "static-schedule-size"
+
+[[input]]
+kind = "definition"
+ref = "static-code"
+
+[[input]]
+kind = "definition"
+ref = "static-stage-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "band-approximation"
+
+[[input]]
+kind = "module"
+name = "vacuum_scaling_limit_exists"
+ref = "vacuum-scaling-limit.exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : ℕ → Type w} [∀ k, NormedAddCommGroup (K k)]
+    [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} (L : O.Local) (h : ∀ k, O.𝔄 k) (A : CircleNet H)
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (hdyn : NetDynamics A.vacuum Rot X)
+    (hHaag : A.IsHaagDual) (hinner : A.IsInnerContinuous) (hrep : L.Represents A)
+    (hheat : ∀ t : ℝ, 0 < t → Tendsto (fun k ↦ extendedTraceNorm
+      (exp ((-t : ℂ) • O.π k (h k)) - S.Λ k ∘L (X ^ t) ∘L adjoint (S.Λ k))) atTop (𝓝 0))
+    (hbound : ∀ t : ℝ, 0 < t → ∃ c : ℝ, ∀ k, ‖exp ((-t : ℂ) • h k)‖ ≤ c) :
+    ∃ (G : Type w) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
+      (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)),
+      IsVacuumScalingLimit L h A X j J σ'''
+
+[[input]]
+kind = "module"
+name = "rotation"
+ref = "vacuum-scaling-limit.rotation"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hRot : A.IsRotationCovariant Rot)
+    (ρ : ∀ k, unitary (O.𝔄 k)) (s : ℕ → ℝ)
+    (hρ : ∀ k, O.π k (ρ k) ∘L S.Λ k = S.Λ k ∘L (Rot (s k) : H →L[ℂ] H)) (q : ℕ → ℤ) (u : ℝ)
+    (hq : Tendsto (fun k ↦ (q k : ℝ) * s k) atTop (𝓝 u)) (ξ : H) :
+    Tendsto (fun k ↦ j k (O.π k ((ρ k ^ q k : unitary (O.𝔄 k)) : O.𝔄 k)
+      (adjoint (j k).toContinuousLinearMap (J ξ)))) atTop (𝓝 (J ((Rot u : H →L[ℂ] H) ξ))) ∧
+    Tendsto (fun k ↦ σ k ((ρ k ^ q k : unitary (O.𝔄 k)) : O.𝔄 k) (J ξ)) atTop
+      (𝓝 (J ((Rot u : H →L[ℂ] H) ξ)))'''
+
+[[input]]
+kind = "module"
+name = "stage_rotation_exists"
+ref = "stage-rotation.exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) :
+    ∃! ρ : unitary (StageAlgebra C Y M), IsStageRotation Y Y' M ρ'''
+
+[[input]]
+kind = "module"
+name = "spin_tower_repad_ready"
+ref = "spin-tower-repad.ready"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) :
+    ∃ T' : FiniteSpinTower A Rot X, 2 ≤ T'.n 0 ∧ ∀ k, (T'.n k : ℝ) ^ 2 ≤ T'.c k'''
+
+[[input]]
+kind = "module"
+name = "projection"
+ref = "stage-algebra.projection"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) (a : StageAlgebra C Y M) :
+    stageProjection Y M a = neutralProjection Y M (stageEquiv Y M a)'''
+
+[[input]]
+kind = "module"
+name = "static_schedule_exists"
+ref = "static-schedule.exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (u : UnitSite C) : ∃ a : ℝ, 0 < a ∧ ∀ (n d : ℕ → ℕ) [∀ k, NeZero (n k)] (τ : ℕ → ℝ) (_ : ∀ k, 0 < τ k) (R₀ : ℕ → ℕ), ∃ W : StaticSchedule u.unitaryObj.obj.1 n d, W.logBound = a ∧ W.τ = τ ∧ ∀ k, R₀ k ≤ W.R k'''
+
+[[input]]
+kind = "module"
+name = "static_tower"
+ref = "static-stage-tower.static"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D') (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i) {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (W : StaticSchedule D.obj.1 T.n T.d) : ∃ (S : StageTower (fun k ↦ NeutralRing C D.obj.1 (W.size k)) H) (α : ∀ k, StageAlgebra C D.obj.1 (W.size k) →⋆ₐ[ℂ] StageAlgebra C D.obj.1 (W.size (k + 1))) (hα : ∀ k, Function.Injective (α k)) (hV : ∀ k a, stageProjection D.obj.1 _ (α k a) ∘L (S.V k).toContinuousLinearMap = (S.V k).toContinuousLinearMap ∘L stageProjection D.obj.1 _ a), (∀ k, S.Λ k = staticCode (W.copies k) ∘L T.T k) ∧ (∀ k, (S.V k).toContinuousLinearMap ∘L staticCode (W.copies k) = staticCode (W.copies (k + 1)) ∘L (T.circuit k).op) ∧ ∃ L : (stageObservables S α hα hV).Local, ∀ k I, haveI : NeZero (W.size k) := ⟨(W.size_pos k).ne'⟩ L.arc k I = latticeArc D.obj.1 D'.obj.1 (W.size k) I'''
+
+[[input]]
+kind = "module"
+name = "static_isometry"
+ref = "static-stage-tower.isometry"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {Y : C} {n R m d : ℕ} [NeZero n] [NeZero d] (hR : 0 < R) {S : Type*} {b : ChainLetter (LinkLetter n d) S → (𝟙_ C ⟶ tensorPow Y m)} (hb : IsUnitCopies b) : adjoint (staticCode (R := R) b) ∘L staticCode b = 1'''
+
+[[output]]
+name = "main"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (u : UnitSite C) {D' : (Center.isUnitary C).FullSubcategory} [ExactPairing u.unitaryObj.obj.1 D'.obj.1] [IsStandard u.unitaryObj.obj.1 D'.obj.1] (hD : IsCentralPairing u.unitaryObj D') {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (hdyn : NetDynamics A.vacuum Rot X) (hRot : A.IsRotationCovariant Rot) (hHaag : A.IsHaagDual) (hinner : A.IsInnerContinuous) (hT : Nonempty (FiniteSpinTower A Rot X)) : IsStaticallyRealised u.unitaryObj.obj.1 D'.obj.1 A Rot X'''
+statement = '''Let $Y$ be the object of a unit site (\dref{unit-site}) and $Y'$ a dual in the unitary centre with a central standard solution (\dref{central-solution}, \dref{standard-solution}). Let $A$ be a net on the circle with rotations $R(x)$ and heat $X$ (\dref{net-dynamics}) that is rotation covariant, Haag dual (\dref{circle-net-haag-dual}) and inner continuous (\dref{circle-net-inner-continuous}) and has a finite spin tower (\dref{finite-spin-tower}). Then $A$ is statically realised on $Y$ (\dref{static-realisation}).'''
+lean = "CategoryTheory.Center.UnitSite.isStaticallyRealised"

@@ -5,19 +5,18 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.Defs.FermionicLocalisation
 public import CftAnyons.Defs.FockRepresentation
-public import CftAnyons.Defs.MajoranaSpace
 public import CftAnyons.Defs.ProperArc
 import CftAnyons.ForMathlib.ClosedRealSubspace
-import CftAnyons.ForMathlib.Ell2Basis
 import CftAnyons.ForMathlib.StandardSubspaceNonzero
-import CftAnyons.Results.Nets.MajoranaOneParticle
 
 /-!
 # The commutant of the products of two fields in one arc
 
-An operator that commutes with the products of two fields localised in one arc, for every proper
-arc, commutes with all products of two fields. For two fields of an arc `I` and of the complementary
+Let the one-particle vectors be localised by a fermionic standard localisation. An operator that
+commutes with the products of two fields localised in one arc, for every proper arc, commutes with
+all products of two fields. For two fields of an arc `I` and of the complementary
 arc one inserts the squares of two unit vectors that lie in one third arc.
 -/
 
@@ -72,26 +71,39 @@ private theorem commute_field_mul_field {F : Type*} [NormedAddCommGroup F] [Inne
 
 end general
 
-/-- Every arc has a one-particle unit vector. `db: majorana-space` -/
-theorem exists_norm_eq_one_mem_majoranaSpace (I : ProperArc) :
-    ∃ f ∈ majoranaSpace (I : Set (OnePoint ℝ)), ‖f‖ = 1 := by
-  have : Nontrivial (lp (fun _ : ℕ ↦ ℂ) 2) := (ell2Basis ℕ).nontrivial
-  obtain ⟨K, hK⟩ := exists_standardSubspace_majoranaSpace (S := (I : Set (OnePoint ℝ)))
-    (I.isOpen.interior_eq.symm ▸ I.isConnected.nonempty) I.property.2.2
-  exact hK ▸ exists_norm_eq_one_mem K
+variable {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+  {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
 
-/-- There are an arc `I`, unit vectors of `I` and of the complementary arc, and an arc `J` that
-contains both. -/
-private theorem exists_overlapping_arcs :
-    ∃ I J : ProperArc, ∃ f₀ g₀ : lp (fun _ : ℕ ↦ ℂ) 2, ‖f₀‖ = 1 ∧ ‖g₀‖ = 1 ∧
-      f₀ ∈ majoranaSpace (I : Set (OnePoint ℝ)) ∧ f₀ ∈ majoranaSpace (J : Set (OnePoint ℝ)) ∧
-      g₀ ∈ majoranaSpace (I.compl : Set (OnePoint ℝ)) ∧
-      g₀ ∈ majoranaSpace (J : Set (OnePoint ℝ)) := by
+namespace IsFermionicLocalisation
+
+private theorem mono_of_subset (hV : IsFermionicLocalisation V) {S T : Set (OnePoint ℝ)}
+    (hST : S ⊆ T) : V S ≤ V T :=
+  hV.mono (by rw [Set.sdiff_eq_empty.mpr hST]; exact Set.finite_empty)
+
+/-- Every arc has a one-particle unit vector. `db: fermionic-localisation` -/
+theorem exists_norm_eq_one_mem [Nontrivial h] (hV : IsFermionicLocalisation V) (I : ProperArc) :
+    ∃ f ∈ V I, ‖f‖ = 1 := by
+  obtain ⟨K, hK⟩ := hV.standard (S := (I : Set (OnePoint ℝ)))
+    (I.isOpen.interior_eq.symm ▸ I.isConnected.nonempty) I.property.2.2
+  exact hK ▸ CftAnyons.exists_norm_eq_one_mem K
+
+/-- Every arc has a one-particle unit vector that is real orthogonal to its space.
+`db: fermionic-localisation` -/
+theorem exists_norm_eq_one_orthogonal [Nontrivial h] (hV : IsFermionicLocalisation V)
+    (I : ProperArc) : ∃ g : h, ‖g‖ = 1 ∧ ∀ f ∈ V I, (inner ℂ f g).re = 0 := by
+  obtain ⟨g, hg, hg1⟩ := hV.exists_norm_eq_one_mem I.compl
+  refine ⟨g, hg1, ClosedSubmodule.mem_orthogonal_iff_re.mp ?_⟩
+  rw [hV.orthogonal I.measurableSet_turns]
+  exact hV.mono_of_subset (by rw [ProperArc.coe_compl]; exact interior_subset) hg
+
+/-- There are an arc `I` whose space and the space of the complementary arc generate `h`, unit
+vectors of `I` and of the complementary arc, and an arc `J` that contains both. -/
+private theorem exists_overlapping_arcs [Nontrivial h] (hV : IsFermionicLocalisation V) :
+    ∃ I J : ProperArc, ∃ f₀ g₀ : h, (V I)ᗮ ≤ V I.compl ∧ ‖f₀‖ = 1 ∧ ‖g₀‖ = 1 ∧
+      f₀ ∈ V I ∧ f₀ ∈ V J ∧ g₀ ∈ V I.compl ∧ g₀ ∈ V J := by
   let I : ProperArc := .ofIoo 0 1 one_pos
   let J : ProperArc := .ofIoo (-1) 1 (by norm_num)
   let L : ProperArc := .ofIoo (-1) 0 (by norm_num)
-  have hmono {S T : Set (OnePoint ℝ)} (h : S ⊆ T) : majoranaSpace S ≤ majoranaSpace T :=
-    majoranaSpace_mono (by rw [Set.sdiff_eq_empty.mpr h]; exact Set.finite_empty)
   have hIJ : (I : Set (OnePoint ℝ)) ⊆ J := by
     simpa only [I, J, ProperArc.coe_ofIoo] using
       Set.image_mono (Set.Ioo_subset_Ioo_left (by norm_num))
@@ -104,21 +116,39 @@ private theorem exists_overlapping_arcs :
     simp only [L, I, ProperArc.coe_ofIoo]
     refine (Set.disjoint_image_iff OnePoint.coe_injective).mpr
       (Set.disjoint_left.mpr fun x hx hx' ↦ hx.2.not_gt hx'.1)
-  obtain ⟨f₀, hf₀, hf⟩ := exists_norm_eq_one_mem_majoranaSpace I
-  obtain ⟨g₀, hg₀, hg⟩ := exists_norm_eq_one_mem_majoranaSpace L
-  exact ⟨I, J, f₀, g₀, hf, hg, hf₀, hmono hIJ hf₀, hmono hLI hg₀, hmono hLJ hg₀⟩
+  -- the complement of `I` is the complementary arc and the two end points
+  have hI : ((I : Set (OnePoint ℝ))ᶜ \ I.compl).Finite := by
+    refine (Set.toFinite ((↑) '' ({0, 1} : Set ℝ) : Set (OnePoint ℝ))).subset fun p hp ↦ ?_
+    by_contra hp'
+    refine hp.2 ?_
+    rw [ProperArc.coe_compl]
+    have hK : IsClosed ((↑) '' Set.Icc (0 : ℝ) 1 : Set (OnePoint ℝ)) :=
+      (isCompact_Icc.image OnePoint.continuous_coe).isClosed
+    refine interior_maximal (Set.compl_subset_compl.mpr ?_) hK.isOpen_compl fun hpK ↦ ?_
+    · rw [ProperArc.coe_ofIoo]
+      exact Set.image_mono Set.Ioo_subset_Icc_self
+    · rw [← Set.Ioo_union_both zero_le_one, Set.image_union, ← ProperArc.coe_ofIoo 0 1 one_pos]
+        at hpK
+      exact hpK.elim hp.1 hp'
+  obtain ⟨f₀, hf₀, hf⟩ := hV.exists_norm_eq_one_mem I
+  obtain ⟨g₀, hg₀, hg⟩ := hV.exists_norm_eq_one_mem L
+  exact ⟨I, J, f₀, g₀, (hV.orthogonal I.measurableSet_turns).trans_le (hV.mono hI), hf, hg, hf₀,
+    hV.mono_of_subset hIJ hf₀, hV.mono_of_subset hLI hg₀, hV.mono_of_subset hLJ hg₀⟩
 
 /-- An operator that commutes with the products of two fields localised in one arc, for every
 proper arc, commutes with all products of two fields. This is the part of
-`module: majorana-odd-sector.commutant` that concerns the arcs. -/
-theorem IsFockRep.commute_field_mul_field_of_arcs {F : Type*} [NormedAddCommGroup F]
-    [InnerProductSpace ℂ F] [CompleteSpace F]
-    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {S : F →L[ℂ] F}
-    (hS : ∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
-      ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), Commute S (c f * c g))
-    (f g : lp (fun _ : ℕ ↦ ℂ) 2) : Commute S (c f * c g) := by
-  obtain ⟨I, J, f₀, g₀, hf₀, hg₀, hfI, hfJ, hgI, hgJ⟩ := exists_overlapping_arcs
-  exact commute_field_mul_field hc (hS I) (hS I.compl) (hS J)
-    (majoranaSpace_arc_orthogonal I ▸ exists_add_mem_orthogonal _) hf₀ hg₀ hfI hfJ hgI hgJ f g
+`module: localised-odd-sector.commutant` that concerns the arcs. -/
+theorem commute_field_mul_field_of_arcs [Nontrivial h] (hV : IsFermionicLocalisation V)
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {S : F →L[ℂ] F}
+    (hS : ∀ I : ProperArc, ∀ f ∈ V I, ∀ g ∈ V I, Commute S (c f * c g)) (f g : h) :
+    Commute S (c f * c g) := by
+  obtain ⟨I, J, f₀, g₀, hI, hf₀, hg₀, hfI, hfJ, hgI, hgJ⟩ := hV.exists_overlapping_arcs
+  refine commute_field_mul_field hc (hS I) (hS I.compl) (hS J) (fun f ↦ ?_) hf₀ hg₀ hfI hfJ hgI hgJ
+    f g
+  obtain ⟨f₁, hf₁, f₂, hf₂, h⟩ := exists_add_mem_orthogonal (V I) f
+  exact ⟨f₁, hf₁, f₂, hI hf₂, h⟩
+
+end IsFermionicLocalisation
 
 end CftAnyons
