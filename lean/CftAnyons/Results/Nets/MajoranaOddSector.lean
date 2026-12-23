@@ -308,7 +308,8 @@ private theorem exists_two_sectors_of_net {F H K : Type*} [NormedAddCommGroup F]
         W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
           ∀ x, j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) = W (j x)) ∧
       IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
-      ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) :
+      (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) ∧
+      A.HasUniqueVacuum ∧ A.IsDiffeomorphismCovariant) :
     ∃ (A : LocalMobiusNet H) (X₀ : H →L[ℂ] H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
       (U : ℝ → unitary (K →L[ℂ] K)) (X : K →L[ℂ] K),
       (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
@@ -320,7 +321,7 @@ private theorem exists_two_sectors_of_net {F H K : Type*} [NormedAddCommGroup F]
         stripUnitary X₀ (2 * Real.pi * x)) ∧
       (∀ x : ℝ, (U x : K →L[ℂ] K) = stripUnitary X (2 * Real.pi * x)) ∧
       ∀ T : K →L[ℂ] H, (∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L π I a = a ∘L T) → T = 0 := by
-  obtain ⟨A, X₀, hA, -, hrot, hrat, hstrip⟩ := hnet
+  obtain ⟨A, X₀, hA, -, hrot, hrat, hstrip, -⟩ := hnet
   obtain ⟨π, U, X, -, hsec, hU, -, hπ⟩ := exists_isCovariantSector_majoranaOdd hc hj hj₁
     (A := A.toCircleNet) hA (R := fun x ↦ A.U (mobiusRot (2 * Real.pi * x)))
     fun x r W hr ↦ hrot (2 * Real.pi * x) r W (by simpa using hr)
