@@ -84,6 +84,7 @@ import CftAnyons.Defs.ExteriorComparison
 import CftAnyons.Defs.FiniteIndex
 import CftAnyons.Defs.FiniteSpinTower
 import CftAnyons.Defs.FermiProjection
+import CftAnyons.Defs.FermionModes
 import CftAnyons.Defs.FermionicLocalisation
 import CftAnyons.Defs.FieldAnnihilation
 import CftAnyons.Defs.FilteredDensity
@@ -640,9 +641,13 @@ import CftAnyons.Results.Fermion.EvenDuality
 import CftAnyons.Results.Fermion.EvenExpectations
 import CftAnyons.Results.Fermion.EvenIndexFour
 import CftAnyons.Results.Fermion.EvenSplit
+import CftAnyons.Results.Fermion.FermionVirasoro
+import CftAnyons.Results.Fermion.FockGenerators
 import CftAnyons.Results.Fermion.FockIsometry
+import CftAnyons.Results.Fermion.FockModes
 import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
+import CftAnyons.Results.Fermion.FockVirasoro
 import CftAnyons.Results.Fermion.GradedTensorFock
 import CftAnyons.Results.Fermion.HalfParity
 import CftAnyons.Results.Fermion.ImplementerContinuity
@@ -1135,6 +1140,7 @@ import CftAnyons.Results.Reconstruction.SpectralMultiplier
 import CftAnyons.Results.Reconstruction.TraceGapStability
 import CftAnyons.Results.Reconstruction.TraceMargins
 import CftAnyons.Defs.FixedPointNet
+import CftAnyons.Defs.FockModes
 import CftAnyons.ForMathlib.InvariantVectors
 import CftAnyons.Results.Nets.FixedPointCommutant
 import CftAnyons.Results.Nets.FixedPointNetExists
