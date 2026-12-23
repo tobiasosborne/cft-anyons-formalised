@@ -6,6 +6,8 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.ModularUnitary
+public import CftAnyons.Defs.StripUnitaryLogit
+public import CftAnyons.ForMathlib.CfcLogitPower
 public import CftAnyons.Results.Limits.StripGeneratorCalculus
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.Calculus.DiffContOnCl
@@ -194,6 +196,79 @@ theorem modularUnitary_symplComp (t : ℝ) :
   rw [realProjLinearPart_symplComp, sub_sub_cancel, modularUnitary, neg_neg,
     (commute_stripUnitary_stripUnitary K (-t) t).eq]
 
+/-- The function `(w (1 - w))² (w / (1 - w)) ^ (i z)` of `w`. -/
+local notation "κ[" z "]" => fun w : ℂ ↦
+  (w * (1 - w)) ^ 2 * Complex.exp (Complex.I * z * (Real.log ‖w‖ - Real.log ‖1 - w‖ : ℝ))
+
+/-- On the line `Im z = 1 / 2` the reflection `r ↦ 1 - r` conjugates `r κ[z] r`. -/
+private theorem conj_logitPower_one_sub (t : ℝ) {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1) :
+    starRingEnd ℂ (κ[(t : ℂ) + I / 2] (1 - r)) * (1 - r) = r * κ[(t : ℂ) + I / 2] r := by
+  rcases h0.eq_or_lt with rfl | h0
+  · simp
+  rcases h1.eq_or_lt with rfl | h1
+  · simp
+  have hs : 0 < 1 - r := sub_pos.mpr h1
+  have hn : ‖1 - (r : ℂ)‖ = 1 - r := by
+    rw [← ofReal_one, ← ofReal_sub, norm_real, Real.norm_of_nonneg hs.le]
+  have hL : exp ((Real.log r - Real.log (1 - r) : ℝ) : ℂ) * (1 - r) = r := by
+    rw [← ofReal_exp, Real.exp_sub, Real.exp_log h0, Real.exp_log hs]
+    push_cast
+    exact div_mul_cancel₀ _ (by exact_mod_cast hs.ne')
+  have he : exp (starRingEnd ℂ (I * (t + I / 2) * (Real.log (1 - r) - Real.log r : ℝ))) =
+      exp (I * (t + I / 2) * (Real.log r - Real.log (1 - r) : ℝ)) *
+        exp ((Real.log r - Real.log (1 - r) : ℝ) : ℂ) := by
+    rw [← exp_add]
+    congr 1
+    simp only [map_mul, map_add, map_div₀, conj_I, conj_ofReal, map_ofNat]
+    push_cast
+    linear_combination (-(Real.log r - Real.log (1 - r)) : ℂ) * I_sq
+  simp only [sub_sub_cancel, hn, norm_real, Real.norm_of_nonneg h0.le]
+  rw [map_mul, ← exp_conj, he]
+  simp only [map_pow, map_mul, map_sub, map_one, conj_ofReal]
+  linear_combination ((r * (1 - r)) ^ 2 *
+    exp (I * (t + I / 2) * (Real.log r - Real.log (1 - r) : ℝ)) : ℂ) * hL
+
+/-- On the line `Im z = 1 / 2` the operators `κ[z] X` carry `K` to its symplectic complement. -/
+private theorem cfc_logitPower_apply_mem_symplComp (t : ℝ) {x : H}
+    (hx : x ∈ K.toClosedSubmodule) :
+    cfc κ[(t : ℂ) + I / 2] (realProjLinearPart K.toClosedSubmodule) x ∈
+      K.symplComp.toClosedSubmodule := by
+  obtain ⟨B, hP, hBX, -⟩ := exists_antilinearPart K.toClosedSubmodule
+  have h0 := realProjLinearPart_nonneg K.toClosedSubmodule
+  have h1 := realProjLinearPart_le_one K.toClosedSubmodule
+  set X := realProjLinearPart K.toClosedSubmodule
+  have hX : IsSelfAdjoint X := .of_nonneg h0
+  have hn : IsStarNormal X := hX.isStarNormal
+  have hY : IsSelfAdjoint (1 - X) := .sub (.one _) hX
+  have hn' : IsStarNormal (1 - X) := hY.isStarNormal
+  have hq : Continuous κ[(t : ℂ) + I / 2] := continuous_logitPower (by norm_num [abs_lt])
+  have hBx : B x = (1 - X) x := by
+    have h := hP x
+    rw [Submodule.starProjection_eq_self_iff.mpr hx] at h
+    rw [sub_apply, one_apply_eq_self, eq_sub_iff_add_eq', ← h]
+  have hr : cfc (fun w : ℂ ↦ 1 - w) X = 1 - X := by
+    rw [cfc_sub (fun _ ↦ 1) (fun w ↦ w) X, cfc_const_one ℂ X, cfc_id' ℂ X]
+  have hBq : B (cfc κ[(t : ℂ) + I / 2] X x) = X (cfc κ[(t : ℂ) + I / 2] X x) := by
+    rw [map_cfc_apply_of_semiconj continuous_conj hX hY B hBX hq.continuousOn hq.continuousOn, hBx]
+    refine DFunLike.congr_fun (?_ : cfc (fun w ↦ starRingEnd ℂ (κ[(t : ℂ) + I / 2] w)) (1 - X) *
+      (1 - X) = X * cfc κ[(t : ℂ) + I / 2] X) x
+    have hq' : Continuous fun w ↦ starRingEnd ℂ (κ[(t : ℂ) + I / 2] w) := continuous_conj.comp hq
+    calc _ = cfc (fun w ↦ starRingEnd ℂ (κ[(t : ℂ) + I / 2] w) * w) (1 - X) := by
+          rw [cfc_mul _ (fun w ↦ w) _ hq'.continuousOn, cfc_id' ℂ (1 - X)]
+      _ = cfc (fun w ↦ starRingEnd ℂ (κ[(t : ℂ) + I / 2] (1 - w)) * (1 - w)) X := by
+          rw [← hr, ← cfc_comp' (fun w ↦ starRingEnd ℂ (κ[(t : ℂ) + I / 2] w) * w)
+            (fun w ↦ 1 - w) X (hq'.mul continuous_id).continuousOn]
+      _ = cfc (fun w ↦ w * κ[(t : ℂ) + I / 2] w) X := cfc_congr fun w hw ↦ by
+          obtain ⟨hr0, hr1⟩ := spectrum_re_mem_unitInterval_of_nonneg_le_one h0 h1 hw
+          rw [hX.mem_spectrum_eq_re hw]
+          exact conj_logitPower_one_sub t hr0 hr1
+      _ = _ := by
+          rw [cfc_mul (fun w ↦ w) _ X continuous_id.continuousOn hq.continuousOn, cfc_id' ℂ X]
+  change _ ∈ K.toClosedSubmodule.symplComp
+  refine Submodule.starProjection_eq_self_iff.mp ?_
+  rw [starProjection_symplComp_apply, hP, map_smul, map_smulₛₗ, hBq, conj_I, neg_smul,
+    add_neg_cancel, smul_zero, add_zero]
+
 /-- The vectors of `K` whose modular orbit continues to the strip `0 ≤ Im z ≤ 1 / 2`, with values
 in the symplectic complement on the upper line, are dense in `K`.
 `module: standard-subspace-modular.strip` -/
@@ -203,6 +278,48 @@ theorem mem_closure_modular_strip {x : H} (hx : x ∈ K.toClosedSubmodule) :
       (∃ C, ∀ z ∈ im ⁻¹' Set.Icc 0 (1 / 2), ‖g z‖ ≤ C) ∧
       (∀ t : ℝ, g t = modularUnitary K (-t) y) ∧
       ∀ t : ℝ, g (t + I / 2) ∈ K.symplComp.toClosedSubmodule} := by
-  sorry
+  have h0 := realProjLinearPart_nonneg K.toClosedSubmodule
+  have h1 := realProjLinearPart_le_one K.toClosedSubmodule
+  have hi := realProjLinearPart_injective K
+  have hi' := one_sub_realProjLinearPart_injective K
+  obtain ⟨B, hP, hBX, -⟩ := exists_antilinearPart K.toClosedSubmodule
+  set X := realProjLinearPart K.toClosedSubmodule with hXdef
+  have hX : IsSelfAdjoint X := .of_nonneg h0
+  have hc : Commute X (1 - X) := (Commute.one_right X).sub_right (.refl X)
+  have hs : IsSelfAdjoint ((X * (1 - X)) ^ 2) :=
+    ((IsSelfAdjoint.commute_iff hX (.sub (.one _) hX)).mp hc).pow 2
+  have hinj : Function.Injective ((X * (1 - X)) ^ 2 : H →L[ℂ] H) := by
+    rw [sq]
+    exact (hi.comp hi').comp (hi.comp hi')
+  -- `(X (1 - X))²` commutes with the real projection, so its values on `K` are dense in `K`.
+  have hPT (u : H) : K.toClosedSubmodule.toSubmodule.starProjection ((X * (1 - X)) u) =
+      (X * (1 - X)) (K.toClosedSubmodule.toSubmodule.starProjection u) := by
+    simp only [hP, mul_apply_eq_comp, sub_apply, one_apply_eq_self, map_add, map_sub, hBX]
+    abel
+  have hPT2 (u : H) : K.toClosedSubmodule.toSubmodule.starProjection (((X * (1 - X)) ^ 2) u) =
+      ((X * (1 - X)) ^ 2) (K.toClosedSubmodule.toSubmodule.starProjection u) := by
+    rw [sq, mul_apply_eq_comp, hPT, hPT, mul_apply_eq_comp]
+  rw [← Submodule.starProjection_eq_self_iff.mpr hx]
+  refine map_mem_closure (ContinuousLinearMap.continuous _)
+    (hs.denseRange_of_injective hinj x) ?_
+  rintro _ ⟨u, rfl⟩
+  rw [hPT2]
+  set y := K.toClosedSubmodule.toSubmodule.starProjection u with hy
+  have hyK : y ∈ K.toClosedSubmodule := Submodule.starProjection_apply_mem _ u
+  have hstrip : closure (im ⁻¹' Set.Ioo 0 (1 / 2)) ⊆ {z : ℂ | |z.im| < 2} := by
+    refine (closure_minimal (Set.preimage_mono Set.Ioo_subset_Icc_self)
+      (isClosed_Icc.preimage continuous_im)).trans fun z hz ↦ ?_
+    exact abs_lt.mpr ⟨by linarith [hz.1], by linarith [hz.2]⟩
+  refine ⟨?_, fun z ↦ cfc κ[z] X y, ?_, ⟨‖y‖, fun z hz ↦ ?_⟩, fun t ↦ ?_,
+    fun t ↦ cfc_logitPower_apply_mem_symplComp K t hyK⟩
+  · rw [← hPT2]
+    exact Submodule.starProjection_apply_mem _ _
+  · exact (((differentiableOn_cfc_logitPower h0 h1).mono hstrip).clm_apply
+      (differentiableOn_const y)).diffContOnCl
+  · have hz' : |z.im| ≤ 2 := abs_le.mpr ⟨by linarith [hz.1], by linarith [hz.2]⟩
+    simpa only [one_mul] using (cfc κ[z] X).le_of_opNorm_le (norm_cfc_logitPower_le_one h0 h1 hz') y
+  · change cfc κ[(t : ℂ)] X y = _
+    rw [cfc_logitPower_eq_stripUnitary_mul hX.isStarNormal, modularUnitary, neg_neg]
+    rfl
 
 end CftAnyons
