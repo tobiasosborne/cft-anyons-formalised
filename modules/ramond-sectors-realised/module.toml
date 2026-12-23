@@ -1,0 +1,536 @@
+id = "ramond-sectors-realised"
+title = "The vacuum and two sectors of the real free fermion, of spin one half and one sixteenth, on one sequence of lattice models"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = ["briefs/g12-ramond.md"]
+source_commit = ""
+lean_module = "CftAnyons.Results.Fusion.RamondSectorsRealised"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''Goal G12, part 2, last module of briefs/g12-ramond.md, §8. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. The application of conformal-net-sectors.main, with the data of conformal-weight.heat, to one net and the list {odd part, spin 1/16}. The site, its dual, the solution and the punctures are chosen before the Fock representations.
+The matching of spins and punctures is a visible part of the statement and is supplied by cyclic-punctures.sixteen: the lines of degree 8 and 1 of ℤ/16 with the character x ↦ exp(2πi x/16). ℤ/16 only carries the twists. Its fusion rules are not those of the sectors of this net.
+inequivalent is the general remark that an operator which intertwines two sectors with different conformal weights is zero. So the vacuum, of weight 0, and the two sectors are pairwise inequivalent.
+Words for outside, once verified: "the vacuum and two sectors, of spin 1/2 and 1/16, of the even part of one real free fermion are the scaling limit of one sequence of lattice models", with the limits named in the notes of uniform-inverse-sectors: the energies are put into the Hamiltonians, only the rotations are recovered, local observables are compared for arcs shorter than ℓ turns. That the three are all sectors is literature and not used. Not to be used: "all sectors of the free fermion", "the Ising chain", "the Ising category", "realises Z(𝒞)", and any word on fusion or braiding.
+A in realised has both sectors, because majorana-odd-weight.odd and ramond-sector.sector take the same hypotheses on A, which majorana-even-net.net supplies.'''
+
+[[input]]
+kind = "module"
+name = "cyclic_punctures_sixteen"
+ref = "cyclic-punctures.sixteen"
+type = ''':
+    ∃ (u : UnitSite (GradedHilb (Multiplicative (ZMod 16))))
+      (ζ : Fin 2 → Puncture (GradedHilb (Multiplicative (ZMod 16)))),
+      u.power = 1 ∧ IsGeneratingSite u.unitaryObj.obj.1 ∧
+      (ζ 0).obj.obj.1 = point (Multiplicative.ofAdd 8) ∧
+      (ζ 1).obj.obj.1 = point (Multiplicative.ofAdd 1) ∧
+      IsTwistMatching (fun o : Option (Fin 2) ↦ o.elim Puncture.unit ζ)
+        fun o ↦ o.elim 0 ![1 / 2, 1 / 16]'''
+
+[[input]]
+kind = "module"
+name = "conformal_net_sectors_main"
+ref = "conformal-net-sectors.main"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) (hu : IsGeneratingSite u.unitaryObj.obj.1) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : LocalMobiusNet H), A.HasUniqueVacuum → A.IsDiffeomorphismCovariant →
+        A.IsCompletelyRational → HasTraceClassRotationHeat A.U → A.toCircleNet.IsHaagDual →
+        let Rot : ℝ → unitary (H →L[ℂ] H) := fun x ↦ A.U (mobiusRot (2 * Real.pi * x))
+        ∃ X₀ : H →L[ℂ] H,
+          (∀ n : ℕ, ∀ ξ ∈ rotationWeightSpace A.U n, X₀ ξ = (Real.exp (-n) : ℂ) • ξ) ∧
+          (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X₀ t) ∧
+          ∀ {ι : Type*} [Fintype ι] (S : ι → SectorData H) (ζ : ι → Puncture C),
+            (∀ s, (S s).IsSectorOf A.toCircleNet Rot) →
+            (∀ s x, ((S s).U x : _ →L[ℂ] _) = stripUnitary (S s).X (2 * Real.pi * x)) →
+            IsTwistMatching (fun o : Option ι ↦ o.elim Puncture.unit ζ)
+              (fun o ↦ o.elim 0 fun s ↦ (S s).spin) →
+            SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet Rot X₀ S ζ'''
+
+[[input]]
+kind = "module"
+name = "conformal_weight_heat"
+ref = "conformal-weight.heat"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {V : mobiusCover →* unitary (K →L[ℂ] K)}
+    (hV : A.IsMobiusSector π V) (ht : HasTraceClassHeat V) {h : ℝ} (hh : HasConformalWeight V h) :
+    ∃! X : K →L[ℂ] K,
+      (∀ a : ℝ, ∀ ξ ∈ coverWeightSpace V a, X ξ = (Real.exp (-a) : ℂ) • ξ) ∧
+      A.toCircleNet.IsCovariantSector (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) π
+        (fun x ↦ V (rot x)) X h ∧
+      ∀ x : ℝ, (V (rot x) : K →L[ℂ] K) = stripUnitary X (2 * Real.pi * x)'''
+
+[[input]]
+kind = "module"
+name = "mobius_sector_unique_class"
+ref = "mobius-sector-unique.class"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H}
+    {K' : Type*} [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [CompleteSpace K']
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {V : mobiusCover →* unitary (K →L[ℂ] K)}
+    {π' : ProperArc → (H →L[ℂ] H) → (K' →L[ℂ] K')} {V' : mobiusCover →* unitary (K' →L[ℂ] K')}
+    (hV : A.IsMobiusSector π V) (hV' : A.IsMobiusSector π' V') (W : K ≃ₗᵢ[ℂ] K')
+    (hW : ∀ I : ProperArc, ∀ a ∈ A.algebras I, ∀ ξ, W (π I a ξ) = π' I a (W ξ)) :
+    (∀ g ξ, W ((V g : K →L[ℂ] K) ξ) = (V' g : K' →L[ℂ] K') (W ξ)) ∧
+      ∀ h : ℝ, HasConformalWeight V h ↔ HasConformalWeight V' h'''
+
+[[input]]
+kind = "module"
+name = "mobius_sector_vacuum_vacuum"
+ref = "mobius-sector-vacuum.vacuum"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H}
+    (hirr : A.toCircleNet.IsIrreducible) :
+    A.IsMobiusSector (fun _ a ↦ a) (A.U.comp toMobius) ∧
+      HasConformalWeight (A.U.comp toMobius) 0 ∧
+      (HasTraceClassRotationHeat A.U → HasTraceClassHeat (A.U.comp toMobius))'''
+
+[[input]]
+kind = "module"
+name = "majorana_odd_weight_odd"
+ref = "majorana-odd-weight.odd"
+type = '''{F H K : Type*}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ)
+    {A : LocalMobiusNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    (hU : ∀ (m : PSL) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+      (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+        r x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
+      W Ω = Ω → (∀ f, W * c f = c (r f) * W) → ∀ x, j ((A.U m : H →L[ℂ] H) x) = W (j x)) :
+    ∃ (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (V : mobiusCover →* unitary (K →L[ℂ] K)),
+      A.IsMobiusSector π V ∧ HasTraceClassHeat V ∧ HasConformalWeight V (1 / 2) ∧
+      ∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+        ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x,
+          j₁ (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) x) =
+            c f (c g (j₁ x))'''
+
+[[input]]
+kind = "module"
+name = "ramond_sector_sector"
+ref = "ramond-sector.sector"
+type = '''{F H F₂ K : Type*}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {c₂ : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j₂ : K →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂) {A : LocalMobiusNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    (hU : ∀ (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+      (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+        r x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
+      W Ω = Ω → (∀ f, W * c f = c (r f) * W) → ∀ x, j ((A.U m : H →L[ℂ] H) x) = W (j x)) :
+    ∃ (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (V : mobiusCover →* unitary (K →L[ℂ] K))
+      (b : HilbertBasis {S : Finset ℕ // Even S.card} ℂ K),
+      A.IsMobiusSector π V ∧ HasTraceClassHeat V ∧ HasConformalWeight V (1 / 16) ∧
+      (∀ (x : ℝ) (S : {S : Finset ℕ // Even S.card}), (V (rot x) : K →L[ℂ] K) (b S) =
+        Complex.exp (2 * Real.pi * ((∑ n ∈ S.1, n : ℕ) + 1 / 16) * x * Complex.I) • b S) ∧
+      ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+        ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x' ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+          ∀ y y', IsRamondCut a x y → IsRamondCut a x' y' → ∀ ξ,
+            j₂ (π I (adjoint j.toContinuousLinearMap ∘L (c x * c x') ∘L j.toContinuousLinearMap) ξ) =
+              c₂ y (c₂ y' (j₂ ξ))'''
+
+[[input]]
+kind = "module"
+name = "majorana_even_net_net"
+ref = "majorana-even-net.net"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) :
+    ∃ (A : LocalMobiusNet H) (b : HilbertBasis {S : Finset ℕ // Even S.card} ℂ H),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      j A.vacuum = Ω ∧ b ⟨∅, by simp⟩ = A.vacuum ∧
+      (∀ (θ : ℝ) (S : {S : Finset ℕ // Even S.card}), (A.U (mobiusRot θ) : H →L[ℂ] H) (b S) =
+        Complex.exp (θ * (∑ n ∈ S.1, ((n : ℝ) + 1 / 2) : ℝ) * Complex.I) • b S) ∧
+      (∀ (θ : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+        (∀ n : ℕ, r (lp.single 2 n 1) =
+          Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1) →
+        W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
+          ∀ x, j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) = W (j x)) ∧
+      ∀ (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ)
+        (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+        (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+          r x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
+        W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
+          ∀ x, j ((A.U m : H →L[ℂ] H) x) = W (j x)'''
+
+[[input]]
+kind = "module"
+name = "majorana_duality_haag"
+ref = "majorana-duality.haag"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) : A.IsHaagDual'''
+
+[[input]]
+kind = "module"
+name = "majorana_duality_additive"
+ref = "majorana-duality.additive"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) : A.IsStronglyAdditive'''
+
+[[input]]
+kind = "module"
+name = "majorana_split_split"
+ref = "majorana-split.split"
+type = '''{F H : Type u} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
+    A.HasSplitProperty'''
+
+[[input]]
+kind = "module"
+name = "majorana_two_interval_finite"
+ref = "majorana-two-interval.finite"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
+    A.HasFiniteTwoIntervalIndex'''
+
+[[input]]
+kind = "module"
+name = "majorana_heat_diagonal"
+ref = "majorana-heat.diagonal"
+type = '''{ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (b : HilbertBasis ι ℂ H) (o : ι) (E : ι → ℝ) (hE : ∀ i, 0 ≤ E i)
+    (ho : ∀ i, E i = 0 ↔ i = o) (hs : ∀ t : ℝ, 0 < t → Summable fun i ↦ Real.exp (-(t * E i)))
+    (R : ℝ → unitary (H →L[ℂ] H))
+    (hR : ∀ t i, (R t : H →L[ℂ] H) (b i) = Complex.exp (t * E i * Complex.I) • b i) :
+    ∃ X : H →L[ℂ] H, (∀ i, X (b i) = (Real.exp (-E i) : ℂ) • b i) ∧
+      NetDynamics (b o) (fun x ↦ R (2 * Real.pi * x)) X ∧
+      ∀ t, (R t : H →L[ℂ] H) = stripUnitary X t'''
+
+[[input]]
+kind = "module"
+name = "majorana_heat_sum"
+ref = "majorana-heat.sum"
+type = '''{t : ℝ} (ht : 0 < t) :
+    Summable fun S : Finset ℕ ↦ Real.exp (-(t * ∑ n ∈ S, ((n : ℝ) + 1 / 2)))'''
+
+[[input]]
+kind = "module"
+name = "heat_weight_spaces_trace_class"
+ref = "heat-weight-spaces.trace_class"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {U : PSL →* unitary (H →L[ℂ] H)} {Ω : H}
+    {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (hX : NetDynamics Ω R X)
+    (hU : ∀ t : ℝ, (U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) :
+    HasTraceClassRotationHeat U'''
+
+[[input]]
+kind = "module"
+name = "heat_weight_spaces_unique_vacuum"
+ref = "heat-weight-spaces.unique_vacuum"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H} {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    (hX : NetDynamics A.vacuum R X)
+    (hU : ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) : A.HasUniqueVacuum'''
+
+[[input]]
+kind = "module"
+name = "majorana_diffeo_covariance_covariant"
+ref = "majorana-diffeo-covariance.covariant"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : LocalMobiusNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    (hU : ∀ (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ)
+      (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+      (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+        r x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
+      W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
+        ∀ x, j ((A.U m : H →L[ℂ] H) x) = W (j x)) : A.IsDiffeomorphismCovariant'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_exists_exists"
+ref = "fock-representation-exists.exists"
+type = '''(h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [CompleteSpace h] : ∃ (F : Type u) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℂ F)
+      (_ : CompleteSpace F) (c : h →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F), IsFockRep c Ω'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_even_part"
+ref = "fock-representation-rules.even_part"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] {F : Type u}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] {c : h →ₗ[ℝ] (F →L[ℂ] F)}
+    {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "graded-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "graded-point"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-site-object"
+
+[[input]]
+kind = "definition"
+ref = "generating-site"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
+
+[[input]]
+kind = "definition"
+ref = "twist-matching"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "ramond-cut"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "net-vacuum-uniqueness"
+
+[[input]]
+kind = "definition"
+ref = "diffeomorphism-covariant-net"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "trace-class-rotation-heat"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "rotation-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover-rotation"
+
+[[input]]
+kind = "definition"
+ref = "cover-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "mobius-sector"
+
+[[input]]
+kind = "definition"
+ref = "conformal-weight"
+
+[[input]]
+kind = "definition"
+ref = "cover-trace-class-heat"
+
+[[input]]
+kind = "definition"
+ref = "sector-data"
+
+[[input]]
+kind = "definition"
+ref = "sectors-realised"
+
+[[output]]
+name = "inequivalent"
+type = '''{H K K' : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [CompleteSpace K'] {A : LocalMobiusNet H}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {V : mobiusCover →* unitary (K →L[ℂ] K)}
+    {π' : ProperArc → (H →L[ℂ] H) → (K' →L[ℂ] K')} {V' : mobiusCover →* unitary (K' →L[ℂ] K')}
+    (hV : A.IsMobiusSector π V) (hV' : A.IsMobiusSector π' V') {h h' : ℝ}
+    (hh : HasConformalWeight V h) (hh' : HasConformalWeight V' h') (hne : h ≠ h') {T : K →L[ℂ] K'}
+    (hT : ∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L π I a = π' I a ∘L T) : T = 0'''
+statement = '''Let $(\pi,V)$ on $K$ and $(\pi',V')$ on $K'$ be irreducible Möbius covariant sectors with positive energy \dref{mobius-sector} of a local Möbius-covariant net $A$ \dref{local-mobius-net}, with conformal weights $h\ne h'$ \dref{conformal-weight}. If $T\colon K\to K'$ is a bounded operator with $T\pi_I(a)=\pi'_I(a)T$ for every proper arc $I$ \dref{proper-circle-arc} and every $a\in A(I)$, then $T=0$.'''
+lean = "CftAnyons.LocalMobiusNet.IsMobiusSector.eq_zero_of_intertwines"
+
+[[output]]
+name = "realised"
+type = ''':
+    ∃ (u : UnitSite (GradedHilb (Multiplicative (ZMod 16))))
+      (D' : (Center.isUnitary (GradedHilb (Multiplicative (ZMod 16)))).FullSubcategory)
+      (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1) (_ : @IsStandard _ _ _ _ _ _ P)
+      (ζ : Fin 2 → Puncture (GradedHilb (Multiplicative (ZMod 16)))),
+      u.power = 1 ∧ IsGeneratingSite u.unitaryObj.obj.1 ∧ IsCentralPairing u.unitaryObj D' ∧
+      (ζ 0).obj.obj.1 = GradedHilb.point (Multiplicative.ofAdd 8) ∧
+      (ζ 1).obj.obj.1 = GradedHilb.point (Multiplicative.ofAdd 1) ∧
+      IsTwistMatching (fun o : Option (Fin 2) ↦ o.elim Puncture.unit ζ)
+        (fun o ↦ o.elim 0 ![1 / 2, 1 / 16]) ∧
+      ∀ {F H K₁ F₂ K₂ : Type w} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+        [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        [NormedAddCommGroup K₁] [InnerProductSpace ℂ K₁] [CompleteSpace K₁]
+        [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+        [NormedAddCommGroup K₂] [InnerProductSpace ℂ K₂] [CompleteSpace K₂]
+        {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}, IsFockRep c Ω →
+        ∀ {j : H →ₗᵢ[ℂ] F}, IsEvenPart c Ω j → ∀ {j₁ : K₁ →ₗᵢ[ℂ] F},
+        LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ →
+        ∀ {c₂ : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂}, IsFockRep c₂ Ω₂ →
+        ∀ {j₂ : K₂ →ₗᵢ[ℂ] F₂}, IsEvenPart c₂ Ω₂ j₂ →
+        ∃ (A : LocalMobiusNet H) (X₀ : H →L[ℂ] H)
+          (π₁ : ProperArc → (H →L[ℂ] H) → (K₁ →L[ℂ] K₁)) (V₁ : mobiusCover →* unitary (K₁ →L[ℂ] K₁))
+          (X₁ : K₁ →L[ℂ] K₁)
+          (π₂ : ProperArc → (H →L[ℂ] H) → (K₂ →L[ℂ] K₂)) (V₂ : mobiusCover →* unitary (K₂ →L[ℂ] K₂))
+          (X₂ : K₂ →L[ℂ] K₂),
+          let Rot : ℝ → unitary (H →L[ℂ] H) := fun x ↦ A.U (mobiusRot (2 * Real.pi * x))
+          let q : lp (fun _ : ℕ ↦ ℂ) 2 → lp (fun _ : ℕ ↦ ℂ) 2 → (H →L[ℂ] H) := fun x x' ↦
+            adjoint j.toContinuousLinearMap ∘L (c x * c x') ∘L j.toContinuousLinearMap
+          (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+          j A.vacuum = Ω ∧
+          (A.HasUniqueVacuum ∧ A.IsDiffeomorphismCovariant ∧ A.IsCompletelyRational ∧
+            HasTraceClassRotationHeat A.U ∧ A.toCircleNet.IsHaagDual) ∧
+          (∀ n : ℕ, ∀ ξ ∈ rotationWeightSpace A.U n, X₀ ξ = (Real.exp (-n) : ℂ) • ξ) ∧
+          (∀ x : ℝ, (Rot x : H →L[ℂ] H) = stripUnitary X₀ (2 * Real.pi * x)) ∧
+          (A.IsMobiusSector π₁ V₁ ∧ HasTraceClassHeat V₁ ∧ HasConformalWeight V₁ (1 / 2) ∧
+            (∀ a : ℝ, ∀ ξ ∈ coverWeightSpace V₁ a, X₁ ξ = (Real.exp (-a) : ℂ) • ξ) ∧
+            ∀ x : ℝ, (V₁ (rot x) : K₁ →L[ℂ] K₁) = stripUnitary X₁ (2 * Real.pi * x)) ∧
+          (∀ I : ProperArc, ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+            ∀ x' ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ ξ,
+              j₁ (π₁ I (q x x') ξ) = c x (c x' (j₁ ξ))) ∧
+          (A.IsMobiusSector π₂ V₂ ∧ HasTraceClassHeat V₂ ∧ HasConformalWeight V₂ (1 / 16) ∧
+            (∀ a : ℝ, ∀ ξ ∈ coverWeightSpace V₂ a, X₂ ξ = (Real.exp (-a) : ℂ) • ξ) ∧
+            ∀ x : ℝ, (V₂ (rot x) : K₂ →L[ℂ] K₂) = stripUnitary X₂ (2 * Real.pi * x)) ∧
+          (∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+            ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x' ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+              ∀ y y', IsRamondCut a x y → IsRamondCut a x' y' → ∀ ξ,
+                j₂ (π₂ I (q x x') ξ) = c₂ y (c₂ y' (j₂ ξ))) ∧
+          (∀ T : K₁ →L[ℂ] H, (∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L π₁ I a = a ∘L T) → T = 0) ∧
+          (∀ T : K₂ →L[ℂ] H, (∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L π₂ I a = a ∘L T) → T = 0) ∧
+          (∀ T : K₂ →L[ℂ] K₁,
+            (∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L π₂ I a = π₁ I a ∘L T) → T = 0) ∧
+          SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet Rot X₀
+            ![⟨K₁, π₁, fun x ↦ V₁ (rot x), X₁, 1 / 2⟩, ⟨K₂, π₂, fun x ↦ V₂ (rot x), X₂, 1 / 16⟩] ζ'''
+statement = '''Let $\cat$ be the category of finite-dimensional Hilbert spaces graded by the cyclic group $\ZZ/16$ \dref{graded-hilbert-space}. There are a unit site $u$ of $\cat$ of power $1$ \dref{unit-site} \dref{unit-site-object} whose object $Y$ is a generating site \dref{generating-site}, an object $D'$ of the unitary centre \dref{unitary-centre} and a standard solution \dref{standard-solution} of $Y$ with the underlying object of $D'$ which is a solution in the centre \dref{central-solution}, and two punctures $\zeta_1,\zeta_2$ of $\cat$ \dref{standard-puncture} on the lines of degree $8$ and $1$ \dref{graded-point}, which together with the unit puncture \dref{unit-puncture} match the spins $\tfrac12$, $\tfrac1{16}$ and $0$ \dref{twist-matching}, such that the following holds.
+Let $(c,\Omega)$ and $(c_2,\Omega_2)$ be Fock representations of $\ell^2(\NN)$ on $F$ and $F_2$ \dref{fock-representation} with even parts $j\colon H\to F$ and $j_2\colon K_2\to F_2$ \dref{fock-even-part}, and $j_1\colon K_1\to F$ a linear isometry of a complex Hilbert space onto the orthogonal complement of $j(H)$. There are a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net} with representation $U$, $X_0\in\BH{H}$, and for $i=1,2$ maps $\pi_{i,I}\colon\BH{H}\to\BH{K_i}$ for all proper arcs $I$ \dref{proper-circle-arc}, a homomorphism $V_i$ of the covering group \dref{mobius-cover} into the unitaries of $K_i$ and $X_i\in\BH{K_i}$, with the following properties.
+(a) $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space}, and $j$ maps the vacuum of $A$ to $\Omega$. The vacuum is the only invariant vector up to scalars \dref{net-vacuum-uniqueness}, $A$ is diffeomorphism covariant \dref{diffeomorphism-covariant-net} and completely rational \dref{completely-rational-mobius-net}, its rotations have trace-class heat \dref{trace-class-rotation-heat} and its net on the circle \dref{local-mobius-net-to-circle-net} is Haag dual \dref{circle-net-haag-dual}. $X_0\xi=\ee^{-n}\xi$ for all $n\in\NN$ and $\xi\in\RotWeight{U}{n}$ \dref{rotation-weight-space}, and $U(\NetRot{2\pi x})=\Ug{X_0}{2\pi x}$ for every real $x$ \dref{net-mobius-rotation} \dref{strip-unitary}.
+(b) $(\pi_i,V_i)$ is an irreducible Möbius covariant sector of $A$ with positive energy \dref{mobius-sector}, with trace-class heat \dref{cover-trace-class-heat}, of conformal weight $\tfrac12$ for $i=1$ and $\tfrac1{16}$ for $i=2$ \dref{conformal-weight}. $X_i\xi=\ee^{-a}\xi$ for every real $a$ and all $\xi$ in the weight space of $V_i$ for $a$ \dref{cover-weight-space}, and $V_i$ of the rotation by $x$ turns \dref{mobius-cover-rotation} is $\Ug{X_i}{2\pi x}$ for every real $x$.
+(c) For all $x,x'\in\MajSp{I}$, $j_1\pi_{1,I}(\adj{j}c(x)c(x')j)=c(x)c(x')j_1$, and $j_2\pi_{2,I}(\adj{j}c(x)c(x')j)=c_2(y)c_2(y')j_2$ for the periodic vectors $y,y'$ of $x,x'$ cut at one turn \dref{ramond-cut} whose point \dref{circle-turn-point} is not in $I$.
+(d) The vacuum representation, $\pi_1$ and $\pi_2$ are pairwise inequivalent: a bounded operator $K_1\to H$, $K_2\to H$ or $K_2\to K_1$ that intertwines the actions of all $A(I)$ is zero.
+(e) The list of $(K_1,\pi_1,V_1,X_1,\tfrac12)$ and $(K_2,\pi_2,V_2,X_2,\tfrac1{16})$ \dref{sector-data}, with $V_i$ taken on the rotations by $x$ turns, together with the vacuum of $A$, is lattice realised at $\zeta_1,\zeta_2$ on $Y$ \dref{sectors-realised}: for every bound $\ell<1$ on the length of the arcs there is one lattice model for all three, with the vacuum representation at the unit puncture and the sectors at $\zeta_1$ and $\zeta_2$.
+Not claimed: that these three are all sectors of $A$, which is literature and not used; anything on fusion and braiding, of the sectors or of the lattice; and any identification of the sectors with the centre of $\cat$, which here only supplies punctures with the right twists. The conformal weights are computed from the free fermion and not derived from $\cat$, the energies are put into the Hamiltonians, and of the symmetry only the rotations are recovered. No relation to a known spin chain is claimed.'''
+lean = "CategoryTheory.Center.exists_sectorsRealised_ramond"
+
+[[output]]
+name = "example"
+type = ''':
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (A : LocalMobiusNet H) (X₀ : H →L[ℂ] H) (S : Fin 2 → SectorData H)
+      (V : ∀ i, mobiusCover →* unitary ((S i).K →L[ℂ] (S i).K)) (u : UnitSite (GradedHilb (Multiplicative (ZMod 16))))
+      (D' : (Center.isUnitary (GradedHilb (Multiplicative (ZMod 16)))).FullSubcategory)
+      (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1) (_ : @IsStandard _ _ _ _ _ _ P)
+      (ζ : Fin 2 → Puncture (GradedHilb (Multiplicative (ZMod 16)))),
+      let Rot : ℝ → unitary (H →L[ℂ] H) := fun x ↦ A.U (mobiusRot (2 * Real.pi * x))
+      (A.HasUniqueVacuum ∧ A.IsDiffeomorphismCovariant ∧ A.IsCompletelyRational ∧
+        HasTraceClassRotationHeat A.U ∧ A.toCircleNet.IsHaagDual) ∧
+      (∀ x : ℝ, (Rot x : H →L[ℂ] H) = stripUnitary X₀ (2 * Real.pi * x)) ∧
+      (∀ i, A.IsMobiusSector (S i).π (V i) ∧ HasTraceClassHeat (V i) ∧
+        HasConformalWeight (V i) (![1 / 2, 1 / 16] i) ∧ (S i).spin = ![1 / 2, 1 / 16] i ∧
+        (∀ x, (S i).U x = V i (rot x)) ∧
+        ∀ x : ℝ, ((S i).U x : (S i).K →L[ℂ] (S i).K) = stripUnitary (S i).X (2 * Real.pi * x)) ∧
+      IsGeneratingSite u.unitaryObj.obj.1 ∧ IsCentralPairing u.unitaryObj D' ∧
+      IsTwistMatching (fun o : Option (Fin 2) ↦ o.elim Puncture.unit ζ)
+        (fun o ↦ o.elim 0 ![1 / 2, 1 / 16]) ∧
+      SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet Rot X₀ S ζ'''
+statement = '''There are a complex Hilbert space $H$, a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net}, $X_0\in\BH{H}$ and data $S_i=(K_i,\pi_i,U_i,X_i,h_i)$ of two sectors \dref{sector-data} with $h_1=\tfrac12$ and $h_2=\tfrac1{16}$ such that the vacuum of $A$ is unique \dref{net-vacuum-uniqueness}, $A$ is diffeomorphism covariant \dref{diffeomorphism-covariant-net} and completely rational \dref{completely-rational-mobius-net}, its rotations have trace-class heat \dref{trace-class-rotation-heat}, its net on the circle \dref{local-mobius-net-to-circle-net} is Haag dual \dref{circle-net-haag-dual}, the rotation $R(x)$ of $A$ by $x$ turns \dref{net-mobius-rotation} is $\Ug{X_0}{2\pi x}$ for every real $x$ \dref{strip-unitary}, and for $i=1,2$ there is a homomorphism $V_i$ of the covering group \dref{mobius-cover} into the unitaries of $K_i$ such that $(\pi_i,V_i)$ is an irreducible Möbius covariant sector of $A$ with positive energy \dref{mobius-sector}, with trace-class heat \dref{cover-trace-class-heat} and the conformal weight $h_i$ \dref{conformal-weight}, and $U_i(x)$ is $V_i$ of the rotation by $x$ turns \dref{mobius-cover-rotation} and equal to $\Ug{X_i}{2\pi x}$ for every real $x$. For the graded Hilbert spaces $\cat$ of the group $\ZZ/16$ \dref{graded-hilbert-space} there are a unit site \dref{unit-site} \dref{unit-site-object} whose object $Y$ is a generating site \dref{generating-site}, an object of the unitary centre \dref{unitary-centre}, a standard solution \dref{standard-solution} of $Y$ with its underlying object which is a solution in the centre \dref{central-solution}, and two punctures \dref{standard-puncture} that together with the unit puncture \dref{unit-puncture} match the spins $\tfrac12$, $\tfrac1{16}$ and $0$ \dref{twist-matching}, such that the list $(S_1,S_2)$, together with the vacuum of $A$, is lattice realised at these punctures on $Y$ \dref{sectors-realised}. There is no hypothesis.'''
+lean = "CategoryTheory.Center.exists_sectorsRealised_ramond_example"
