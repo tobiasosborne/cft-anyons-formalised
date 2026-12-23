@@ -242,6 +242,7 @@ import CftAnyons.ForMathlib.AddCircleLift
 import CftAnyons.ForMathlib.AddCircleTentSum
 import CftAnyons.ForMathlib.AlgHomNormBound
 import CftAnyons.ForMathlib.AnticommutingKernels
+import CftAnyons.ForMathlib.AntiperiodicRoots
 import CftAnyons.ForMathlib.BoundedListBlocks
 import CftAnyons.ForMathlib.CategoryTheory.AdjunctionOfExistsUnique
 import CftAnyons.ForMathlib.CategoryTheory.CenterCarry
@@ -586,6 +587,7 @@ import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.GradedTensorFock
 import CftAnyons.Results.Fermion.ImplementerContinuity
+import CftAnyons.Results.Fermion.MajoranaRingEnergy
 import CftAnyons.Results.Fermion.MajoranaSplit
 import CftAnyons.Results.Fermion.MajoranaTwoInterval
 import CftAnyons.Results.Fermion.OddPartRules
