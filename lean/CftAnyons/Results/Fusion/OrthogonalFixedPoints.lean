@@ -44,7 +44,8 @@ of the real free fermions indexed by `ι`, and `O` a finite group of real orthog
 acts on `A` by the finite group `G` of the restrictions of the second quantisations. The net of
 fixed points of `G` in `A`, on the space `K` of the vectors invariant under `G`, has a unique
 vacuum, is diffeomorphism covariant, completely rational and Haag dual on the circle, and its
-rotations have trace-class heat. Its arc algebras are not commutative. `module: orthogonal-fixed-points.exists` -/
+rotations have trace-class heat. Its arc algebras are not commutative.
+`module: orthogonal-fixed-points.exists` -/
 theorem exists_orthogonal_fixedPointNet (ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι]
     {F H : Type w} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
