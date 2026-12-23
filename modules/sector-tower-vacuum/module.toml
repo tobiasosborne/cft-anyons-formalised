@@ -1,0 +1,228 @@
+id = "sector-tower-vacuum"
+title = "One finite spin tower for a list of sectors and the vacuum"
+kind = "lemma"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "186883ceae57314a8640677a94d3d04b9cf0a34f5d27a905b7f5f57198acecca"
+rows = ["L68"]
+source_files = ["research/chiral-vector.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Nets.SectorTowerVacuum"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, d47f4c08"
+notes = '''The net side of the main theorem for the list Option ι (briefs/l68.md §10.8). It composes verified modules: sector-tower-exists for the listed sectors, and sector-examples and exterior-example for the vacuum. The vacuum is not passed to sector-tower-exists, because that theorem does not say that the encodings of a vacuum among the sectors are those of the tower, which sector-interval-algebras.equal needs. The clause on the exterior comparison for the vacuum itself is not used there; it costs nothing. Example: the trivial net with an empty list.'''
+
+[[input]]
+kind = "module"
+name = "tower"
+ref = "sector-tower-exists.exists"
+type = '''[TopologicalSpace.SeparableSpace H] (A : CircleNet H)
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hadd : A.IsStronglyAdditive)
+    (hHD : A.IsHaagDual) (hsplit : A.HasSpatialSplit)
+    {V : circleDiffeoGroup → unitary (H →L[ℂ] H)} (hV : LocalImplementers A circleDiffeoGroup V)
+    (hVc : IsProjectivelyContinuous V) (hrigid : A.HasLocalRigidity)
+    {X₀ : H →L[ℂ] H} (hX : NetDynamics A.vacuum R X₀)
+    {ι : Type*} [Finite ι] {K : ι → Type*} [∀ s, NormedAddCommGroup (K s)]
+    [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)} {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)}
+    {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ}
+    (h : ∀ s, A.IsCovariantSector R (π s) (U s) (X s) (spin s)) {ℓ : ℝ} (hℓ : ℓ < 1) :
+    ∃ (C : CyclicVectorCode A R) (S : ∀ s, SectorVectorCode C (π s) (U s) (spin s))
+      (F : FiniteSpinTower A R X₀) (T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s))
+      (σ : ∀ k, Fin (F.d k) ↪ C.β k) (e : ∀ k, SpinWords (F.n k) (F.d k) →L[ℂ] C.𝒟 k),
+      C.depth = 8 ∧ C.width = 4 ∧ (∀ k, C.n k = 8 * 2 ^ k) ∧ F.n = C.n ∧ F.depth = C.depth ∧ F.width = C.width ∧ (∀ k, ((F.n k : ℝ)) ^ 2 ≤ F.c k) ∧
+      (∀ k x, (R x : H →L[ℂ] H) ∘L F.P k = F.P k ∘L (R x : H →L[ℂ] H)) ∧
+      (∀ k, X₀ ∘L F.P k = F.P k ∘L X₀) ∧
+      (∀ s k x, (U s x : K s →L[ℂ] K s) ∘L (T s).P k = (T s).P k ∘L (U s x : K s →L[ℂ] K s)) ∧
+      (∀ s k, X s ∘L (T s).P k = (T s).P k ∘L X s) ∧
+      (∀ k (v : ZMod (F.n k) → Fin (F.d k)) (w : ZMod (C.n k) → C.β k),
+        (∀ i : ℕ, w i = σ k (v i)) → e k (spinWordBasis (F.n k) (F.d k) v) = C.basis k w) ∧
+      (∀ I J h a k, F.lift I J h a k = (e k)† ∘L C.lift I J h a k ∘L e k) ∧
+      Tendsto (fun k ↦ ‖e k ∘L F.T k - C.code k ∘L F.P k‖) atTop (𝓝 0) ∧
+      (∀ s, Tendsto (fun k ↦ ‖e k ∘L (T s).T k - (S s).code k ∘L (T s).P k‖) atTop (𝓝 0)) ∧
+      (∀ s, A.HasExteriorComparison (π s) C.basis C.code (S s).code ℓ) ∧
+      ∀ s, F.HasExteriorComparison (π s) (T s).T ℓ'''
+
+[[input]]
+kind = "module"
+name = "vacuum_sector"
+ref = "sector-examples.sector_vacuum"
+type = '''{A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (hA : A.IsIrreducible) (hR : A.IsRotationCovariant R)
+    (hX : NetDynamics A.vacuum R X) : A.IsCovariantSector R (fun _ a ↦ a) R X 0'''
+
+[[input]]
+kind = "module"
+name = "vacuum_spins"
+ref = "sector-examples.spins_vacuum"
+type = '''{A : CircleNet H}
+    {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (F : FiniteSpinTower A R X) :
+    ∃ T : SectorSpins F (fun _ a ↦ a) R X 0, T.P = F.P ∧ T.T = F.T ∧ T.E = F.K'''
+
+[[input]]
+kind = "module"
+name = "vacuum_exterior"
+ref = "exterior-example.vacuum"
+type = '''(A : CircleNet H)
+    {n : ℕ → ℕ} [∀ k, NeZero (n k)] (hn : Tendsto n atTop atTop) {β : ℕ → Type*} {E : ℕ → Type*}
+    [∀ k, NormedAddCommGroup (E k)] [∀ k, InnerProductSpace ℂ (E k)] [∀ k, CompleteSpace (E k)]
+    (b : ∀ k, HilbertBasis (ZMod (n k) → β k) ℂ (E k)) (T : ∀ k, H →L[ℂ] E k)
+    (hT : ∀ ξ η, Tendsto (fun k ↦ ⟪T k η, T k ξ⟫_ℂ) atTop (𝓝 ⟪η, ξ⟫_ℂ)) (ℓ : ℝ) :
+    A.HasExteriorComparison (fun _ a ↦ a) b T T ℓ'''
+
+[[input]]
+kind = "module"
+name = "separable"
+ref = "heat-separability.of_dynamics"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {Ω : H}
+    {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (h : NetDynamics Ω R X) :
+    TopologicalSpace.SeparableSpace H'''
+
+[[input]]
+kind = "module"
+name = "inner"
+ref = "circle-net-consequences.inner"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    (hA : A.IsStronglyAdditive) (hR : A.IsRotationCovariant Rot) : A.IsInnerContinuous'''
+
+[[input]]
+kind = "module"
+name = "irreducible"
+ref = "circle-net-consequences.irreducible"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H}
+    (hs : A.HasSpatialSplit) (hA : A.IsHaagDual) : A.IsIrreducible'''
+
+[[input]]
+kind = "module"
+name = "split"
+ref = "spatial-split-from-split-property.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    (hadd : A.IsStronglyAdditive) (hHD : A.IsHaagDual) (hs : A.HasSplitProperty) :
+    A.HasSpatialSplit'''
+
+[[input]]
+kind = "module"
+name = "rigidity"
+ref = "rigidity-from-charge-cancellation.iff"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H}
+    (hH : A.IsHaagDual) (hadd : A.IsStronglyAdditive) (hin : A.IsInnerContinuous) :
+    A.HasLocalRigidity ↔ A.HasChargeCancellation'''
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-charge-cancellation"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-irreducible"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-rigidity"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-projective-continuity"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "covariant-sector"
+
+[[input]]
+kind = "definition"
+ref = "exterior-comparison"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "rational-vacuum-net"
+
+[[input]]
+kind = "definition"
+ref = "sector-of-net"
+
+[[input]]
+kind = "definition"
+ref = "sector-spins"
+
+[[input]]
+kind = "definition"
+ref = "sectors-with-vacuum"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "tower-exterior-comparison"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-as-sector"
+
+[[output]]
+name = "sectors"
+type = '''{H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} (hA : IsRationalVacuumNet A Rot X₀)
+    {ι : Type*} {S : ι → SectorData H} (hS : ∀ s, (S s).IsSectorOf A Rot) (o : Option ι) :
+    (SectorData.withVacuum Rot X₀ S o).IsSectorOf A Rot'''
+statement = '''Let $(A,R,X)$ be a rational vacuum net on $H$ (\dref{rational-vacuum-net}) and $(S_i)_{i\in I}$ a family of data that are sectors of $A$ and $R$ (\dref{sector-of-net}). Then all members of the list with the vacuum added (\dref{sectors-with-vacuum}) are sectors of $A$ and $R$.'''
+lean = "CftAnyons.IsRationalVacuumNet.isSectorOf_withVacuum"
+
+[[output]]
+name = "tower"
+type = '''{H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} (hA : IsRationalVacuumNet A Rot X₀)
+    {ι : Type*} [Finite ι] {S : ι → SectorData H} (hS : ∀ s, (S s).IsSectorOf A Rot) {ℓ : ℝ} (hℓ : ℓ < 1) :
+    ∃ (F : FiniteSpinTower A Rot X₀)
+      (T : ∀ o : Option ι, SectorSpins F (SectorData.withVacuum Rot X₀ S o).π
+        (SectorData.withVacuum Rot X₀ S o).U (SectorData.withVacuum Rot X₀ S o).X
+        (SectorData.withVacuum Rot X₀ S o).spin),
+      (T none).T = F.T ∧ (∀ k, F.n k = 8 * 2 ^ k) ∧ (∀ k, (F.n k : ℝ) ^ 2 ≤ F.c k) ∧
+      ∀ o, F.HasExteriorComparison (SectorData.withVacuum Rot X₀ S o).π (T o).T ℓ'''
+statement = '''Let $(A,R,X)$ and $(S_i)_{i\in I}$ be as in the first output, with $I$ finite, and $\ell<1$ a real number. There is one finite spin tower $F$ of $A$, $R$ and $X$ (\dref{finite-spin-tower}) with $n_k=8\cdot2^k$ bins and penalties $c_k\ge n_k^2$, and for every member of the list with the vacuum added (\dref{sectors-with-vacuum}) there are finite spins on $F$ of its representation, rotations, heat and spin (\dref{sector-spins}), such that the encodings of the vacuum are the encodings $T_k$ of $F$ itself and the encodings of every member have the exterior comparison on $F$ up to $\ell$ (\dref{tower-exterior-comparison}).'''
+lean = "CftAnyons.IsRationalVacuumNet.exists_spinTower_option"
