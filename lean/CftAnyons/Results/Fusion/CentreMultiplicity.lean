@@ -87,7 +87,7 @@ private theorem finrank_hom_comm {A : Type u} [Category.{v} A] [Preadditive A] [
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
-  {n : ℕ} (S S' : Fin n → C) [∀ i, ExactPairing (S i) (S' i)] [∀ i, IsStandard (S i) (S' i)]
+  {n : ℕ} (S : Fin n → C)
   (hS : ∀ i, Simple (S i)) (hinj : ∀ i j, Nonempty (S i ≅ S j) → i = j)
   (hall : ∀ s : C, Simple s → ∃ i, Nonempty (s ≅ S i))
   {m : ℕ} (Z : Fin m → (Center.isUnitary C).FullSubcategory)
