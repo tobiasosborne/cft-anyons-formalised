@@ -2,16 +2,18 @@ id = "two-branch-net"
 title = "The even part of two branches of the real free fermion is a Haag dual net"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "1693b4c6e978744cdbf241eb590cb9cfd64c32b9a191d8918cebbd460a5e017f"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.TwoBranchNet"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''G3 of briefs/goals-2026-12-23.md, part (d). No upstream row: F5 claims no duality. The words: the even part of the vacuum sector of two Majorana branches, one moving to the right and one to the left. It is not the Ising conformal field theory: no spin field and no Ramond sector. No Möbius covariance is stated.
 Haag duality is even-duality for the standard subspace of an arc. Noncommutative: three vectors of the space that are orthonormal for the real part, as in Results/Nets/MajoranaEvenNet.lean (private lemma exists_not_commute_evenAlgebra; make it public or move it, do not copy it).
-Inner continuity is majorana-one-particle.exhaust with even-algebra-rules.mono. Cyclic: the complex span of a standard subspace is dense; separating: cyclic for the complementary arc and locality.'''
+Inner continuity is majorana-one-particle.exhaust with even-algebra-rules.mono. Cyclic: the complex span of a standard subspace is dense; separating: cyclic for the complementary arc and locality.
+majorana-even-net.noncommutative is an input for Lean only: the general lemma behind it (Results/Nets/MajoranaEvenNet.lean, for any one-particle space) gives the two elements of steps 14 to 16.'''
 
 [[input]]
 kind = "module"
@@ -179,6 +181,18 @@ ref = "standard-subspace"
 kind = "definition"
 ref = "commutant"
 
+[[input]]
+kind = "module"
+name = "noncommutative"
+ref = "majorana-even-net.noncommutative"
+type = '''{F H : Type*}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (I : ProperArc) :
+    ∃ a ∈ evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))),
+      ∃ b ∈ evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))), ¬ Commute a b'''
+
 [[output]]
 name = "net"
 type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
@@ -187,5 +201,5 @@ type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [Comple
     ∃ B : CircleNet H, (∀ I, B.algebras I = evenAlgebra c j (twoBranchSpace I)) ∧ j B.vacuum = Ω ∧
       B.IsHaagDual ∧ B.HasCyclicSeparatingVacuum ∧ B.IsInnerContinuous ∧
       ∀ I, ∃ a ∈ B.algebras I, ∃ b ∈ B.algebras I, ¬ Commute a b'''
-statement = '''Let $(c,\Omega)$ be a Fock representation of $\TwoBr$ on $F$ \dref{fock-representation} \dref{two-branch-one-particle} with an even part $j\colon H\to F$ \dref{fock-even-part}. There is a net $\mathcal B$ on the circle on $H$ \dref{circle-net} with $\mathcal B(I)=\EvenAlg{c}{\TwoBrSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{two-branch-space}, whose vacuum is mapped to $\Omega$ by $j$. It is Haag dual \dref{circle-net-haag-dual} and inner continuous \dref{circle-net-inner-continuous}, its vacuum is cyclic and separating for every $\mathcal B(I)$ \dref{circle-net-cyclic-separating}, and no $\mathcal B(I)$ is commutative.'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\TwoBr$ on $F$ \dref{fock-representation} \dref{two-branch-one-particle} with an even part $j\colon H\to F$ \dref{fock-even-part}. There is a net $B$ on the circle on $H$ \dref{circle-net} with $B(I)=\EvenAlg{c}{\TwoBrSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{two-branch-space}, whose vacuum is mapped to $\Omega$ by $j$. It is Haag dual \dref{circle-net-haag-dual} and inner continuous \dref{circle-net-inner-continuous}, its vacuum is cyclic and separating for every $B(I)$ \dref{circle-net-cyclic-separating}, and no $B(I)$ is commutative.'''
 lean = "CftAnyons.exists_twoBranchNet"
