@@ -195,3 +195,30 @@ maps have convergent products, but nothing is claimed on their locality, so thei
 - §2, step 3, in detail for the transportability of σ, and everything in §3.1, beyond paper.
 - The sizes. They are guesses from modules of similar kind.
 - Whether the conjugate argument is known. I read KLM, GL and LR at the pages quoted, and did not search further.
+
+## 9. State on the evening of 2026-12-23, and next steps
+No theorem on the category or on conjugates is verified. The files below are enough to go on without the chat threads.
+
+| Module | Paper | Review | Lean |
+|---|---|---|---|
+| `line-intertwiners` | accepted | waived by `briefs/goals-2026-12-23.md` | verified |
+| `sector-subobject` | complete, status `draft` | `review-1.md`: ACCEPT, its minors are repaired | not started. Needs `CftAnyons.IsTypeIFactor.exists_equiv` of G20 |
+| `sector-conjugate` | accepted | `review-1.md`: ACCEPT, two nits | not started |
+| `sector-category` | accepted | `review-1.md`: ACCEPT; what it asks of the Lean proof is in the module notes | not started |
+
+**Files.** `db/definitions/line-sectors.toml` has the definitions, approved by the advisor. `briefs/g19-types.lean` has the output types of the first three modules. `briefs/g19-category.lean` has the category; the instances Category, Preadditive, Linear and DaggerCategory are
+proved there, the monoidal structure is `sorry`. `briefs/g19-conj-core.lean` proves the algebra of the conjugate equations, without `sorry` and with the standard axioms. The reading of §2 is `audits/2026-12-23-sector-conjugates-review.md`.
+
+**What changed against the text above.**
+- §2: charge cancellation is used once. With T ∈ (id, ρσ) and a transporter u ∈ (ρ, τ), R = σ(u)T replaces step 4. Step 3 goes the first way, inside `sector-conjugate`. So that module needs neither `sector-subobject` nor the split property, separability or irreducibility of the net.
+- §4.1: the first output is `of_isometry`, for one ρ and one isometry in (id, ρη). `main` assumes diffeomorphism covariance and not a unique vacuum.
+- `sector-subobject.main` does not exclude nets with scalar arc algebras; only its output `isometry` does.
+- §4.3: `line-intertwiners` is a new module that all others use.
+
+**Next steps, in this order.**
+1. Done: `line-intertwiners` is verified. `IsIntertwiner` and `HasLineDuality` are in `lean/CftAnyons/Defs/LineIntertwiner.lean`; drop them from the drafts in `briefs/` when you start from those.
+2. `sector-conjugate` in Lean, about 600 lines, with `briefs/g19-conj-core.lean`. The names R, R', T there differ from those of the outputs; see the module notes. This is the first theorem worth having. Test: the even part of the free fermion with its odd sector, where σ is equivalent to ρ.
+3. `sector-subobject`: accept it as soon as `locally-vacuum-representation` (G20) is accepted, then Lean, about 300 lines.
+4. `sector-category` in Lean, about 500 lines, from `briefs/g19-category.lean`. Read the module notes first: `rfl` lemmas for the structure, and the place of `tensor`.
+5. Then write the interfaces of `sector-braiding` (§3.1), `sector-semisimple` and `sector-fusion-category`. The last theorem also has to say that the braiding is unitary; its type in §4.2 does not say it yet. Haag duality on the line and a net that is not scalar do not give direct sums (`modules/sector-category/review-1.md`, point 9); `sector-semisimple` has to get them from `sector-subobject`-type arguments, where no arc algebra is scalar. It must not say "modular", and it must say that the twist is not identified with e^{2πih}.
+6. Later: one pair of arcs gives all pairs without diffeomorphisms (finding F1 of the reading), which would remove that hypothesis.

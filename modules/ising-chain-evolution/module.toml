@@ -1,0 +1,319 @@
+id = "ising-chain-evolution"
+title = "The time evolution on the second summand of the critical Ising spin chain"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.IsingChainEvolution"
+prover = ""
+reviewer = ""
+notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. Statements approved by the advisor on 2026-12-23 after the plan. In words: the second heat moves the represented operators as the first moves the operators themselves, in arcs that contain the whole way; and the two representations are not equivalent. π exists by ising-chain-local-limit, X and X' by critical-ising-chain.
+evolution. X^{is} is the second quantisation of the one-particle unitary with the phase exp(is(m+1/2)); one branch moves by s/2π turns, the other by -s/2π. The same phases without the 1/2, and the scalar exp(is/8), which cancels, act in the second summand. J must contain the whole way and not only the two ends: for s = π both branches end on the same arc but with opposite signs, so the product of one field of each branch gets the sign -1. Numerical test (scratch/star/chain/evolution.py in the main checkout): one common sign in four cases with such an arc J, opposite signs in two cases without.
+inequivalent. If W carries π to the net, evolution for a small s gives that X^{-is} W X'^{is} W* commutes with B(I) for all arcs I shorter than 3/4 of the circle; two such arcs cover it, so by even-algebra-rules.join and irreducibility it is a scalar. For s/2π irrational the levels of the two heats then have the same multiplicities, up to a shift that the lowest level fixes. They are 1, 1, 4, … in the first summand and 1, 2, 3, … in the second.'''
+
+[[input]]
+kind = "module"
+name = "map"
+ref = "two-branch-periodic-cut.map"
+type = '''(a : ℝ) :
+    ∃ R : TwoBranchL2 ≃ₗᵢ[ℝ] TwoBranchL2, ∀ p q, IsTwoBranchPeriodicCut a p q ↔ R p = q'''
+
+[[input]]
+kind = "module"
+name = "sign"
+ref = "two-branch-periodic-cut.sign"
+type = '''(I : ProperArc) {a a' : ℝ}
+    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ)))
+    (ha' : circleTurnPoint a' ∉ (I : Set (OnePoint ℝ))) :
+    ∃ σ : ℤˣ, ∀ p ∈ twoBranchSpace (I : Set (OnePoint ℝ)), ∀ q q' : TwoBranchL2,
+      IsTwoBranchPeriodicCut a p q → IsTwoBranchPeriodicCut a' p q' → q' = σ • q'''
+
+[[input]]
+kind = "module"
+name = "net"
+ref = "two-branch-net.net"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
+    ∃ B : CircleNet H, (∀ I, B.algebras I = evenAlgebra c j (twoBranchSpace I)) ∧ j B.vacuum = Ω ∧
+      B.IsHaagDual ∧ B.HasCyclicSeparatingVacuum ∧ B.IsInnerContinuous ∧
+      ∀ I, ∃ a ∈ B.algebras I, ∃ b ∈ B.algebras I, ¬ Commute a b'''
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "two-branch-space.mono"
+type = '''{S T : Set (OnePoint ℝ)} (h : S ⊆ T) :
+    twoBranchSpace S ≤ twoBranchSpace T'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "two-branch-space.standard"
+type = '''(I : ProperArc) :
+    ∃ K : StandardSubspace TwoBranchL2,
+      K.toClosedSubmodule = twoBranchSpace (I : Set (OnePoint ℝ))'''
+
+[[input]]
+kind = "module"
+name = "function"
+ref = "ramond-one-particle.function"
+type = ''':
+    (∀ k : TurnL2, (∀ᵐ t, starRingEnd ℂ (k t) = k t) → ∃ y, IsRamondVector k y) ∧
+    (∀ y : lp (fun _ : ℕ ↦ ℂ) 2, (y 0).im = 0 → ∃ k, IsRamondVector k y) ∧
+    (∀ (k : TurnL2) (y : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondVector k y → (y 0).im = 0) ∧
+    ∀ (k k' : TurnL2) (y y' : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondVector k y → IsRamondVector k' y' →
+      (∀ a b : ℝ, IsRamondVector ((a : ℂ) • k + (b : ℂ) • k') (a • y + b • y')) ∧
+        (inner ℂ y y').re = (inner ℂ k k').re'''
+
+[[input]]
+kind = "module"
+name = "majorana_one_particle_function"
+ref = "majorana-one-particle.function"
+type = ''': ∃ ι : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] TurnL2, (∀ f x, IsMajoranaVector f x ↔ ι x = f) ∧
+    ∀ f : TurnL2, (∀ᵐ t, starRingEnd ℂ (f t) = fourier (1 : ℤ) t * f t) → ∃ x, ι x = f'''
+
+[[input]]
+kind = "module"
+name = "invariant"
+ref = "even-algebra-rules.invariant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (f g : h) (x : H) :
+    c f (c g (j x)) ∈ Set.range j'''
+
+[[input]]
+kind = "module"
+name = "generator"
+ref = "even-algebra-rules.generator"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {j : H →ₗᵢ[ℂ] F} (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (f g : h) (x : H) :
+    j (adjoint j.toContinuousLinearMap (c f (c g (j x)))) = c f (c g (j x))'''
+
+[[input]]
+kind = "module"
+name = "commutant"
+ref = "even-algebra-rules.commutant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (V : Set h) (T : H →L[ℂ] H) :
+    T ∈ (evenAlgebra c j V).commutant ↔
+      ∀ f ∈ V, ∀ g ∈ V, ∀ x, c f (c g (j (T x))) = j (T (adjoint j.toContinuousLinearMap (c f (c g (j x)))))'''
+
+[[input]]
+kind = "module"
+name = "covariance"
+ref = "even-algebra-rules.covariance"
+type = '''{h h₂ F F₂ H H₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)}
+    {j : H →ₗᵢ[ℂ] F} {j₂ : H₂ →ₗᵢ[ℂ] F₂}
+    {R : h → h₂} (U : F ≃ₗᵢ[ℂ] F₂) (hU : ∀ f x, U (c f x) = c₂ (R f) (U x))
+    (V : H ≃ₗᵢ[ℂ] H₂) (hV : ∀ x, j₂ (V x) = U (j x)) (W : Set h) :
+    V.conjStarAlgEquiv '' (evenAlgebra c j W : Set (H →L[ℂ] H)) =
+      (evenAlgebra c₂ j₂ (R '' W) : Set (H₂ →L[ℂ] H₂))'''
+
+[[input]]
+kind = "module"
+name = "join"
+ref = "even-algebra-rules.join"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) {V W : Set h} {f₀ g₀ : h}
+    (hf₀ : f₀ ∈ V) (hg₀ : g₀ ∈ W) (hf : ‖f₀‖ = 1) (hg : ‖g₀‖ = 1) {T : H →L[ℂ] H}
+    (hV : T ∈ (evenAlgebra c j V).commutant) (hW : T ∈ (evenAlgebra c j W).commutant)
+    (hT : ∀ x, c f₀ (c g₀ (j (T x))) = j (T (adjoint j.toContinuousLinearMap (c f₀ (c g₀ (j x)))))) :
+    T ∈ (evenAlgebra c j (V ∪ W)).commutant'''
+
+[[input]]
+kind = "module"
+name = "anticommutator"
+ref = "fock-representation-rules.anticommutator"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f g : h) :
+    c f * c g + c g * c f = ((2 * (inner ℂ f g).re : ℝ) : ℂ) • 1'''
+
+[[input]]
+kind = "module"
+name = "irreducible"
+ref = "fock-representation-rules.irreducible"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {T : F →L[ℂ] F}
+    (hT : ∀ f, Commute T (c f)) : ∃ z : ℂ, T = z • 1'''
+
+[[input]]
+kind = "module"
+name = "functor"
+ref = "fock-representation-rules.functor"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    (u : h ≃ₗᵢ[ℂ] h₂) : ∃! U : F ≃ₗᵢ[ℂ] F₂, U Ω = Ω₂ ∧ ∀ f x, U (c f x) = c₂ (u f) (U x)'''
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "fock-representation-rules.unitary"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ Γ : unitary (h →L[ℂ] h) →* unitary (F →L[ℂ] F),
+      (∀ u, (Γ u : F →L[ℂ] F) Ω = Ω ∧
+        ∀ f, (Γ u : F →L[ℂ] F) * c f = c ((u : h →L[ℂ] h) f) * (Γ u : F →L[ℂ] F)) ∧
+      ∀ {X : Type*} [TopologicalSpace X] (u : X → unitary (h →L[ℂ] h)),
+        (∀ f, Continuous fun x ↦ (u x : h →L[ℂ] h) f) →
+        ∀ ξ, Continuous fun x ↦ (Γ (u x) : F →L[ℂ] F) ξ'''
+
+[[input]]
+kind = "module"
+name = "parity"
+ref = "fock-representation-rules.parity"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) (x : F) :
+    (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "field-annihilation"
+
+[[input]]
+kind = "definition"
+ref = "field-creation"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-one-particle"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-basis"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-space"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-periodic-cut"
+
+[[input]]
+kind = "definition"
+ref = "ramond-cut"
+
+[[input]]
+kind = "definition"
+ref = "ramond-vector"
+
+[[input]]
+kind = "definition"
+ref = "majorana-vector"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "time-translate"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-addcircle-ioc"
+
+[[output]]
+name = "evolution"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    {B : CircleNet H} (hB : ∀ I : ProperArc, B.algebras I = evenAlgebra c j (twoBranchSpace I))
+    {b : HilbertBasis {S : Finset (Fin 2 ×ₗ ℕ) // Even S.card} ℂ H} {X X' : H →L[ℂ] H}
+    (hb : ∀ S, j (b S) = ((S.1.sort (· ≤ ·)).map fun p ↦
+      fieldCreation c (twoBranchBasisVector (ofLex p))).prod Ω)
+    (hX : ∀ S, X (b S) = (Real.exp (-∑ p ∈ S.1, (((ofLex p).2 : ℝ) + 1 / 2)) : ℂ) • b S)
+    (hX' : ∀ S, X' (b S) =
+      (Real.exp (-(1 / 8 + ∑ p ∈ S.1, (((ofLex p).2 : ℝ) + (ofLex p).1))) : ℂ) • b S)
+    {π : ProperArc → (H →L[ℂ] H) → (H →L[ℂ] H)} (hπ : B.IsLocallyNormalFamily Set.univ π)
+    (hpair : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+      ∀ p ∈ twoBranchSpace (I : Set (OnePoint ℝ)), ∀ p' ∈ twoBranchSpace (I : Set (OnePoint ℝ)),
+        ∀ q q', IsTwoBranchPeriodicCut a p q → IsTwoBranchPeriodicCut a p' q' → ∀ ξ,
+          j (π I (adjoint j.toContinuousLinearMap ∘L (c p * c p') ∘L j.toContinuousLinearMap) ξ) =
+            c q (c q' (j ξ)))
+    (I J : ProperArc) (s : ℝ)
+    (hIJ : ∀ t u : ℝ, circleTurnPoint t ∈ (I : Set (OnePoint ℝ)) → |u| ≤ |s| / (2 * Real.pi) →
+      circleTurnPoint (t + u) ∈ (J : Set (OnePoint ℝ)))
+    {T : H →L[ℂ] H} (hT : T ∈ B.algebras I) :
+    timeTranslate X s T ∈ B.algebras J ∧
+      π J (timeTranslate X s T) = timeTranslate X' s (π I T)'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\TwoBr$ on $F$ with an even part $j\colon H\to F$ \dref{fock-representation} \dref{fock-even-part} \dref{two-branch-one-particle}. Let $B$ be a net on the circle on $H$ \dref{circle-net} with $B(I)=\EvenAlg{c}{\TwoBrSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{two-branch-space} \dref{proper-circle-arc}. Let $(b_S)$ be a Hilbert basis of $H$, indexed by the finite subsets $S$ of $\{0,1\}\times\NN$ with an even number of elements, such that $jb_S$ is the product of the creation parts of $c$ at the $\TwoBrVec{\beta}{m}$, $(\beta,m)\in S$, in lexicographic order, applied to $\Omega$ \dref{field-creation} \dref{two-branch-basis}. Let $X,X'\in\BH{H}$ with $Xb_S=\exp\bigl(-\sum_{(\beta,m)\in S}(m+\frac12)\bigr)b_S$ and $X'b_S=\exp\bigl(-\frac18-\sum_{(\beta,m)\in S}(m+\beta)\bigr)b_S$. Let $\pi_I\colon\BH{H}\to\BH{H}$, $I$ a proper arc, be a locally normal family for $B$ on all proper arcs \dref{locally-normal-family} with the following property: for every proper arc $I$, every $a\in\RR$ with $\TurnPt{a}\notin I$ \dref{circle-turn-point} and all $p,p'\in\TwoBrSp{I}$ with the periodic vectors $q,q'$ cut at $a$ \dref{two-branch-periodic-cut}, $j\pi_I(\adj jc(p)c(p')j)\xi=c(q)c(q')j\xi$ for all $\xi\in H$. Finally let $I$, $J$ be proper arcs and $s\in\RR$ such that $\TurnPt{t+u}\in J$ for all $t,u\in\RR$ with $\TurnPt{t}\in I$ and $\abs{u}\le\abs{s}/2\pi$ \dref{circle-turn-point}, and let $T\in B(I)$. Then $\ttr{X}{s}{T}\in B(J)$ and $\pi_J(\ttr{X}{s}{T})=\ttr{X'}{s}{\pi_I(T)}$ \dref{time-translate}.'''
+lean = "CftAnyons.timeTranslate_isingRepresentation"
+
+[[output]]
+name = "inequivalent"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    {B : CircleNet H} (hB : ∀ I : ProperArc, B.algebras I = evenAlgebra c j (twoBranchSpace I))
+    {π : ProperArc → (H →L[ℂ] H) → (H →L[ℂ] H)} (hπ : B.IsLocallyNormalFamily Set.univ π)
+    (hpair : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+      ∀ p ∈ twoBranchSpace (I : Set (OnePoint ℝ)), ∀ p' ∈ twoBranchSpace (I : Set (OnePoint ℝ)),
+        ∀ q q', IsTwoBranchPeriodicCut a p q → IsTwoBranchPeriodicCut a p' q' → ∀ ξ,
+          j (π I (adjoint j.toContinuousLinearMap ∘L (c p * c p') ∘L j.toContinuousLinearMap) ξ) =
+            c q (c q' (j ξ))) :
+    ¬ ∃ W : H ≃ₗᵢ[ℂ] H, ∀ I : ProperArc, ∀ T ∈ B.algebras I, ∀ ξ, W (π I T ξ) = T (W ξ)'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\TwoBr$ on $F$ with an even part $j\colon H\to F$ \dref{fock-representation} \dref{fock-even-part} \dref{two-branch-one-particle}. Let $B$ be a net on the circle on $H$ \dref{circle-net} with $B(I)=\EvenAlg{c}{\TwoBrSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{two-branch-space} \dref{proper-circle-arc}. Let $\pi_I\colon\BH{H}\to\BH{H}$, $I$ a proper arc, be a locally normal family for $B$ on all proper arcs \dref{locally-normal-family} with the following property: for every proper arc $I$, every $a\in\RR$ with $\TurnPt{a}\notin I$ \dref{circle-turn-point} and all $p,p'\in\TwoBrSp{I}$ with the periodic vectors $q,q'$ cut at $a$ \dref{two-branch-periodic-cut}, $j\pi_I(\adj jc(p)c(p')j)\xi=c(q)c(q')j\xi$ for all $\xi\in H$. There is no unitary $W$ on $H$ with $W\pi_I(T)=TW$ for every proper arc $I$ and every $T\in B(I)$.'''
+lean = "CftAnyons.isingRepresentation_not_equivalent"

@@ -17,7 +17,7 @@ import CftAnyons.Results.Nets.SampledFields
 import CftAnyons.Results.Nets.TwoBranchNet
 
 /-!
-# The lattice algebras of an arc of the critical Ising ring converge to the algebra of the arc
+# The lattice algebras of an arc of the critical Majorana ring converge to the algebra of the arc
 
 Let the even parts `K r` of Fock representations of the modes of the rings with `4 r` sites be
 embedded by isometries `V r` into the even part `H` of a Fock representation of two branches of the

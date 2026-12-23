@@ -1,0 +1,61 @@
+\modulehead{periodic-majorana-ring}{The Majorana ring without a seam and its modes}
+\begin{statement}
+\textbf{period.} Let $r,x\in\NN$ and $n=4r$. Then $\RingPerSite{r}{x+n}=\RingPerSite{r}{x}$ \dref{majorana-periodic-site}.
+
+\textbf{orthonormal.} Let $r\in\NN$ and $0\le x,y<4r$. Then $\RePart\ip{\RingPerSite{r}{x}}{\RingPerSite{r}{y}}$ is $1$ if $x=y$ and $0$ otherwise.
+
+\textbf{span.} The real span of the vectors $\RingPerSite{r}{x}$, $0\le x<4r$, is $\RingMod{r}$ \dref{majorana-ring-modes}.
+
+\textbf{fock.} Let $r\in\NN$, $n=4r$, let $F\ne0$ be a complex Hilbert space and $\gamma_x\in\BH{F}$, $x\in\NN$, such that $\adj{\gamma_x}=\gamma_x$ and $\gamma_x\gamma_y+\gamma_y\gamma_x=2\kron{x}{y}\one$ for $0\le x,y<n$, and such that only the multiples of $\one$ commute with all $\gamma_x$, $0\le x<n$. Then there is a Fock representation $(c,\Omega)$ of $\RingMod{r}$ on $F$ \dref{fock-representation} with $c(\RingPerSite{r}{x})=\gamma_x$ for $0\le x<n$.
+\end{statement}
+\begin{proof}
+Let $n=4r$ and $\theta_m=2\pi m/n$ for $m\in\NN$ if $r\ge1$, so $\theta_r=\frac\pi2$. By \dref{majorana-periodic-site}, $\RingPerSite{r}{x}$ has the value $\sqrt{1/n}\,(1-(-1)^x\ii)$ at $(0,0)$, $\sqrt{2/n}\,\ee^{-\ii\theta_mx}$ at $(0,m)$ for $1\le m<r$, and $\sqrt{2/n}\,(-1)^x\ee^{\ii\theta_{m+1}x}$ at $(1,m)$ for $0\le m<r$.
+
+\step{1}{1} \textbf{period} holds.
+\pf For $r=0$ there is no mode and $\RingMod{0}=0$. Let $r\ge1$. As $n$ is even, $(-1)^{x+n}=(-1)^x$. As $\theta_mn=2\pi m$, $\ee^{\pm\ii\theta_m(x+n)}=\ee^{\pm\ii\theta_mx}$ for all $m\in\NN$. So all values of $\RingPerSite{r}{x+n}$ and $\RingPerSite{r}{x}$ agree.
+
+\step{1}{2} \textbf{orthonormal} holds.
+\pf Let $0\le x,y<n$. Then $r\ge1$. Let $d=x-y\in\ZZ$, so $\abs{d}<n$, and $C=\sum_{0\le m<r}\cos(\theta_md)$.
+\step{2}{1} $n\RePart\ip{\RingPerSite{r}{x}}{\RingPerSite{r}{y}}=(1+(-1)^d)(2C-1)+2(-1)^d\cos\frac{\pi d}2$.
+\pf The inner product is the sum over the modes of the conjugate of the first value times the second value. At $(0,0)$ this is $\frac1n(1+(-1)^x\ii)(1-(-1)^y\ii)$ with the real part $\frac1n(1+(-1)^d)$, since $(-1)^{x+y}=(-1)^d$. At $(0,m)$, $1\le m<r$, it is $\frac2n\ee^{\ii\theta_md}$, and at $(1,m)$, $0\le m<r$, it is $\frac2n(-1)^d\ee^{-\ii\theta_{m+1}d}$. Since $\cos(\theta_0d)=1$, $\sum_{1\le m<r}\cos(\theta_md)=C-1$ and $\sum_{0\le m<r}\cos(\theta_{m+1}d)=C-1+\cos(\theta_rd)$. So the left side is $1+(-1)^d+2(C-1)+2(-1)^d\bigl(C-1+\cos\frac{\pi d}2\bigr)$, which is the right side.
+\step{2}{2} If $d=0$, the right side of $\langle2\rangle1$ is $n$. If $d$ is odd, it is $0$.
+\pf For $d=0$, $C=r$ and it is $2(2r-1)+2=4r$. For odd $d$, $1+(-1)^d=0$ and $\cos\frac{\pi d}2=0$.
+\step{2}{3} If $d\ne0$ is even, the right side of $\langle2\rangle1$ is $0$.
+\pf Let $d=2s$ with $s\in\ZZ$, so $0<\abs{s}<2r$, and $\varphi=\frac{\pi s}{2r}$. Then $0<\abs{\varphi}<\pi$, so $\sin\varphi\ne0$, and $\theta_md=2m\varphi$. For every $m$, $2\sin\varphi\cos(2m\varphi)=\sin((2m+1)\varphi)-\sin((2m-1)\varphi)$. The sum over $0\le m<r$ telescopes to $2C\sin\varphi=\sin((2r-1)\varphi)+\sin\varphi$. Here $\sin((2r-1)\varphi)=\sin(\pi s-\varphi)=-\cos(\pi s)\sin\varphi$. So $2C=1-\cos(\pi s)$. The right side of $\langle2\rangle1$ is $2(2C-1)+2\cos(\pi s)=0$.
+\qedstep{2} \pf $d=0$ if and only if $x=y$. Divide $\langle2\rangle1$ by $n$ and use $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\step{1}{3} The vectors $\RingPerSite{r}{x}$, $0\le x<n$, are a basis of the real vector space $\RingMod{r}$. In particular \textbf{span} holds.
+\pf Let $t_x\in\RR$ with $\sum_{x<n}t_x\RingPerSite{r}{x}=0$. The map $f\mapsto\RePart\ip{\RingPerSite{r}{y}}{f}$ is real linear, and by $\langle1\rangle2$ its value at this sum is $t_y$. So $t_y=0$ for every $y<n$, and the $n$ vectors are linearly independent over $\RR$. The real dimension of $\RingMod{r}$ is $2\cdot2r=n$ \dref{majorana-ring-modes}. For $r=0$ this is the empty basis of the space $0$.
+
+For the rest of the proof let $F$ and $\gamma_x$ be as in \textbf{fock}, and let $e_p$ be the basis vector of the mode $p$ in $\RingMod{r}$.
+
+\step{1}{4} There is a real-linear map $c\colon\RingMod{r}\to\BH{F}$ with $c(\RingPerSite{r}{x})=\gamma_x$ for $0\le x<n$, and $\adj{c(f)}=c(f)$ for every $f\in\RingMod{r}$.
+\pf By $\langle1\rangle3$ a real-linear map is given by its values on the basis. Every $c(f)$ is a real combination of the self-adjoint $\gamma_x$.
+
+\step{1}{5} $c(f)c(g)+c(g)c(f)=2\RePart\ip{f}{g}\,\one$ for all $f,g\in\RingMod{r}$. In particular $c(f)^2=\norm{f}^2\one$.
+\pf By $\langle1\rangle3$ let $f=\sum_{x<n}t_x\RingPerSite{r}{x}$ and $g=\sum_{x<n}s_x\RingPerSite{r}{x}$ with $t_x,s_x\in\RR$. By $\langle1\rangle4$ and the relations of the $\gamma_x$ the left side is $\sum_{x,y<n}t_xs_y(\gamma_x\gamma_y+\gamma_y\gamma_x)=2\sum_{x<n}t_xs_x\one$. By $\langle1\rangle2$, $\RePart\ip{f}{g}=\sum_{x<n}t_xs_x$. The second claim is the case $g=f$, divided by $2$.
+
+For $f\in\RingMod{r}$ let $a(f)=\frac12\bigl(c(f)+\ii\,c(\ii f)\bigr)$.
+
+\step{1}{6} For all $f,g\in\RingMod{r}$ and $z\in\CC$: $a(f+g)=a(f)+a(g)$, $a(zf)=\conj{z}\,a(f)$, $a(f)a(g)+a(g)a(f)=0$ and $a(f)^2=0$.
+\pf $a$ is real linear since $c$ is, and $a(\ii f)=\frac12\bigl(c(\ii f)-\ii\,c(f)\bigr)=-\ii\,a(f)$. This gives the first two claims. By $\langle1\rangle5$ the anticommutator is $\frac12\bigl(\RePart\ip{f}{g}-\RePart\ip{\ii f}{\ii g}+\ii\RePart\ip{f}{\ii g}+\ii\RePart\ip{\ii f}{g}\bigr)\one$. It is $0$, because $\ip{\ii f}{\ii g}=\ip{f}{g}$ and $\ip{f}{\ii g}=-\ip{\ii f}{g}$. The last claim is the case $g=f$, divided by $2$.
+
+\step{1}{7} For every set $S$ of modes there is $\xi\in F$ with $\xi\ne0$ and $a(e_p)\xi=0$ for all $p\in S$.
+\pf By induction on the finite set $S$. For $S=\emptyset$ take any $\xi\ne0$ in $F\ne0$. Let $\xi$ be as claimed for $S$ and let $q\notin S$ be a mode. If $a(e_q)\xi=0$, then $\xi$ is as claimed for $S\cup\{q\}$. Otherwise $\eta=a(e_q)\xi\ne0$ is: by $\langle1\rangle6$, $a(e_q)\eta=a(e_q)^2\xi=0$, and $a(e_p)\eta=-a(e_q)a(e_p)\xi=0$ for $p\in S$.
+
+\step{1}{8} There is $\Omega\in F$ with $\norm{\Omega}=1$ and $c(f)\Omega+\ii\,c(\ii f)\Omega=0$ for all $f\in\RingMod{r}$.
+\pf Take $\xi$ from $\langle1\rangle7$ for the set of all modes and let $\Omega=\norm{\xi}^{-1}\xi$. For $f=\sum_pf_pe_p$ with $f_p\in\CC$, $\langle1\rangle6$ gives $c(f)\Omega+\ii\,c(\ii f)\Omega=2a(f)\Omega=2\sum_p\conj{f_p}\,a(e_p)\Omega=0$.
+
+Let $A$ be the unital complex subalgebra of $\BH{F}$ generated by all $c(f)$, $f\in\RingMod{r}$, and let $K$ be the closure of $\{T\Omega:T\in A\}$ in $F$.
+
+\step{1}{9} $K$ is a closed subspace with $\Omega\in K$, and $c(f)K\subseteq K$ and $c(f)\orth{K}\subseteq\orth{K}$ for every $f\in\RingMod{r}$.
+\pf $\{T\Omega:T\in A\}$ is a subspace, so $K$ is a closed subspace, and $\one\in A$ gives $\Omega\in K$. If $T\in A$, then $c(f)T\in A$. So $c(f)$ maps $\{T\Omega:T\in A\}$ into itself, and by continuity it maps $K$ into $K$. Let $\eta\in\orth{K}$ and $\zeta\in K$. By $\langle1\rangle4$, $\ip{\zeta}{c(f)\eta}=\ip{c(f)\zeta}{\eta}=0$.
+
+\step{1}{10} $K=F$.
+\pf Let $\projon{K}$ be the orthogonal projection onto $K$. By $\langle1\rangle9$, $\projon{K}c(f)(\zeta+\eta)=c(f)\zeta=c(f)\projon{K}(\zeta+\eta)$ for $\zeta\in K$ and $\eta\in\orth{K}$. So $\projon{K}$ commutes with every $c(f)$, in particular with $\gamma_x=c(\RingPerSite{r}{x})$ for $0\le x<n$. By hypothesis $\projon{K}=z\one$ with $z\in\CC$. As $\Omega\in K$, $\Omega=\projon{K}\Omega=z\Omega$, and $\Omega\ne0$ by $\langle1\rangle8$. So $z=1$ and $\projon{K}=\one$.
+
+\qedstep{1} \pf $\langle1\rangle1$, $\langle1\rangle2$ and $\langle1\rangle3$ are \textbf{period}, \textbf{orthonormal} and \textbf{span}. For \textbf{fock} take $c$ from $\langle1\rangle4$ and $\Omega$ from $\langle1\rangle8$. The conditions of \dref{fock-representation} are $\langle1\rangle4$ for self-adjointness, $\langle1\rangle5$ for $c(f)^2=\norm{f}^2\one$, $\langle1\rangle8$ for the vacuum and its norm, and $\langle1\rangle10$ for the density.
+\end{proof}
+\begin{remark}
+Steps $\langle1\rangle4$ to $\langle1\rangle10$ use of the vectors $\RingPerSite{r}{x}$ only $\langle1\rangle2$ and $\langle1\rangle3$. They are the proof of the output \texttt{fock} of \texttt{majorana-ring} for another real orthonormal basis. For $r=0$, $c=0$ and $F$ has dimension $1$.
+\end{remark}

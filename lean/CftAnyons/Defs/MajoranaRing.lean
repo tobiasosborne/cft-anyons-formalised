@@ -12,7 +12,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
-# The critical Ising ring as a ring of Majorana operators
+# The critical Majorana ring as a ring of Majorana operators
 
 The ring has `n = 4 r` sites. A site `x` carries a self-adjoint operator `γ x` with `γ x ^ 2 = 1`,
 different sites anticommute, and `γ (x + n) = -γ x`. The Hamiltonian is
