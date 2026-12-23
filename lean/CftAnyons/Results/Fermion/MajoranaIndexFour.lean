@@ -24,7 +24,15 @@ import CftAnyons.Results.Nets.SplitArcAlgebras
 import CftAnyons.Results.Nets.SplitRotation
 import CftAnyons.Results.Nets.TwoIntervalGrowth
 
-/-! # The two-interval index of the even part of the real free fermion is four -/
+/-!
+# The best constant for two arcs of the even part of the real free fermion
+
+For any two bounded arcs with disjoint closures the dual algebra has exactly one normal conditional
+expectation `E` onto the algebra of the two arcs, and `1/4` is the best constant `t` in the bound
+`t x ≤ E x`. So the two-interval index is four in the sense of the Pimsner-Popa bound, the sense in
+which this library defines finite index. That the inverse of the best constant is the index of
+Jones, Kosaki and Longo is a theorem of the literature on infinite factors. It is not claimed.
+-/
 
 @[expose] public section
 
@@ -50,7 +58,7 @@ theorem eqOn_expectation_twoArcDual_majorana (hc : IsFockRep c Ω) (hj : IsEvenP
     EqOn E E' (A.twoArcDual I₁ I₂) := by
   sorry
 
-/-- **The two-interval index is four.** For any two bounded arcs with disjoint closures `1/4` is the
+/-- **The best constant is one quarter.** For any two bounded arcs with disjoint closures `1/4` is the
 best constant `t` such that a normal conditional expectation `E` of the dual algebra onto the
 algebra of the two arcs satisfies `t x ≤ E x` for all `x ≥ 0`. `module: majorana-index-four.best` -/
 theorem isGreatest_inv_four_majorana (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
@@ -63,7 +71,8 @@ theorem isGreatest_inv_four_majorana (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω
   sorry
 
 /-- At most four transportable endomorphisms of the even part of the real free fermion are pairwise
-disjoint. `module: majorana-index-four.card` -/
+disjoint. This is a bound, and that there are four is not claimed.
+`module: majorana-index-four.card` -/
 theorem finite_and_card_le_four_majorana (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
     {ι : Type*} {ρ : ι → (H →L[ℂ] H) → (H →L[ℂ] H)} (hρ : ∀ i, A.IsTransportable (ρ i))
