@@ -756,6 +756,7 @@ import CftAnyons.Results.Fusion.OrthogonalDecomposition
 import CftAnyons.Results.Fusion.OrthogonalFixedPoints
 import CftAnyons.Results.Fusion.PairUnitary
 import CftAnyons.Results.Fusion.PunctureProjection
+import CftAnyons.Results.Fusion.RamondSectorsRealised
 import CftAnyons.Results.Fusion.RefinementStep
 import CftAnyons.Results.Fusion.RingLocality
 import CftAnyons.Results.Fusion.RingOfBlocks
@@ -1213,3 +1214,7 @@ import CftAnyons.Results.Nets.RamondLocalEquivalence
 import CftAnyons.Results.Nets.RamondLocalEquivalence.Coordinates
 import CftAnyons.Results.Nets.RamondLocalEquivalence.EvenImplementer
 import CftAnyons.Results.Nets.RamondLocalEquivalence.Rotation
+import CftAnyons.Results.Nets.RamondSector
+import CftAnyons.Results.Nets.RamondSector.Covariance
+import CftAnyons.Results.Nets.RamondSector.Family
+import CftAnyons.Results.Nets.RamondSector.Weights
