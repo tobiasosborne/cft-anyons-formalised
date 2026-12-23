@@ -655,6 +655,7 @@ import CftAnyons.Results.Fusion.LatticeVacuumLimit
 import CftAnyons.Results.Fusion.LatticeVectorTower
 import CftAnyons.Results.Fusion.LayeredHeat
 import CftAnyons.Results.Fusion.LieProduct
+import CftAnyons.Results.Fusion.MajoranaSectorsRealised
 import CftAnyons.Results.Fusion.MarkTransfer
 import CftAnyons.Results.Fusion.MarkTransfer.Codes
 import CftAnyons.Results.Fusion.MarkTransfer.Cut
@@ -693,6 +694,7 @@ import CftAnyons.Results.Fusion.UltralocalLatticeRealised
 import CftAnyons.Results.Fusion.UniformInverse
 import CftAnyons.Results.Fusion.UniformInverseCompletelyRational
 import CftAnyons.Results.Fusion.UniformInverseOfCode
+import CftAnyons.Results.Fusion.UniformInverseSectors
 import CftAnyons.Results.Limits.AllPunctureBound
 import CftAnyons.Results.Limits.AlternatingRegister
 import CftAnyons.Results.Limits.AlternatingRegister.Construction
