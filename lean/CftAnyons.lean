@@ -2,6 +2,7 @@
 import CftAnyons.Defs.AnnulusOperator
 import CftAnyons.Defs.ArcOperator
 import CftAnyons.Defs.ArcUnitaryLayers
+import CftAnyons.Defs.BandApproximation
 import CftAnyons.Defs.Bandwidth
 import CftAnyons.Defs.BankLayout
 import CftAnyons.Defs.BankWindows
@@ -354,6 +355,7 @@ import CftAnyons.ForMathlib.GridRouting
 import CftAnyons.ForMathlib.HalfDensityUnitary
 import CftAnyons.ForMathlib.HarmonicBounds
 import CftAnyons.ForMathlib.HeatContraction
+import CftAnyons.ForMathlib.HeatPerturbation
 import CftAnyons.ForMathlib.HeatReducingSubspace
 import CftAnyons.ForMathlib.HeatTrace
 import CftAnyons.ForMathlib.HeatTraceEigenbasis
@@ -755,6 +757,7 @@ import CftAnyons.Results.Limits.AlternatingRegister.Construction
 import CftAnyons.Results.Limits.AnnulusPropagation
 import CftAnyons.Results.Limits.AnnulusCounterexamples
 import CftAnyons.Results.Limits.AnnulusThreeWidths
+import CftAnyons.Results.Limits.BandHeat
 import CftAnyons.Results.Limits.BareRotationLimit
 import CftAnyons.Results.Limits.AveragedProbes
 import CftAnyons.Results.Limits.BellPairs
