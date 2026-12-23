@@ -1,0 +1,89 @@
+id = "ramond-one-particle"
+title = "One-particle vectors of real periodic functions, and the cut of an antiperiodic one"
+kind = "proposition"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "1e2c4e50fbf8306cd656297e96923a97603d87bba29fc6d7f89a90cd6665ac2e"
+rows = []
+source_files = ["briefs/g12-ramond.md"]
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.RamondOneParticle"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, d83a6acb"
+notes = '''Goal G12, part 2, briefs/g12-ramond.md, §2. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. Statements approved by the advisor on 2026-12-23.
+Real functions G of period one take the place of the antiperiodic functions of majorana-one-particle. The vector i δ₀ is orthogonal to all their vectors for the real part of the inner product, and belongs to no function. It completes the coordinate 0 to a complex line, so that the Fock representation of ℓ²(ℕ) can be used.
+The cut at a sends the antiperiodic function F to the periodic function G with G = F on (a, a+1). At a the function G may jump, which does no harm in L². The cut is defined on all vectors, and it is used on those of an arc that does not contain the point of a. There two cuts differ by a sign.'''
+
+[[input]]
+kind = "module"
+name = "majorana_one_particle_function"
+ref = "majorana-one-particle.function"
+type = ''': ∃ ι : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] TurnL2, (∀ f x, IsMajoranaVector f x ↔ ι x = f) ∧
+    ∀ f : TurnL2, (∀ᵐ t, starRingEnd ℂ (f t) = fourier (1 : ℤ) t * f t) → ∃ x, ι x = f'''
+
+[[input]]
+kind = "definition"
+ref = "ramond-vector"
+
+[[input]]
+kind = "definition"
+ref = "ramond-cut"
+
+[[input]]
+kind = "definition"
+ref = "majorana-vector"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-fourier-l2-basis"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-addcircle-ioc"
+
+[[output]]
+name = "function"
+type = ''':
+    (∀ k : TurnL2, (∀ᵐ t, starRingEnd ℂ (k t) = k t) → ∃ y, IsRamondVector k y) ∧
+    (∀ y : lp (fun _ : ℕ ↦ ℂ) 2, (y 0).im = 0 → ∃ k, IsRamondVector k y) ∧
+    (∀ (k : TurnL2) (y : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondVector k y → (y 0).im = 0) ∧
+    ∀ (k k' : TurnL2) (y y' : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondVector k y → IsRamondVector k' y' →
+      (∀ a b : ℝ, IsRamondVector ((a : ℂ) • k + (b : ℂ) • k') (a • y + b • y')) ∧
+        (inner ℂ y y').re = (inner ℂ k k').re'''
+statement = '''Every $k\in\TurnSpace$ \dref{turn-space} with real values almost everywhere has a vector $y$ \dref{ramond-vector}. Every $y\in\ell^2(\NN)$ with real $y_0$ is the vector of some $k$, and $y_0$ is real for the vector $y$ of any $k$. If $y,y'$ are the vectors of $k,k'$ and $a,b\in\RR$, then $ay+by'$ is the vector of $ak+bk'$, and $\RePart\ip{y}{y'}=\RePart\ip{k}{k'}$. In particular $\norm{y}=\norm{k}$, and each of $k$ and $y$ determines the other.'''
+lean = "CftAnyons.exists_isRamondVector"
+
+[[output]]
+name = "cut"
+type = '''(a : ℝ) :
+    ∃ B : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2,
+      (∀ x y, IsRamondCut a x y ↔ B x = y) ∧ ∀ y : lp (fun _ : ℕ ↦ ℂ) 2, y ∈ Set.range B ↔ (y 0).im = 0'''
+statement = '''Let $a\in\RR$. There is a real-linear isometry $B$ of $\ell^2(\NN)$ into itself such that for all $x,y$ the vector $y$ is the periodic vector of $x$ cut at $a$ \dref{ramond-cut} if and only if $Bx=y$. Its range is the set of all $y$ with real $y_0$.'''
+lean = "CftAnyons.exists_isRamondCut_iff"
+
+[[output]]
+name = "sign"
+type = '''(I : ProperArc) {a a' : ℝ}
+    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ)))
+    (ha' : circleTurnPoint a' ∉ (I : Set (OnePoint ℝ))) :
+    ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ y y' : lp (fun _ : ℕ ↦ ℂ) 2,
+      IsRamondCut a x y → IsRamondCut a' x y' → y' = σ • y'''
+statement = '''Let $I$ be a proper arc \dref{proper-circle-arc} and $a,a'\in\RR$ with $\TurnPt{a},\TurnPt{a'}\notin I$ \dref{circle-turn-point}. There is a sign $\sigma\in\{1,-1\}$ such that $y'=\sigma y$ for every $x\in\MajSp{I}$ \dref{majorana-space}, where $y$ and $y'$ are the periodic vectors of $x$ cut at $a$ and at $a'$ \dref{ramond-cut}.'''
+lean = "CftAnyons.IsRamondCut.exists_eq_smul"

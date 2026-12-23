@@ -2,18 +2,20 @@ id = "fock-virasoro"
 title = "The Virasoro algebra on the Fock space of the real free fermion"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "b3f9a955f56b06a4031d6579756d547faa5341c39eb8846571f6e730d7d4f840"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Fermion.FockVirasoro"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''No upstream row states this module: it belongs to goal G13 (message of the advisor of 2026-12-23; ruling 1 of briefs/goals-2026-12-23.md).
 A theorem on operators on a dense subspace of the Fock space. It is a representation of the Virasoro algebra with the central term 1/2; it is not a statement on the central charge of a net.
 main puts fock-modes and fermion-virasoro together. New is only that a word a*(e_{n_1})⋯a*(e_{n_m})Ω is an eigenvector of L_0 for ∑(n_i + 1/2), by fermion-virasoro.mode for m = 0 and L_0Ω = 0.
-rotation, from left to right: on words, since W_θ a*(e_n) = exp(i(n + 1/2)θ) a*(e_n) W_θ, and by linear independence of eigenvectors on their combinations. From right to left: W_θ is unitary (or: isometric on the span of the words). If W_θ v = exp(iEθ)v for all θ, then u = ψ_k v satisfies W_θ u = exp(i(E − k − 1/2)θ)u. For large k the number E − k − 1/2 is no eigenvalue of L_0, so u is orthogonal to every eigenvector of L_0, hence to a dense subspace, and u = 0. So v ∈ D. Expand v in eigenvectors of L_0; only the component for E survives.
-energies. On the span of the words the eigenvalue ∑(n_i + 1/2) of a word without repetition is 0 only for the empty word and 1/2 only for a*(e_0)Ω = c(e_0)Ω. The parity multiplies a word of length m by (−1)^m, and ∑(n_i + 1/2) is a natural number exactly for even m. By linear independence every eigenvector has the parity of its eigenvalue.'''
+rotation and energies. The words w(l) = a*(e_{n_1})⋯a*(e_{n_m})Ω are total. For v in F and a complex number E, both sides of rotation say that v is orthogonal to every word whose energy ∑(n_i + 1/2) is not E. For the group this is
+the matrix element with W_θ, for L_0 the adjoint relation. Such a v lies in D, because ψ_k v is orthogonal to all words for k ≥ |E|. The parity multiplies a word of length m by (−1)^m, and its energy is a natural number exactly for even m.
+Nothing is used on W_θ except that it is bounded, fixes Ω and intertwines the field.'''
 
 [[input]]
 kind = "module"
@@ -59,12 +61,6 @@ type = '''finiteModeSpace is dense'''
 
 [[input]]
 kind = "module"
-name = "unitary"
-ref = "fock-representation-rules.unitary"
-type = '''there is a homomorphism Γ of the unitary group of h into that of F with Γ u Ω = Ω and Γ u * c f = c (u f) * Γ u, strongly continuous along strongly continuous maps'''
-
-[[input]]
-kind = "module"
 name = "exists_parity"
 ref = "fock-representation-rules.exists_parity"
 type = '''there is a self-adjoint P with P * P = 1, P Ω = Ω and P * c f = -(c f * P)'''
@@ -82,6 +78,14 @@ ref = "fock-representation"
 [[input]]
 kind = "definition"
 ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "field-annihilation"
+
+[[input]]
+kind = "definition"
+ref = "field-creation"
 
 [[input]]
 kind = "definition"
@@ -122,10 +126,9 @@ lean = "CftAnyons.IsFockRep.exists_virasoro"
 
 [[output]]
 name = "rotation"
-type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {e : HilbertBasis ℕ ℂ h} {ψ : ℤ → Module.End ℂ (finiteModeSpace (fieldMode c e))}
     (hc : IsFockRep c Ω) (hψ : IsFermionModes 1 ψ)
     (hψc : ∀ k v, (ψ k v : F) = fieldMode c e k v) {r : ℝ → h →L[ℂ] h} {W : ℝ → F →L[ℂ] F}
