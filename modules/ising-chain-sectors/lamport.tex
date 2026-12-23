@@ -1,0 +1,36 @@
+\modulehead{ising-chain-sectors}{The spin chain compared with two Majorana branches}
+\begin{statement}
+\textbf{embedding.} Let $(c,\Omega)$ be a Fock representation of $\TwoBr$ on $F$ with an even part $j\colon H\to F$ \dref{fock-representation} \dref{fock-even-part} \dref{two-branch-one-particle}. For every $r\ge1$ there is a linear isometry $V$ of the spin word space of $2r$ letters with two values \dref{spin-word-space} into $H\oplus H$ \dref{hilbert-sum-two} that compares the chain of $2r$ spins with the two branches \dref{ising-chain-embedding}.
+\end{statement}
+\begin{proof}
+Let $(c,\Omega)$, $j$ and $r\ge1$ be as in \textbf{embedding}. Let $E$ be the spin word space of $2r$ letters with two values, $P=\SpinString{2r}{2r}$ and $\gamma_x=\ChainMaj{2r}{x}$ for $0\le x<4r$ \dref{spin-word-space} \dref{spin-string} \dref{chain-majorana}. For $\xi\in E$ let $\xi_0=\frac12(\xi+P\xi)$ and $\xi_1=\frac12(\xi-P\xi)$. For $x\in\NN$ let $u^0_x=\RingSite{r}{x}$ and $u^1_x=\RingPerSite{r}{x}$ in $\RingMod{r}$ \dref{majorana-ring-modes}. The letter $\tau$ stands for $0$ or $1$.
+
+\step{1}{1} $\xi=\xi_0+\xi_1$, $P\xi_\tau=(-1)^\tau\xi_\tau$ and $\norm{\xi}^2=\norm{\xi_0}^2+\norm{\xi_1}^2$ for $\xi\in E$. If $P\xi=\xi$, then $\xi_0=\xi$ and $\xi_1=0$. If $P\xi=-\xi$, then $\xi_0=0$ and $\xi_1=\xi$.
+\pf $\adj{P}=P$ and $P^2=\one$ by \mref{ising-chain-majoranas.relations}. So $4\ip{\xi_0}{\xi_1}=\ip{\xi}{(\one+P)(\one-P)\xi}=\ip{\xi}{(\one-P^2)\xi}=0$. The other claims are immediate from the definition of $\xi_\tau$ and $P^2=\one$.
+
+\step{1}{2} For $\tau\in\{0,1\}$ there is a Fock representation $(c_\tau,\Omega_\tau)$ of $\RingMod{r}$ on $E$ with $c_\tau(u^\tau_x)=\gamma_x$ for $0\le x<4r$.
+\pf $E\ne0$. By \mref{ising-chain-majoranas.relations} with $n=2r$ the $\gamma_x$, $0\le x<4r$, are self-adjoint with $\gamma_x\gamma_y+\gamma_y\gamma_x=2\kron{x}{y}\one$, and only multiples of $\one$ commute with all of them. Apply \mref{majorana-ring.fock} for $\tau=0$ and \mref{periodic-majorana-ring.fock} for $\tau=1$.
+
+\step{1}{3} $P\Omega_\tau=(-1)^\tau\Omega_\tau$, and $Pc_\tau(f)=-c_\tau(f)P$ for all $f\in\RingMod{r}$.
+\pf The first claim is \mref{ising-chain-vacua.antiperiodic} for $\tau=0$ and \mref{ising-chain-vacua.periodic} for $\tau=1$. The set of $f$ for which the second claim holds is a real subspace of $\RingMod{r}$, since $c_\tau$ is real linear. It contains $u^\tau_x$ for $0\le x<4r$ by $\langle1\rangle2$ and \mref{ising-chain-majoranas.relations}. These vectors span $\RingMod{r}$ over $\RR$ by \mref{majorana-ring.span} for $\tau=0$ and \mref{periodic-majorana-ring.span} for $\tau=1$.
+
+\step{1}{4} There is an even part $j_\tau\colon K_\tau\to E$ of $(c_\tau,\Omega_\tau)$. For $\xi\in E$, $\xi_\tau$ lies in the range of $j_\tau$.
+\pf $j_\tau$ exists by \mref{fock-representation-rules.even_part}. By $\langle1\rangle3$ the operator $P'=(-1)^\tau P$ satisfies $P'\Omega_\tau=\Omega_\tau$ and $P'c_\tau(f)=-c_\tau(f)P'$ for all $f$. So by \mref{fock-representation-rules.parity} the range of $j_\tau$ is $\{\eta\in E:P'\eta=\eta\}$. By $\langle1\rangle1$ it contains $\xi_\tau$.
+
+\step{1}{5} There are linear isometries $U_\tau\colon E\to F$ and $W_\tau\colon K_\tau\to H$ with $U_\tau\Omega_\tau=\Omega$, $U_\tau c_\tau(f)=c(\RingEmb{r}f)U_\tau$ for all $f\in\RingMod{r}$, and $jW_\tau=U_\tau j_\tau$.
+\pf $U_\tau$ is \mref{fock-isometry.isometry} for $(c_\tau,\Omega_\tau)$, $(c,\Omega)$ and the complex-linear isometry $\RingEmb{r}$ \dref{majorana-ring-embedding}. $W_\tau$ is \mref{fock-isometry.even} for $j_\tau$, $j$ and $U_\tau$.
+
+\step{1}{6} There is a linear isometry $V\colon E\to H\oplus H$, $V\xi=(V^0\xi,V^1\xi)$, with $jV^\tau\xi=U_\tau\xi_\tau$ for all $\xi\in E$ and $\tau\in\{0,1\}$.
+\pf By $\langle1\rangle4$ there is $\kappa\in K_\tau$ with $j_\tau\kappa=\xi_\tau$. By $\langle1\rangle5$, $jW_\tau\kappa=U_\tau\xi_\tau$. As $j$ is injective, there is exactly one $V^\tau\xi\in H$ with $jV^\tau\xi=U_\tau\xi_\tau$. The right side is linear in $\xi$, so $V^\tau$ is linear by this uniqueness. $\norm{V^\tau\xi}=\norm{\xi_\tau}$, since $j$ and $U_\tau$ are isometric. So $\norm{V\xi}^2=\norm{\xi_0}^2+\norm{\xi_1}^2=\norm{\xi}^2$ by \dref{hilbert-sum-two} and $\langle1\rangle1$.
+
+\step{1}{7} $VP\xi=(V^0\xi,-V^1\xi)$ for all $\xi\in E$.
+\pf $(P\xi)_0=\xi_0$ and $(P\xi)_1=-\xi_1$, since $P^2=\one$. So $jV^\tau P\xi=(-1)^\tau U_\tau\xi_\tau=(-1)^\tau jV^\tau\xi$ by $\langle1\rangle6$, and $j$ is injective.
+
+\step{1}{8} $jV^\tau\gamma_x\gamma_y\xi=c(\RingEmb{r}u^\tau_x)c(\RingEmb{r}u^\tau_y)jV^\tau\xi$ for all $\xi\in E$ and $0\le x,y<4r$.
+\pf $P$ anticommutes with $\gamma_x$ and $\gamma_y$ by \mref{ising-chain-majoranas.relations}, so it commutes with $\gamma_x\gamma_y$, and $(\gamma_x\gamma_y\xi)_\tau=\gamma_x\gamma_y\xi_\tau$. By $\langle1\rangle2$ this is $c_\tau(u^\tau_x)c_\tau(u^\tau_y)\xi_\tau$. Apply $U_\tau$ and use $\langle1\rangle6$ and $\langle1\rangle5$.
+
+\step{1}{9} $jV^0\Omega_0=\Omega$ and $V^1\Omega_0=0$. $V^0\Omega_1=0$ and $jV^1\Omega_1=\Omega$.
+\pf By $\langle1\rangle3$ and $\langle1\rangle1$, $(\Omega_0)_0=\Omega_0$, $(\Omega_0)_1=0$, $(\Omega_1)_0=0$ and $(\Omega_1)_1=\Omega_1$. Use $\langle1\rangle6$, $U_\tau\Omega_\tau=\Omega$ from $\langle1\rangle5$ and that $j$ is injective.
+
+\qedstep{1} \pf The $V$ of $\langle1\rangle6$ is a linear isometry of $E$ into $H\oplus H$. The clauses of \dref{ising-chain-embedding} are $\langle1\rangle7$ for the symmetry, $\langle1\rangle8$ with $\tau=0$ and $\tau=1$ for the pairs, and $\langle1\rangle9$ for the two vectors $\Omega_0$ and $\Omega_1$.
+\end{proof}

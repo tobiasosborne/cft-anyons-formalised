@@ -23,7 +23,7 @@ import CftAnyons.Results.Nets.MajoranaRingNet
 import CftAnyons.Results.Nets.TwoBranchNet
 
 /-!
-# The critical Ising ring as a uniformly local family, and its limit net
+# The critical Majorana ring as a uniformly local family, and its limit net
 
 The rings with `4 (k + 1)` sites are uniformly local interactions on the circle, so the theorem on
 limits of lattice models applies to them. The limit net on proper arcs is the net of the even part
