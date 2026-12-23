@@ -26,9 +26,9 @@ import CftAnyons.Results.Nets.TwoBranchNet
 # The critical Ising ring as a uniformly local family, and its limit net
 
 The rings with `4 (k + 1)` sites are uniformly local interactions on the circle, so the theorem on
-limits of lattice models applies to them. The limit net on proper arcs is the net of the even part of
-two Majorana branches, and the limit dynamics has finite propagation. The stage `k` is the ring with
-`r = k + 1`. No subsequence is taken.
+limits of lattice models applies to them. The limit net on proper arcs is the net of the even part
+of two Majorana branches, and the limit dynamics has finite propagation. The stage `k` is the ring
+with `r = k + 1`. No subsequence is taken.
 -/
 
 public section
@@ -120,11 +120,11 @@ theorem limitNet_majoranaRing_eq {F H : Type*} [NormedAddCommGroup F] [InnerProd
       | zero => exact zero_mem _
       | succ k =>
         refine (hmem I k _).1 ?_
-        have := hB k
-        rw [h𝓐] at this ⊢
-        exact evenAlgebra_mono (hc' (k + 1)) (j' (k + 1)) (Set.Subset.trans
-          (fun f ⟨x, hx, hxO, hf⟩ ↦ ⟨x, hx, hO (subset_closure hxO), hf⟩)
-          (Submodule.subset_span.trans subset_closure)) this
+        have hBk := hB k
+        rw [h𝓐] at hBk ⊢
+        refine evenAlgebra_mono (hc' (k + 1)) (j' (k + 1)) (fun f hf ↦ ?_) hBk
+        obtain ⟨x, hx, hxO, hf⟩ := hf
+        exact subset_closure (Submodule.subset_span ⟨x, hx, hO (subset_closure hxO), hf⟩)
     · cases r with
       | zero => exact norm_zero.trans_le ((norm_nonneg _).trans (hM 0))
       | succ k => exact hM k
@@ -161,11 +161,11 @@ theorem limitNet_majoranaRing_eq {F H : Type*} [NormedAddCommGroup F] [InnerProd
 
 /-! ### Finite propagation -/
 
-/-- **Finite propagation of the limit dynamics.** If the heats of the rings at inverse temperature one
-converge to `X` with the isometries `V r`, and the closed `3e / 2π * |t|`-neighbourhood of the arc
-`I`, in turns, lies in the arc `J`, then the dynamics of `X` at time `t` carries the algebra of `I`
-into that of `J`. This comes from the Lieb-Robinson bound of the lattice. The speed is not claimed to
-be sharp. `module: majorana-ring-limit-net.propagation` -/
+/-- **Finite propagation of the limit dynamics.** If the heats of the rings at inverse temperature
+one converge to `X` with the isometries `V r`, and the closed `3e / 2π * |t|`-neighbourhood of the
+arc `I`, in turns, lies in the arc `J`, then the dynamics of `X` at time `t` carries the algebra of
+`I` into that of `J`. This comes from the Lieb-Robinson bound of the lattice. The speed is not
+claimed to be sharp. `module: majorana-ring-limit-net.propagation` -/
 theorem timeTranslate_mem_twoBranch_of_majoranaRing {F H : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]

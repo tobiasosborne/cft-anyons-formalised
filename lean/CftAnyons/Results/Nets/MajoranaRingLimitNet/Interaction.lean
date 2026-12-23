@@ -79,7 +79,8 @@ private theorem isSelfAdjoint_bond (hc : IsFockRep c Ω) {x : ℕ} (hx : x < 4 *
 is the even algebra of the sites in it, and the term of the site `x` is the compression of
 `-(r / 2π) (1 + i γ_x γ_{x+1})` with the support `{x / n, (x + 1) / n}`, `n = 4 r`. The successor
 `x + 1` is taken in `ℕ`, so the last term carries the sign of the seam. The sum of the terms minus
-its lowest energy is the generator of the ring. `module: majorana-ring-limit-net.interaction` -/
+`r / π` times the lowest energy of the ring is the generator of the ring. The hypothesis `0 < r` is
+not needed: for `r = 0` there are no sites. `module: majorana-ring-limit-net.interaction` -/
 theorem exists_majoranaRingInteraction {F K : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     [CompleteSpace F] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
     {r : ℕ} (_hr : 0 < r)
