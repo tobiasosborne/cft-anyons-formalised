@@ -13,7 +13,8 @@ public import CftAnyons.Defs.TwoIntervalIndex
 
 Complete rationality in the sense of Kawahigashi, Longo and Müger, arXiv:math/9903104v2,
 Definition 8, with the index of one pair of arcs: strong additivity, the split property and finite
-two-interval index. Uniqueness of the vacuum and Haag duality on the circle are not part of it.
+two-interval index. Uniqueness of the vacuum is not part of it. Haag duality on the circle is not
+part of it either, because every local Möbius-covariant net has it: `LocalMobiusNet.isHaagDual`.
 `IsCompletelyRationalVacuumNet` is a different notion, the list of hypotheses of L94 on a net with
 rotations and a heat.
 -/
