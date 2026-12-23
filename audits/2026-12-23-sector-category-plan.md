@@ -3,8 +3,8 @@
 Orchestrator *index*, Claude Opus 5.6, 2026-12-23. A study. No prover has started, and nobody else has read the arguments.
 
 Marks: **[Lean]** compiled by me in `scratch/index/g19/` (untracked). **[library]** verified on `main`. **[paper]** my argument, unreviewed. **[guess]** neither.
-Literature carries a page that I read in the source.
- **KLM** = Kawahigashi–Longo–Müger, arXiv:math/9903104v2; **GL** = Guido–Longo, arXiv:hep-th/9505059;
+Literature carries a page that I read in the source:
+**KLM** = Kawahigashi–Longo–Müger, arXiv:math/9903104v2; **GL** = Guido–Longo, arXiv:hep-th/9505059;
 **LR** = Longo–Roberts, arXiv:funct-an/9604008. Sizes are Lean lines, estimated.
 
 ## 0. In short
@@ -53,7 +53,8 @@ standard axioms only. Steps 1 to 3, and the proof that its hypotheses hold for a
 - For this p alone: transport ρ into the left half of an arc L and η into the right half. The transported T is an isometry into the range of the transported p, and it commutes with A(J) for J disjoint from L. With the inclusion
   of the range as the second isometry, `intertwiner-bernstein.main` [library] gives the unitary. This works for the trivial net too.
 - For every nonzero projection e ∈ A(K), with K compactly inside I: e = ww* with w ∈ A(I). Take a type I factor N between A(K) and a slightly larger arc algebra, and infinitely many isometries of an arc algebra in I that is disjoint
-  from it (`split-arc-algebras.isometries`). In the type I factor that they generate, e has infinite rank. This needs a net that is not scalar. No type III is used. I asked *sectors* whether G20 can supply it, since the same argument occurs there.
+  from it (`split-arc-algebras.isometries`). In the type I factor that they generate, e has infinite rank. This needs a net that is not scalar. No type III is used. The core will come from G20 (`IsTypeIFactor.exists_equiv`, planned there and not proved); the
+  step to w also uses Haag duality, which we have.
 
 **Comparison.** GL get conjugates from the modular conjugation, ρ̄ = jρj (Theorem 2.11, p. 12), and KLM use the same (Theorem 9, pp. 10–11). `bridge-rigid`, Route D, gave the first isometry without it. The argument above adds the conjugate equations.
 I have not found it in the sources that I read, and it has to be reviewed as a new argument.
