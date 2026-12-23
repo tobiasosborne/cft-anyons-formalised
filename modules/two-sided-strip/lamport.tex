@@ -1,0 +1,64 @@
+\modulehead{two-sided-strip}{Two bounded holomorphic functions that agree on the real line}
+\begin{statement}
+\textbf{average.} Let $C\in\RR$. Let $F$ be a complex function that is continuous on $\{z\in\CC:0\le\ImPart z\le\pi/2\}$, holomorphic on $\{z\in\CC:0<\ImPart z<\pi/2\}$ and satisfies $\abs{F}\le C$ on the first set. Let $G$ be a complex function that is continuous on
+$\{z\in\CC:-\pi/2\le\ImPart z\le0\}$, holomorphic on $\{z\in\CC:-\pi/2<\ImPart z<0\}$ and satisfies $\abs{G}\le C$ on the first set. If $F(t)=G(t)$ for every $t\in\RR$, then
+\[F(0)=\int_{\RR}\frac{F(t+\ii\pi/2)+G(t-\ii\pi/2)}{2\pi\cosh t}\,dt .\]
+
+\textbf{constant.} Let $C\in\RR$. Let $f$ be a complex function that is continuous on $\{z\in\CC:\ImPart z\ge0\}$, holomorphic on $\{z\in\CC:\ImPart z>0\}$ and satisfies $\abs{f}\le C$ on the first set. If $f(t)$ is real for every $t\in\RR$, then $f(z)=f(0)$ for every
+$z\in\CC$ with $\ImPart z\ge0$.
+\end{statement}
+
+\begin{proof}
+Let $S=\{z\in\CC:\abs{\ImPart z}\le\pi/2\}$ and $U_0=\{z\in\CC:\abs{\ImPart z}<\pi/2\}$. A rectangle is a closed rectangle in $\CC$ with sides parallel to the axes. A side may have length $0$. Three theorems are used as Mathlib states them.
+Cauchy's theorem: if a function is continuous on a rectangle and holomorphic in its interior, its integral over the boundary of the rectangle is $0$. Morera's theorem: if a function on an open set $U$ is continuous and its integral over the boundary of every rectangle in $U$ is
+$0$, it is holomorphic on $U$. Liouville's theorem: a bounded entire function is constant.
+
+\step{1}{1} Let $U\subseteq\CC$ be open and $f\colon U\to\CC$ continuous and complex differentiable at every $z\in U$ with $\ImPart z\ne0$. Then $f$ is holomorphic on $U$.
+\step{2}{1} If $Q\subseteq U$ is a rectangle whose interior contains no real number, the integral of $f$ over the boundary of $Q$ is $0$.
+\pf $f$ is continuous on $Q$ and holomorphic in the interior of $Q$. Use Cauchy's theorem.
+\step{2}{2} If $Q\subseteq U$ is a rectangle whose interior contains a real number, the integral of $f$ over the boundary of $Q$ is $0$.
+\pf Let $Q=\{x+\ii y:a\le x\le b,\ c\le y\le d\}$, so $c<0<d$. Let $Q_-$ be the part with $y\le0$ and $Q_+$ the part with $y\ge0$. The integral over each vertical side of $Q$ is the sum of those over its parts with $y\le0$ and $y\ge0$, and the side
+$[a,b]$ occurs in the boundaries of $Q_-$ and $Q_+$ with opposite directions. So the integral over the boundary of $Q$ is the sum of those for $Q_-$ and $Q_+$. Both are $0$ by $\langle2\rangle1$.
+\qedstep{2} \pf $\langle2\rangle1$, $\langle2\rangle2$ and Morera's theorem.
+
+\step{1}{2} Let $U\subseteq\CC$ be open and $U\subseteq E\subseteq\CC$. Let $f_1$ be a continuous complex function on $E_+=\{z\in E:\ImPart z\ge0\}$ and $f_2$ one on $E_-=\{z\in E:\ImPart z\le0\}$, with $f_1(t)=f_2(t)$ for every real $t\in E$. Let $f_1$ be complex differentiable at
+every $z\in U$ with $\ImPart z>0$, and $f_2$ at every $z\in U$ with $\ImPart z<0$. Let $H=f_1$ on $E_+$ and $H=f_2$ on $E\setminus E_+$. Then $H$ is continuous on $E$ and holomorphic on $U$.
+\pf $H=f_1$ on $E_+$ and $H=f_2$ on $E_-$, since $f_1=f_2$ at the real points of $E$. The sets $E_+$ and $E_-$ are closed in $E$ and cover $E$, so $H$ is continuous on $E$. A point $z\in U$ with $\ImPart z\ne0$ has a neighbourhood in $U$ on which $H=f_1$ or $H=f_2$, so $H$ is complex
+differentiable at $z$. Apply $\langle1\rangle1$ to $H$ on $U$.
+
+\step{1}{3} For $F$, $G$, $C$ as in \textbf{average} let $H(z)=F(z)$ for $0\le\ImPart z\le\pi/2$ and $H(z)=G(z)$ for $-\pi/2\le\ImPart z<0$. Then $H$ is continuous on $S$ and holomorphic on $U_0$, and $\abs{H(z)}\le C$ for all $z\in S$.
+\pf $\langle1\rangle2$ with $U=U_0$, $E=S$, $f_1=F$, $f_2=G$. The bound is that of $F$ and $G$.
+
+\step{1}{4} For $z\in\CC$, $\abs{\sinh z}^2=\sinh^2(\RePart z)+\sin^2(\ImPart z)$. So $\abs{\sinh z}\ge\abs{\sinh(\RePart z)}$, and $\sinh z\ne0$ for $z\in S$ with $z\ne0$.
+\pf Let $z=x+\ii y$ with $x,y\in\RR$. Then $\sinh z=\sinh x\cos y+\ii\cosh x\sin y$, and $\sinh^2x\cos^2y+(1+\sinh^2x)\sin^2y=\sinh^2x+\sin^2y$. If this is $0$, then $\sinh x=0$ and $\sin y=0$, so $x=0$, and $y=0$ if also $\abs y\le\pi/2$.
+
+\step{1}{5} With $H$ of $\langle1\rangle3$ there is a function $q\colon S\to\CC$, continuous on $S$ and holomorphic on $U_0$, with $q(z)=(H(z)-H(0))/\sinh z$ for $z\in S$, $z\ne0$. If $z\in S$ and $\abs{\RePart z}=R>0$, then $\abs{q(z)}\le2C/\sinh R$.
+\pf Let $u(z)=(H(z)-H(0))/z$ and $v(z)=\sinh(z)/z$ for $z\in S$, $z\neq0$, and let $u(0)$ and $v(0)=1$ be the derivatives of $H$ and $\sinh$ at $0$. By $\langle1\rangle3$ and the removable singularity theorem $u$ and $v$ are continuous on $S$ and holomorphic on $U_0$. By $\langle1\rangle4$
+$v$ has no zero in $S$. Put $q=u/v$. For the bound, $z\ne0$, $\abs{H(z)-H(0)}\le2C$ by $\langle1\rangle3$, and $\abs{\sinh z}\ge\sinh R>0$ by $\langle1\rangle4$.
+
+\step{1}{6} For $t\in\RR$ let $k(t)=\bigl(H(t+\ii\pi/2)+H(t-\ii\pi/2)-2H(0)\bigr)/\cosh t$. Then $q(t-\ii\pi/2)-q(t+\ii\pi/2)=\ii k(t)$ for all $t\in\RR$.
+\pf $\sinh(t\pm\ii\pi/2)=\pm\ii\cosh t\neq0$. By $\langle1\rangle5$ the left-hand side is $-\bigl(H(t-\ii\pi/2)-H(0)+H(t+\ii\pi/2)-H(0)\bigr)/(\ii\cosh t)$, and $-1/\ii=\ii$.
+
+\step{1}{7} For every real $R>0$, $\abs{\int_{-R}^{R}k(t)\,dt}\le4\pi C/\sinh R$.
+\pf Cauchy's theorem for $q$ on the rectangle $\{x+\ii y:\abs x\le R,\abs y\le\pi/2\}$, with $\langle1\rangle5$ and $\langle1\rangle6$, gives
+$\ii\int_{-R}^{R}k(t)\,dt+\ii\int_{-\pi/2}^{\pi/2}q(R+\ii y)\,dy-\ii\int_{-\pi/2}^{\pi/2}q(-R+\ii y)\,dy=0$. By $\langle1\rangle5$ each of the last two integrals has modulus at most $\pi\cdot2C/\sinh R$.
+
+\step{1}{8} The function $1/\cosh$ is integrable on $\RR$, and $\int_{\RR}dt/\cosh t=\pi$.
+\pf The derivative of $\arctan(\sinh t)$ is $\cosh t/(1+\sinh^2t)=1/\cosh t>0$. As $t\to\pm\infty$, $\sinh t\to\pm\infty$ and $\arctan(\sinh t)\to\pm\pi/2$. So the integrals of the positive function $1/\cosh$ over $[-R,R]$ tend to $\pi$ as $R\to\infty$.
+
+\step{1}{9} $k$ is integrable on $\RR$, and $\int_{\RR}k(t)\,dt=0$.
+\pf $k$ is continuous and $\abs{k(t)}\le4C/\cosh t$ by $\langle1\rangle3$. So it is integrable by $\langle1\rangle8$, and $\int_{\RR}k(t)\,dt$ is the limit of $\int_{-R}^{R}k(t)\,dt$ for $R\to\infty$. This limit is $0$ by $\langle1\rangle7$, since $\sinh R\to\infty$.
+
+\step{1}{10} \textbf{average} holds.
+\pf For $t\in\RR$, $\bigl(H(t+\ii\pi/2)+H(t-\ii\pi/2)\bigr)/(2\pi\cosh t)=k(t)/(2\pi)+H(0)/(\pi\cosh t)$. By $\langle1\rangle8$ and $\langle1\rangle9$ the integral over $\RR$ is $0+H(0)$. By the definition of $H$ in $\langle1\rangle3$, $H(0)=F(0)$, $H(t+\ii\pi/2)=F(t+\ii\pi/2)$ and
+$H(t-\ii\pi/2)=G(t-\ii\pi/2)$.
+
+\step{1}{11} \textbf{constant} holds.
+\pf Let $f_1=f$ and $f_2(z)=\conj{f(\conj z)}$ for $\ImPart z\le0$. $f_2$ is continuous. If $\ImPart z<0$, $f$ is complex differentiable at $\conj z$, so $f_2$ is complex differentiable at $z$, and its derivative is the conjugate of that of $f$ at $\conj z$. For $t\in\RR$,
+$f_2(t)=\conj{f(t)}=f(t)$, since $f(t)$ is real. By $\langle1\rangle2$ with $U=E=\CC$ the function $H$ with $H=f_1$ for $\ImPart z\ge0$ and $H=f_2$ for $\ImPart z<0$ is entire. It satisfies $\abs H\le C$, so it is constant by Liouville's theorem. For $\ImPart z\ge0$, $f(z)=H(z)=H(0)=f(0)$.
+
+\qedstep{1} \pf $\langle1\rangle10$ and $\langle1\rangle11$.
+\end{proof}
+
+\begin{remark} The bound $C$ is the same for $F$ and $G$. This is no restriction, since the larger of two bounds serves for both.
+\end{remark}
