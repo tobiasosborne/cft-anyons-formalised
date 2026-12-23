@@ -892,6 +892,7 @@ import CftAnyons.Results.Nets.MajoranaOddSector.OddHeat
 import CftAnyons.Results.Nets.MajoranaOddSector.OddRotations
 import CftAnyons.Results.Nets.MajoranaImplementers
 import CftAnyons.Results.Nets.MajoranaOneParticle
+import CftAnyons.Results.Nets.MobiusCover
 import CftAnyons.Results.Nets.MobiusDiffeo
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension
