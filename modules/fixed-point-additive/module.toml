@@ -2,11 +2,12 @@ id = "fixed-point-additive"
 title = "Strong additivity of the net of fixed points"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "draft"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.FixedPointAdditive"
+prover = "Claude Opus 5.6 (high)"
 notes = '''No upstream row states this module: it belongs to goal G10 (modules/fixed-point-net/plan.md; ruling 1 of briefs/goals-2026-12-23.md covers it, approved by the advisor on 2026-12-23).
 Step (5) of the plan. Known result: Xu, arXiv:math/0004150v1, Proposition 2.5, p. 9, and Longo, arXiv:math/0102196v2, Theorem 24, p. 20, by finite-index inclusions of type III factors. The proof here uses dilations instead.
 limit. m n = the dilations λ_n that fix p and a point outside the closure of I and move all other points towards p. A limit point of the bounded sequence U(m n)zU(m n)* in the weak operator topology commutes with A(J) for every arc J whose closure does not contain p, by locality. By strong additivity and inner continuity (circle-net-consequences.inner) these A(J) generate all arc algebras, so by irreducibility (circle-net-consequences.irreducible) the limit point is a scalar, and it is ⟨Ω, zΩ⟩ because U(m n) fixes Ω. All limit points agree and the unit ball is compact, so the sequence converges.
@@ -53,6 +54,19 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
     (A : CircleNet H) {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
     (hadd : A.IsStronglyAdditive) (hHD : A.IsHaagDual) (hs : A.HasSplitProperty) :
     A.HasSpatialSplit'''
+
+[[input]]
+kind = "module"
+name = "compact_ball"
+ref = "wot-compact-ball.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (r : ℝ) : IsCompact (ContinuousLinearMapWOT.equiv.symm '' Metric.closedBall (0 : H →L[ℂ] H) r : Set (H →WOT[ℂ] H))'''
+
+[[input]]
+kind = "module"
+name = "density"
+ref = "strong-density.dense"
+type = '''{H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (A : StarSubalgebra ℂ (H →L[ℂ] H)) (T : H →L[ℂ] H)
+  (hT : T ∈ Set.centralizer (Set.centralizer (A : Set (H →L[ℂ] H)))) {n : ℕ} (ξ : Fin n → H) {ε : ℝ} (hε : 0 < ε) : ∃ a ∈ A, ∀ i, ‖T (ξ i) - a (ξ i)‖ < ε'''
 
 [[input]]
 kind = "definition"

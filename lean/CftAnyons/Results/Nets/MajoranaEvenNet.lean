@@ -61,8 +61,9 @@ variable {h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
 
 /-- For vectors `v 0, v 1, v 2` that are orthonormal for the real part of the inner product the
 commutator of the restrictions of `c (v 0) * c (v 1)` and `c (v 1) * c (v 2)` to the even part is
-the restriction of `2 * c (v 0) * c (v 2)`, which is not zero. -/
-private theorem exists_not_commute_evenAlgebra (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+the restriction of `2 * c (v 0) * c (v 2)`, which is not zero.
+`module: majorana-even-net.noncommutative` -/
+theorem exists_not_commute_evenAlgebra (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     {V : Set h} {v : Fin 3 → h} (hv : ∀ i, v i ∈ V)
     (hvv : ∀ i k, (inner ℂ (v i) (v k)).re = if i = k then 1 else 0) :
     ∃ a ∈ evenAlgebra c j V, ∃ b ∈ evenAlgebra c j V, ¬ Commute a b := by

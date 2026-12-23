@@ -1,0 +1,91 @@
+\modulehead{tensor-split}{The split property of a tensor product of nets}
+\begin{statement}
+Let $H$ and $K$ be complex Hilbert spaces.
+
+\textbf{factor.} Let $F$ and $G$ be type I factors on $H$ and $K$ \dref{type-i-factor}. Then $\VNTensor{F}{G}$ \dref{von-neumann-tensor-product} is a type I factor.
+
+\textbf{main.} Let $A$ be a net on the circle on $H$ and $B$ one on $K$ \dref{circle-net}. If $A$ and $B$ have the split property \dref{split-property}, then $\TensorNet{A}{B}$ \dref{tensor-net} has the split property.
+\end{statement}
+
+\begin{proof}
+\textbf{Conventions.} All spaces are complex Hilbert spaces and may be zero, unless a net lives on them. A unitary between two Hilbert spaces is a linear isometry onto \dref{unitary}. The rules $(a\otimes b)(c\otimes d)=ac\otimes bd$,
+$\adj{(a\otimes b)}=\adj{a}\otimes\adj{b}$ and $\one\otimes\one=\one$ \dref{operator-tensor}, also for operators between different spaces, are checked on elementary tensors, whose span is dense \dref{hilbert-tensor}. So $u\otimes v$ is unitary if $u$ and $v$ are. The
+\emph{generators} of $\VNTensor{M}{N}$ are $a\otimes\one$, $a\in M$, and $\one\otimes b$, $b\in N$. The algebra $\VNTensor{M}{N}$ is the bicommutant \dref{commutant} of the set of its generators \dref{von-neumann-tensor-product}. So an operator that commutes with all
+generators commutes with all of $\VNTensor{M}{N}$, and an operator that commutes with every operator commuting with all generators is in $\VNTensor{M}{N}$.
+
+\step{1}{1} (One factor.) Let $E$ and $L$ be Hilbert spaces and $Z\in\BH{\HTensor{E}{L}}$. If $Z$ commutes with $c\otimes\one$ for all $c\in\BH{E}$, then $Z=\one\otimes d$ for some $d\in\BH{L}$. If $Z$ commutes with $\one\otimes d$ for all $d\in\BH{L}$, then
+$Z=c\otimes\one$ for some $c\in\BH{E}$.
+\step{2}{1} The first claim holds.
+\pf If $E=0$, then $\HTensor{E}{L}=0$ and $d=0$ will do. Otherwise let $u\in E$ with $\norm{u}=1$ and $j\colon L\to\HTensor{E}{L}$, $jy=u\otimes y$, a bounded operator, and $d=\adj{j}Zj$. For $x\in E$ let $\theta_x\in\BH{E}$, $\theta_xx'=\ip{u}{x'}x$. Then
+$\adj{j}(x'\otimes y)=\ip{u}{x'}y$, since $\ip{y'}{\adj{j}(x'\otimes y)}=\ip{u\otimes y'}{x'\otimes y}=\ip{u}{x'}\ip{y'}{y}$ for all $y'\in L$. Hence $(\theta_x\otimes\one)\zeta=x\otimes\adj{j}\zeta$ for elementary tensors $\zeta$, and by linearity and continuity for all
+$\zeta\in\HTensor{E}{L}$. As $\theta_xu=x$, for all $x\in E$ and $y\in L$,
+$Z(x\otimes y)=Z(\theta_x\otimes\one)(u\otimes y)=(\theta_x\otimes\one)Z(u\otimes y)=x\otimes\adj{j}Zjy=(\one\otimes d)(x\otimes y)$. The span of these vectors is dense, so $Z=\one\otimes d$.
+\step{2}{2} The second claim holds.
+\pf Let $C\colon\HTensor{E}{L}\to\HTensor{L}{E}$ be the unitary with $C(x\otimes y)=y\otimes x$. Then $C(c\otimes d)\adj{C}=d\otimes c$ for $c\in\BH{E}$, $d\in\BH{L}$, checked on elementary tensors. So $CZ\adj{C}$ commutes with $d\otimes\one$ for all $d\in\BH{L}$. By
+$\langle2\rangle1$, $CZ\adj{C}=\one\otimes c$ with $c\in\BH{E}$, and $Z=c\otimes\one$.
+\qedstep{2}
+\pf $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\step{1}{2} (Exchange of the middle factors.) Let $K_1,K_2,L_1,L_2$ be Hilbert spaces. There is a unitary
+$$E\colon\HTensor{(\HTensor{K_1}{K_2})}{(\HTensor{L_1}{L_2})}\to\HTensor{(\HTensor{K_1}{L_1})}{(\HTensor{K_2}{L_2})}$$
+with $E((x_1\otimes x_2)\otimes(y_1\otimes y_2))=(x_1\otimes y_1)\otimes(x_2\otimes y_2)$ for all $x_i\in K_i$, $y_i\in L_i$.
+\pf For Hilbert spaces $X,Y,Z$ let $\alpha\colon\HTensor{(\HTensor{X}{Y})}{Z}\to\HTensor{X}{(\HTensor{Y}{Z})}$ be the unitary with $\alpha((x\otimes y)\otimes z)=x\otimes(y\otimes z)$ and $C\colon\HTensor{X}{Y}\to\HTensor{Y}{X}$ the one with $C(x\otimes y)=y\otimes x$. They exist
+because these assignments preserve the inner products of elementary tensors and have dense range \dref{hilbert-tensor}. Let $E$ be the composition of
+\begin{align*}
+ \HTensor{(\HTensor{K_1}{K_2})}{(\HTensor{L_1}{L_2})}&\xrightarrow{\ \alpha\ }\HTensor{K_1}{(\HTensor{K_2}{(\HTensor{L_1}{L_2})})}\\
+ &\xrightarrow{\one\otimes\adj{\alpha}}\HTensor{K_1}{(\HTensor{(\HTensor{K_2}{L_1})}{L_2})}\\
+ &\xrightarrow{\one\otimes(C\otimes\one)}\HTensor{K_1}{(\HTensor{(\HTensor{L_1}{K_2})}{L_2})}\\
+ &\xrightarrow{\one\otimes\alpha}\HTensor{K_1}{(\HTensor{L_1}{(\HTensor{K_2}{L_2})})}\xrightarrow{\ \adj{\alpha}\ }\HTensor{(\HTensor{K_1}{L_1})}{(\HTensor{K_2}{L_2})} .
+\end{align*}
+Each map is unitary, and $(x_1\otimes x_2)\otimes(y_1\otimes y_2)$ goes to $x_1\otimes(x_2\otimes(y_1\otimes y_2))$, $x_1\otimes((x_2\otimes y_1)\otimes y_2)$, $x_1\otimes((y_1\otimes x_2)\otimes y_2)$, $x_1\otimes(y_1\otimes(x_2\otimes y_2))$ and
+$(x_1\otimes y_1)\otimes(x_2\otimes y_2)$.
+
+\step{1}{3} With $E$ of $\langle1\rangle2$, $E((c\otimes d)\otimes(c'\otimes d'))\adj{E}=(c\otimes c')\otimes(d\otimes d')$ for all $c\in\BH{K_1}$, $d\in\BH{K_2}$, $c'\in\BH{L_1}$, $d'\in\BH{L_2}$.
+\step{2}{1} The span of the vectors $(x_1\otimes x_2)\otimes(y_1\otimes y_2)$, $x_i\in K_i$, $y_i\in L_i$, is dense in $\HTensor{(\HTensor{K_1}{K_2})}{(\HTensor{L_1}{L_2})}$.
+\pf Let $V$ be the closure of this span. For fixed $y_1,y_2$ the set of $\xi\in\HTensor{K_1}{K_2}$ with $\xi\otimes(y_1\otimes y_2)\in V$ is a closed subspace that contains all $x_1\otimes x_2$, since $\xi\mapsto\xi\otimes\eta$ is linear and bounded. So it is
+$\HTensor{K_1}{K_2}$. For fixed $\xi\in\HTensor{K_1}{K_2}$ the set of $\eta\in\HTensor{L_1}{L_2}$ with $\xi\otimes\eta\in V$ is a closed subspace that contains all $y_1\otimes y_2$, so it is $\HTensor{L_1}{L_2}$. Thus $V$ contains all $\xi\otimes\eta$, whose span is dense.
+\qedstep{2}
+\pf By $\langle1\rangle2$ the bounded operators $E((c\otimes d)\otimes(c'\otimes d'))$ and $((c\otimes c')\otimes(d\otimes d'))E$ both map $(x_1\otimes x_2)\otimes(y_1\otimes y_2)$ to $(cx_1\otimes c'y_1)\otimes(dx_2\otimes d'y_2)$. By $\langle2\rangle1$ they are equal.
+Multiply by $\adj{E}$ from the right.
+
+\step{1}{4} (Commutant of a type I factor.) Let $F$ be a von Neumann algebra on $H$ \dref{von-neumann-algebra} and $W\colon H\to\HTensor{K_1}{K_2}$ a unitary such that, for all $T\in\BH{H}$, $T\in F$ if and only if $WT\adj{W}=c\otimes\one$ for some $c\in\BH{K_1}$. If
+$f'\in\cmt{F}$, then $Wf'\adj{W}=\one\otimes d$ for some $d\in\BH{K_2}$.
+\pf Let $c\in\BH{K_1}$. Then $\adj{W}(c\otimes\one)W\in F$ by the hypothesis, so it commutes with $f'$, and $c\otimes\one$ commutes with $Wf'\adj{W}$. Use the first claim of $\langle1\rangle1$.
+
+\step{1}{5} \textbf{factor} holds.
+\pf By \dref{type-i-factor} there are Hilbert spaces $K_1,K_2,L_1,L_2$ and unitaries $W\colon H\to\HTensor{K_1}{K_2}$ and $V\colon K\to\HTensor{L_1}{L_2}$ such that $f\in\BH{H}$ is in $F$ if and only if $Wf\adj{W}=c\otimes\one$ for some $c\in\BH{K_1}$, and
+$g\in\BH{K}$ is in $G$ if and only if $Vg\adj{V}=c'\otimes\one$ for some $c'\in\BH{L_1}$. Let $E$ be as in $\langle1\rangle2$ and
+$$U=E(W\otimes V)\colon\HTensor{H}{K}\to\HTensor{(\HTensor{K_1}{L_1})}{(\HTensor{K_2}{L_2})} ,$$
+a unitary. Let $T\in\BH{\HTensor{H}{K}}$.
+\step{2}{1} For all $a\in\BH{H}$ and $b\in\BH{K}$, $U(a\otimes b)\adj{U}=E(Wa\adj{W}\otimes Vb\adj{V})\adj{E}$.
+\pf $\adj{U}=(\adj{W}\otimes\adj{V})\adj{E}$, and tensor products of operators multiply factorwise.
+\step{2}{2} For every $D\in\BH{\HTensor{K_2}{L_2}}$, $\adj{U}(\one\otimes D)U$ commutes with all generators of $\VNTensor{F}{G}$.
+\pf Let $f\in F$ and $Wf\adj{W}=c\otimes\one$. By $\langle2\rangle1$ and $\langle1\rangle3$, $U(f\otimes\one)\adj{U}=E((c\otimes\one)\otimes(\one\otimes\one))\adj{E}=(c\otimes\one)\otimes\one$, which commutes with $\one\otimes D$. Let $g\in G$ and
+$Vg\adj{V}=c'\otimes\one$. Then $U(\one\otimes g)\adj{U}=E((\one\otimes\one)\otimes(c'\otimes\one))\adj{E}=(\one\otimes c')\otimes\one$, which commutes with $\one\otimes D$ as well. Conjugate with $\adj{U}$.
+\step{2}{3} If $T\in\VNTensor{F}{G}$, then $UT\adj{U}=e\otimes\one$ for some $e\in\BH{\HTensor{K_1}{L_1}}$.
+\pf By $\langle2\rangle2$ and since $\VNTensor{F}{G}$ is the bicommutant of its generators, $T$ commutes with $\adj{U}(\one\otimes D)U$ for every $D\in\BH{\HTensor{K_2}{L_2}}$. So $UT\adj{U}$ commutes with every $\one\otimes D$. Use the second claim of
+$\langle1\rangle1$ for the spaces $\HTensor{K_1}{L_1}$ and $\HTensor{K_2}{L_2}$.
+\step{2}{4} If $UT\adj{U}=e\otimes\one$ for some $e\in\BH{\HTensor{K_1}{L_1}}$, then $T$ commutes with all generators of $\VNTensor{\cmt{F}}{\cmt{G}}$.
+\pf Let $f'\in\cmt{F}$. By $\langle1\rangle4$, $Wf'\adj{W}=\one\otimes d$ with $d\in\BH{K_2}$. By $\langle2\rangle1$ and $\langle1\rangle3$, $U(f'\otimes\one)\adj{U}=E((\one\otimes d)\otimes(\one\otimes\one))\adj{E}=\one\otimes(d\otimes\one)$, which commutes with
+$e\otimes\one$. So $f'\otimes\one$ commutes with $T$. Let $g'\in\cmt{G}$. By $\langle1\rangle4$ for $G$ and $V$, $Vg'\adj{V}=\one\otimes d'$ with $d'\in\BH{L_2}$, and
+$U(\one\otimes g')\adj{U}=E((\one\otimes\one)\otimes(\one\otimes d'))\adj{E}=\one\otimes(\one\otimes d')$ commutes with $e\otimes\one$. So $\one\otimes g'$ commutes with $T$.
+\step{2}{5} If $UT\adj{U}=e\otimes\one$ for some $e\in\BH{\HTensor{K_1}{L_1}}$, then $T\in\VNTensor{F}{G}$.
+\pf By $\langle2\rangle4$, $T\in\cmt{(\VNTensor{\cmt{F}}{\cmt{G}})}$. By \mref{tensor-commutation.main} for $\cmt{F}$ and $\cmt{G}$ this is $\VNTensor{\cmt{(\cmt{F})}}{\cmt{(\cmt{G})}}=\VNTensor{F}{G}$ \dref{von-neumann-algebra}.
+\qedstep{2}
+\pf $\langle2\rangle3$ and $\langle2\rangle5$ say that the unitary $U$ and the spaces $\HTensor{K_1}{L_1}$ and $\HTensor{K_2}{L_2}$ satisfy the condition of \dref{type-i-factor} for $\VNTensor{F}{G}$.
+
+\step{1}{6} (Monotonicity.) If $M\subseteq P$ are von Neumann algebras on $H$ and $N\subseteq Q$ on $K$, then $\VNTensor{M}{N}\subseteq\VNTensor{P}{Q}$.
+\pf The generators of $\VNTensor{M}{N}$ are generators of $\VNTensor{P}{Q}$. The commutant reverses inclusions, so the bicommutant preserves them.
+
+\step{1}{7} \textbf{main} holds.
+\pf Let $J$ and $I$ be proper arcs with $J$ compactly inside $I$ \dref{compactly-inside}. By \dref{split-property} for $A$ and for $B$ there are type I factors $F$ on $H$ and $G$ on $K$ with $A(J)\subseteq F\subseteq A(I)$ and $B(J)\subseteq G\subseteq B(I)$. By
+$\langle1\rangle6$, $\VNTensor{A(J)}{B(J)}\subseteq\VNTensor{F}{G}\subseteq\VNTensor{A(I)}{B(I)}$. By \dref{tensor-net} the outer algebras are $(\TensorNet{A}{B})(J)$ and $(\TensorNet{A}{B})(I)$, and by $\langle1\rangle5$ the middle one is a type I factor.
+
+\qedstep{1}
+\pf $\langle1\rangle5$ and $\langle1\rangle7$.
+\end{proof}
+
+\begin{remark}
+In Lean $\langle1\rangle1$ is \texttt{HilbertTensor.exists\_eq\_map\_one\_left}, with \texttt{HilbertTensor.comm} for the second claim, and $\alpha$ and $C$ are \texttt{HilbertTensor.assoc} and \texttt{HilbertTensor.comm}. The conjugation $T\mapsto UT\adj{U}$ is
+\texttt{LinearIsometryEquiv.conjStarAlgEquiv}, and $\langle1\rangle6$ is \texttt{vonNeumannTensor\_mono}. Only $\langle2\rangle5$ of $\langle1\rangle5$ uses \mref{tensor-commutation.main}.
+\end{remark}
