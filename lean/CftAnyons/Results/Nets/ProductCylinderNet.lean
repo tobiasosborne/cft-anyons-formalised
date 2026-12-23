@@ -37,6 +37,61 @@ namespace CftAnyons
 variable {H K : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
 
+/-! ### Two facts for the determination of the arcs -/
+
+omit [CompleteSpace H] [CompleteSpace K] in
+/-- `a ⊗ 1` and `b ⊗ 1` commute only if `a` and `b` do. -/
+private theorem commute_of_map_one_right [Nontrivial K] {a b : H →L[ℂ] H}
+    (h : Commute (HilbertTensor.map a (1 : K →L[ℂ] K)) (HilbertTensor.map b 1)) :
+    Commute a b := by
+  have e : HilbertTensor.map (a * b - b * a) (1 : K →L[ℂ] K) =
+      HilbertTensor.map a 1 * HilbertTensor.map b 1 -
+        HilbertTensor.map b 1 * HilbertTensor.map a 1 :=
+    HilbertTensor.ext_tmul fun x y ↦ by simp
+  rw [h.eq, sub_self] at e
+  exact sub_eq_zero.mp ((HilbertTensor.map_eq_zero_iff.mp e).resolve_right one_ne_zero)
+
+omit [CompleteSpace H] [CompleteSpace K] in
+/-- `1 ⊗ a` and `1 ⊗ b` commute only if `a` and `b` do. -/
+private theorem commute_of_map_one_left [Nontrivial H] {a b : K →L[ℂ] K}
+    (h : Commute (HilbertTensor.map (1 : H →L[ℂ] H) a) (HilbertTensor.map 1 b)) :
+    Commute a b := by
+  have e : HilbertTensor.map (1 : H →L[ℂ] H) (a * b - b * a) =
+      HilbertTensor.map 1 a * HilbertTensor.map 1 b -
+        HilbertTensor.map 1 b * HilbertTensor.map 1 a :=
+    HilbertTensor.ext_tmul fun x y ↦ by simp
+  rw [h.eq, sub_self] at e
+  exact sub_eq_zero.mp ((HilbertTensor.map_eq_zero_iff.mp e).resolve_left one_ne_zero)
+
+/-- Every nonempty open set of points of the circle contains a proper arc. -/
+private theorem exists_properArc_subset {U : Set (OnePoint ℝ)} (hU : IsOpen U) (hne : U.Nonempty) :
+    ∃ J : ProperArc, (J : Set (OnePoint ℝ)) ⊆ U := by
+  obtain ⟨q, hq⟩ := hne
+  obtain ⟨c, rfl⟩ := circleTurnPoint_surjective q
+  obtain ⟨ε, hε, hεU⟩ := Metric.isOpen_iff.mp (hU.preimage continuous_circleTurnPoint) c hq
+  have hδ : 0 < min ε (1 / 4) := by positivity
+  have hδ' := min_le_right ε (1 / 4)
+  refine ⟨.ofTurnIoo (c - min ε (1 / 4)) (c + min ε (1 / 4)) (by linarith) (by linarith), ?_⟩
+  rw [ProperArc.coe_ofTurnIoo, image_subset_iff, ← Real.ball_eq_Ioo]
+  exact (Metric.ball_subset_ball (min_le_left _ _)).trans hεU
+
+/-- An arc that does not lie in `J` contains an arc disjoint from `J`. -/
+private theorem exists_arc_disjoint_of_not_le {I J : ProperArc} (h : ¬ I ≤ J) :
+    ∃ L : ProperArc, L ≤ I ∧ Disjoint (L : Set (OnePoint ℝ)) (J : Set (OnePoint ℝ)) := by
+  have hne : ((I : Set (OnePoint ℝ)) ∩ (closure (J : Set (OnePoint ℝ)))ᶜ).Nonempty := by
+    by_contra hc
+    rw [not_nonempty_iff_eq_empty, ← sdiff_eq, sdiff_eq_empty] at hc
+    have h₁ := interior_maximal hc I.isOpen
+    have h₂ : interior (closure (J : Set (OnePoint ℝ))) = J := by
+      have := congrArg (fun L : ProperArc ↦ (L : Set (OnePoint ℝ))) J.compl_compl
+      simpa only [ProperArc.coe_compl, interior_compl, _root_.compl_compl] using this
+    rw [h₂] at h₁
+    exact h h₁
+  obtain ⟨L, hL⟩ := exists_properArc_subset (I.isOpen.inter isClosed_closure.isOpen_compl) hne
+  exact ⟨L, hL.trans inter_subset_left,
+    (disjoint_compl_left.mono_right subset_closure).mono_left (hL.trans inter_subset_right)⟩
+
+/-! ### The tensor product of the nets -/
 
 /-- The tensor product of two completely rational nets on the circle is completely rational, with
 the tensor products of the rotations and of the heats. `module: product-cylinder-net.tensor` -/
@@ -63,6 +118,14 @@ namespace LocalMobiusNet
 
 variable (A : LocalMobiusNet H) (B : LocalMobiusNet K)
 
+/-- Conjugation by the adjoint of `U g` maps the algebra of `g • I` into that of `I`. -/
+private theorem star_conj_mem (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) {I : ProperArc}
+    {T : H →L[ℂ] H} (hT : T ∈ A.algebras (g • I)) :
+    star (A.U g : H →L[ℂ] H) * T * star (star (A.U g : H →L[ℂ] H)) ∈ A.algebras I := by
+  have h := (A.mem_algebras_iff_conj_mem g⁻¹ _ T).mp hT
+  rwa [inv_smul_smul, map_inv, show (↑(A.U g)⁻¹ : H →L[ℂ] H) = star (A.U g : H →L[ℂ] H) from
+    Unitary.coe_star] at h
+
 /-- If `φR` lifts `gR` and `φL` lifts `gL`, the operator `U_A(gL) ⊗ U_B(gR)` implements the pair
 `(φR, φL)`. `module: product-cylinder-net.implements` -/
 theorem tensorCylinderNet_implements {φR φL : ℝ → ℝ}
@@ -71,7 +134,30 @@ theorem tensorCylinderNet_implements {φR φL : ℝ → ℝ}
     (hL : ∀ θ, Circle.exp (φL θ) = netCayley (gL • netCayley.symm (Circle.exp θ))) :
     (A.toCircleNet.tensorCylinderNet B.toCircleNet).Implements
       (HilbertTensor.map (A.U gL : H →L[ℂ] H) (B.U gR : K →L[ℂ] K)) φR φL := by
-  sorry
+  intro O O' h
+  have e₁ := DoubleCone.leftArc_image hL h
+  have e₂ := DoubleCone.rightArc_image hR h
+  apply Subset.antisymm
+  · rintro _ ⟨T, hT, rfl⟩
+    refine conj_mem_vonNeumannTensor (A.U gL) (B.U gR) (fun a ha ↦ ?_) (fun b hb ↦ ?_) hT
+    · rw [e₁]
+      exact (A.mem_algebras_iff_conj_mem gL _ a).mp ha
+    · rw [e₂]
+      exact (B.mem_algebras_iff_conj_mem gR _ b).mp hb
+  · intro T hT
+    have hm := conj_mem_vonNeumannTensor (M' := A.algebras O.leftArc)
+      (N' := B.algebras O.rightArc) (star (A.U gL)) (star (B.U gR))
+      (fun a ha ↦ A.star_conj_mem gL (e₁ ▸ ha)) (fun b hb ↦ B.star_conj_mem gR (e₂ ▸ hb)) hT
+    have hs : HilbertTensor.map ((star (A.U gL) : unitary _) : H →L[ℂ] H)
+        ((star (B.U gR) : unitary _) : K →L[ℂ] K) =
+          star (HilbertTensor.map (A.U gL : H →L[ℂ] H) (B.U gR : K →L[ℂ] K)) :=
+      (HilbertTensor.star_map _ _).symm
+    rw [hs, star_star] at hm
+    refine ⟨_, hm, ?_⟩
+    have hW := Unitary.mul_star_self_of_mem
+      (HilbertTensor.map_mem_unitary (A.U gL).2 (B.U gR).2)
+    simp only [← mul_assoc, hW, one_mul]
+    rw [mul_assoc, hW, mul_one]
 
 /-- The net on the cylinder of two local Möbius-covariant nets is covariant under pairs of lifted
 Möbius maps. `module: product-cylinder-net.mobius` -/
@@ -127,7 +213,27 @@ theorem arcs_le_of_tensorCylinderNet_algebras_le
     {O O' : DoubleCone} (h : (A.toCircleNet.tensorCylinderNet B.toCircleNet).algebras O ≤
       (A.toCircleNet.tensorCylinderNet B.toCircleNet).algebras O') :
     O.leftArc ≤ O'.leftArc ∧ O.rightArc ≤ O'.rightArc := by
-  sorry
+  have : Nontrivial H := ⟨A.vacuum, 0, fun e ↦ by simpa [e] using A.vacuum_norm⟩
+  have : Nontrivial K := ⟨B.vacuum, 0, fun e ↦ by simpa [e] using B.vacuum_norm⟩
+  constructor <;> by_contra hn <;> obtain ⟨L, hL, hd⟩ := exists_arc_disjoint_of_not_le hn
+  · obtain ⟨a, ha, b, hb, hab⟩ := hA L
+    refine hab (commute_of_map_one_right (K := K) ?_)
+    have hm := h (map_one_right_mem_vonNeumannTensor (B.algebras O.rightArc)
+      (A.algebras.monotone hL ha))
+    refine (mem_vonNeumannTensor_iff.mp hm (HilbertTensor.map b 1) (fun c hc ↦ ?_)
+      fun c _ ↦ HilbertTensor.ext_tmul fun x y ↦ by simp).symm
+    have hcb := (A.locality hd b hb c hc).symm.eq
+    exact HilbertTensor.ext_tmul fun x y ↦ by
+      simpa using congrArg (HilbertTensor.tmul · y) (DFunLike.congr_fun hcb x)
+  · obtain ⟨a, ha, b, hb, hab⟩ := hB L
+    refine hab (commute_of_map_one_left (H := H) ?_)
+    have hm := h (map_one_left_mem_vonNeumannTensor (A.algebras O.leftArc)
+      (B.algebras.monotone hL ha))
+    refine (mem_vonNeumannTensor_iff.mp hm (HilbertTensor.map 1 b)
+      (fun c _ ↦ HilbertTensor.ext_tmul fun x y ↦ by simp) fun c hc ↦ ?_).symm
+    have hcb := (B.locality hd b hb c hc).symm.eq
+    exact HilbertTensor.ext_tmul fun x y ↦ by
+      simpa using congrArg (HilbertTensor.tmul x ·) (DFunLike.congr_fun hcb y)
 
 end LocalMobiusNet
 
