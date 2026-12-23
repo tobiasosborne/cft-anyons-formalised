@@ -1,5 +1,5 @@
 id = "sector-conjugate"
-title = "Conjugates of irreducible sectors from charge cancellation"
+title = "Conjugates of irreducible sectors from one isometry"
 kind = "theorem"
 strand = "nets"
 status = "open"
@@ -9,22 +9,19 @@ source_commit = ""
 lean_module = "CftAnyons.Results.Nets.SectorConjugate"
 prover = ""
 reviewer = ""
-notes = '''No upstream row states this module. Goal G19, plan audits/2026-12-23-sector-category-plan.md §2; the argument is new and has a fresh reader (audits/2026-12-23-sector-conjugates-review.md). It uses charge cancellation twice, and neither modular theory nor the statistics parameter. main asks for diffeomorphism covariance, which the plan did not say: complete rationality is the index of one pair of arcs, and index-from-one-pair.main, which carries it to all pairs, needs local implementers of the diffeomorphisms. The normalisation is the one of the two conjugate equations; R and R' are not normalised to be isometries, and no dimension is defined.'''
+notes = '''No upstream row states this module. Goal G19, plan audits/2026-12-23-sector-category-plan.md §2; the argument is new. An independent reader found it sound with repairs (audits/2026-12-23-sector-conjugates-review.md), and the statements here are the repaired ones: of_isometry needs one isometry in (id, ρη) for the given ρ and no second use of charge cancellation (F2); separability, the split property and irreducibility of the net are not used by it (F6); main asks for diffeomorphism covariance (F1) and not for uniqueness of the vacuum (F6). Complete rationality is the index of one pair of arcs, and index-from-one-pair.main, which carries it to all pairs, needs local implementers of the diffeomorphisms. The subobject that the proof needs is made here from intertwiner-bernstein.main, so nothing is taken from sector-subobject. R and R' are not normalised to be isometries, and no dimension is defined.'''
 
 [[input]]
 kind = "module"
-name = "subobject"
-ref = "sector-subobject.main"
+name = "bernstein"
+ref = "intertwiner-bernstein.main"
 type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    [TopologicalSpace.SeparableSpace H]
-    {A : CircleNet H} (hs : A.HasSplitProperty) (hH : A.IsHaagDual) (hadd : A.IsStronglyAdditive)
-    (hin : A.IsInnerContinuous) (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1)
-    {η : (H →L[ℂ] H) → (H →L[ℂ] H)} (ht : A.IsTransportable η) {I₀ I : ProperArc}
-    (hη : A.IsLocalisedIn η I₀) (hI : I.IsBounded) (h : I₀.CompactlyInside I)
-    {p : H →L[ℂ] H} (hp : IsStarProjection p) (hp₀ : p ≠ 0) (hpη : A.IsIntertwiner η η p) :
-    ∃ w ∈ A.algebras I, star w * w = 1 ∧ w * star w = p ∧
-      A.IsLocalisedIn (fun a ↦ star w * η a * w) I ∧
-      A.IsTransportable (fun a ↦ star w * η a * w)'''
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    (V : H →ₗᵢ[ℂ] K) (W : K →ₗᵢ[ℂ] H) :
+    ∃ T : H ≃ₗᵢ[ℂ] K, ∀ (a : H →L[ℂ] H) (b : K →L[ℂ] K),
+      (∀ ξ, V (a ξ) = b (V ξ)) → (∀ ξ, V (star a ξ) = star b (V ξ)) →
+      (∀ η, W (b η) = a (W η)) → (∀ η, W (star b η) = star a (W η)) →
+      ∀ ξ, T (a ξ) = b (T ξ)'''
 
 [[input]]
 kind = "module"
@@ -56,15 +53,6 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
 
 [[input]]
 kind = "module"
-name = "scalar"
-ref = "line-intertwiners.scalar"
-type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    {A : CircleNet H} (hirr : A.IsIrreducible)
-    (hadd : A.IsStronglyAdditive) (hin : A.IsInnerContinuous) {T : H →L[ℂ] H}
-    (hT : A.IsIntertwiner id id T) : ∃ c : ℂ, T = c • 1'''
-
-[[input]]
-kind = "module"
 name = "transport"
 ref = "line-intertwiners.transport"
 type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -81,15 +69,6 @@ type = '''(hA : A.IsStronglyAdditive) (K' : ProperArc)
     (h₁ : A.IsLocallyNormalRep {K'} π₁) (h₂ : A.IsLocallyNormalRep {K'} π₂)
     (h : ∀ I : ProperArc, I ≤ K' → Disjoint (I : Set (OnePoint ℝ)) F →
       EqOn π₁ π₂ (A.algebras I)) : EqOn π₁ π₂ (A.algebras K')'''
-
-[[input]]
-kind = "module"
-name = "scalars"
-ref = "split-arc-algebras.scalars"
-type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (A : CircleNet H) {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
-    (hadd : A.IsStronglyAdditive) (I : ProperArc) (hI : ∀ a ∈ A.algebras I, ∃ z : ℂ, a = z • 1)
-    (J : ProperArc) : ∀ a ∈ A.algebras J, ∃ z : ℂ, a = z • 1'''
 
 [[input]]
 kind = "module"
@@ -122,15 +101,6 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 
 [[input]]
 kind = "module"
-name = "factor"
-ref = "arc-algebra-factor.main"
-type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    {A : LocalMobiusNet H}
-    (hA : A.HasUniqueVacuum) (I : ProperArc) {z : H →L[ℂ] H} (hz : z ∈ A.algebras I)
-    (hz' : z ∈ (A.algebras I).commutant) : ∃ c : ℂ, z = c • 1'''
-
-[[input]]
-kind = "module"
 name = "inner"
 ref = "circle-net-consequences.inner"
 type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -143,14 +113,6 @@ ref = "circle-net"
 
 [[input]]
 kind = "definition"
-ref = "circle-net-charge-cancellation"
-
-[[input]]
-kind = "definition"
-ref = "circle-net-rotations"
-
-[[input]]
-kind = "definition"
 ref = "circle-net-haag-dual"
 
 [[input]]
@@ -159,11 +121,7 @@ ref = "circle-net-strongly-additive"
 
 [[input]]
 kind = "definition"
-ref = "split-property"
-
-[[input]]
-kind = "definition"
-ref = "circle-net-irreducible"
+ref = "circle-net-inner-continuous"
 
 [[input]]
 kind = "definition"
@@ -179,7 +137,15 @@ ref = "line-intertwiner"
 
 [[input]]
 kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
 ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-charge-cancellation"
 
 [[input]]
 kind = "definition"
@@ -191,10 +157,6 @@ ref = "local-mobius-net"
 
 [[input]]
 kind = "definition"
-ref = "net-vacuum-uniqueness"
-
-[[input]]
-kind = "definition"
 ref = "diffeomorphism-covariant-net"
 
 [[input]]
@@ -203,7 +165,11 @@ ref = "local-mobius-net-to-circle-net"
 
 [[input]]
 kind = "definition"
-ref = "circle-net-inner-continuous"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
 
 [[input]]
 kind = "definition"
@@ -245,33 +211,44 @@ ref = "commutant"
 kind = "definition"
 ref = "unitary"
 
-[[input]]
-kind = "definition"
-ref = "isometry"
-
 [[output]]
-name = "circle"
+name = "of_isometry"
 type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    [TopologicalSpace.SeparableSpace H] {A : CircleNet H}
-    (hc : A.HasChargeCancellation) {Rot : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant Rot)
-    (hH : A.IsHaagDual) (hadd : A.IsStronglyAdditive) (hs : A.HasSplitProperty)
-    (hA : A.IsIrreducible) {ρ : (H →L[ℂ] H) → (H →L[ℂ] H)} {I : ProperArc}
-    (hρ : A.IsLocalisedIn ρ I) (ht : A.IsTransportable ρ)
-    (hirr : ∀ T, A.IsIntertwiner ρ ρ T → ∃ c : ℂ, T = c • 1) {C : ProperArc} (hC : C.IsBounded) :
+    {A : CircleNet H} (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hin : A.IsInnerContinuous)
+    {ρ η : (H →L[ℂ] H) → (H →L[ℂ] H)} {I K : ProperArc} (hρ : A.IsLocalisedIn ρ I)
+    (ht : A.IsTransportable ρ) (hirr : ∀ T, A.IsIntertwiner ρ ρ T → ∃ c : ℂ, T = c • 1)
+    (hη : A.IsLocalisedIn η K) (hηt : A.IsTransportable η) {T : H →L[ℂ] H} (hT : star T * T = 1)
+    (hTi : A.IsIntertwiner id (ρ ∘ η) T) {C : ProperArc} (hC : C.IsBounded) :
     ∃ (σ : (H →L[ℂ] H) → (H →L[ℂ] H)) (R R' : H →L[ℂ] H),
       A.IsLocalisedIn σ C ∧ A.IsTransportable σ ∧
       (∀ T, A.IsIntertwiner σ σ T → ∃ c : ℂ, T = c • 1) ∧
       A.IsIntertwiner id (σ ∘ ρ) R ∧ A.IsIntertwiner id (ρ ∘ σ) R' ∧
       star R' * ρ R = 1 ∧ star R * σ R' = 1'''
-statement = '''Let $H$ be separable and $A$ a net on the circle \dref{circle-net} on $H$ with charge cancellation \dref{circle-net-charge-cancellation} that is rotation covariant \dref{circle-net-rotations}, Haag dual \dref{circle-net-haag-dual}, strongly additive \dref{circle-net-strongly-additive}, split \dref{split-property} and irreducible \dref{circle-net-irreducible}. Let $\rho$ be a transportable endomorphism \dref{transportable-endomorphism} localised in a bounded arc \dref{localised-endomorphism} such that every intertwiner from $\rho$ to $\rho$ on the line \dref{line-intertwiner} is a complex multiple of $\one$. Then for every bounded arc $C$ \dref{bounded-arc} there are a transportable endomorphism $\sigma$ localised in $C$ and bounded operators $R,R'$ on $H$ such that every intertwiner from $\sigma$ to $\sigma$ is a complex multiple of $\one$, $R$ is an intertwiner from the identity to $\sigma\circ\rho$ and $R'$ one from the identity to $\rho\circ\sigma$, and $\adj{R'}\rho(R)=\one$, $\adj{R}\sigma(R')=\one$.'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} that is Haag dual \dref{circle-net-haag-dual}, strongly additive \dref{circle-net-strongly-additive} and inner continuous \dref{circle-net-inner-continuous}. Let $\rho$ be a transportable endomorphism \dref{transportable-endomorphism} localised in a bounded arc \dref{localised-endomorphism} such that every intertwiner from $\rho$ to $\rho$ on the line \dref{line-intertwiner} is a complex multiple of $\one$. Let $\eta$ be a transportable endomorphism localised in some bounded arc, and $T$ an isometry \dref{isometry} on $H$ that is an intertwiner from the identity to $\rho\circ\eta$. Then for every bounded arc $C$ \dref{bounded-arc} there are a transportable endomorphism $\sigma$ localised in $C$ and bounded operators $R,R'$ on $H$ such that every intertwiner from $\sigma$ to $\sigma$ is a complex multiple of $\one$, $R$ is an intertwiner from the identity to $\sigma\circ\rho$ and $R'$ one from the identity to $\rho\circ\sigma$, and $\adj{R'}\rho(R)=\one$, $\adj{R}\sigma(R')=\one$.'''
+lean = "CftAnyons.CircleNet.IsTransportable.exists_conjugate_of_isometry"
+
+[[output]]
+name = "circle"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} (hc : A.HasChargeCancellation)
+    (hH : A.IsHaagDual) (hadd : A.IsStronglyAdditive) (hin : A.IsInnerContinuous)
+    {ρ : (H →L[ℂ] H) → (H →L[ℂ] H)} {I : ProperArc} (hρ : A.IsLocalisedIn ρ I)
+    (ht : A.IsTransportable ρ) (hirr : ∀ T, A.IsIntertwiner ρ ρ T → ∃ c : ℂ, T = c • 1)
+    {C : ProperArc} (hC : C.IsBounded) :
+    ∃ (σ : (H →L[ℂ] H) → (H →L[ℂ] H)) (R R' : H →L[ℂ] H),
+      A.IsLocalisedIn σ C ∧ A.IsTransportable σ ∧
+      (∀ T, A.IsIntertwiner σ σ T → ∃ c : ℂ, T = c • 1) ∧
+      A.IsIntertwiner id (σ ∘ ρ) R ∧ A.IsIntertwiner id (ρ ∘ σ) R' ∧
+      star R' * ρ R = 1 ∧ star R * σ R' = 1'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} with charge cancellation \dref{circle-net-charge-cancellation} that is Haag dual \dref{circle-net-haag-dual}, strongly additive \dref{circle-net-strongly-additive} and inner continuous \dref{circle-net-inner-continuous}. Let $\rho$ be a transportable endomorphism \dref{transportable-endomorphism} localised in a bounded arc \dref{localised-endomorphism} such that every intertwiner from $\rho$ to $\rho$ on the line \dref{line-intertwiner} is a complex multiple of $\one$. Then for every bounded arc $C$ \dref{bounded-arc} there are a transportable endomorphism $\sigma$ localised in $C$ and bounded operators $R,R'$ on $H$ such that every intertwiner from $\sigma$ to $\sigma$ is a complex multiple of $\one$, $R$ is an intertwiner from the identity to $\sigma\circ\rho$ and $R'$ one from the identity to $\rho\circ\sigma$, and $\adj{R'}\rho(R)=\one$, $\adj{R}\sigma(R')=\one$.'''
 lean = "CftAnyons.CircleNet.HasChargeCancellation.exists_conjugate"
 
 [[output]]
 name = "main"
 type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    [TopologicalSpace.SeparableSpace H] {A : LocalMobiusNet H} (hv : A.HasUniqueVacuum)
-    (hd : A.IsDiffeomorphismCovariant) (hA : A.IsCompletelyRational)
-    {ρ : (H →L[ℂ] H) → (H →L[ℂ] H)} {I : ProperArc}
+    [TopologicalSpace.SeparableSpace H] {A : LocalMobiusNet H} (hA : A.IsCompletelyRational)
+    (hd : A.IsDiffeomorphismCovariant) {ρ : (H →L[ℂ] H) → (H →L[ℂ] H)} {I : ProperArc}
     (hρ : A.toCircleNet.IsLocalisedIn ρ I) (ht : A.toCircleNet.IsTransportable ρ)
     (hirr : ∀ T, A.toCircleNet.IsIntertwiner ρ ρ T → ∃ c : ℂ, T = c • 1)
     {C : ProperArc} (hC : C.IsBounded) :
@@ -280,5 +257,5 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
       (∀ T, A.toCircleNet.IsIntertwiner σ σ T → ∃ c : ℂ, T = c • 1) ∧
       A.toCircleNet.IsIntertwiner id (σ ∘ ρ) R ∧ A.toCircleNet.IsIntertwiner id (ρ ∘ σ) R' ∧
       star R' * ρ R = 1 ∧ star R * σ R' = 1'''
-statement = '''Let $H$ be separable and $A$ a completely rational \dref{completely-rational-mobius-net} local Möbius-covariant net \dref{local-mobius-net} on $H$ whose vacuum is the only invariant vector up to scalars \dref{net-vacuum-uniqueness} and which is diffeomorphism covariant \dref{diffeomorphism-covariant-net}. Let $\rho$ be a transportable endomorphism \dref{transportable-endomorphism} localised in a bounded arc \dref{localised-endomorphism} such that every intertwiner from $\rho$ to $\rho$ on the line \dref{line-intertwiner} is a complex multiple of $\one$. Then for every bounded arc $C$ \dref{bounded-arc} there are a transportable endomorphism $\sigma$ localised in $C$ and bounded operators $R,R'$ on $H$ such that every intertwiner from $\sigma$ to $\sigma$ is a complex multiple of $\one$, $R$ is an intertwiner from the identity to $\sigma\circ\rho$ and $R'$ one from the identity to $\rho\circ\sigma$, and $\adj{R'}\rho(R)=\one$, $\adj{R}\sigma(R')=\one$.'''
+statement = '''Let $H$ be separable and $A$ a completely rational \dref{completely-rational-mobius-net} local Möbius-covariant net \dref{local-mobius-net} on $H$ that is diffeomorphism covariant \dref{diffeomorphism-covariant-net}. Let $\rho$ be a transportable endomorphism \dref{transportable-endomorphism} localised in a bounded arc \dref{localised-endomorphism} such that every intertwiner from $\rho$ to $\rho$ on the line \dref{line-intertwiner} is a complex multiple of $\one$. Then for every bounded arc $C$ \dref{bounded-arc} there are a transportable endomorphism $\sigma$ localised in $C$ and bounded operators $R,R'$ on $H$ such that every intertwiner from $\sigma$ to $\sigma$ is a complex multiple of $\one$, $R$ is an intertwiner from the identity to $\sigma\circ\rho$ and $R'$ one from the identity to $\rho\circ\sigma$, and $\adj{R'}\rho(R)=\one$, $\adj{R}\sigma(R')=\one$.'''
 lean = "CftAnyons.LocalMobiusNet.IsCompletelyRational.exists_conjugate"

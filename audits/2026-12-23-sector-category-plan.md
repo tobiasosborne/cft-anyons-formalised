@@ -9,7 +9,7 @@ Literature carries a page that I read in the source:
 
 ## 0. In short
 
-1. **The finite sectors of a completely rational Möbius net form a unitary braided fusion category, and this looks provable with what we have** (§§2, 3). About 6 modules and 2400 lines.
+1. **The finite sectors of a completely rational, diffeomorphism covariant Möbius net form a unitary braided fusion category, and this looks provable with what we have** (§§2, 3). About 6 modules and 2400 lines.
    No theorem of the literature is needed as a hypothesis.
 2. **The step that I expected to be hard is short.** Every irreducible transportable endomorphism has an irreducible conjugate, with both conjugate equations. The only input beyond duality and
    additivity is charge cancellation, which we have from finite index. No PCT, no minimal index, no statistics parameter (§2).
@@ -33,6 +33,9 @@ A is a `LocalMobiusNet`, completely rational, with unique vacuum, on a separable
 - **(id, id) = ℂ1**, from `line-interval-duality.line_irreducible`.
 
 ## 2. Conjugates from charge cancellation [paper, the algebra in Lean]
+
+**Read by an independent reader on 2026-12-23** (`audits/2026-12-23-sector-conjugates-review.md`): sound with repairs. The text below is the version that was read. The interface of `sector-conjugate` has the repaired form:
+one isometry in (id, ρη) for the given ρ is enough, the second use of charge cancellation in step 4 is not needed, step 3 goes the first way, and neither the split property nor separability nor irreducibility of the net is used.
 
 Let ρ be irreducible and localised in I₁. Take arcs I₁ < I₂ < I₃ on the line.
 
@@ -100,7 +103,7 @@ covariance of products ρσ, would at best give the twist up to a character of t
 ```
 theorem LocalMobiusNet.IsCompletelyRational.exists_conjugate
     [TopologicalSpace.SeparableSpace H] {A : LocalMobiusNet H} (hv : A.HasUniqueVacuum)
-    (hA : A.IsCompletelyRational) {ρ : (H →L[ℂ] H) → (H →L[ℂ] H)} {I : ProperArc}
+    (hd : A.IsDiffeomorphismCovariant) (hA : A.IsCompletelyRational) {ρ : (H →L[ℂ] H) → (H →L[ℂ] H)} {I : ProperArc}
     (hρ : A.toCircleNet.IsLocalisedIn ρ I) (ht : A.toCircleNet.IsTransportable ρ)
     (hirr : ∀ T, A.toCircleNet.IsIntertwiner ρ ρ T → ∃ c : ℂ, T = c • 1)
     {C : ProperArc} (hC : C.IsBounded) :
@@ -110,7 +113,9 @@ theorem LocalMobiusNet.IsCompletelyRational.exists_conjugate
       A.toCircleNet.IsIntertwiner id (σ ∘ ρ) R ∧ A.toCircleNet.IsIntertwiner id (ρ ∘ σ) R' ∧
       star R' * ρ R = 1 ∧ star R * σ R' = 1
 ```
+Corrected on 2026-12-23: diffeomorphism covariance was missing here and in §4.2. Complete rationality is the index of one pair of arcs, and `index-from-one-pair.main`, which carries it to all pairs, needs the diffeomorphisms.
 The proof goes through a form for a `CircleNet` with Haag duality, strong additivity, inner continuity, irreducibility and charge cancellation. §2 gives σ in an arc I₂ to the right of I. For an arbitrary C transport σ and R, R' at the end.
+The interface of `sector-conjugate` is stronger than the statement above: it has a form for one ρ, and `hv` is dropped. It no longer needs `sector-subobject`.
 Two modules: `sector-subobject` (row 3) and `sector-conjugate` (row 4, with what it needs of row 2), about 900 lines. Test: the even part of the free fermion with its odd sector, where σ = ρ up to equivalence.
 
 ### 4.2 The category
@@ -125,7 +130,7 @@ structure LineSector (A : CircleNet H) where
 
 theorem LocalMobiusNet.IsCompletelyRational.isUnitaryFusionCategory
     [TopologicalSpace.SeparableSpace H] {A : LocalMobiusNet H} (hv : A.HasUniqueVacuum)
-    (hA : A.IsCompletelyRational) (hne : ∃ I, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) :
+    (hd : A.IsDiffeomorphismCovariant) (hA : A.IsCompletelyRational) (hne : ∃ I, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) :
     haveI := hA.hasLineDuality
     ∃ _ : (isFiniteSector A.toCircleNet).IsMonoidal,
       IsUnitaryFusionCategory (FiniteSector A.toCircleNet)
