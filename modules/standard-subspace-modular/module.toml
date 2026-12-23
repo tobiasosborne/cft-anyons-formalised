@@ -1,0 +1,136 @@
+id = "standard-subspace-modular"
+title = "The modular unitaries of a standard subspace"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "923834f6fa5951bc32035106f236e32d348ca5e7a74c94dceeaad584eabd67c1"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.StandardSubspaceModular"
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "Claude Opus 5.6 (xhigh)"
+notes = '''No upstream row states this module: it belongs to goal G14, Haag duality of Möbius covariant nets (ruling 1 of briefs/goals-2026-12-23.md). The plan is audits/2026-12-23-haag-duality-plan.md. No new theorem is claimed. Step 2 of the plan. The bounded form of the modular theory of one standard subspace: Longo, Lectures on Conformal Nets I, Section 2.1, proves these facts with the unbounded operator S and its polar decomposition. Here only X and B occur, and the modular conjugation J is not used. invariant is the statement Δ^{it}K = K. strip is what is needed of the KMS condition: instead of the values JΔ^{−it}y on the upper line it says that they lie in K′. In strip the orbit is taken with −t: g(t) = D(−t)y, because t ↦ Δ^{−it}y = exp(−it log Δ)y continues to Im z > 0 with growth Δ^{Im z}, which is bounded on K up to Im z = 1/2. The property holds for every y in K; density is enough for one-particle-borchers and has a proof with bounded operators. linear_part is public because invariant-standard-subspace rests on it.'''
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[input]]
+kind = "definition"
+ref = "symplectic-complement"
+
+[[input]]
+kind = "definition"
+ref = "real-projection-linear-part"
+
+[[input]]
+kind = "definition"
+ref = "modular-unitary"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "module"
+name = "basic"
+ref = "strip-generator-calculus.basic"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) : Function.Injective (logResolvent X) ∧ 0 ≤ logResolvent X ∧ logResolvent X ≤ 1 ∧
+  Dense ((stripGenerator X).domain : Set H) ∧ IsSelfAdjoint (stripGenerator X) ∧ (stripGenerator X).IsClosed ∧ (∀ x : (stripGenerator X).domain, 0 ≤ (⟪(x : H), stripGenerator X x⟫_ℂ).re) ∧
+  (∀ t, stripUnitary X t ∘L X = cfc (fun z : ℂ ↦ z * Complex.exp (-(t * Real.log ‖z‖) * Complex.I)) X ∧ (∀ V : H →L[ℂ] H, V ∘L X = cfc (fun z : ℂ ↦ z * Complex.exp (-(t * Real.log ‖z‖) * Complex.I)) X → V = stripUnitary X t) ∧ stripUnitary X t ∈ unitary (H →L[ℂ] H)) ∧ ∀ s t, stripUnitary X (s + t) = stripUnitary X s * stripUnitary X t'''
+
+[[input]]
+kind = "truth"
+name = "calculus"
+ref = "mathlib-cfc-calculus"
+
+[[output]]
+name = "linear_part"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    :
+    0 ≤ realProjLinearPart K.toClosedSubmodule ∧ realProjLinearPart K.toClosedSubmodule ≤ 1 ∧
+      Function.Injective (realProjLinearPart K.toClosedSubmodule) ∧
+      Function.Injective (1 - realProjLinearPart K.toClosedSubmodule : H →L[ℂ] H) ∧
+      realProjLinearPart K.symplComp.toClosedSubmodule =
+        1 - realProjLinearPart K.toClosedSubmodule ∧
+      ∃ B : H →SL[starRingEnd ℂ] H,
+        (∀ x, K.toClosedSubmodule.toSubmodule.starProjection x =
+          realProjLinearPart K.toClosedSubmodule x + B x) ∧
+        (∀ x, B (realProjLinearPart K.toClosedSubmodule x) =
+          B x - realProjLinearPart K.toClosedSubmodule (B x)) ∧
+        ∀ x, B (B x) = realProjLinearPart K.toClosedSubmodule x -
+          realProjLinearPart K.toClosedSubmodule (realProjLinearPart K.toClosedSubmodule x)'''
+statement = '''Let $H$ be a complex Hilbert space. Let $K$ be a standard subspace of $H$ \dref{standard-subspace}, $P$ the orthogonal projection onto $K$ for the real inner product, $X=\RealLin{K}$ \dref{real-projection-linear-part} and $B=P-X$. Then $0\le X\le\one$, $X$ and $\one-X$ are injective, $\RealLin{\symp{K}}=\one-X$ \dref{symplectic-complement}, $B$ is bounded and antilinear, $BX=(\one-X)B$ and $B^2=X(\one-X)$.'''
+lean = "CftAnyons.realProjLinearPart_properties"
+
+[[output]]
+name = "unitary"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    (t : ℝ) : modularUnitary K t ∈ unitary (H →L[ℂ] H)'''
+statement = '''Let $H$ be a complex Hilbert space. Let $K$ be a standard subspace of $H$ \dref{standard-subspace}. For every $t\in\RR$ the operator $\ModUn{K}{t}$ \dref{modular-unitary} is unitary \dref{unitary}.'''
+lean = "CftAnyons.modularUnitary_mem_unitary"
+
+[[output]]
+name = "add"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    (s t : ℝ) :
+    modularUnitary K (s + t) = modularUnitary K s * modularUnitary K t'''
+statement = '''Let $H$ be a complex Hilbert space. Let $K$ be a standard subspace of $H$ \dref{standard-subspace}. For $s,t\in\RR$, $\ModUn{K}{s+t}=\ModUn{K}{s}\ModUn{K}{t}$ \dref{modular-unitary}.'''
+lean = "CftAnyons.modularUnitary_add"
+
+[[output]]
+name = "conj"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K L : StandardSubspace H} {W : H →L[ℂ] H}
+    (hW : W ∈ unitary (H →L[ℂ] H))
+    (hKL : ∀ x, W x ∈ L.toClosedSubmodule ↔ x ∈ K.toClosedSubmodule) (t : ℝ) :
+    modularUnitary L t = W * modularUnitary K t * star W'''
+statement = '''Let $H$ be a complex Hilbert space. Let $K$ and $L$ be standard subspaces of $H$ \dref{standard-subspace} and $W\in\BH{H}$ unitary \dref{unitary} with $Wx\in L$ if and only if $x\in K$, for all $x\in H$. For every $t\in\RR$, $\ModUn{L}{t}=W\ModUn{K}{t}\adj{W}$ \dref{modular-unitary}.'''
+lean = "CftAnyons.modularUnitary_conj"
+
+[[output]]
+name = "invariant"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    (t : ℝ) {x : H} (hx : x ∈ K.toClosedSubmodule) :
+    modularUnitary K t x ∈ K.toClosedSubmodule'''
+statement = '''Let $H$ be a complex Hilbert space. Let $K$ be a standard subspace of $H$ \dref{standard-subspace}. For $t\in\RR$ and $x\in K$, $\ModUn{K}{t}x\in K$ \dref{modular-unitary}.'''
+lean = "CftAnyons.modularUnitary_apply_mem"
+
+[[output]]
+name = "complement"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    (t : ℝ) :
+    modularUnitary K.symplComp t = modularUnitary K (-t)'''
+statement = '''Let $H$ be a complex Hilbert space. Let $K$ be a standard subspace of $H$ \dref{standard-subspace}. For every $t\in\RR$, $\ModUn{\symp{K}}{t}=\ModUn{K}{-t}$ \dref{symplectic-complement}, \dref{modular-unitary}.'''
+lean = "CftAnyons.modularUnitary_symplComp"
+
+[[output]]
+name = "strip"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    {x : H} (hx : x ∈ K.toClosedSubmodule) :
+    x ∈ closure {y | y ∈ K.toClosedSubmodule ∧ ∃ g : ℂ → H,
+      DiffContOnCl ℂ g (im ⁻¹' Set.Ioo 0 (1 / 2)) ∧
+      (∃ C, ∀ z ∈ im ⁻¹' Set.Icc 0 (1 / 2), ‖g z‖ ≤ C) ∧
+      (∀ t : ℝ, g t = modularUnitary K (-t) y) ∧
+      ∀ t : ℝ, g (t + I / 2) ∈ K.symplComp.toClosedSubmodule}'''
+statement = '''Let $H$ be a complex Hilbert space. Let $K$ be a standard subspace of $H$ \dref{standard-subspace}. Consider the vectors $y\in K$ for which there is $g\colon\CC\to H$, continuous on $0\le\ImPart z\le\frac12$, holomorphic for $0<\ImPart z<\frac12$ and bounded for $0\le\ImPart z\le\frac12$, with $g(t)=\ModUn{K}{-t}y$ \dref{modular-unitary} and $g(t+\ii/2)\in\symp{K}$ \dref{symplectic-complement} for all $t\in\RR$. They are dense in $K$.'''
+lean = "CftAnyons.mem_closure_modular_strip"

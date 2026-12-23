@@ -1,0 +1,164 @@
+\modulehead{standard-subspace-modular}{The modular unitaries of a standard subspace}
+\begin{statement}
+Let $H$ be a complex Hilbert space and $K$ a standard subspace of $H$ (\dref{standard-subspace}).
+
+\textbf{linear\_part.} Let $P$ be the orthogonal projection onto $K$ for the real inner product, $X=\RealLin{K}$ (\dref{real-projection-linear-part}) and $B=P-X$. Then $0\le X\le\one$, $X$ and $\one-X$ are injective, $\RealLin{\symp{K}}=\one-X$ (\dref{symplectic-complement}), $B$ is bounded and antilinear, $BX=(\one-X)B$ and $B^2=X(\one-X)$.
+
+\textbf{unitary.} For every $t\in\RR$ the operator $\ModUn{K}{t}$ (\dref{modular-unitary}) is unitary (\dref{unitary}).
+
+\textbf{add.} $\ModUn{K}{s+t}=\ModUn{K}{s}\ModUn{K}{t}$ for $s,t\in\RR$.
+
+\textbf{conj.} Let $L$ be a second standard subspace of $H$ and $W\in\BH{H}$ unitary with $Wx\in L$ if and only if $x\in K$, for all $x\in H$. Then $\ModUn{L}{t}=W\ModUn{K}{t}\adj{W}$ for every $t\in\RR$.
+
+\textbf{invariant.} $\ModUn{K}{t}x\in K$ for $t\in\RR$ and $x\in K$.
+
+\textbf{complement.} $\ModUn{\symp{K}}{t}=\ModUn{K}{-t}$ for every $t\in\RR$.
+
+\textbf{strip.} Consider the vectors $y\in K$ for which there is $g\colon\CC\to H$, continuous on $0\le\ImPart z\le\frac12$, holomorphic for $0<\ImPart z<\frac12$ and bounded for $0\le\ImPart z\le\frac12$, with $g(t)=\ModUn{K}{-t}y$ and $g(t+\ii/2)\in\symp{K}$ for all $t\in\RR$. They are dense in $K$.
+\end{statement}
+\begin{proof}
+For a closed real subspace $M$ of $H$ let $P_M$ be the orthogonal projection onto $M$ for the real inner product $\RePart\ip{x}{y}$, and $B_M=P_M-\RealLin{M}$. Then $P_M$ is real-linear and bounded with $P_M^2=P_M$, $\RePart\ip{P_Mx}{y}=\RePart\ip{x}{P_My}$, and $x\in M$ if and only if $P_Mx=x$. Fix the standard subspace $K$ and let $P=P_K$, $X=\RealLin{K}$, $Y=\one-X$ and $B=B_K$. A product of maps is their composition. For $T\in\BH{H}$ the relation $0\le T\le\one$ (\dref{loewner-order}) means that $T$ is self-adjoint (\dref{self-adjoint}) and $0\le\ip{v}{Tv}\le\ip{v}{v}$ for every $v\in H$. For $f\in\Cont{[0,1]}$ let $\conj{f}$ be the function $x\mapsto\conj{f(x)}$ and $\norm{f}_\infty$ the largest value of $\abs{f}$.
+
+\step{1}{1} (Calculus) Let $T\in\BH{H}$ with $0\le T\le\one$. The complex spectrum of $T$ is contained in $[0,1]$. So every $f\in\Cont{[0,1]}$ has a value $f(T)\in\BH{H}$ in the complex continuous functional calculus, with $(f+g)(T)=f(T)+g(T)$, $(fg)(T)=f(T)g(T)$, $q(T)=\sum_jc_jT^j$ for a polynomial $q=\sum_jc_jx^j$, and $\norm{f(T)}\le\norm{f}_\infty$. In particular $f(T)g(T)=g(T)f(T)$. Moreover $0\le\one-T\le\one$, and $f(\one-T)=\check f(T)$ for $\check f(x)=f(1-x)$.
+\pf
+\step{2}{1} If $\zeta\in\CC$ is not in $[0,1]$, then $T-\zeta\one$ has a bounded inverse.
+\pf Let $d>0$ be the distance from $\zeta$ to $[0,1]$. For a unit vector $v$, $\ip{v}{Tv}\in[0,1]$ and $\abs{\ip{v}{(T-\zeta\one)v}}=\abs{\ip{v}{Tv}-\zeta}\ge d$. So $\norm{(T-\zeta\one)v}\ge d\norm{v}$ for every $v\in H$. Hence $T-\zeta\one$ is injective and its range is closed, because $H$ is complete. The number $\conj\zeta$ has the same distance from $[0,1]$, so $T-\conj\zeta\one=\adj{(T-\zeta\one)}$ is injective too. A vector orthogonal to the range of $T-\zeta\one$ is in the kernel of the adjoint, so it is $0$. The range is closed with orthogonal complement $0$, so it is $H$. The inverse has norm at most $1/d$.
+\step{2}{2} The rules hold for $T$.
+\pf $T$ is self-adjoint, so it is normal, and by $\langle2\rangle1$ its complex spectrum is in $[0,1]$. Extend $f$ to $\CC$ by $0$. The extension is continuous on the spectrum of $T$, and the value depends only on $f$ on the spectrum. The rules are those of \tref{mathlib-cfc-calculus}.
+\qedstep{2}
+\pf $\one-T$ is self-adjoint with $\ip{v}{(\one-T)v}=\ip{v}{v}-\ip{v}{Tv}\in[0,\ip{v}{v}]$. The function $r(x)=1-x$ is a polynomial with $r(T)=\one-T$, and it maps the spectrum of $T$ into $[0,1]$. So $f(\one-T)=f(r(T))=(f\circ r)(T)$ by the composition rule of \tref{mathlib-cfc-calculus}. With $\langle2\rangle2$ this is the claim.
+
+\step{1}{2} (Approximation) Let $f\in\Cont{[0,1]}$ and $\delta>0$. There is a polynomial $q$ with complex coefficients and $\norm{q-f}_\infty\le\delta$.
+\pf Let $m=\norm{f}_\infty$. $f$ is uniformly continuous, so there is $\eta>0$ with $\abs{f(x)-f(y)}\le\delta/2$ whenever $x,y\in[0,1]$ and $\abs{x-y}\le\eta$. Let $n\ge1$ be an integer with $n\ge m/(\delta\eta^2)$, let $b_j(x)=\binom njx^j(1-x)^{n-j}$ for $0\le j\le n$ and $q=\sum_jf(j/n)b_j$. On $[0,1]$ we have $b_j\ge0$, $\sum_jb_j(x)=1$ and $\sum_j(j/n-x)^2b_j(x)=x(1-x)/n\le1/(4n)$, the variance of the binomial distribution divided by $n^2$. So the sum of the $b_j(x)$ with $\abs{j/n-x}>\eta$ is at most $1/(4n\eta^2)$. Hence $\abs{q(x)-f(x)}\le\sum_j\abs{f(j/n)-f(x)}b_j(x)\le\delta/2+2m/(4n\eta^2)\le\delta$.
+
+\step{1}{3} (Intertwining) Let $S,T\in\BH{H}$ with $0\le S\le\one$ and $0\le T\le\one$, let $A\colon H\to H$ be bounded with $AS=TA$, and $f\in\Cont{[0,1]}$.
+
+(a) If $A$ is complex linear, then $Af(S)=f(T)A$.
+
+(b) If $A$ is antilinear, then $Af(S)=\conj{f}(T)A$.
+\pf
+\step{2}{1} (a) and (b) hold for every polynomial $f=\sum_jc_jx^j$.
+\pf By induction on $j$, $AS^j=T^jA$ for $j\ge0$. If $A$ is linear, then $A\sum_jc_jS^j=\sum_jc_jAS^j=\sum_jc_jT^jA$. If $A$ is antilinear, then $A\sum_jc_jS^j=\sum_j\conj{c_j}AS^j=\sum_j\conj{c_j}T^jA$, and $\conj{f}(x)=\sum_j\conj{c_j}x^j$ for real $x$. Use the polynomial rule of $\langle1\rangle1$ for $S$ and $T$.
+\qedstep{2}
+\pf Let $f^\sharp=f$ in (a) and $f^\sharp=\conj{f}$ in (b). For $\delta>0$ take $q$ from $\langle1\rangle2$ with $\norm{q-f}_\infty\le\delta$. Then $\norm{q^\sharp-f^\sharp}_\infty\le\delta$. By $\langle2\rangle1$, $Aq(S)=q^\sharp(T)A$, so by $\langle1\rangle1$
+\[Af(S)-f^\sharp(T)A=A(f-q)(S)+(q^\sharp-f^\sharp)(T)A\]
+has norm at most $2\delta\norm{A}$. This holds for every $\delta>0$.
+
+\step{1}{4} (Dense ranges) Let $T\in\BH{H}$ be self-adjoint and injective. Then $T$ has dense range. If $T'\in\BH{H}$ is self-adjoint and injective with $TT'=T'T$, then $TT'$ is self-adjoint and injective.
+\pf Let $v$ be orthogonal to the range of $T$. Then $\ip{Tv}{w}=\ip{v}{Tw}=0$ for every $w\in H$, so $Tv=0$ and $v=0$. A closed subspace of a Hilbert space with orthogonal complement $0$ is the whole space. The second claim follows from $\adj{(TT')}=T'T=TT'$ and the composition of injective maps.
+
+\step{1}{5} (Output \textbf{linear\_part}) $X$ is complex linear with $0\le X\le\one$, $B$ is bounded and antilinear, $X$ and $Y$ are injective, $BX=YB$, $BY=XB$, $B^2=XY=YX$, $\RealLin{\symp{K}}=Y$ and $B_{\symp{K}}=B$.
+\pf
+\step{2}{1} For $x\in H$, $Xx=\frac12(Px-\ii P(\ii x))$ and $Bx=\frac12(Px+\ii P(\ii x))$. $X$ is complex linear, $B$ is antilinear, and both are bounded.
+\pf The formulas are \dref{real-projection-linear-part} and $B=P-X$. Both maps are real-linear and bounded. Moreover $X(\ii x)=\frac12(P(\ii x)+\ii Px)=\ii Xx$ and $B(\ii x)=\frac12(P(\ii x)-\ii Px)=-\ii Bx$.
+\step{2}{2} $X$ is self-adjoint.
+\pf Let $x,y\in H$. Since $\RePart\ip{\ii u}{w}=-\RePart\ip{u}{\ii w}$ for $u,w\in H$,
+\[-\RePart\ip{\ii P(\ii x)}{y}=\RePart\ip{P(\ii x)}{\ii y}=\RePart\ip{\ii x}{P(\ii y)}=-\RePart\ip{x}{\ii P(\ii y)}.\]
+With $\RePart\ip{Px}{y}=\RePart\ip{x}{Py}$ and $\langle2\rangle1$ this gives $\RePart\ip{Xx}{y}=\RePart\ip{x}{Xy}$. The same with $\ii y$ in place of $y$ and the linearity of $X$ gives equal imaginary parts.
+\step{2}{3} For $x\in H$, $\ip{x}{Xx}=\frac12(\norm{Px}^2+\norm{P(\ii x)}^2)$ and $\ip{x}{Yx}=\frac12(\norm{x-Px}^2+\norm{\ii x-P(\ii x)}^2)$. So $0\le X\le\one$.
+\pf By $\langle2\rangle2$ and \dref{self-adjoint}, $\ip{x}{Xx}$ is real, so it is $\frac12(\RePart\ip{x}{Px}-\RePart\ip{x}{\ii P(\ii x)})=\frac12(\RePart\ip{x}{Px}+\RePart\ip{\ii x}{P(\ii x)})$. For every $u\in H$, $\RePart\ip{u}{Pu}=\norm{Pu}^2$ and $\norm{u}^2=\norm{Pu}^2+\norm{u-Pu}^2$. This gives the first formula. Subtract it from $\ip{x}{x}=\frac12(\norm{x}^2+\norm{\ii x}^2)$ for the second.
+\step{2}{4} $X$ is injective.
+\pf Let $Xx=0$. By $\langle2\rangle3$, $Px=0$ and $P(\ii x)=0$. So $\RePart\ip{k}{x}=0$ and $\RePart\ip{k}{\ii x}=-\ImPart\ip{k}{x}=0$ for every $k\in K$, that is $\ip{k}{x}=0$. Hence $x$ is orthogonal to $K+\ii K$, which is dense (\dref{standard-subspace}), and $x=0$.
+\step{2}{5} $Y$ is injective.
+\pf Let $Yx=0$. By $\langle2\rangle3$, $x=Px\in K$ and $\ii x=P(\ii x)\in K$. So $\ii x\in K\cap\ii K=\{0\}$ (\dref{standard-subspace}), and $x=0$.
+\step{2}{6} If a map $A\colon H\to H$ is complex linear and antilinear, then $A=0$. So if $A_1+B_1=A_2+B_2$ with $A_1,A_2$ linear and $B_1,B_2$ antilinear, then $A_1=A_2$ and $B_1=B_2$.
+\pf $\ii Ax=A(\ii x)=-\ii Ax$ gives $Ax=0$. Apply this to $A_1-A_2=B_2-B_1$.
+\step{2}{7} $X^2+B^2=X$ and $XB+BX=B$. So $B^2=X-X^2=XY=YX$, $BX=B-XB=YB$ and $BY=B-BX=XB$.
+\pf $P^2=P$ reads $(X^2+B^2)+(XB+BX)=X+B$. The maps $X^2$ and $B^2$ are linear, and $XB$ and $BX$ are antilinear. Use $\langle2\rangle6$.
+\step{2}{8} $P_{\symp{K}}x=x+\ii P(\ii x)$ for every $x\in H$.
+\pf Let $u=x+\ii P(\ii x)=-\ii(\ii x-P(\ii x))$. For $k\in K$, $\ImPart\ip{k}{u}=-\RePart\ip{k}{\ii x-P(\ii x)}=0$, so $u\in\symp{K}$ (\dref{symplectic-complement}). For $v\in\symp{K}$, $\RePart\ip{x-u}{v}=\RePart\ip{-\ii P(\ii x)}{v}=-\ImPart\ip{P(\ii x)}{v}=0$, because $P(\ii x)\in K$. So $u$ is in $\symp{K}$ and $x-u$ is orthogonal to $\symp{K}$ for the real inner product.
+\step{2}{9} $\RealLin{\symp{K}}=Y$ and $B_{\symp{K}}=B$.
+\pf By $\langle2\rangle8$ and $\langle2\rangle1$, $P_{\symp{K}}=\one+(B-X)=Y+B$, because $\ii P(\ii x)=Bx-Xx$. Now $\RealLin{\symp{K}}$ is linear and $B_{\symp{K}}$ antilinear with sum $P_{\symp{K}}$ by $\langle2\rangle1$ for $\symp{K}$, whose proof uses only that $K$ is a closed real subspace. Use $\langle2\rangle6$.
+\qedstep{2}
+\pf $\langle2\rangle1$, $\langle2\rangle3$, $\langle2\rangle4$, $\langle2\rangle5$, $\langle2\rangle7$ and $\langle2\rangle9$.
+
+For $t\in\RR$ let $g_t(0)=0$ and $g_t(x)=x\,\ee^{-\ii t\log x}$ for $0<x\le1$, and let $U_t=\Ug{X}{t}$ and $V_t=\Ug{Y}{t}$ (\dref{strip-unitary}).
+
+\step{1}{6} For $s,t\in\RR$: $g_t\in\Cont{[0,1]}$ and $\conj{g_t}=g_{-t}$. $U_t$ and $V_t$ are unitary, $U_tX=g_t(X)$, $V_tY=g_t(Y)$, $U_{s+t}=U_sU_t$, $V_{s+t}=V_sV_t$, $U_0=V_0=\one$, and $\ModUn{K}{t}=V_{-t}U_t$.
+\pf $\abs{g_t(x)}=x$ gives the continuity at $0$, and $\log x$ is real for $x>0$. By $\langle1\rangle5$ and $\langle1\rangle1$, $X$ and $Y$ are injective with $0\le X\le\one$ and $0\le Y\le\one$, so \mref{strip-generator-calculus.basic} applies to both and gives the claims on $U$ and $V$. $U_0$ is invertible with $U_0=U_0^2$, so $U_0=\one$, and $V_0=\one$ in the same way. The last formula is \dref{modular-unitary}.
+
+\step{1}{7} Let $t\in\RR$ and $A\in\BH{H}$ with $AX=XA$. Then $AU_t=U_tA$ and $AV_t=V_tA$.
+\pf By $\langle1\rangle3$(a) with $S=T=X$ and by $\langle1\rangle6$, $AU_tX=Ag_t(X)=g_t(X)A=U_tXA=U_tAX$. The range of $X$ is dense by $\langle1\rangle4$ and $\langle1\rangle5$, and $AU_t$ and $U_tA$ are continuous, so $AU_t=U_tA$. Since $AY=A-AX=YA$, the same computation with $Y$ and $V_t$ in place of $X$ and $U_t$ gives $AV_t=V_tA$.
+
+\step{1}{8} For $s,t\in\RR$ the operators $U_s$, $V_t$, $X$ and $Y$ commute with each other. So $\ModUn{K}{t}$ commutes with $U_s$, $V_s$, $X$ and $Y$, and with $f(X)$ for every $f\in\Cont{[0,1]}$.
+\pf $\langle1\rangle7$ with $A=X$ shows that $U_s$ and $V_t$ commute with $X$, and so with $Y=\one-X$. So $\langle1\rangle7$ applies to $A=V_t$ and gives $V_tU_s=U_sV_t$. $U_s$ and $U_t$ commute because $U_sU_t=U_{s+t}=U_{t+s}$, and $V_s$ and $V_t$ in the same way ($\langle1\rangle6$). The second claim follows from $\ModUn{K}{t}=V_{-t}U_t$ and from $\langle1\rangle3$(a) with $S=T=X$ and $A=\ModUn{K}{t}$.
+
+\step{1}{9} (Outputs \textbf{unitary} and \textbf{add}) $\ModUn{K}{t}$ is unitary and $\ModUn{K}{s+t}=\ModUn{K}{s}\ModUn{K}{t}$ for $s,t\in\RR$.
+\pf By $\langle1\rangle6$, $\ModUn{K}{t}=V_{-t}U_t$ is a product of two unitary operators (\dref{unitary}). By $\langle1\rangle6$ and $\langle1\rangle8$, $V_{-(s+t)}U_{s+t}=V_{-s}V_{-t}U_sU_t=V_{-s}U_sV_{-t}U_t$.
+
+\step{1}{10} $BU_t=V_{-t}B$ and $BV_t=U_{-t}B$ for $t\in\RR$.
+\pf By $\langle1\rangle5$, $B$ is antilinear with $BX=YB$. So $\langle1\rangle3$(b) with $S=X$ and $T=Y$, and $\langle1\rangle6$, give $BU_tX=Bg_t(X)=\conj{g_t}(Y)B=g_{-t}(Y)B=V_{-t}YB=V_{-t}BX$. The range of $X$ is dense ($\langle1\rangle4$, $\langle1\rangle5$) and both sides are continuous, so $BU_t=V_{-t}B$. For the second formula use $BY=XB$ and the dense range of $Y$: $BV_tY=Bg_t(Y)=g_{-t}(X)B=U_{-t}XB=U_{-t}BY$.
+
+\step{1}{11} $\ModUn{K}{t}$ commutes with $B$ and with $P$ for every $t\in\RR$.
+\pf By $\langle1\rangle10$ and $\langle1\rangle8$, $B\,\ModUn{K}{t}=BV_{-t}U_t=U_tBU_t=U_tV_{-t}B=V_{-t}U_tB=\ModUn{K}{t}B$. By $\langle1\rangle8$ it commutes with $X$, and $P=X+B$.
+
+\step{1}{12} (Output \textbf{invariant}) $\ModUn{K}{t}x\in K$ for every $t\in\RR$ and $x\in K$.
+\pf $Px=x$, so $P\,\ModUn{K}{t}x=\ModUn{K}{t}Px=\ModUn{K}{t}x$ by $\langle1\rangle11$. A vector fixed by $P$ is in $K$.
+
+\step{1}{13} (Output \textbf{complement}) $\ModUn{\symp{K}}{t}=\ModUn{K}{-t}$ for every $t\in\RR$.
+\pf $\symp{K}$ is standard (\dref{standard-subspace}), and $\RealLin{\symp{K}}=Y$ by $\langle1\rangle5$, with $\one-Y=X$. By \dref{modular-unitary}, $\ModUn{\symp{K}}{t}=\Ug{X}{-t}\Ug{Y}{t}=U_{-t}V_t$. By $\langle1\rangle8$ this is $V_tU_{-t}=\ModUn{K}{-t}$.
+
+\step{1}{14} (Output \textbf{conj}) Let $L$ be a standard subspace of $H$ and $W\in\BH{H}$ unitary with $Wx\in L$ if and only if $x\in K$, for all $x\in H$. Then $\ModUn{L}{t}=W\ModUn{K}{t}\adj{W}$ for every $t\in\RR$.
+\pf
+\step{2}{1} $P_LW=WP$.
+\pf Let $x\in H$. Then $WPx\in L$ because $Px\in K$. Let $l\in L$. Then $W\adj{W}l=l\in L$, so $\adj{W}l\in K$, and $\RePart\ip{l}{Wx-WPx}=\RePart\ip{\adj{W}l}{x-Px}=0$. So $WPx$ is the projection of $Wx$ onto $L$.
+\step{2}{2} Let $X_L=\RealLin{L}$ and $Y_L=\one-X_L$. Then $WX=X_LW$ and $WY=Y_LW$.
+\pf By $\langle1\rangle5$ $\langle2\rangle1$, $\langle2\rangle1$ and the linearity of $W$, $X_LWx=\frac12(P_LWx-\ii P_LW(\ii x))=\frac12W(Px-\ii P(\ii x))=WXx$. Subtract from $W$ for the second formula.
+\step{2}{3} $WU_s=\Ug{X_L}{s}W$ and $WV_s=\Ug{Y_L}{s}W$ for $s\in\RR$.
+\pf $\langle1\rangle5$ and $\langle1\rangle6$ hold for $L$ too. By $\langle1\rangle3$(a) with $S=X$, $T=X_L$ and $A=W$, $WU_sX=Wg_s(X)=g_s(X_L)W=\Ug{X_L}{s}X_LW=\Ug{X_L}{s}WX$. The range of $X$ is dense ($\langle1\rangle4$). The second formula is the same computation with $Y$ and $Y_L$.
+\qedstep{2}
+\pf By $\langle2\rangle3$ and \dref{modular-unitary}, $W\ModUn{K}{t}=WV_{-t}U_t=\Ug{Y_L}{-t}WU_t=\Ug{Y_L}{-t}\Ug{X_L}{t}W=\ModUn{L}{t}W$. Multiply by $\adj{W}$ from the right and use $W\adj{W}=\one$ (\dref{unitary}).
+
+For the last output let $p(x)=x(1-x)$ on $[0,1]$ and $\ell(x)=\log x-\log(1-x)$ for $0<x<1$. Let $\Sigma=\{z\in\CC : \abs{\ImPart z}<2\}$. For $z\in\Sigma$ let $k_z(0)=k_z(1)=0$ and $k_z(x)=p(x)^2\ee^{\ii z\ell(x)}$ for $0<x<1$, and let $k'_z(0)=k'_z(1)=0$ and $k'_z(x)=\ii\ell(x)k_z(x)$ for $0<x<1$.
+
+\step{1}{15} Let $0<x<1$. Then $p(x)^2\ee^{c\abs{\ell(x)}}\le p(x)^{2-c}$ for $c\ge0$, and this is at most $1$ for $0\le c\le2$. For $\varepsilon>0$, $\abs{\ell(x)}\le\varepsilon^{-1}\ee^{\varepsilon\abs{\ell(x)}}$ and $\ell(x)^2\le2\varepsilon^{-2}\ee^{\varepsilon\abs{\ell(x)}}$.
+\pf $\ee^{\ell(x)}=x/(1-x)=x^2/p(x)\le1/p(x)$ and $\ee^{-\ell(x)}=(1-x)/x=(1-x)^2/p(x)\le1/p(x)$, so $\ee^{\abs{\ell(x)}}\le1/p(x)$. Take the power $c\ge0$ and multiply by $p(x)^2$. As $0<p(x)\le1$, $p(x)^{2-c}\le1$ for $c\le2$. The last two inequalities are $s\le\ee^s$ and $s^2/2\le\ee^s$ for $s=\varepsilon\abs{\ell(x)}\ge0$.
+
+\step{1}{16} For $z\in\Sigma$, $k_z$ and $k'_z$ are in $\Cont{[0,1]}$ and $\norm{k_z}_\infty\le1$.
+\pf Let $a=\abs{\ImPart z}<2$ and $\varepsilon=(2-a)/2>0$. For $0<x<1$, $\abs{\ee^{\ii z\ell(x)}}=\ee^{-\ImPart(z)\ell(x)}\le\ee^{a\abs{\ell(x)}}$. By $\langle1\rangle15$, $\abs{k_z(x)}\le p(x)^{2-a}\le1$ and $\abs{k'_z(x)}\le\varepsilon^{-1}p(x)^2\ee^{(a+\varepsilon)\abs{\ell(x)}}\le\varepsilon^{-1}p(x)^{\varepsilon}$, because $2-a-\varepsilon=\varepsilon$. Both exponents of $p(x)$ are positive and $p(x)\to0$ as $x\to0$ and as $x\to1$, so both functions are continuous at $0$ and $1$. On the open interval they are compositions of continuous functions.
+
+\step{1}{17} Let $z\in\Sigma$, $\varepsilon=(2-\abs{\ImPart z})/2$ and $h\in\CC$ with $\abs{h}\le\varepsilon$. Then $z+h\in\Sigma$ and $\norm{k_{z+h}-k_z-h\,k'_z}_\infty\le\varepsilon^{-2}\abs{h}^2$.
+\pf $\abs{\ImPart(z+h)}\le\abs{\ImPart z}+\varepsilon<2$. For $w\in\CC$ the exponential series and $n!\ge2\,(n-2)!$ for $n\ge2$ give $\abs{\ee^w-1-w}\le\sum_{n\ge2}\abs{w}^n/n!\le\frac12\abs{w}^2\ee^{\abs{w}}$. Let $0<x<1$, $a=\abs{\ImPart z}$ and $w=\ii h\ell(x)$. Then $k_{z+h}(x)-k_z(x)-hk'_z(x)=k_z(x)(\ee^w-1-w)$, and by $\langle1\rangle15$ its absolute value is at most
+\[p(x)^2\ee^{a\abs{\ell(x)}}\cdot\tfrac12\abs{h}^2\ell(x)^2\ee^{\abs{h}\abs{\ell(x)}}\le\varepsilon^{-2}\abs{h}^2p(x)^2\ee^{(a+\abs{h}+\varepsilon)\abs{\ell(x)}}\le\varepsilon^{-2}\abs{h}^2,\]
+because $a+\abs{h}+\varepsilon\le a+2\varepsilon=2$. At $x=0$ and $x=1$ all three functions vanish.
+
+For $z\in\Sigma$ let $N(z)=k_z(X)\in\BH{H}$, which is defined by $\langle1\rangle1$, $\langle1\rangle5$ and $\langle1\rangle16$. So $N(z)=Y^{2-\ii z}X^{2+\ii z}$.
+
+\step{1}{18} $N\colon\Sigma\to\BH{H}$ is holomorphic for the operator norm, and $\norm{N(z)}\le1$.
+\pf By $\langle1\rangle17$ and $\langle1\rangle1$, $\norm{N(z+h)-N(z)-h\,k'_z(X)}\le\varepsilon^{-2}\abs{h}^2$ for $z\in\Sigma$ and $\abs{h}\le\varepsilon$, with $\varepsilon>0$ depending only on $z$. So $N$ has the complex derivative $k'_z(X)$ at $z$. The bound is $\langle1\rangle16$ with $\langle1\rangle1$.
+
+\step{1}{19} $N(t)=\ModUn{K}{-t}(XY)^2$ and $N(t+w)=\ModUn{K}{-t}N(w)$ for $t\in\RR$ and $w\in\Sigma$.
+\pf
+\step{2}{1} $\ModUn{K}{-t}XY=m_t(X)$, where $m_t(x)=g_t(1-x)g_{-t}(x)$ for $x\in[0,1]$.
+\pf By $\langle1\rangle6$ and $\langle1\rangle8$, $\ModUn{K}{-t}XY=V_tU_{-t}XY=V_tY\,U_{-t}X=g_t(Y)g_{-t}(X)$, and $g_t(Y)=\check g_t(X)$ with $\check g_t(x)=g_t(1-x)$ by $\langle1\rangle1$.
+\step{2}{2} $m_t\,p=k_t$ on $[0,1]$. So $N(t)=\ModUn{K}{-t}(XY)^2$.
+\pf For $0<x<1$, $m_t(x)=(1-x)\ee^{-\ii t\log(1-x)}\,x\,\ee^{\ii t\log x}=p(x)\ee^{\ii t\ell(x)}$. At $x=0$ and $x=1$ both sides are $0$. By $\langle1\rangle1$, $p(X)=XY$ and $k_t(X)=m_t(X)p(X)$. Use $\langle2\rangle1$.
+\step{2}{3} $N(t+w)(XY)^2=\ModUn{K}{-t}N(w)(XY)^2$.
+\pf $k_{t+w}\,p^2=k_t\,k_w$ on $[0,1]$: for $0<x<1$ both sides are $p(x)^4\ee^{\ii(t+w)\ell(x)}$, and at the end points both are $0$. So $N(t+w)(XY)^2=N(t)N(w)$ by $\langle1\rangle1$. By $\langle2\rangle2$ this is $\ModUn{K}{-t}(XY)^2N(w)$, and $(XY)^2=(p^2)(X)$ commutes with $N(w)$ by $\langle1\rangle1$.
+\qedstep{2}
+\pf By $\langle1\rangle4$ and $\langle1\rangle5$, $XY$ and $(XY)^2$ are self-adjoint and injective, so $(XY)^2$ has dense range. By $\langle2\rangle3$ the continuous maps $N(t+w)$ and $\ModUn{K}{-t}N(w)$ agree on it. The first formula is $\langle2\rangle2$.
+
+\step{1}{20} $P$ commutes with $XY$ and with $(XY)^2$. So $(XY)^2x\in K$ for $x\in K$.
+\pf By $\langle1\rangle5$, $BXY=YBY=YXB=XYB$, and $X$ commutes with $XY$. So $P=X+B$ commutes with $XY$ and with its square. For $x\in K$, $P(XY)^2x=(XY)^2Px=(XY)^2x$.
+
+\step{1}{21} $N(\ii/2)x\in\symp{K}$ for every $x\in K$.
+\pf
+\step{2}{1} Let $q=k_{\ii/2}$. It is real, and $(1-x)\,q(1-x)=x\,q(x)$ for $x\in[0,1]$.
+\pf For $0<x<1$, $q(x)=p(x)^2\ee^{-\ell(x)/2}=p(x)^2(1-x)^{1/2}x^{-1/2}$. As $p(1-x)=p(x)$, both sides are $p(x)^2x^{1/2}(1-x)^{1/2}$. At $x=0$ and $x=1$ both sides are $0$.
+\step{2}{2} $Bq(X)x=Xq(X)x$ for $x\in K$.
+\pf $x=Px=Xx+Bx$, so $Bx=Yx$. By $\langle1\rangle3$(b) with $S=X$ and $T=Y$, and since $q$ is real, $Bq(X)x=q(Y)Bx=q(Y)Yx$. By $\langle1\rangle1$, $q(Y)Y$ is the value at $X$ of $x\mapsto q(1-x)(1-x)$. By $\langle2\rangle1$ it is $Xq(X)$.
+\qedstep{2}
+\pf Let $v=N(\ii/2)x=q(X)x$. By $\langle1\rangle5$, $P_{\symp{K}}=Y+B$. So $P_{\symp{K}}v=Yv+Bv=Yv+Xv=v$ by $\langle2\rangle2$, and $v\in\symp{K}$.
+
+\step{1}{22} Let $x\in K$ and $y=(XY)^2x$. Then $y\in K$, and there is $g\colon\CC\to H$ as in the output \textbf{strip}.
+\pf $y\in K$ by $\langle1\rangle20$. Let $g(z)=N(z)x$ for $z\in\Sigma$ and $g(z)=0$ otherwise. By $\langle1\rangle18$, $g$ is holomorphic on the open set $\Sigma$, which contains the closed strip $0\le\ImPart z\le\frac12$. So $g$ is continuous on the closed strip and holomorphic in its interior, and $\norm{g(z)}\le\norm{x}$ there. By $\langle1\rangle19$, $g(t)=\ModUn{K}{-t}(XY)^2x=\ModUn{K}{-t}y$ and $g(t+\ii/2)=\ModUn{K}{-t}N(\ii/2)x$ for $t\in\RR$. By $\langle1\rangle21$, $N(\ii/2)x\in\symp{K}$. By $\langle1\rangle13$, $\ModUn{K}{-t}=\ModUn{\symp{K}}{t}$, and this operator maps $\symp{K}$ into itself by $\langle1\rangle12$ for the standard subspace $\symp{K}$. So $g(t+\ii/2)\in\symp{K}$.
+
+\step{1}{23} (Output \textbf{strip}) The vectors $(XY)^2x$ with $x\in K$ are dense in $K$.
+\pf Let $x\in K$. By $\langle1\rangle4$ and $\langle1\rangle5$, $(XY)^2$ is self-adjoint and injective, so it has dense range, and there are $u_n\in H$ with $(XY)^2u_n\to x$. Then $Pu_n\in K$, and by $\langle1\rangle20$, $(XY)^2Pu_n=P(XY)^2u_n\to Px=x$.
+
+\qedstep{1}
+\pf \textbf{linear\_part} is $\langle1\rangle5$, \textbf{unitary} and \textbf{add} are $\langle1\rangle9$, \textbf{invariant} is $\langle1\rangle12$, \textbf{complement} is $\langle1\rangle13$ and \textbf{conj} is $\langle1\rangle14$. By $\langle1\rangle22$ the vectors of $\langle1\rangle23$ are among those of \textbf{strip}, so \textbf{strip} follows from $\langle1\rangle23$.
+\end{proof}
+\begin{remark}
+The antilinear part of the projection onto $\symp{K}$ is $B$ as well ($\langle1\rangle5$). The outputs do not say this. In Lean the statement $\langle1\rangle2$ is \texttt{exists\_polynomial\_near\_continuousMap} for the real and the imaginary part. With the convention $\log0=0$ the formula $p(x)^2\ee^{\ii z\ell(x)}$ gives the values $0$ of $k_z$ at $0$ and $1$ by itself. The modular conjugation and the values of $g$ on the upper line are not identified here.
+\end{remark}
