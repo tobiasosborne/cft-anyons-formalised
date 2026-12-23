@@ -1,0 +1,180 @@
+id = "multiplet-diffeos"
+title = "SL(2,ℝ) and the circle diffeomorphisms act on the one-particle space of several real fermions"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MultipletDiffeos"
+prover = ""
+reviewer = ""
+notes = '''Exception granted by the advisor, briefs/goals-2026-12-23.md, ruling 1, goal G4: no upstream row.
+u and R act in every component as the maps of spinor-mobius.exists and spinor-diffeos.exists for one fermion. The signs do not depend on the vector, so one sign serves all components. The Hilbert–Schmidt sums are finite sums of those of one fermion.
+(j) for one fermion: by (f) of spinor-diffeos.exists R_g is complex linear, u(s)^-1 R_g preserves every localised space, so it is a real scalar by majorana-space-rigidity.scalar, and a sign because it is isometric. Both families are in one statement because (j) needs both.'''
+
+[[input]]
+kind = "definition"
+ref = "majorana-multiplet-space"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "module"
+name = "spinor_mobius_exists"
+ref = "spinor-mobius.exists"
+type = ''': ∃ u : Matrix.SpecialLinearGroup (Fin 2) ℝ →*
+      unitary (lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2),
+    (u (-1) : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) = -1 ∧
+    (∀ x, Continuous fun g ↦ (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
+    (∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+      (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x ∈
+        majoranaSpace ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔
+          x ∈ majoranaSpace S) ∧
+    ∀ (θ : ℝ) (g : Matrix.SpecialLinearGroup (Fin 2) ℝ), (g : Matrix (Fin 2) (Fin 2) ℝ) =
+        !![Real.cos (θ / 2), Real.sin (θ / 2); -Real.sin (θ / 2), Real.cos (θ / 2)] →
+      ∀ n : ℕ, (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (lp.single 2 n 1) =
+        Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1'''
+
+[[input]]
+kind = "module"
+name = "spinor_diffeos_exists"
+ref = "spinor-diffeos.exists"
+type = ''':
+    ∃ R : circleDiffeoGroup → (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+    (∀ (g : circleDiffeoGroup) (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+      R g x ∈ majoranaSpace (g.val '' S) ↔ x ∈ majoranaSpace S) ∧
+    (∀ g h : circleDiffeoGroup, ∃ σ : ℤˣ, ∀ x, R g (R h x) = σ • R (g * h) x) ∧
+    (∀ (g : circleDiffeoGroup) (I : ProperArc), closure {p | g.val p ≠ p} ⊆ (I : Set (OnePoint ℝ)) →
+      ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I.compl : Set (OnePoint ℝ)), R g x = σ • x) ∧
+    (∀ (g : circleDiffeoGroup) (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)),
+      Summable fun i ↦ ‖R g (e i) + Complex.I • R g (Complex.I • e i)‖ ^ 2) ∧
+    (∀ (n : ℕ) (S : Set (Fin n → ℝ)) (F : (Fin n → ℝ) → ℝ → ℝ) (h : S → circleDiffeoGroup),
+      (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ F p.1 p.2) (s, t)) →
+      (∀ (s : S) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) →
+      (∃ σ : S → ℤˣ, ∀ x, Continuous fun s : S ↦ σ s • R (h s) x) ∧
+      ∀ (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)) (s₀ : S),
+        Tendsto (fun s : S ↦ ∑' i, ‖(R (h s₀)).symm (R (h s) (e i)) +
+          Complex.I • (R (h s₀)).symm (R (h s) (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0)) ∧
+    ∀ (g : circleDiffeoGroup) (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ),
+      (∀ p, g.val p = m • p) → ∀ x, R g (Complex.I • x) = Complex.I • R g x'''
+
+[[input]]
+kind = "module"
+name = "scalar"
+ref = "majorana-space-rigidity.scalar"
+type = '''{T : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2}
+    (hT : ∀ S : Set (OnePoint ℝ), ∀ x ∈ majoranaSpace S, T x ∈ majoranaSpace S) :
+    ∃ a : ℝ, T = (a : ℂ) • 1'''
+
+[[input]]
+kind = "module"
+name = "basis"
+ref = "majorana-multiplet.basis"
+type = '''(ι : Type*) [Fintype ι] [DecidableEq ι] :
+    ∃ e : HilbertBasis (ℕ × ι) ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2),
+      ∀ n i, e (n, i) = PiLp.single 2 i (lp.single 2 n 1 : lp (fun _ : ℕ ↦ ℂ) 2)'''
+
+[[input]]
+kind = "module"
+name = "hilbert_schmidt_absorption_basis"
+ref = "hilbert-schmidt-absorption.basis"
+type = '''{ι κ h h₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [CompleteSpace h₂]
+    (e : HilbertBasis ι ℂ h) (e' : HilbertBasis κ ℂ h) (R : h →L[ℝ] h₂) :
+    ∑' i, ‖R (e i) + Complex.I • R (Complex.I • e i)‖ₑ ^ 2 =
+      ∑' k, ‖R (e' k) + Complex.I • R (Complex.I • e' k)‖ₑ ^ 2'''
+
+[[output]]
+name = "exists"
+type = '''(ι : Type) [Fintype ι] [DecidableEq ι] :
+    ∃ (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary
+        ((PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2))
+      (R : circleDiffeoGroup → ((PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) ≃ₗᵢ[ℝ]
+        PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)),
+      ((u (-1) : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) = -1) ∧
+      (∀ x, Continuous fun g ↦ (u g : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
+      (∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x),
+        (u g : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) x ∈ majoranaMultipletSpace ι
+          ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔
+            x ∈ majoranaMultipletSpace ι S) ∧
+      (∀ (θ : ℝ) (g : Matrix.SpecialLinearGroup (Fin 2) ℝ), (g : Matrix (Fin 2) (Fin 2) ℝ) =
+          !![Real.cos (θ / 2), Real.sin (θ / 2); -Real.sin (θ / 2), Real.cos (θ / 2)] →
+        ∀ (n : ℕ) (i : ι), (u g : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)
+            (PiLp.single 2 i (lp.single 2 n 1 : lp (fun _ : ℕ ↦ ℂ) 2)) =
+          Complex.exp ((n + 1 / 2) * θ * Complex.I) • PiLp.single 2 i (lp.single 2 n 1 : lp (fun _ : ℕ ↦ ℂ) 2)) ∧
+      (∀ (g : circleDiffeoGroup) (S : Set (OnePoint ℝ)) (x),
+        R g x ∈ majoranaMultipletSpace ι (g.val '' S) ↔ x ∈ majoranaMultipletSpace ι S) ∧
+      (∀ g g' : circleDiffeoGroup, ∃ σ : ℤˣ, ∀ x, R g (R g' x) = σ • R (g * g') x) ∧
+      (∀ (g : circleDiffeoGroup) (I : ProperArc),
+        closure {p | g.val p ≠ p} ⊆ (I : Set (OnePoint ℝ)) →
+          ∃ σ : ℤˣ, ∀ x ∈ majoranaMultipletSpace ι I.compl, R g x = σ • x) ∧
+      (∀ (g : circleDiffeoGroup) (κ : Type)
+        (e : HilbertBasis κ ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)),
+        Summable fun k ↦ ‖R g (e k) + Complex.I • R g (Complex.I • e k)‖ ^ 2) ∧
+      (∀ (n : ℕ) (S : Set (Fin n → ℝ)) (Φ : (Fin n → ℝ) → ℝ → ℝ) (d : S → circleDiffeoGroup),
+        (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ Φ p.1 p.2) (s, t)) →
+        (∀ (s : S) (t : ℝ), (d s).val (circleTurnPoint t) = circleTurnPoint (Φ s t)) →
+        (∃ σ : S → ℤˣ, ∀ x, Continuous fun s : S ↦ σ s • R (d s) x) ∧
+        ∀ (κ : Type) (e : HilbertBasis κ ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)) (s₀ : S),
+          Tendsto (fun s : S ↦ ∑' k, ‖(R (d s₀)).symm (R (d s) (e k)) +
+            Complex.I • (R (d s₀)).symm (R (d s) (Complex.I • e k))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0)) ∧
+      ∀ (g : circleDiffeoGroup) (s : Matrix.SpecialLinearGroup (Fin 2) ℝ),
+        (∀ p, g.val p = (s : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) →
+          ∃ σ : ℤˣ, ∀ x, R g x = σ • (u s : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) x'''
+statement = '''Let $\iota$ be a finite set and $h=\ell^2(\NN)^{\iota}$ \dref{majorana-multiplet-space}. For $n\in\NN$ and $i\in\iota$ let $\delta_{n,i}\in h$ be the vector whose component at $i$ is the unit vector of $\ell^2(\NN)$ at $n$ and whose other components are zero. There are a homomorphism $u$ of $SL(2,\RR)$ into the unitary group of $h$ \dref{unitary} and a family of real-linear isometries $R_g$ of $h$ onto itself, indexed by $g\in\CircDiff$ \dref{circle-diffeo-group}, such that the following holds.
+
+(a) $u(-\one)=-\one$.
+
+(b) $g\mapsto u(g)x$ is continuous for every $x\in h$.
+
+(c) For every $g\in SL(2,\RR)$, every set $S$ of points of the circle and every $x\in h$, $u(g)x\in\MultSp{\iota}{gS}$ if and only if $x\in\MultSp{\iota}{S}$ \dref{majorana-multiplet-space}, where $g$ acts through its class in $\NetMobius$ \dref{net-mobius-action}.
+
+(d) If $g$ is the matrix with rows $(\cos(\theta/2),\sin(\theta/2))$ and $(-\sin(\theta/2),\cos(\theta/2))$, $\theta\in\RR$, then $u(g)\delta_{n,i}=\ee^{\ii(n+1/2)\theta}\delta_{n,i}$ for all $n\in\NN$ and $i\in\iota$.
+
+(e) For every $g\in\CircDiff$, every set $S$ of points of the circle and every $x\in h$, $R_gx\in\MultSp{\iota}{gS}$ if and only if $x\in\MultSp{\iota}{S}$.
+
+(f) For all $g,g'\in\CircDiff$ there is a sign $\sigma$ with $R_gR_{g'}=\sigma R_{gg'}$.
+
+(g) If the closure of $\{p : gp\ne p\}$ lies in a proper arc $I$ \dref{proper-circle-arc}, then there is a sign $\sigma$ with $R_gx=\sigma x$ for all $x\in\MultSp{\iota}{\NetArcCompl{I}}$ \dref{complementary-circle-arc}.
+
+(h) $\sum_k\norm{R_ge_k+\ii R_g(\ii e_k)}^2<\infty$ for every $g$ and every Hilbert basis $(e_k)$ of $h$.
+
+(i) Let $S\subseteq\RR^n$, let $\Phi\colon\RR^n\times\RR\to\RR$ be smooth at each point of $S\times\RR$ and let $d_s\in\CircDiff$, $s\in S$, satisfy $d_s(\TurnPt{t})=\TurnPt{\Phi(s,t)}$ for all $s\in S$ and $t\in\RR$ \dref{circle-turn-point}. Then there are signs $\sigma_s$, $s\in S$, such that $s\mapsto\sigma_sR_{d_s}x$ is continuous on $S$ for every $x$, and for every Hilbert basis $(e_k)$ of $h$ and every $s_0\in S$, $\sum_k\norm{R_{d_{s_0}}^{-1}R_{d_s}e_k+\ii R_{d_{s_0}}^{-1}R_{d_s}(\ii e_k)}^2\to0$ as $s\to s_0$ in $S$, where the sums are in $[0,\infty]$.
+
+(j) If $g\in\CircDiff$ and $s\in SL(2,\RR)$ satisfy $gp=sp$ for all points $p$ of the circle, then there is a sign $\sigma$ with $R_gx=\sigma u(s)x$ for all $x\in h$.'''
+lean = "CftAnyons.exists_multiplet_symmetries"

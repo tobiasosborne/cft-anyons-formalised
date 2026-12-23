@@ -2,17 +2,18 @@ id = "majorana-split"
 title = "The even part of the real free fermion has the split property"
 kind = "theorem"
 strand = "fermion"
-status = "verified"
+status = "accepted"
 accepted_sha256 = "25906b6e6c4b22229177aa79ce3f8dbf8b88790df37dafb89c02dd2404ef2b80"
 rows = []
 source_files = []
 source_commit = ""
+review_waived = "briefs/goals-2026-12-23.md @ PENDING"
 lean_module = "CftAnyons.Results.Fermion.MajoranaSplit"
 prover = "Claude Opus 5.6 (high)"
-reviewer = "GPT-6.2 Sol (high)"
-statements_checked = "Claude Opus 5.6, 2026-12-22, cc5e9dbc"
-notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3. M15 of the proposal, the part with arcs. For J compactly inside I apply even-split.split to V = V_J and W = V_(I.compl) with the rotation of split-rotation. The second inclusion is N ≤ 𝓔(W)′ = 𝓔(W^⊥) = A(I) by even-duality for the standard W.
-A unit vector g₀ in V_(J.compl) is real orthogonal to V_J. A is any net with the even algebras, not only the one of majorana-even-net. F and H are in one universe, a condition inherited from even-split.split, whose type I factor has F as a tensor factor in the universe of H. No trace class is used, and no literature theorem.'''
+reviewer = ""
+notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3, M15 of the proposal, the part with arcs.
+A corollary since 2026-12-23: localised-even-index.split for V = majoranaSpace and the rotations of split-rotation.exists, by a ruling of the advisor on goal G4. The output is unchanged. review-1.md is on the direct proof that stood here before.
+A is any net with the even algebras, not only the one of majorana-even-net. F and H are in one universe, a condition inherited from even-split.split. No trace class is used, and no literature theorem.'''
 
 [[input]]
 kind = "definition"
@@ -29,6 +30,10 @@ ref = "even-algebra"
 [[input]]
 kind = "definition"
 ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "fermionic-localisation"
 
 [[input]]
 kind = "definition"
@@ -51,46 +56,38 @@ kind = "definition"
 ref = "split-property"
 
 [[input]]
-kind = "definition"
-ref = "type-i-factor"
-
-[[input]]
-kind = "definition"
-ref = "standard-subspace"
-
-[[input]]
-kind = "definition"
-ref = "real-orthocomplement"
+kind = "module"
+name = "localised_even_index_split"
+ref = "localised-even-index.split"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type u} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    [Nontrivial h] (hV : IsFermionicLocalisation V) {κ : Type*} (e : HilbertBasis κ ℂ h)
+    (hR : ∀ I J : ProperArc, J.CompactlyInside I → ∃ R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h),
+      (∀ x ∈ V I.compl, R x = WithLp.toLp 2 (x, 0)) ∧ (∀ x ∈ V J, R x = WithLp.toLp 2 (0, x)) ∧
+      Summable fun k ↦ ‖R (e k) + Complex.I • R (Complex.I • e k)‖ ^ 2)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I)) : A.HasSplitProperty'''
 
 [[input]]
 kind = "module"
-name = "split"
-ref = "even-split.split"
-type = '''∃ N type I factor, 𝓔(V) ≤ N ≤ 𝓔(W)′, if R f = (0, f) on V, R f = (f, 0) on W, and g₀ ⟂ V'''
+name = "one"
+ref = "majorana-multiplet.one"
+type = ''': IsFermionicLocalisation majoranaSpace'''
 
 [[input]]
 kind = "module"
-name = "duality"
-ref = "even-duality.duality"
-type = '''𝓔(V)′ = 𝓔(V^⊥) for a standard V'''
-
-[[input]]
-kind = "module"
-name = "rotation"
+name = "exists"
 ref = "split-rotation.exists"
-type = '''J ⋐ I → ∃ R, R x = (x, 0) on V_(I.compl), R x = (0, x) on V_J, with square summable defect'''
-
-[[input]]
-kind = "module"
-name = "arc_compl"
-ref = "majorana-one-particle.arc_compl"
-type = '''V_I^⊥ = V_(I.compl)'''
-
-[[input]]
-kind = "module"
-name = "standard"
-ref = "majorana-one-particle.standard"
-type = '''V_S is standard, if S and its complement have interior points'''
+type = '''{I J : ProperArc} (hJ : J.CompactlyInside I) :
+    ∃ R : lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] WithLp 2 (lp (fun _ : ℕ ↦ ℂ) 2 × lp (fun _ : ℕ ↦ ℂ) 2),
+      (∀ x ∈ majoranaSpace (I.compl : Set (OnePoint ℝ)), R x = WithLp.toLp 2 (x, 0)) ∧
+      (∀ x ∈ majoranaSpace (J : Set (OnePoint ℝ)), R x = WithLp.toLp 2 (0, x)) ∧
+      ∀ (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)),
+        Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2'''
 
 [[output]]
 name = "split"
