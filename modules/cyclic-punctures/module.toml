@@ -1,0 +1,165 @@
+id = "cyclic-punctures"
+title = "Punctures over the graded Hilbert spaces of a finite commutative group, with their twists"
+kind = "proposition"
+strand = "lattice"
+status = "draft"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fusion.CyclicPunctures"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''Goal G12, step 1. No upstream row: ruling 1 of briefs/goals-2026-12-23.md, extended to this module by the advisor on 2026-12-23. A Lamport proof and one review by a fresh Opus.
+The sign convention, stated once. The half-braiding of an object a of the centre is e_X : a ⊗ X → X ⊗ a. For the pair (g, χ) it exchanges the factors with the factor χ(deg x). The inverse twist takes e at the dual line, of degree g⁻¹, so it is χ(g)⁻¹, and the twist θ of twist-matching, with θ · itw = 1, is χ(g). A sector with full turn exp(2πi s) is matched to (g, χ) if χ(g) = exp(2πi s). The pair (g, χ⁻¹) has the conjugate twist. That θ is the ribbon twist of the centre in a given convention of the literature is not claimed, see inverse-twist.
+The convention is tested in signs: by the pairs (1, χ) and (1, χ⁻¹) of ℤ/16 with χ(1) = exp(2πi/16), whose twists are different, and by (−1, sign) of the group {1, −1}, which has the half-braiding and the twist of graded-minus-one-puncture. Twists 1 and −1 alone do not see the sign.
+That the z_{g,χ} are all simple objects of the centre up to isomorphism is true and not claimed. Nothing is said on the tensor product or the braiding of punctures.
+rational says how weak the matching by twists is: any finite list of rational spins is matched over some graded category. So with uniform-inverse-sectors every finite list of sectors with rational spins of a completely rational chiral net is realised over such a category, whatever its fusion rules are. This corollary is not an output here.
+Proof of sixteen in words: χ(x) = exp(2πi x/16) for both punctures, χ(8) = −1 and χ(1) = exp(2πi/16). The site is the one of charged-letters.exists_site.'''
+
+[[input]]
+kind = "module"
+name = "option"
+ref = "minus-one-matching.option"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {ι : Type*} {ζ : ι → Puncture C} {spin : ι → ℝ} (h : IsTwistMatching ζ spin)
+    (h0 : ∀ s, ∀ f : (Puncture.unit : Puncture C).obj.obj ⟶ (ζ s).obj.obj, f.f = 0) :
+    IsTwistMatching (fun s : Option ι ↦ s.elim Puncture.unit ζ) (fun s ↦ s.elim 0 spin)'''
+
+[[input]]
+kind = "module"
+name = "exists_site"
+ref = "charged-letters.exists_site"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    ∃ s : Center.UnitSite C, s.power = 1 ∧ IsGeneratingSite s.obj.1'''
+
+[[input]]
+kind = "module"
+name = "puncture"
+ref = "graded-minus-one-puncture.puncture"
+type = ''': ∃ z : Puncture (GradedHilb ℤˣ), z.obj.obj.1 = GradedHilb.point (-1) ∧
+      (∀ f : z.obj.obj ⟶ z.obj.obj, ∃ a : ℂ, f.f = a • 𝟙 z.obj.obj.1) ∧ 𝟙 z.obj.obj.1 ≠ 0 ∧
+      inverseTwist z.obj.obj z.dual = -𝟙 z.obj.obj.1'''
+
+[[input]]
+kind = "definition"
+ref = "graded-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "graded-matrix"
+
+[[input]]
+kind = "definition"
+ref = "graded-point"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
+
+[[input]]
+kind = "definition"
+ref = "inverse-twist"
+
+[[input]]
+kind = "definition"
+ref = "twist-matching"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "generating-site"
+
+[[output]]
+name = "family"
+type = '''{G : Type*} [CommGroup G] [Finite G] :
+    ∃ z : G × (G →* Circle) → Puncture (GradedHilb G),
+      (∀ p, ∃ b : HalfBraiding (point p.1), (z p).obj.obj = ⟨point p.1, b⟩ ∧
+        ∀ (X : GradedHilb G) (x : (point p.1 ⊗ X).ι) (y : (X ⊗ point p.1).ι),
+          mat (b.β X).hom x y = if x.2 = y.1 then (p.2 (X.deg x.2) : ℂ) else 0) ∧
+      (∀ p, ∀ h : (z p).obj.obj ⟶ (z p).obj.obj, ∃ c : ℂ, h.f = c • 𝟙 (z p).obj.obj.1) ∧
+      (∀ p, 𝟙 (z p).obj.obj.1 ≠ 0) ∧
+      (∀ p q, p ≠ q → ∀ h : (z p).obj.obj ⟶ (z q).obj.obj, h.f = 0) ∧
+      (∀ p, p ≠ 1 → ∀ h : (Puncture.unit : Puncture (GradedHilb G)).obj.obj ⟶ (z p).obj.obj,
+        h.f = 0) ∧
+      ∀ p, (p.2 p.1 : ℂ) • inverseTwist (z p).obj.obj (z p).dual = 𝟙 (z p).obj.obj.1'''
+statement = '''Let $G$ be a finite commutative group and $\cat$ the category of finite-dimensional Hilbert spaces graded by $G$ (\dref{graded-hilbert-space}). A character of $G$ is a homomorphism $\chi$ from $G$ to the complex numbers of modulus one. For every $g\in G$ and every character $\chi$ there is a puncture $z_{g,\chi}=(a_g,e)$ of $\cat$ (\dref{standard-puncture}) on the line $a_g$ of degree $g$ (\dref{graded-point}), with basis vector $v$, with the following properties.
+(a) Its half-braiding (\dref{unitary-half-braiding}) is $e_X(v,x)=\chi(\deg x)\,(x,v)$ for every object $X$ and every basis vector $x$ of $X$.
+(b) Every endomorphism of $z_{g,\chi}$ in the centre is a scalar, and $\one_{a_g}\ne0$.
+(c) If $(g,\chi)\ne(h,\eta)$, every morphism $z_{g,\chi}\to z_{h,\eta}$ of the centre is $0$. If $(g,\chi)\ne(1,1)$, every morphism of the centre from the unit puncture (\dref{unit-puncture}) to $z_{g,\chi}$ is $0$.
+(d) $\chi(g)\,\itw{z_{g,\chi}}=\one_{a_g}$ (\dref{inverse-twist}).
+So the twist in the sense of \dref{twist-matching} is $\chi(g)$, and $z_{g,\chi}$ matches the spin $s$ if $\chi(g)=\ee^{2\pi\ii s}$.'''
+lean = "CategoryTheory.Center.exists_punctures_of_character"
+
+[[output]]
+name = "matching"
+type = '''{G : Type*} [CommGroup G] [Finite G] {ι : Type*} (p : ι → G × (G →* Circle))
+    (hp : Function.Injective p) (h1 : ∀ i, p i ≠ 1) (s : ι → ℝ)
+    (hs : ∀ i, ((p i).2 (p i).1 : ℂ) = Complex.exp (2 * Real.pi * s i * Complex.I)) :
+    ∃ ζ : ι → Puncture (GradedHilb G), (∀ i, (ζ i).obj.obj.1 = point (p i).1) ∧
+      IsTwistMatching (fun o : Option ι ↦ o.elim Puncture.unit ζ) fun o ↦ o.elim 0 s'''
+statement = '''Let $G$ be a finite commutative group, $\cat$ the category of finite-dimensional Hilbert spaces graded by $G$ (\dref{graded-hilbert-space}) and $(g_i,\chi_i)_{i\in I}$ pairwise different pairs of an element and a character of $G$, all different from $(1,1)$. Let $s_i\in\RR$ with $\chi_i(g_i)=\ee^{2\pi\ii s_i}$. There are punctures $(\zeta_i)_{i\in I}$ of $\cat$ (\dref{standard-puncture}) on the lines of degree $g_i$ (\dref{graded-point}) such that they and the unit puncture (\dref{unit-puncture}) match the spins $(s_i)$ and $0$ (\dref{twist-matching}).'''
+lean = "CategoryTheory.Center.exists_isTwistMatching_of_character"
+
+[[output]]
+name = "rational"
+type = '''{ι : Type*} [Finite ι] (s : ι → ℚ) :
+    ∃ (G : Type) (_ : CommGroup G) (_ : Finite G) (ζ : ι → Puncture (GradedHilb G)),
+      IsTwistMatching (fun o : Option ι ↦ o.elim Puncture.unit ζ)
+        fun o ↦ o.elim 0 fun i ↦ (s i : ℝ)'''
+statement = '''Let $(s_i)_{i\in I}$ be a finite family of rational numbers. There are a finite commutative group $G$ and punctures $(\zeta_i)_{i\in I}$ (\dref{standard-puncture}) of the category of finite-dimensional Hilbert spaces graded by $G$ (\dref{graded-hilbert-space}) such that they and the unit puncture (\dref{unit-puncture}) match the spins $(s_i)$ and $0$ (\dref{twist-matching}). The spins may be equal to each other or to $0$.'''
+lean = "CategoryTheory.Center.exists_isTwistMatching_of_rat"
+
+[[output]]
+name = "sixteen"
+type = ''':
+    ∃ (u : UnitSite (GradedHilb (Multiplicative (ZMod 16))))
+      (ζ : Fin 2 → Puncture (GradedHilb (Multiplicative (ZMod 16)))),
+      u.power = 1 ∧ IsGeneratingSite u.unitaryObj.obj.1 ∧
+      (ζ 0).obj.obj.1 = point (Multiplicative.ofAdd 8) ∧
+      (ζ 1).obj.obj.1 = point (Multiplicative.ofAdd 1) ∧
+      IsTwistMatching (fun o : Option (Fin 2) ↦ o.elim Puncture.unit ζ)
+        fun o ↦ o.elim 0 ![1 / 2, 1 / 16]'''
+statement = '''Let $\cat$ be the category of finite-dimensional Hilbert spaces graded by the cyclic group $\ZZ/16$ (\dref{graded-hilbert-space}). There are a unit site of $\cat$ (\dref{unit-site}) of power one whose object is a generating site (\dref{generating-site}) and two punctures of $\cat$ (\dref{standard-puncture}) on the lines of degree $8$ and $1$ (\dref{graded-point}) such that they and the unit puncture (\dref{unit-puncture}) match the spins $\frac12$, $\frac1{16}$ and $0$ (\dref{twist-matching}).'''
+lean = "CategoryTheory.Center.exists_isTwistMatching_half_sixteenth"
+
+[[output]]
+name = "signs"
+type = ''':
+    (∃ z z' : Puncture (GradedHilb (Multiplicative (ZMod 16))),
+      z.obj.obj.1 = point (Multiplicative.ofAdd 1) ∧ z'.obj.obj.1 = point (Multiplicative.ofAdd 1) ∧
+      inverseTwist z.obj.obj z.dual =
+        Complex.exp (-(2 * Real.pi / 16) * Complex.I) • 𝟙 z.obj.obj.1 ∧
+      inverseTwist z'.obj.obj z'.dual =
+        Complex.exp (2 * Real.pi / 16 * Complex.I) • 𝟙 z'.obj.obj.1 ∧
+      ¬∃ spin : ℝ, IsTwistMatching (fun _ : Unit ↦ z) (fun _ ↦ spin) ∧
+        IsTwistMatching (fun _ : Unit ↦ z') fun _ ↦ spin) ∧
+    ∃ z : Puncture (GradedHilb ℤˣ), z.obj.obj.1 = point (-1) ∧
+      inverseTwist z.obj.obj z.dual = -𝟙 z.obj.obj.1'''
+statement = '''(16) In the category of finite-dimensional Hilbert spaces graded by $\ZZ/16$ (\dref{graded-hilbert-space}) there are punctures $z$ and $z'$ (\dref{standard-puncture}), both on the line of degree $1$ (\dref{graded-point}), with $\itw{z}=\ee^{-2\pi\ii/16}\one$ and $\itw{z'}=\ee^{2\pi\ii/16}\one$ (\dref{inverse-twist}). There is no real number $s$ such that both $z$ and $z'$ match the spin $s$ (\dref{twist-matching}).
+(2) In the category of finite-dimensional Hilbert spaces graded by the group $\{1,-1\}$ there is a puncture on the line of degree $-1$ with inverse twist $-\one$, as in \mref{graded-minus-one-puncture.puncture}.'''
+lean = "CategoryTheory.Center.exists_punctures_inverseTwist_exp"
