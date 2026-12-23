@@ -25,8 +25,8 @@ phases (`multiplet-symmetries`). So the theorem on fixed points of a finite grou
 of fixed points is a completely rational local conformal net with trace-class heat, Haag dual on the
 circle, and its arc algebras are not commutative.
 
-The matrices `M` and `-M` give the same member of `G`, so `G` can be smaller. Nothing is said on the sectors of the net of
-fixed points, on its index or on a known model for it.
+The matrices `M` and `-M` give the same member of `G`, so `G` can be smaller. Nothing is said on the
+sectors of the net of fixed points, on its index or on a known model for it.
 
 ## Main result
 
@@ -41,9 +41,9 @@ namespace CftAnyons
 
 /-- **Fixed points of a finite group of orthogonal matrices.** Let `A` be the net of the even part
 of the real free fermions indexed by `ι`, and `O` a finite group of real orthogonal matrices. It
-acts on `A` by the finite group `G` of the restrictions of the second quantisations. The net of fixed
-points of `G` in `A`, on the space `K` of the vectors invariant under `G`, has a unique vacuum, is
-diffeomorphism covariant, completely rational and Haag dual on the circle, and its rotations have
+acts on `A` by the finite group `G` of the restrictions of the second quantisations. The net of
+fixed points of `G` in `A`, on the space `K` of the vectors invariant under `G`, has a unique vacuum,
+is diffeomorphism covariant, completely rational and Haag dual on the circle, and its rotations have
 trace-class heat. Its arc algebras are not commutative. `module: orthogonal-fixed-points.exists` -/
 theorem exists_orthogonal_fixedPointNet (ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι]
     {F H : Type w} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
