@@ -45,8 +45,8 @@ namespace CftAnyons
 /-- There is a net on the cylinder that satisfies the hypotheses of the uniform inverse theorem in
 the full case, whose algebras are not commutative, and on which both light rays act: the algebra of
 one double cone lies in the algebra of another only if both of its arcs lie in those of the other.
-The example is the tensor product of two chiral halves, each the even part of the real free fermion.
-`module: product-cylinder-example.example` -/
+The proof takes the tensor product of two chiral halves, each the even part of the real free
+fermion. `module: product-cylinder-example.example` -/
 theorem exists_full_example :
     ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
       (A : CylinderNet H) (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H),
@@ -86,7 +86,9 @@ the real free fermion.** Let `A` be the net of the even part and `X` its heat. T
 cylinder with one copy of `A` on each light ray satisfies the hypotheses of the full case of
 `uniformInverse_completelyRational` with the heat `X ⊗ X`: the time evolution is `L₀ + L̄₀`, the
 rotation of the time-zero circle is `L₀ - L̄₀`. So its time-zero net has the lattice clauses on
-every unit site of every unitary fusion category.
+every unit site of every unitary fusion category. The full case also says that the time-zero net
+and the time evolution generate the algebras of the double cones. That conclusion is not repeated
+here.
 
 The category has no relation to the net, as for `exists_hasLatticeClauses_majorana`, and nothing is
 said on the sectors of the net. It is the tensor product of the two halves, not the diagonal
