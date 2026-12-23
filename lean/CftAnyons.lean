@@ -15,6 +15,7 @@ import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.BlockPower
 import CftAnyons.Defs.ChargedGroupCode
 import CftAnyons.Defs.CutLetters
+import CftAnyons.Defs.DisjointRepresentations
 import CftAnyons.Defs.InterleavedLabels
 import CftAnyons.Defs.LabelCreation
 import CftAnyons.Defs.LabelSpread
@@ -555,11 +556,14 @@ import CftAnyons.Results.Fermion.AlternatingStandardSubspace
 import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.EvenDuality
 import CftAnyons.Results.Fermion.EvenExpectations
+import CftAnyons.Results.Fermion.EvenIndexFour
 import CftAnyons.Results.Fermion.EvenSplit
 import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.GradedTensorFock
+import CftAnyons.Results.Fermion.HalfParity
 import CftAnyons.Results.Fermion.ImplementerContinuity
+import CftAnyons.Results.Fermion.MajoranaIndexFour
 import CftAnyons.Results.Fermion.MajoranaSplit
 import CftAnyons.Results.Fermion.MajoranaTwoInterval
 import CftAnyons.Results.Fermion.OddPartRules
@@ -799,6 +803,7 @@ import CftAnyons.Results.Nets.CutoffBands
 import CftAnyons.Results.Nets.CyclicVectorCodeExists
 import CftAnyons.Results.Nets.CyclicVectorCodeExists.Explicit
 import CftAnyons.Results.Nets.CylinderGeometry
+import CftAnyons.Results.Nets.DisjointEndomorphismBound
 import CftAnyons.Results.Nets.FineArcGeneration
 import CftAnyons.Results.Nets.FineConeCells
 import CftAnyons.Results.Nets.FiniteCodeComparison
@@ -810,8 +815,10 @@ import CftAnyons.Results.Nets.FullOutputLifts
 import CftAnyons.Results.Nets.HalfLineReflection
 import CftAnyons.Results.Nets.HeatSeparability
 import CftAnyons.Results.Nets.HilbertSchmidtAbsorption
+import CftAnyons.Results.Nets.IndexLowerBound
 import CftAnyons.Results.Nets.IndicatorCylinderNet
 import CftAnyons.Results.Nets.FiniteSpinsRules
+import CftAnyons.Results.Nets.IntertwinerSlices
 import CftAnyons.Results.Nets.LabelCreation
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MajoranaEvenNet
