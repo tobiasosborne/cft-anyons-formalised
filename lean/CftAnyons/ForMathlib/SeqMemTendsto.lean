@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.Metrizable.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
@@ -14,7 +15,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 
 For a sequence of nonempty sets `S r` of a metrizable space, the limits of the sequences `g` with
 `g r ∈ S r` are the points of which every neighbourhood meets `S r` for almost all `r`. They form a
-closed set.
+closed set. If the sets are submodules, the limits form a submodule.
 -/
 
 @[expose] public section
@@ -51,3 +52,16 @@ theorem isClosed_setOf_exists_seq_mem_tendsto (hS : ∀ r, (S r).Nonempty) :
   obtain ⟨V, hVU, hV, hxV⟩ := mem_nhds_iff.1 hU
   obtain ⟨y, hyV, hy⟩ := mem_closure_iff.1 hx V hV hxV
   exact (hy V (hV.mem_nhds hyV)).mono fun r hr ↦ hr.mono (inter_subset_inter_right _ hVU)
+
+/-- The limits of the sequences with members in given submodules form a closed submodule. -/
+theorem Submodule.exists_isClosed_mem_iff_exists_seq_tendsto {R E : Type*} [Semiring R]
+    [AddCommMonoid E] [Module R E] [TopologicalSpace E] [PseudoMetrizableSpace E] [ContinuousAdd E]
+    [ContinuousConstSMul R E] (W : ℕ → Submodule R E) :
+    ∃ L : Submodule R E, IsClosed (L : Set E) ∧
+      ∀ x, x ∈ L ↔ ∃ g : ℕ → E, (∀ r, g r ∈ W r) ∧ Tendsto g atTop (𝓝 x) :=
+  ⟨{  carrier := {x | ∃ g : ℕ → E, (∀ r, g r ∈ W r) ∧ Tendsto g atTop (𝓝 x)}
+      add_mem' := fun ⟨_, hg, h⟩ ⟨_, hg', h'⟩ ↦ ⟨_, fun r ↦ add_mem (hg r) (hg' r), h.add h'⟩
+      zero_mem' := ⟨_, fun _ ↦ zero_mem _, tendsto_const_nhds⟩
+      smul_mem' := fun a _ ⟨_, hg, h⟩ ↦
+        ⟨_, fun r ↦ (W r).smul_mem a (hg r), h.const_smul a⟩ },
+    isClosed_setOf_exists_seq_mem_tendsto fun r ↦ ⟨0, zero_mem (W r)⟩, fun _ ↦ Iff.rfl⟩
