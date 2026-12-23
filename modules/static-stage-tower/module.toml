@@ -42,10 +42,6 @@ ref = "group-code-map"
 
 [[input]]
 kind = "definition"
-ref = "group-mark-wave"
-
-[[input]]
-kind = "definition"
 ref = "arc-unitary-layers"
 
 [[input]]
@@ -127,10 +123,6 @@ ref = "finite-spin-tower"
 [[input]]
 kind = "definition"
 ref = "lattice-arc"
-
-[[input]]
-kind = "definition"
-ref = "sparse-clock-letter"
 
 [[input]]
 kind = "definition"
@@ -432,6 +424,33 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
         ∀ a ∈ stageArc D.obj.1 D'.obj.1 hold (((t : ℤ) * j : ℤ) : ZMod (n * t)),
           α a ∈ stageArc D.obj.1 D'.obj.1 (Nat.add_sub_of_le hL.le)
             (((s : ℤ) * (2 * j - ((depth * (width - 1) : ℕ) : ℤ)) : ℤ) : ZMod (m * s))'''
+
+[[input]]
+kind = "module"
+name = "clock_tower"
+ref = "lattice-stage-tower.tower"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (D D' : (Center.isUnitary C).FullSubcategory)
+    [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
+    (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i)
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
+    (R m : ℕ → ℕ) [∀ k, NeZero (R k)] [∀ k, NeZero (m k)] (hR : ∀ k, R k ∣ R (k + 1))
+    (hm : ∀ k, m k * R k < 2 * m (k + 1) * R (k + 1))
+    (b : ∀ k, Letter (T.n k) (R k) (Fin (T.d k)) → (𝟙_ C ⟶ tensorPow D.obj.1 (m k)))
+    (hb : ∀ k, IsUnitCopies (b k)) :
+    ∃ (S : StageTower (fun k ↦ NeutralRing C D.obj.1 (T.n k * (R k * m k))) H)
+      (α : ∀ k, StageAlgebra C D.obj.1 (T.n k * (R k * m k)) →⋆ₐ[ℂ]
+        StageAlgebra C D.obj.1 (T.n (k + 1) * (R (k + 1) * m (k + 1))))
+      (hα : ∀ k, Function.Injective (α k))
+      (hV : ∀ k a, stageProjection D.obj.1 _ (α k a) ∘L (S.V k).toContinuousLinearMap =
+        (S.V k).toContinuousLinearMap ∘L stageProjection D.obj.1 _ a),
+      (∀ k, S.Λ k = siteCode (b k) ∘L T.T k) ∧
+      (∀ k, (S.V k).toContinuousLinearMap ∘L siteCode (b k) =
+        siteCode (b (k + 1)) ∘L (T.circuit k).op) ∧
+      ∃ L : (stageObservables S α hα hV).Local,
+        ∀ k I, L.arc k I = latticeArc D.obj.1 D'.obj.1 (T.n k * (R k * m k)) I'''
 
 [[input]]
 kind = "module"
