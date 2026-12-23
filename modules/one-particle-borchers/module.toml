@@ -2,13 +2,14 @@ id = "one-particle-borchers"
 title = "The one-particle theorem of Borchers"
 kind = "theorem"
 strand = "nets"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "f19bb2ec98c74945f40ca176a6f676d52b974da4e1b6910dc07a2c5626600e41"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.OneParticleBorchers"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''No upstream row states this module: it belongs to goal G14, Haag duality of Möbius covariant nets (ruling 1 of briefs/goals-2026-12-23.md). The plan is audits/2026-12-23-haag-duality-plan.md. No new theorem is claimed. Step 6 of the plan. Longo, Lectures on Conformal Nets I (refs/longo/LN-Part1.pdf), Theorem 2.2.1, states it for a one-parameter unitary group with positive generator. The sign agrees: Δ^{it}T(a)Δ^{−it} = T(e^{−2πt}a). The hypotheses here are weaker: neither the group law nor unitarity of T is used, only the contractive extension and T(−a) = T(a)*. For a = 0 the conclusion says that D(t) commutes with T(0).'''
 
 [[input]]
@@ -43,6 +44,15 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
     (K : StandardSubspace H)
     (s t : ℝ) :
     modularUnitary K (s + t) = modularUnitary K s * modularUnitary K t'''
+
+[[input]]
+kind = "module"
+name = "invariant"
+ref = "standard-subspace-modular.invariant"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    (t : ℝ) {x : H} (hx : x ∈ K.toClosedSubmodule) :
+    modularUnitary K t x ∈ K.toClosedSubmodule'''
 
 [[input]]
 kind = "module"
