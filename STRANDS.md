@@ -491,6 +491,7 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
 **2026-12-23, 09:00: work goes on (Tobias), `sector-clock-chart` first.** *site* has the chart, *arcs* the lower bound and the word limit, *star* the
 time width, ring heat and lattice limit, *sectors* the assembly of T and its application to the fermion, *fock* `majorana-diffeo-covariance`, *law* a study
 of the next goals (`audits/2026-12-23-next-goals.md`). An independent audit of the statement of T runs (`audits/2026-12-23-theorem-t-statement.md`).
+09:15: five more goals run or are planned, G1 to G6, with rulings in `briefs/goals-2026-12-23.md`: *law* takes L83, *star* the critical Ising ring, *sectors* V2, two new orchestrators *index* and *centre*.
 
 **State from which it goes on. Work stopped on 2026-12-22 at 22:28 (Tobias).** The machine was shut down during the last merges; they ran again on the morning
 of 2026-12-23 and nothing was lost. No worker runs. The branches below have no worktree; `scripts/regmerge.sh` needs one.
