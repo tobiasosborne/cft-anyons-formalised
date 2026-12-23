@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import Mathlib.Algebra.Star.MonoidHom
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import CftAnyons.ForMathlib.LpAdjoint

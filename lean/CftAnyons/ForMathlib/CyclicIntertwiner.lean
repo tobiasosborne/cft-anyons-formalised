@@ -37,7 +37,7 @@ variable {𝕜 S K L : Type*} [RCLike 𝕜] [Monoid S] [StarMul S]
 /-- Inner products of two vectors that are moved by a representation are matrix coefficients. -/
 theorem inner_apply_apply (ρ : S →⋆* (K →L[𝕜] K)) (s t : S) (x y : K) :
     inner 𝕜 (ρ s x) (ρ t y) = inner 𝕜 x (ρ (star s * t) y) := by
-  rw [map_mul, map_star, ContinuousLinearMap.mul_apply, ContinuousLinearMap.star_eq_adjoint,
+  rw [map_mul, map_star, mul_apply_eq_comp, ContinuousLinearMap.star_eq_adjoint,
     ContinuousLinearMap.adjoint_inner_right]
 
 /-- The inner product of two linear combinations of orbits in terms of matrix coefficients. -/
@@ -47,6 +47,8 @@ theorem inner_linearCombination (ρ : S →⋆* (K →L[𝕜] K)) (x y : K) (c :
         starRingEnd 𝕜 (c s) * (c t * inner 𝕜 x (ρ (star s * t) y)) := by
   simp only [linearCombination_apply, Finsupp.sum, sum_inner, inner_sum, inner_smul_left,
     inner_smul_right, inner_apply_apply, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun s _ ↦ Finset.sum_congr rfl fun t _ ↦ by ring
 
 /-- A representation permutes the linear combinations of an orbit. -/
 theorem apply_linearCombination (ρ : S →⋆* (K →L[𝕜] K)) (x : K) (s : S) (c : S →₀ 𝕜) :
@@ -114,6 +116,6 @@ theorem exists_isometry_of_inner_eq (ρ : S →⋆* (K →L[𝕜] K)) (σ : S �
     (g := σ s ∘L V.toContinuousLinearMap) (ContinuousLinearMap.ext_on hη ?_) x
   rintro _ ⟨t, rfl⟩
   change V (ρ s (ρ t η)) = σ s (V (ρ t η))
-  rw [hV, ← ContinuousLinearMap.mul_apply, ← map_mul, hV, map_mul, ContinuousLinearMap.mul_apply]
+  rw [hV, ← mul_apply_eq_comp, ← map_mul, hV, map_mul, mul_apply_eq_comp]
 
 end StarMonoidHom

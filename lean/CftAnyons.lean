@@ -310,6 +310,7 @@ import CftAnyons.ForMathlib.ContDiffAtPartialDeriv
 import CftAnyons.ForMathlib.ContractiveFactorization
 import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.CountableIsometries
+import CftAnyons.ForMathlib.CyclicIntertwiner
 import CftAnyons.ForMathlib.DensePointwiseLimit
 import CftAnyons.ForMathlib.RealOrthonormalDenseSpan
 import CftAnyons.ForMathlib.RotationIsometry
@@ -417,6 +418,7 @@ import CftAnyons.ForMathlib.LpIndicatorLimit
 import CftAnyons.ForMathlib.LpIndicatorProjection
 import CftAnyons.ForMathlib.LpIndicatorRules
 import CftAnyons.ForMathlib.LpPointwiseIsometry
+import CftAnyons.ForMathlib.LpPointwiseOperator
 import CftAnyons.ForMathlib.LpReindex
 import CftAnyons.ForMathlib.LpWeightedComp
 import CftAnyons.ForMathlib.LpWeightedCompContinuity
