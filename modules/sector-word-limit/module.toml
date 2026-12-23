@@ -3,7 +3,7 @@ title = "Heat, time and low band of the ring Hamiltonian at a listed puncture"
 kind = "theorem"
 strand = "carrier"
 status = "accepted"
-accepted_sha256 = "5b73bca9cc39a908834d33a1fb6f3894d14bd2c70cb56b1a6887fc106ca9cd08"
+accepted_sha256 = "08ad7ae936abd86323f6de1b11fff3ff6a65e569847c0d1f369888fa50d4b35f"
 rows = ["L68"]
 source_files = ["research/chiral-vector.md", "research/annular-selector.md", "research/net-vector-lattice.md"]
 source_commit = "9e443a7"
@@ -341,6 +341,38 @@ type = '''(n R : ℕ) (V : Type*) [Fintype V] [DecidableEq V] (hn : 1 ≤ n) :
     (2 ≤ n * R → ⨅ k : Fin (n * R - 1), sparsePrefixSpace n R V (k + 2) =
       sparsePrefixSpace n R V (n * R)) ∧
     finrank ℂ (sparsePrefixSpace n R V (n * R)) = R * Fintype.card V ^ n'''
+
+[[input]]
+kind = "module"
+name = "energy_of_head"
+ref = "program-compression.l14_form"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀) (hδ : 0 < δ)
+    (κ : ∀ w, F w →L[ℂ] F w) (hn : 2 ≤ n) (hm' : m + 1 = n) (Kj : Fin n → S →L[ℂ] S)
+    (h0 : ∀ j, κ (clockPathWord z j .idle) = 0 ∧ κ (clockPathWord z j .done) = 0 ∧
+      ∀ y, κ (clockPathWord z j (.sweep y)) = 0)
+    (h1 : ∀ j (k : Fin (n - 1)), k.val + 2 ≠ n → κ (clockPathWord z j (.branch k)) = 0)
+    (hhead : ∀ j (k : Fin m), k.val + 2 = n → ∀ v v' : ↥(⨅ k, Y k),
+      ⟪((c z).branch j k).symm ⟨(Y k).subtype.lTensor (F₀ z) (f₀ ⊗ₜ ⟨(v' : S), (iInf_le Y k) v'.2⟩),
+          LinearMap.mem_range_self _ _⟩,
+        κ _ (((c z).branch j k).symm ⟨(Y k).subtype.lTensor (F₀ z) (f₀ ⊗ₜ ⟨(v : S), (iInf_le Y k) v.2⟩),
+          LinearMap.mem_range_self _ _⟩)⟫_ℂ =
+      (((1 + ((n : ℝ) + m) * δ ^ 2) / δ ^ 2 : ℝ) : ℂ) * ⟪(v' : S), Kj j v⟫_ℂ) :
+    ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
+      ⟪(v' : S), Kj j v⟫_ℂ'''
 
 [[input]]
 kind = "module"
