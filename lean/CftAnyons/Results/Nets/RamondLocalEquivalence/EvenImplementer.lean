@@ -29,7 +29,8 @@ namespace CftAnyons.IsFockRep
 /-- Let `R` have a Hilbert–Schmidt antilinear part and let `g` be a unit vector. There is a unitary
 `U` that maps the even part onto the even part and carries the product of two fields `c x` and
 `c x'` to that of `c₂ (R x)` and `c₂ (R x')`, if `x` and `x'` are orthogonal to `g` for the real
-inner product. `module: ramond-local-equivalence.unitary` -/
+inner product.
+Auxiliary to `module: ramond-local-equivalence.unitary` -/
 theorem exists_even_implementer {h h₂ F F₂ H H₂ : Type*}
     [NormedAddCommGroup h] [InnerProductSpace ℂ h] [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
@@ -86,5 +87,28 @@ theorem exists_even_implementer {h h₂ F F₂ H H₂ : Type*}
     have h₃ := hodd' z y
     rw [hy, inner_self_eq_zero, LinearIsometryEquiv.map_eq_zero_iff, hz] at h₃
     exact absurd hc.norm_vacuum (by simp [h₃])
+
+/-- Let `S` be a real-linear isometry between two one-particle spaces with a Hilbert–Schmidt
+antilinear part, and let `X` be a set of vectors that are orthogonal to a unit vector `g` for the
+real inner product. There is a unitary `W` between the even parts that carries the product of the
+fields of `S x` and `S x'` to that of the fields of `x` and `x'` for all `x` and `x'` in `X`.
+Auxiliary to `module: ramond-local-equivalence.unitary` -/
+theorem exists_even_localisation {h h₂ F F₂ H H₂ : Type*}
+    [NormedAddCommGroup h] [InnerProductSpace ℂ h] [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₂ : H₂ →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂)
+    (S : h ≃ₗᵢ[ℝ] h₂) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hS : Summable fun i ↦ ‖S (e i) + Complex.I • S (Complex.I • e i)‖ ^ 2) {g : h}
+    (hg : ‖g‖ = 1) {X : Set h} (hX : ∀ x ∈ X, (inner ℂ g x).re = 0) :
+    ∃ W : H₂ ≃ₗᵢ[ℂ] H, ∀ x ∈ X, ∀ x' ∈ X, ∀ ξ η, j₂ η = c₂ (S x) (c₂ (S x') (j₂ ξ)) →
+      j (W η) = c x (c x' (j (W ξ))) := by
+  obtain ⟨U, V, hV, hU⟩ := hc.exists_even_implementer hc₂ hj hj₂ S e hS hg
+  refine ⟨V.symm, fun x hx x' hx' ξ η h ↦ U.injective ?_⟩
+  rw [← hV, V.apply_symm_apply, h, hU x x' (hX x hx) (hX x' hx'), ← hV, V.apply_symm_apply]
 
 end CftAnyons.IsFockRep
