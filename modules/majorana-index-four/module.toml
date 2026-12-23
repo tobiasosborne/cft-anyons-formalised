@@ -8,10 +8,11 @@ source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Fermion.MajoranaIndexFour"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''No upstream row states this module: it belongs to goal G6 (audits/2026-12-23-next-goals.md §6, ruling 1 of briefs/goals-2026-12-23.md). Goal G6 (ii). majorana-two-interval.bound has the constant 1/4 as a bound; best shows that no expectation of any pair of arcs has a larger one, and unique that there is only one expectation. The statement is about the best constant of the Pimsner–Popa bound, the sense in which this library defines finite index, and in this sense only the two-interval index is four. That the inverse of the best constant is the index of Jones, Kosaki and Longo is a theorem of the literature for infinite factors; it is not claimed and not used. The isometries of the algebra of two arcs come from split-arc-algebras.isometries, since the arc algebras are not commutative (majorana-even-net.noncommutative), so not scalar.
-card applies disjoint-endomorphism-bound.main to the net; it is a bound, and that the number is four is not claimed. Literature, not used and not proved here: this net has three irreducible sectors, of spin 0, 1/2 and 1/16, and the squares 1 + 1 + 2 of their dimensions have sum 4. odd gives one next to the identity: it localises the odd part of majorana-odd-sector.two_sectors by sector-localisation.exists; that module excludes intertwiners on all proper arcs, and intertwiner-slices.extend with inner continuity carries an intertwiner on the bounded arcs to all proper arcs. The arc algebras do not depend on the vacuum vector of A, and the hypotheses on A are carried over from the net of majorana-completely-rational.net, which has the same arc algebras; F and H are in one universe because that module asks it.
-Words: the even part of the real free fermion. No identification with a net of the literature, no central charge, nothing on conjugates or on the number of all sectors.'''
+card applies disjoint-endomorphism-bound.main to the net; it is a bound, and that the number is four is not claimed. In the literature, not used and not proved here, the net of this name has three irreducible sectors, of spin 0, 1/2 and 1/16, and the squares 1 + 1 + 2 of their dimensions have sum 4. odd gives one next to the identity: it localises the odd part of majorana-odd-sector.two_sectors by sector-localisation.exists; that module excludes intertwiners on all proper arcs, and intertwiner-slices.extend with inner continuity carries an intertwiner on the bounded arcs to all proper arcs. The arc algebras do not depend on the vacuum vector of A, and the hypotheses on A are carried over from the net of majorana-completely-rational.net, which has the same arc algebras; F and H are in one universe because that module asks it.
+Words: the even part of the real free fermion. No identification with a net of the literature, no central charge, nothing on conjugates or on the number of all sectors.
+majorana-duality.haag, majorana-duality.additive, majorana-split.split and majorana-one-particle.standard are inputs for the Lean proof; the Lamport proof takes the first three from majorana-completely-rational.net.'''
 
 [[input]]
 kind = "module"
@@ -69,7 +70,7 @@ type = '''{H K₁ K₂ : Type*} [NormedAddCommGroup H]
     {π₂ : (H →L[ℂ] H) → (K₂ →L[ℂ] K₂)} (h₁ : A.IsLocallyNormalRep {J} π₁)
     (h₂ : A.IsLocallyNormalRep {J} π₂) {G : Set ProperArc} (hG : ∀ K ∈ G, K ≤ J)
     (hgen : (A.algebras J : Set (H →L[ℂ] H)) =
-      centralizer (centralizer (⋃ K ∈ G, (A.algebras K : Set (H →L[ℂ] H)))))
+      Set.centralizer (Set.centralizer (⋃ K ∈ G, (A.algebras K : Set (H →L[ℂ] H)))))
     {T : K₁ →L[ℂ] K₂} (hT : ∀ K ∈ G, ∀ a ∈ A.algebras K, T ∘L π₁ a = π₂ a ∘L T) :
     ∀ a ∈ A.algebras J, T ∘L π₁ a = π₂ a ∘L T'''
 
@@ -439,9 +440,16 @@ ref = "locally-normal-family"
 kind = "definition"
 ref = "local-mobius-net-to-circle-net"
 
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
 [[output]]
 name = "unique"
-type = '''(hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+type = '''{F H : Type u} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+    [CompleteSpace F] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} {A : CircleNet H}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
     {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
     (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
@@ -454,19 +462,25 @@ lean = "CftAnyons.eqOn_expectation_twoArcDual_majorana"
 
 [[output]]
 name = "best"
-type = '''(hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+type = '''{F H : Type u} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+    [CompleteSpace F] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} {A : CircleNet H}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
     {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
     (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ)))) :
     IsGreatest {t : ℝ | ∃ E : (H →L[ℂ] H) → (H →L[ℂ] H),
       IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E ∧
         ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → t • x ≤ E x} 4⁻¹'''
-statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra}, \dref{majorana-space}, \dref{proper-circle-arc}. Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures. Then $\frac14$ is the greatest real number $t$ for which there is a normal conditional expectation $E$ \dref{normal-expectation} of $\TwoArcDual{A}{I_1}{I_2}$ onto $\TwoArcAlg{A}{I_1}{I_2}$ \dref{two-arc-dual}, \dref{two-arc-algebra} with $tx\le E(x)$ for every $x\ge0$ in $\TwoArcDual{A}{I_1}{I_2}$.'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra}, \dref{majorana-space}, \dref{proper-circle-arc}. Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures. Then $\frac14$ is the greatest real number $t$ for which there is a normal conditional expectation $E$ \dref{normal-expectation} of $\TwoArcDual{A}{I_1}{I_2}$ onto $\TwoArcAlg{A}{I_1}{I_2}$ \dref{two-arc-dual}, \dref{two-arc-algebra} with $tx\le E(x)$ for every $x\ge0$ in $\TwoArcDual{A}{I_1}{I_2}$ \dref{loewner-order}.'''
 lean = "CftAnyons.isGreatest_inv_four_majorana"
 
 [[output]]
 name = "card"
-type = '''(hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+type = '''{F H : Type u} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+    [CompleteSpace F] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} {A : CircleNet H}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
     {ι : Type*} {ρ : ι → (H →L[ℂ] H) → (H →L[ℂ] H)} (hρ : ∀ i, A.IsTransportable (ρ i))
     (hd : Pairwise fun i j ↦ A.AreDisjoint (ρ i) (ρ j)) : Finite ι ∧ Nat.card ι ≤ 4'''
@@ -475,7 +489,10 @@ lean = "CftAnyons.finite_and_card_le_four_majorana"
 
 [[output]]
 name = "odd"
-type = '''(hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+type = '''{F H : Type u} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+    [CompleteSpace F] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} {A : CircleNet H}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
     {I : ProperArc} (hI : I.IsBounded) :
     ∃ ρ : (H →L[ℂ] H) → (H →L[ℂ] H), A.IsLocalisedIn ρ I ∧ A.IsTransportable ρ ∧
