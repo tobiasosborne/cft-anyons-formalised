@@ -203,6 +203,7 @@ import CftAnyons.Defs.TensorPower
 import CftAnyons.Defs.TensorSlots
 import CftAnyons.Defs.ThermalDefect
 import CftAnyons.Defs.ThermallyContinuous
+import CftAnyons.Defs.TimeResolutionCriterion
 import CftAnyons.Defs.TimeResolutionFamily
 import CftAnyons.Defs.TimeTranslate
 import CftAnyons.Defs.TraceFormCore
@@ -261,6 +262,7 @@ import CftAnyons.ForMathlib.ClosedRealSubspace
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompletionOperator
+import CftAnyons.ForMathlib.CompressedProgram
 import CftAnyons.ForMathlib.CompressionClosed
 import CftAnyons.ForMathlib.CompressionCommute
 import CftAnyons.ForMathlib.CompressionReducing
@@ -631,7 +633,6 @@ import CftAnyons.Results.Fusion.LatticeRingHeat
 import CftAnyons.Results.Fusion.LatticeSchedule
 import CftAnyons.Results.Fusion.LatticeStageTower
 import CftAnyons.Results.Fusion.LatticeTimeWidth
-import CftAnyons.Results.Fusion.LatticeTimeWidth.Code
 import CftAnyons.Results.Fusion.LatticeVacuumLimit
 import CftAnyons.Results.Fusion.LatticeVectorTower
 import CftAnyons.Results.Fusion.LayeredHeat
@@ -661,6 +662,7 @@ import CftAnyons.Results.Fusion.SectorIntervalAlgebras
 import CftAnyons.Results.Fusion.SectorSchedule
 import CftAnyons.Results.Fusion.SectorSiteCode
 import CftAnyons.Results.Fusion.SectorStageTower
+import CftAnyons.Results.Fusion.SectorTimeWidth
 import CftAnyons.Results.Fusion.SiteClockHamiltonian
 import CftAnyons.Results.Fusion.SiteSpinLift
 import CftAnyons.Results.Fusion.SphericalTrace
