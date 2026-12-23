@@ -74,4 +74,52 @@ theorem eq_of_cutSize_pos {V E A : Type*} [Fintype V] [Fintype E] {s t : E → V
   · simpa using (Finset.ext_iff.1 h x).2 (Finset.mem_univ x)
   · simp [cutSize, hθ]
 
+/-- If every vertex moves the same nonzero label once, in the order `π`, then after `l` moves the
+occupied registers are those of the edges between the first `l` vertices and the others. -/
+theorem card_filter_sum_ne_zero {V E A : Type*} [Fintype V] [DecidableEq V] [Fintype E]
+    [AddCommGroup A] [DecidableEq A] {n : ℕ} (s t : E → V) (π : Fin n ≃ V) {q : A} (hq : q ≠ 0)
+    (l : ℕ) : (Finset.univ.filter fun e ↦ (∑ m : Fin n, if m.val < l then
+      (if s e = π m then q else 0) - (if t e = π m then q else 0) else 0) ≠ 0).card =
+      cutSize s t (Finset.univ.filter fun v ↦ (π.symm v).val < l) := by
+  have h (x : V) : (∑ m : Fin n, if m.val < l then (if x = π m then q else 0) else 0) =
+      if (π.symm x).val < l then q else 0 := by
+    rw [Finset.sum_eq_single (π.symm x)]
+    · simp
+    · intro m _ hm
+      rw [ite_eq_right fun h : x = π m ↦ hm (by simp [h]), ite_self]
+    · simp
+  rw [cutSize]
+  congr 1
+  refine Finset.filter_congr fun e _ ↦ ?_
+  have h2 : (∑ m : Fin n, if m.val < l then
+      (if s e = π m then q else 0) - (if t e = π m then q else 0) else 0) =
+      (if (π.symm (s e)).val < l then q else 0) - if (π.symm (t e)).val < l then q else 0 := by
+    rw [← h, ← h, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun m _ ↦ by split_ifs <;> simp
+  rw [h2]
+  simp only [Finset.mem_filter_univ]
+  split_ifs with h3 h4 h4 <;> simp [h3, h4, hq]
+
+/-- A sum over the words in which every vertex occurs once, whose terms vanish unless all labels
+agree, is a sum over the orders of the vertices and one label. -/
+theorem sum_bijective_words {V A M : Type*} [Fintype V] [DecidableEq V] [Fintype A]
+    [AddCommMonoid M] {n : ℕ} [NeZero n] (F : (Fin n → V × A) → M)
+    (hF : ∀ p, (Function.Bijective fun m ↦ (p m).1) → (∃ m m', (p m).2 ≠ (p m').2) → F p = 0) :
+    ∑ p, (open scoped Classical in if Function.Bijective fun m ↦ (p m).1 then F p else 0) =
+      ∑ π : Fin n ≃ V, ∑ q, F fun m ↦ (π m, q) := by
+  classical
+  rw [← Fintype.sum_prod_type']
+  refine (Fintype.sum_of_injective (fun (x : (Fin n ≃ V) × A) m ↦ (x.1 m, x.2)) ?_ _ _ ?_ ?_).symm
+  · intro x y hxy
+    refine Prod.ext (Equiv.ext fun m ↦ (Prod.ext_iff.1 (congrFun hxy m)).1) ?_
+    exact (Prod.ext_iff.1 (congrFun hxy 0)).2
+  · intro p hp
+    split_ifs with h
+    · refine hF p h ?_
+      by_contra! h1
+      exact hp ⟨(.ofBijective _ h, (p 0).2), funext fun m ↦ Prod.ext rfl (h1 0 m)⟩
+    · rfl
+  · intro x
+    rw [ite_eq_left x.1.bijective]
+
 end CftAnyons

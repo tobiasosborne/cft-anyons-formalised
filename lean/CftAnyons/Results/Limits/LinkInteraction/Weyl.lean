@@ -252,6 +252,18 @@ theorem sum_weylCoeff_smul (K : EuclideanSpace ℂ (V → Fin d) →L[ℂ] Eucli
           exact ha (by ext v; simp)
         · simp
 
+omit [NeZero d] in
+/-- A scalar in every factor of an ordered product. -/
+theorem prod_reverse_smul {α : Type*} (c : ℂ)
+    (f : α → EuclideanSpace ℂ (V → Fin d) →L[ℂ] EuclideanSpace ℂ (V → Fin d)) (L : List α) :
+    (L.map fun v ↦ c • f v).reverse.prod = c ^ L.length • (L.map f).reverse.prod := by
+  induction L with
+  | nil => simp
+  | cons v L ih =>
+    rw [List.map_cons, List.reverse_cons, List.prod_append, ih, List.prod_singleton,
+      smul_mul_smul_comm, List.map_cons, List.reverse_cons, List.prod_append, List.prod_singleton,
+      List.length_cons, pow_succ]
+
 /-- The product of the Weyl operators at the letters of a list without repetition. The first letter
 of the list acts first. -/
 theorem prod_reverse_weylWord (h : V → Fin d × Fin d) {L : List V} (hL : L.Nodup) :

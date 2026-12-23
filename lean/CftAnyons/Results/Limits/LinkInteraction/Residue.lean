@@ -27,14 +27,19 @@ theorem circleIntegral_sum_smul {ι F : Type*} [NormedAddCommGroup F] [NormedSpa
     ((hf p hp).smul continuousOn_const).circleIntegrable hR]
   exact Finset.sum_congr rfl fun p _ ↦ circleIntegral.integral_smul_const _ _ _ _
 
+/-- No natural number lies on the circle of radius `1 / 2`. -/
+theorem sub_natCast_ne_zero {w : ℂ} (hw : w ∈ sphere (0 : ℂ) (1 / 2)) (k : ℕ) : w - k ≠ 0 := by
+  intro h
+  rw [mem_sphere_zero_iff_norm, sub_eq_zero.1 h, Complex.norm_natCast] at hw
+  have h2 : ((2 * k : ℕ) : ℝ) = (1 : ℕ) := by push_cast; linarith
+  have := Nat.cast_injective h2
+  lia
+
 /-- The inverse differences to natural numbers are continuous on the circle of radius `1 / 2`. -/
 theorem continuousOn_prod_inv_sub_natCast {ι : Type*} (s : Finset ι) (b : ι → ℕ) :
     ContinuousOn (fun w : ℂ ↦ ∏ l ∈ s, (w - b l)⁻¹) (sphere 0 (1 / 2)) := by
-  refine continuousOn_finsetProd _ fun l _ ↦ (by fun_prop : ContinuousOn _ _).inv₀ fun w hw h ↦ ?_
-  rw [mem_sphere_zero_iff_norm, sub_eq_zero.1 h, Complex.norm_natCast] at hw
-  have h2 : ((2 * b l : ℕ) : ℝ) = (1 : ℕ) := by push_cast; linarith
-  have := Nat.cast_injective h2
-  lia
+  exact continuousOn_finsetProd _ fun l _ ↦
+    (by fun_prop : ContinuousOn _ _).inv₀ fun w hw ↦ sub_natCast_ne_zero hw _
 
 /-- The residue at zero of the product of the inverse differences to the cost `b l`, where only the
 first cost vanishes. -/
