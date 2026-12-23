@@ -355,6 +355,7 @@ import CftAnyons.ForMathlib.IntertwiningIsometry
 import CftAnyons.ForMathlib.InvariantAdjoin
 import CftAnyons.ForMathlib.InvariantClosureProjection
 import CftAnyons.ForMathlib.IsometricTowerRep
+import CftAnyons.ForMathlib.IsometryApproximants
 import CftAnyons.ForMathlib.IsometryBlockExp
 import CftAnyons.ForMathlib.IsometryCoding
 import CftAnyons.ForMathlib.IsometryCompression
@@ -960,6 +961,7 @@ import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.FixedArcImplementers
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.CommonCodeLifts
+import CftAnyons.Results.Nets.CriticalIsingRing
 import CftAnyons.Results.Nets.DisjointEndomorphismBound
 import CftAnyons.Results.Nets.FourPointDiffeo
 import CftAnyons.Results.Nets.HeatWeightSpaces
@@ -972,6 +974,10 @@ import CftAnyons.Results.Nets.MajoranaDuality.WeakLimit
 import CftAnyons.Results.Nets.MajoranaRingHeat
 import CftAnyons.Results.Nets.MajoranaRingHeat.DiagonalLimit
 import CftAnyons.Results.Nets.MajoranaRingHeat.Modes
+import CftAnyons.Results.Nets.MajoranaRingLimitNet
+import CftAnyons.Results.Nets.MajoranaRingLimitNet.Interaction
+import CftAnyons.Results.Nets.MajoranaRingLimitNet.UniformlyLocal
+import CftAnyons.Results.Nets.MajoranaRingNet
 import CftAnyons.Results.Nets.MajoranaSpaceRigidity
 import CftAnyons.Results.Nets.MovingSector
 import CftAnyons.Results.Nets.SectorMoveDefect
