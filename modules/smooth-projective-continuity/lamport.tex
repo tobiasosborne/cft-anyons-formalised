@@ -1,0 +1,105 @@
+\modulehead{smooth-projective-continuity}{Projective continuity along smooth families is continuity in the smooth topology}
+\begin{statement}
+\par\texttt{iff}. Let $g\mapsto U(g)$ be a map from $\CircDiff$ \dref{circle-diffeo-group} to the unitaries of a complex Hilbert space $H$ \dref{unitary}. It is projectively continuous
+\dref{circle-net-projective-continuity} if and only if the following sequence condition holds. Let $g_k\in\CircDiff$ and let $f_k\colon\RR\to\RR$ be smooth, $k\in\NN$. Let $g_\infty\in\CircDiff$ and let $f_\infty\colon\RR\to\RR$ be
+smooth. Let $g_k(\TurnPt{t})=\TurnPt{f_k(t)}$ and $g_\infty(\TurnPt{t})=\TurnPt{f_\infty(t)}$ for all $k$ and $t$ \dref{circle-turn-point}, and for every $i\in\NN$ let $f_k^{(i)}\to f_\infty^{(i)}$ uniformly on $\RR$ as
+$k\to\infty$. Then $\abs{\ip{\eta}{U(g_k)\xi}}\to\abs{\ip{\eta}{U(g_\infty)\xi}}$ for all $\xi,\eta\in H$.
+\end{statement}
+
+\begin{proof}
+The interface writes $g_0,f_0$ for the limit; here it is $g_\infty,f_\infty$, and the sequence starts at $k=0$, as in the Lean type.
+Fix $\xi,\eta\in H$ and let $v(g)=\abs{\ip{\eta}{U(g)\xi}}$ for $g\in\CircDiff$. Smooth at a point $p$ means: for every $m\in\NN$, $m$ times continuously differentiable in a neighbourhood of $p$, which may depend on $m$. Let $D^i$ be the
+$i$-th Fréchet derivative, an $i$-linear form, normed with the maximum norm on $\RR\times\RR$. Say that $f\colon\RR\to\RR$ describes $g\in\CircDiff$ if $g(\TurnPt{t})=\TurnPt{f(t)}$ for all $t\in\RR$.
+
+\step{1}{1} Every point of the circle is $\TurnPt{t}$ for some $t\in\RR$. For $s,t\in\RR$, $\TurnPt{s}=\TurnPt{t}$ implies $s-t\in\ZZ$.
+\pf The Cayley map is a bijection of the circle onto the unit circle and takes $\TurnPt{t}$ to $\ee^{2\pi\ii t}$ \dref{circle-turn-point}. Every complex number of modulus $1$ has this form, and $\ee^{2\pi\ii(s-t)}=1$ only if $s-t\in\ZZ$.
+
+\step{1}{2} If $f$ describes $g\in\CircDiff$ and $g'\in\CircDiff$, then $g=g'$.
+\pf $g(\TurnPt{t})=\TurnPt{f(t)}=g'(\TurnPt{t})$ for all $t$, and these are all points by step 1. Elements of $\CircDiff$ are maps of the circle \dref{circle-diffeo-group}.
+
+\step{1}{3} If $f$ is continuous and describes $g\in\CircDiff$, then $f(t+1)=f(t)+1$ for all $t\in\RR$.
+\pf By \dref{circle-diffeo-group} there is a continuous $\varphi\colon\RR\to\RR$ that describes $g$, with $\varphi(t+1)=\varphi(t)+1$. By step 1 $f(t)-\varphi(t)\in\ZZ$ for all $t$. A continuous function on $\RR$ with integer
+values is constant. So $f=\varphi+c$ with a constant $c$.
+
+\step{1}{4} There is a smooth $\chi\colon\RR\to\RR$ with $\chi(1)=1$ and $\chi(x)=0$ for $x\le\frac12$ and for $x\ge2$, such that $\sup\abs{\chi^{(l)}}<\infty$ for every $l\in\NN$.
+\pf Let $\rho(x)=\ee^{-1/x}$ for $x>0$ and $\rho(x)=0$ for $x\le0$, a smooth function. Let $\chi(x)=\ee^8\rho(x-\frac34)\rho(\frac54-x)$. Then $\chi(1)=\ee^8\ee^{-4}\ee^{-4}=1$ and $\chi=0$ outside $(\frac34,\frac54)$. So
+$\chi^{(l)}$ is continuous and vanishes outside $[\frac34,\frac54]$, hence is bounded.
+
+\step{1}{5} Let $e_k\colon\RR\to\RR$, $k\in\NN$, be smooth with $\abs{e_k^{(i)}(t)}\le2^{-k^2}$ for all $k\in\NN$, $i\le k$ and $t\in\RR$. Let $\chi$ be as in step 4 and $\Phi_k(s,t)=\chi(2^ks)e_k(t)$ for $s,t\in\RR$. Then
+$E(s,t)=\sum_{k\in\NN}\Phi_k(s,t)$ converges for all $s,t$ and $E$ is smooth on $\RR\times\RR$. Moreover $E(0,t)=0$, and $E(2^{-j},t)=e_j(t)$ for all $j\in\NN$ and $t\in\RR$.
+
+\step{2}{1} Let $i\in\NN$ and $C_i=2^i\max_{l\le i}\sup\abs{\chi^{(l)}}$. Then $\norm{D^i\Phi_k(s,t)}\le C_i2^{-k}$ for all $k\ge i+1$ and $s,t\in\RR$.
+\pf Let $v_r=(\sigma_r,\tau_r)$, $1\le r\le i$, have norm at most $1$. The function $(s,t)\mapsto\chi(2^ks)$ is $\chi$ after the linear form $(s,t)\mapsto2^ks$, and $(s,t)\mapsto e_k(t)$ is $e_k$ after a linear form. So the
+product rule gives
+\[D^i\Phi_k(s,t)[v_1,\dots,v_i]=\sum_J2^{k\abs J}\chi^{(\abs J)}(2^ks)\,e_k^{(i-\abs J)}(t)\prod_{r\in J}\sigma_r\prod_{r\notin J}\tau_r\]
+with the sum over the $2^i$ subsets $J$ of $\{1,\dots,i\}$, where $\abs J$ is the number of elements. Here $2^{k\abs J}\le2^{ki}$, $\abs{\chi^{(\abs J)}}\le2^{-i}C_i$, $\abs{\sigma_r},\abs{\tau_r}\le1$, and
+$\abs{e_k^{(i-\abs J)}(t)}\le2^{-k^2}$ because $i-\abs J\le i\le k$. So the sum is at most $C_i2^{ki-k^2}$ in absolute value, and $k^2-ki=k(k-i)\ge k$.
+
+\step{2}{2} For all $a,b\in\NN$ the series $P_{a,b}=\sum_k\partial_s^a\partial_t^b\Phi_k$ converges at every point, its sum is continuous on $\RR\times\RR$, and it can be integrated term by term over every compact interval in $s$ or in $t$.
+\pf Let $i=a+b$. The value of $\partial_s^a\partial_t^b\Phi_k$ at $(s,t)$ is $D^i\Phi_k(s,t)$ on $i$ vectors $(1,0)$ or $(0,1)$ of norm $1$. By $\langle2\rangle1$ it is at most $C_i2^{-k}$ in absolute value for $k\ge i+1$. As
+$\sum_k2^{-k}<\infty$, the terms with $k\ge i+1$ form a uniformly convergent series of continuous functions. The finitely many other terms are continuous.
+
+\step{2}{3} $E$ converges everywhere and is smooth on $\RR\times\RR$.
+\pf $E=P_{0,0}$ converges by $\langle2\rangle2$. Let $a,b\in\NN$. By $\langle2\rangle2$ and the fundamental theorem of calculus for each term, $P_{a,b}(s,t)-P_{a,b}(0,t)=\int_0^sP_{a+1,b}(x,t)\,dx$ and
+$P_{a,b}(s,t)-P_{a,b}(s,0)=\int_0^tP_{a,b+1}(s,x)\,dx$. The integrands are continuous, so $\partial_sP_{a,b}=P_{a+1,b}$ and $\partial_tP_{a,b}=P_{a,b+1}$. By induction on the order, all partial derivatives of
+$E$ of all orders exist and are among the continuous functions $P_{a,b}$. So $E$ is smooth.
+
+\step{2}{4} $E(0,t)=0$ and $E(2^{-j},t)=e_j(t)$ for $j\in\NN$ and $t\in\RR$.
+\pf $\chi(0)=0$ by step 4, so all terms of $E(0,t)$ vanish. For $k\ne j$, $2^k2^{-j}\ge2$ or $2^k2^{-j}\le\frac12$, so $\Phi_k(2^{-j},t)=0$ by step 4. The term with $k=j$ is $\chi(1)e_j(t)=e_j(t)$.
+
+\qedstep{2} \pf $\langle2\rangle3$ and $\langle2\rangle4$.
+
+\step{1}{6} Let $U$ be projectively continuous. Let $g_\infty\in\CircDiff$ be described by a smooth $f_\infty$. For $j\in\NN$ let $g'_j\in\CircDiff$ be described by $f_\infty+e_j$, where the $e_j$ are as in step 5. Then
+$v(g'_j)\to v(g_\infty)$ as $j\to\infty$.
+
+\step{2}{1} Let $S=\{0\}\cup\{2^{-j}:j\in\NN\}\subseteq\RR^1=\RR$ and $F(s,t)=f_\infty(t)+E(s,t)$ with $E$ from step 5. Then $F$ is smooth at every point of $\RR^1\times\RR$, $F(0,\cdot)=f_\infty$, and
+$F(2^{-j},\cdot)=f_\infty+e_j$ for $j\in\NN$.
+\pf Step 5, and $f_\infty$ is smooth.
+
+\step{2}{2} For every $s\in S$ there is an element of $\CircDiff$ that is described by $F(s,\cdot)$. Choose one and call it $h_s$. Then $h_0=g_\infty$ and $h_{2^{-j}}=g'_j$ for $j\in\NN$.
+\pf By $\langle2\rangle1$ $g_\infty$ is described by $F(0,\cdot)$ and $g'_j$ by $F(2^{-j},\cdot)$, which gives existence. The equalities hold by step 2.
+
+\step{2}{3} The function $s\mapsto v(h_s)$ is continuous on $S$.
+\pf \dref{circle-net-projective-continuity} with $n=1$, $S$, $F$ and $h$, by $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\qedstep{2} \pf $2^{-j}\to0$ in $S$. So $v(g'_j)=v(h_{2^{-j}})\to v(h_0)=v(g_\infty)$ by $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\step{1}{7} If $U$ is projectively continuous, the sequence condition holds.
+
+\step{2}{1} Let $g_k,f_k,g_\infty,f_\infty$ be as in the sequence condition. It suffices to find, for every sequence $(n_j)_{j\in\NN}$ in $\NN$ with $n_j\to\infty$, indices $m_j\in\NN$ with $v(g_{n_{m_j}})\to v(g_\infty)$ as $j\to\infty$.
+\pf If $v(g_k)\not\to v(g_\infty)$, there are $\varepsilon>0$ and a sequence $n_j\to\infty$ with $\abs{v(g_{n_j})-v(g_\infty)}\ge\varepsilon$ for all $j$. Then no $m_j$ as described exist.
+
+\step{2}{2} Let $n_j\to\infty$. For every $j\in\NN$ there is $m_j\in\NN$ with $\abs{f_{n_{m_j}}^{(i)}(t)-f_\infty^{(i)}(t)}\le2^{-j^2}$ for all $i\le j$ and $t\in\RR$.
+\pf For each of the finitely many $i\le j$ there is $K_i$ such that $\abs{f_k^{(i)}(t)-f_\infty^{(i)}(t)}\le2^{-j^2}$ for all $k\ge K_i$ and all $t$, by uniform convergence. As $n_m\to\infty$ for $m\to\infty$, there is $m_j$ with $n_{m_j}\ge\max_{i\le j}K_i$.
+
+\step{2}{3} $v(g_{n_{m_j}})\to v(g_\infty)$ as $j\to\infty$.
+\pf Let $e_j=f_{n_{m_j}}-f_\infty$. It is smooth with $e_j^{(i)}=f_{n_{m_j}}^{(i)}-f_\infty^{(i)}$. So the $e_j$ are as in step 5 by $\langle2\rangle2$, and $g'_j=g_{n_{m_j}}$ is described by $f_\infty+e_j=f_{n_{m_j}}$. Apply step 6.
+
+\qedstep{2} \pf $\langle2\rangle1$, $\langle2\rangle2$ and $\langle2\rangle3$, for all $\xi,\eta$.
+
+\step{1}{8} Let $n\in\NN$, $S\subseteq\RR^n$ and $F\colon\RR^n\times\RR\to\RR$ smooth at each point of $S\times\RR$. For $i\in\NN$ let $F_0=F$ and let $F_{i+1}(x,t)$ be the derivative of $F_i(x,\cdot)$ at $t$ if it exists, and $0$ otherwise. Then
+every $F_i$ is smooth at each point of $S\times\RR$. For $x\in S$ the function $F(x,\cdot)$ is smooth on $\RR$ with $i$-th derivative $F_i(x,\cdot)$.
+\pf Induction on $i$; the case $i=0$ is the assumption. Let $F_i$ be smooth at $p\in S\times\RR$. There is an open neighbourhood $N$ of $p$ on which $F_i$ is continuously differentiable. By the chain rule $F_{i+1}(x,t)=DF_i(x,t)[(0,1)]$ for
+$(x,t)\in N$. For every $m$ the function $F_i$ is $m+1$ times continuously differentiable near $p$, so $DF_i[(0,1)]$ is $m$ times continuously differentiable near $p$. So $F_{i+1}$ is smooth at $p$. Let $x\in S$. At every
+$(x,t)$, $t\in\RR$, $F_i$ is differentiable. So $F_i(x,\cdot)$ is differentiable on $\RR$ with derivative $F_{i+1}(x,\cdot)$ for every $i$, which is the last claim.
+
+\step{1}{9} Let $n$, $S$, $F$, $F_i$ be as in step 8, $s\in S$, $i\in\NN$ and $\varepsilon>0$. There is a neighbourhood $V$ of $s$ in $S$ with $\abs{F_i(x,u)-F_i(s,u)}<\varepsilon$ for all $x\in V$ and $u\in[0,1]$.
+\pf Let $t\in[0,1]$. By step 8 $F_i$ is continuous at $(s,t)$. So there are a neighbourhood $V_t$ of $s$ in $S$ and an open neighbourhood $W_t$ of $t$ in $\RR$ with $\abs{F_i(x,u)-F_i(s,t)}<\varepsilon/2$ for $x\in V_t$ and $u\in W_t$. This holds
+for $x=s$ too, so $\abs{F_i(x,u)-F_i(s,u)}<\varepsilon$ for $x\in V_t$ and $u\in W_t$. As $[0,1]$ is compact, it is covered by finitely many $W_t$. Let $V$ be the intersection of the corresponding $V_t$.
+
+\step{1}{10} Let $n$, $S$, $F$, $F_i$ be as in step 8, and for $s\in S$ let $h_s\in\CircDiff$ be described by $F(s,\cdot)$. Let $s,s_k\in S$ for $k\in\NN$ with $s_k\to s$. Then $F_i(s_k,\cdot)\to F_i(s,\cdot)$ uniformly on $\RR$ for every $i\in\NN$.
+\pf Let $x\in S$. By step 8 $F(x,\cdot)$ and $F(s,\cdot)$ are smooth, and they describe $h_x$ and $h_s$. By step 3 $\delta_x(t)=F(x,t)-F(s,t)$ satisfies $\delta_x(t+1)=\delta_x(t)$ for all $t$. Differentiating $i$ times, we see that
+$\delta_x^{(i)}=F_i(x,\cdot)-F_i(s,\cdot)$ (step 8) has period $1$. So the bound of step 9 for $u\in[0,1]$ holds for all $u\in\RR$ and $x\in V$. As $s_k\to s$ in $S$, $s_k\in V$ for all large $k$.
+
+\step{1}{11} If the sequence condition holds, $U$ is projectively continuous.
+\pf Let $n$, $S$, $F$ and $h$ be as in \dref{circle-net-projective-continuity}. The space $S\subseteq\RR^n$ is metrizable, so $s\mapsto v(h_s)$ is continuous on $S$ if $v(h_{s_k})\to v(h_s)$ for all $s,s_k\in S$ with $s_k\to s$. Let
+$s_k\to s$ in $S$. Use the sequence condition with $g_k=h_{s_k}$, $f_k=F(s_k,\cdot)$, $g_\infty=h_s$ and $f_\infty=F(s,\cdot)$. The functions are smooth by step 8, they describe the $g_k$ and $g_\infty$ by assumption on $h$, and
+$f_k^{(i)}=F_i(s_k,\cdot)\to F_i(s,\cdot)=f_\infty^{(i)}$ uniformly on $\RR$ for every $i$ by steps 8 and 10. So $v(h_{s_k})\to v(h_s)$. This holds for all $\xi,\eta\in H$.
+
+\qedstep{1} \pf Steps 7 and 11.
+\end{proof}
+
+\begin{remark}
+That $U(g)$ is unitary, a group law or a net are not used. Neither is that the maps $f_k$ of the sequence condition are increasing or commute with the shift by one; the second follows from step 3.
+In Lean, steps $\langle2\rangle2$ and $\langle2\rangle3$ of step 5 are \texttt{contDiff\_tsum\_of\_eventually} with the bound of $\langle2\rangle1$.
+\end{remark}
