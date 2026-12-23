@@ -140,7 +140,6 @@ import CftAnyons.Defs.NetIntertwiner
 import CftAnyons.Defs.NeutralRing
 import CftAnyons.Defs.NoEscape
 import CftAnyons.Defs.NormalMap
-import CftAnyons.Defs.ObjectWord
 import CftAnyons.Defs.PairWindow
 import CftAnyons.Defs.PairWord
 import CftAnyons.Defs.PastedRepresentation
@@ -207,6 +206,7 @@ import CftAnyons.Defs.TimeResolutionFamily
 import CftAnyons.Defs.TimeTranslate
 import CftAnyons.Defs.TraceFormCore
 import CftAnyons.Defs.TraceNorm
+import CftAnyons.Defs.TraceNormTransport
 import CftAnyons.Defs.TransitionGate
 import CftAnyons.Defs.TransitionProfiles
 import CftAnyons.Defs.TrialTest
@@ -433,6 +433,7 @@ import CftAnyons.ForMathlib.UnitaryExponential
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.UnitaryListConjugation
 import CftAnyons.ForMathlib.UnitaryOfRealIsometry
+import CftAnyons.ForMathlib.UnitaryTransport
 import CftAnyons.ForMathlib.WeakCoefficientLimit
 import CftAnyons.ForMathlib.VonNeumannAlgebra
 import CftAnyons.ForMathlib.VonNeumannAlgebraFactorization
@@ -510,9 +511,11 @@ import CftAnyons.Results.Carrier.SectorClockLocal.Gates
 import CftAnyons.Results.Carrier.SectorClockLocal.Terms
 import CftAnyons.Results.Carrier.SectorClockMoves
 import CftAnyons.Results.Carrier.SectorClockMoves.Core
+import CftAnyons.Results.Carrier.SectorLowerBound
 import CftAnyons.Results.Carrier.SectorSiteForm
 import CftAnyons.Results.Carrier.SectorSpinHeat
 import CftAnyons.Results.Carrier.SectorWordCoordinates
+import CftAnyons.Results.Carrier.SectorWordLimit
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage
 import CftAnyons.Results.Carrier.SelectorAssembly.Lift
