@@ -5,7 +5,6 @@ Authors: Tobias Osborne
 -/
 module
 
-public import CftAnyons.Results.Fusion.BendFullTurn
 public import CftAnyons.Results.Fusion.RingRotation
 public import CftAnyons.Defs.RingHamiltonian
 public import CftAnyons.Results.Fusion.SeamPath
