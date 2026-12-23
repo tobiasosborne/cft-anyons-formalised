@@ -253,6 +253,8 @@ import CftAnyons.ForMathlib.AddCircleLift
 import CftAnyons.ForMathlib.AddCircleTentSum
 import CftAnyons.ForMathlib.AlgHomNormBound
 import CftAnyons.ForMathlib.AnticommutingKernels
+import CftAnyons.ForMathlib.AntilinearPartSum
+import CftAnyons.ForMathlib.AntiperiodicPlateau
 import CftAnyons.ForMathlib.AntiperiodicRoots
 import CftAnyons.ForMathlib.BoundedListBlocks
 import CftAnyons.ForMathlib.CategoryTheory.AdjunctionOfExistsUnique
@@ -323,6 +325,7 @@ import CftAnyons.ForMathlib.FiniteRankWeakLimit
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FinsetCut
 import CftAnyons.ForMathlib.FourierAffine
+import CftAnyons.ForMathlib.FourierCoeffDecay
 import CftAnyons.ForMathlib.FourierCorrelation
 import CftAnyons.ForMathlib.FourierDilation
 import CftAnyons.ForMathlib.FourierHilbertBasisVolume
@@ -902,6 +905,7 @@ import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.PoissonTail
 import CftAnyons.Results.Nets.RealCommutantCriterion
+import CftAnyons.Results.Nets.RamondLocalEquivalence.EvenImplementer
 import CftAnyons.Results.Nets.ReferenceSectorCopy
 import CftAnyons.Results.Nets.ReferenceVacuumCopy
 import CftAnyons.Results.Nets.RefinementGates
