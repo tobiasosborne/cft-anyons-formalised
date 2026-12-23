@@ -326,6 +326,7 @@ import CftAnyons.ForMathlib.HeatReducingSubspace
 import CftAnyons.ForMathlib.HeatTrace
 import CftAnyons.ForMathlib.HeatTraceEigenbasis
 import CftAnyons.ForMathlib.HilbertBasisDiagonal
+import CftAnyons.ForMathlib.HilbertBasisDiagonalConj
 import CftAnyons.ForMathlib.HilbertBasisWeightedShift
 import CftAnyons.ForMathlib.IndicatorCfc
 import CftAnyons.ForMathlib.InnerMapIsometry
@@ -358,6 +359,7 @@ import CftAnyons.ForMathlib.ListProdCommute
 import CftAnyons.ForMathlib.LocallyFiniteInterior
 import CftAnyons.ForMathlib.LpDiagonal
 import CftAnyons.ForMathlib.MomentInterpolation
+import CftAnyons.ForMathlib.MonotoneEigenbasis
 import CftAnyons.ForMathlib.LpAdjoint
 import CftAnyons.ForMathlib.LpAeEqZero
 import CftAnyons.ForMathlib.LpBlochTransform
