@@ -721,6 +721,7 @@ import CftAnyons.Results.Fusion.ObjectWords
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
 import CftAnyons.Results.Fusion.PairUnitary
 import CftAnyons.Results.Fusion.PunctureProjection
+import CftAnyons.Results.Fusion.RamondSectorsRealised
 import CftAnyons.Results.Fusion.RefinementStep
 import CftAnyons.Results.Fusion.RingLocality
 import CftAnyons.Results.Fusion.RingOfBlocks
