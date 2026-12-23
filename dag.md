@@ -379,7 +379,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [sector-site-code](modules/sector-site-code/module.toml) | The site code is the idle comparison of the ring Hamiltonian | L68 | charged-group-code | none | verified (Lamport review waived) |
 | [sector-spin-heat](modules/sector-spin-heat/module.toml) | Heat of the spins of a sector | L68, L41 | extended-trace-norm, trace-norm | none | verified (Lamport review waived) |
 | [sector-lower-bound](modules/sector-lower-bound/module.toml) | A lower bound of the ring Hamiltonian with charged letters at every puncture | L68 | all-puncture-lower-bound, kernel-multiplicity-bound, nested-block-bend, ring-of-blocks, sector-clock-chart, sector-clock-form, sector-clock-local, sparse-program, stage-algebra | mathlib-tensor-orthonormal-basis, mathlib-exp-series-calculus | accepted |
-| [sector-word-limit](modules/sector-word-limit/module.toml) | Heat, time and low band of the ring Hamiltonian at a listed puncture | L68 | sector-clock-chart, sector-clock-form, sector-clock-local, selector-assembly, selector-band, sparse-code, sparse-program, trace-norm | mathlib-tensor-orthonormal-basis, mathlib-exp-series-calculus, mathlib-selfadjoint-eigenbasis | accepted |
+| [sector-word-limit](modules/sector-word-limit/module.toml) | Heat, time and low band of the ring Hamiltonian at a listed puncture | L68 | program-compression, sector-clock-chart, sector-clock-form, sector-clock-local, selector-assembly, selector-band, sparse-code, sparse-program, trace-norm | mathlib-tensor-orthonormal-basis, mathlib-exp-series-calculus, mathlib-selfadjoint-eigenbasis | accepted |
 | [sector-ring-heat](modules/sector-ring-heat/module.toml) | Heat, real times and rotation on the comparison maps of the sectors | L68, L41, L38 | charged-group-code, nested-block-bend, probe-trials, ring-dimension-bound, ring-of-blocks, sector-lower-bound, sector-site-code, sector-spin-heat, sector-word-limit | none | accepted (Lamport review waived) |
 | [sector-scaling-limit](modules/sector-scaling-limit/module.toml) | The scaling limit of one sector | L68, L42, L57 | bare-rotation-limit, extended-trace-norm, heat-functions, hilbert-direct-limit, observable-limit-irreducible, vector-heat-limit, vector-limit | none | verified (Lamport review waived) |
 | [sector-lattice-limit](modules/sector-lattice-limit/module.toml) | The lattice half of the theorem for a finite list of sectors | L68, L41, L42 | puncture-projection, sector-ring-heat, sector-scaling-limit, sector-site-form, sector-spin-heat, sector-stage-tower, stage-rotation | none | accepted (Lamport review waived) |
@@ -1677,6 +1677,7 @@ graph BT
   sector-clock-local --> sector-lower-bound
   sparse-program --> sector-lower-bound
   stage-algebra --> sector-lower-bound
+  program-compression --> sector-word-limit
   sector-clock-chart --> sector-word-limit
   sector-clock-form --> sector-word-limit
   sector-clock-local --> sector-word-limit
