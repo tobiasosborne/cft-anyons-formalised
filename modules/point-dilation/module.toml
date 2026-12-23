@@ -2,14 +2,18 @@ id = "point-dilation"
 title = "Dilations and translations near one point of the circle"
 kind = "lemma"
 strand = "nets"
-status = "open"
+status = "verified"
+accepted_sha256 = "71412fde4c6373fae04875f91f63bdf3eb68b52b9c2a76e7b1169f9709c56e79"
 rows = []
 source_files = []
 source_commit = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, a665c42f"
 lean_module = "CftAnyons.Results.Nets.PointDilation"
 notes = '''No upstream row states this module: it belongs to goal G18 (audits/2026-12-23-strong-additivity-plan.md, section 2, "Coordinates", and section 5). The statement is by *site* (516378ae) and was approved by the advisor on 2026-12-23. It is an input of point-charge-trivial.
-In the plan p = 0, I = (a, d), J₋ = L₀, J₊ = R₀ and V = (0, ∞). B implements a diffeomorphism b that is the identity on (a, d) and x ↦ x/2 on [0, ∞] and near its two ends. T_t implements a diffeomorphism n_t that is x ↦ x + t near 0 and the identity outside a small neighbourhood of 0.
-(vi): b^k n_t b^{-k} is n_{t/2^k} after a diffeomorphism that is the identity near 0, near a and near d. This neighbourhood of 0 may shrink with k. Only r has to be the same for all k, and it is, because t/2^k < r.
+In the plan p = 0, I = (a, d), J₋ = L₀, J₊ = R₀ and V = (0, ∞). B implements a diffeomorphism b that is the identity on (a, d) and x ↦ x/2 on [0, ∞] and a little to the left of 0. For 0 < t < r, T_t implements a diffeomorphism n_t that is x ↦ x + t near 0 and the identity outside a small neighbourhood of 0.
+(vi): b^k n_t is n_{t/2^k} b^k after a diffeomorphism κ that is the identity near 0, near a and near d. This neighbourhood of 0 depends on t and not on k. The same r serves all k, because t/2^k < r.
 The phases of the implementers cancel in all clauses. Haag duality, the split property and uniqueness of the vacuum are not used.'''
 
 [[input]]
@@ -47,6 +51,62 @@ ref = "net-mobius-dilation"
 [[input]]
 kind = "definition"
 ref = "net-mobius-translation"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "proper-arc-image"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-arc-action"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-projective-continuity"
+
+[[input]]
+kind = "module"
+name = "map_turn_arc"
+ref = "circle-dilations.map_turn_arc"
+type = '''(g : OnePoint ℝ ≃ₜ OnePoint ℝ) {f : ℝ → ℝ} (hf : StrictMono f)
+    (hc : Continuous f) (hg : ∀ t, g (circleTurnPoint t) = circleTurnPoint (f t))
+    {a b : ℝ} (hab : a < b) (hb : b < a + 1) (hfb : f b < f a + 1) :
+    (ProperArc.ofTurnIoo a b hab hb).map g = ProperArc.ofTurnIoo (f a) (f b) (hf hab) hfb'''
+
+[[input]]
+kind = "module"
+name = "compl_turn_arc"
+ref = "circle-dilations.compl_turn_arc"
+type = '''{a b : ℝ} (hab : a < b) (hb : b < a + 1) :
+    (ProperArc.ofTurnIoo a b hab hb).compl = ProperArc.ofTurnIoo b (a + 1) hb (by linarith)'''
 
 [[output]]
 name = "main"

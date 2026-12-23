@@ -1,0 +1,139 @@
+id = "sector-subobject"
+title = "Subobjects of localised endomorphisms"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.SectorSubobject"
+prover = ""
+reviewer = ""
+notes = '''No upstream row states this module. Goal G19, plan audits/2026-12-23-sector-category-plan.md §2, step 3, second way. The core, that two representations of a type I factor with infinitely many orthogonal isometries in both commutants are equivalent, is the output factor of module locally-vacuum-representation of goal G20 (CftAnyons.IsTypeIFactor.exists_equiv) and is not proved again. No type III property is used. A net with scalar arc algebras is excluded: there p in main can be any projection and no isometry with range p need exist.'''
+
+[[input]]
+kind = "module"
+name = "isometries"
+ref = "split-arc-algebras.isometries"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) (J : ProperArc) :
+    ∃ s : ℕ → H →L[ℂ] H, (∀ n, s n ∈ A.algebras J) ∧
+      (∀ m n, star (s m) * s n = if m = n then 1 else 0) ∧
+      ∀ ξ, HasSum (fun n ↦ s n (star (s n) ξ)) ξ'''
+
+[[input]]
+kind = "module"
+name = "line_duality"
+ref = "line-intertwiners.line_duality"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hin : A.IsInnerContinuous) : A.HasLineDuality'''
+
+[[input]]
+kind = "module"
+name = "local"
+ref = "line-intertwiners.local"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} [A.HasLineDuality]
+    {ρ σ : (H →L[ℂ] H) → (H →L[ℂ] H)} {T : H →L[ℂ] H} (hT : A.IsIntertwiner ρ σ T) {I K J : ProperArc}
+    (hρ : A.IsLocalisedIn ρ I) (hσ : A.IsLocalisedIn σ K) (hJ : J.IsBounded) (hI : I ≤ J)
+    (hK : K ≤ J) : T ∈ A.algebras J'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "transportable-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "localised-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "line-intertwiner"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "type-i-factor"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-line-duality"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "isometry"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H]
+    {A : CircleNet H} (hs : A.HasSplitProperty) (hH : A.IsHaagDual)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) {I₀ I : ProperArc}
+    (h : I₀.CompactlyInside I) {p : H →L[ℂ] H} (hp : IsStarProjection p) (hp₀ : p ≠ 0)
+    (hpI : p ∈ A.algebras I₀) : ∃ w ∈ A.algebras I, star w * w = 1 ∧ w * star w = p'''
+statement = '''Let $H$ be separable and $A$ a net on the circle \dref{circle-net} on $H$ with the split property \dref{split-property} that is Haag dual \dref{circle-net-haag-dual}, and suppose that no arc algebra of $A$ consists of multiples of $\one$ only. Let $I_0$ and $I$ be proper arcs with the closure of $I_0$ inside $I$, and let $p\in A(I_0)$ be a projection \dref{projection}, $p\ne0$. Then there is an isometry $w\in A(I)$ with $w\adj{w}=p$.'''
+lean = "CftAnyons.CircleNet.HasSplitProperty.exists_isometry_of_isStarProjection"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H]
+    {A : CircleNet H} (hs : A.HasSplitProperty) (hH : A.IsHaagDual) (hadd : A.IsStronglyAdditive)
+    (hin : A.IsInnerContinuous) (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1)
+    {η : (H →L[ℂ] H) → (H →L[ℂ] H)} (ht : A.IsTransportable η) {I₀ I : ProperArc}
+    (hη : A.IsLocalisedIn η I₀) (hI : I.IsBounded) (h : I₀.CompactlyInside I)
+    {p : H →L[ℂ] H} (hp : IsStarProjection p) (hp₀ : p ≠ 0) (hpη : A.IsIntertwiner η η p) :
+    ∃ w ∈ A.algebras I, star w * w = 1 ∧ w * star w = p ∧
+      A.IsLocalisedIn (fun a ↦ star w * η a * w) I ∧
+      A.IsTransportable (fun a ↦ star w * η a * w)'''
+statement = '''Let $H$ be separable and $A$ a net on the circle \dref{circle-net} on $H$ with the split property \dref{split-property} that is Haag dual \dref{circle-net-haag-dual}, strongly additive \dref{circle-net-strongly-additive} and inner continuous \dref{circle-net-inner-continuous}, and suppose that no arc algebra of $A$ consists of multiples of $\one$ only. Let $\eta$ be a transportable endomorphism \dref{transportable-endomorphism} localised in $I_0$ \dref{localised-endomorphism}, let $I$ be a bounded arc \dref{bounded-arc} that contains the closure of $I_0$, and let $p\ne0$ be a projection \dref{projection} that is an intertwiner from $\eta$ to $\eta$ on the line \dref{line-intertwiner}. Then there is an isometry $w\in A(I)$ with $w\adj{w}=p$ such that $a\mapsto\adj{w}\eta(a)w$ is localised in $I$ and transportable.'''
+lean = "CftAnyons.CircleNet.IsTransportable.exists_subobject"

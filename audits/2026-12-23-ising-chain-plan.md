@@ -120,3 +120,20 @@ Ten new definitions, `db/definitions/ising-chain.toml`. The number of spins is e
 ## 7. Words
 
 "The critical Ising spin chain", "its heat converges to that of the even part of two antiperiodic and the even part of two periodic Majorana branches", "a representation of the net on the second summand". Not said: "the Ising conformal field theory", "the spin field", "minimal model", "central charge", and no covariance.
+
+## Appendix: the headline theorem from modules 6, 10 and 12
+
+This proof term was checked by Lean on 2026-12-23 with the other statements as `sorry` (the file `lean/scratch/IsingChainStatements.lean` in commit b11a9ff7 of the branch `t3/ising-chain-statements`). The type is the output of `ising-chain-and-net`.
+
+```lean
+  obtain ⟨F, _, _, _, c, Ω, hc⟩ := exists_isFockRep TwoBranchL2
+  obtain ⟨H, _, _, _, j, hj⟩ := hc.exists_isEvenPart
+  obtain ⟨B, hB, hΩ, hD, -⟩ := exists_twoBranchNet hc hj
+  obtain ⟨b, X, X', Y, V, hb, hX, hX', hY, -, -, -, hV, hheat⟩ :=
+    exists_criticalIsingChain_limit hc hj
+  obtain ⟨π, hπ, hpair, hirr, hlim⟩ := exists_isingChain_localLimit hc hj hB hV
+  exact ⟨F, H, _, _, _, _, _, _, c, Ω, j, B, b, X, X', Y, V, π, hc, hj, hV, hX, hX', hY,
+    fun t ht ↦ (hheat t ht).1, hB, hΩ, hD, hπ, hirr, hlim,
+    fun I J s hIJ T hT ↦ timeTranslate_isingRepresentation hc hj hB hb hX hX' hπ hpair I J s hIJ hT,
+    isingRepresentation_not_equivalent hc hj hB hπ hpair⟩
+```

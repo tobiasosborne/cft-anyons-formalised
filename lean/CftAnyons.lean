@@ -28,6 +28,7 @@ import CftAnyons.Defs.SpinArc
 import CftAnyons.Defs.SpinGate
 import CftAnyons.ForMathlib.Ell2Basis
 import CftAnyons.ForMathlib.Ell2Shift
+import CftAnyons.ForMathlib.EuclideanSpaceOperators
 import CftAnyons.ForMathlib.FamilyBlock
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
 import CftAnyons.ForMathlib.HilbertBasisSum
@@ -697,6 +698,8 @@ import CftAnyons.Results.Fermion.FockVirasoro
 import CftAnyons.Results.Fermion.GradedTensorFock
 import CftAnyons.Results.Fermion.HalfParity
 import CftAnyons.Results.Fermion.ImplementerContinuity
+import CftAnyons.Results.Fermion.IsingChainMajoranas
+import CftAnyons.Results.Fermion.IsingChainMajoranas.Pauli
 import CftAnyons.Results.Fermion.MajoranaIndexFour
 import CftAnyons.Results.Fermion.MajoranaRing
 import CftAnyons.Results.Fermion.MajoranaRingEnergy
@@ -1240,8 +1243,12 @@ import CftAnyons.Results.Reconstruction.SpectralMultiplier
 import CftAnyons.Results.Reconstruction.TraceGapStability
 import CftAnyons.Results.Reconstruction.TraceMargins
 import CftAnyons.Defs.FockModes
+import CftAnyons.Defs.FockRepresentationOfBasis
+import CftAnyons.Defs.MajoranaRingModeSum
 import CftAnyons.ForMathlib.InvariantVectors
 import CftAnyons.ForMathlib.LpContinuousMul
+import CftAnyons.Results.Fermion.PeriodicMajoranaRing
+import CftAnyons.Results.Fermion.PeriodicRingEnergy
 import CftAnyons.Results.Nets.FixedPointCommutant
 import CftAnyons.Results.Nets.FixedPointNetExists
 import CftAnyons.Results.Nets.FixedPointDiffeos
@@ -1260,3 +1267,9 @@ import CftAnyons.Results.Nets.RamondSector
 import CftAnyons.Results.Nets.RamondSector.Covariance
 import CftAnyons.Results.Nets.RamondSector.Family
 import CftAnyons.Results.Nets.RamondSector.Weights
+import CftAnyons.ForMathlib.DiffeoLiftGluing
+import CftAnyons.ForMathlib.UnitaryConjConvergence
+import CftAnyons.Results.Nets.PointDilation.Dilation
+import CftAnyons.Results.Nets.PointDilation.Scaling
+import CftAnyons.Results.Nets.PointDilation.Translations
+import CftAnyons.Results.Nets.PointDilation
