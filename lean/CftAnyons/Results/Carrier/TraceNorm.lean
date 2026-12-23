@@ -215,4 +215,36 @@ theorem traceNorm_comp_comp_le (A : K →L[ℂ] H) (X : K →L[ℂ] K) (B : H �
     _ ≤ _ := by gcongr; simpa only [one_mul] using mul_le_mul_of_nonneg_right hY (norm_nonneg A)
   exact (h.trans (mul_le_mul_of_nonneg_right hn (traceNorm_nonneg X))).trans_eq (by ring)
 
+/-- The real part of a trace is at most the trace norm. Auxiliary to `module: trace-norm.dual`. -/
+theorem re_trace_le_traceNorm (X : H →L[ℂ] H) : (LinearMap.trace ℂ H X).re ≤ traceNorm X := by
+  have h := (traceNorm_dual X).1 1 norm_id_le
+  rw [one_mul] at h
+  exact (Complex.re_le_norm _).trans h
+
+/-- The trace norm of a nonnegative operator is the real part of its trace.
+Auxiliary to `module: trace-norm.pos`. -/
+theorem traceNorm_eq_re_trace {X : H →L[ℂ] H} (hX : 0 ≤ X) :
+    traceNorm X = (LinearMap.trace ℂ H X).re := by
+  have h := congrArg Complex.re (traceNorm_of_nonneg X hX)
+  rwa [Complex.ofReal_re] at h
+
+/-- The complement of an orthogonal projection has trace norm at most the dimension.
+Auxiliary to `module: trace-norm.pos`. -/
+theorem traceNorm_one_sub_le {Q : H →L[ℂ] H} (hQ : IsStarProjection Q) :
+    traceNorm (1 - Q) ≤ Module.finrank ℂ H := by
+  have h := traceNorm_eq_re_trace hQ.nonneg
+  rw [traceNorm_eq_re_trace hQ.one_sub.nonneg, toLinearMap_sub, map_sub, toLinearMap_one,
+    LinearMap.trace_one, Complex.sub_re, ← h, Complex.natCast_re]
+  linarith [traceNorm_nonneg Q]
+
+/-- Conjugation by a contraction does not increase the trace norm.
+Auxiliary to `module: trace-norm.ideal`. -/
+theorem traceNorm_conj_le {A : K →L[ℂ] H} (hA : ‖A‖ ≤ 1) (X : K →L[ℂ] K) :
+    traceNorm (A ∘L X ∘L adjoint A) ≤ traceNorm X := by
+  refine (traceNorm_comp_comp_le _ _ _).trans ?_
+  have h1 : ‖adjoint A‖ ≤ 1 := (adjoint.norm_map A).trans_le hA
+  have h0 := traceNorm_nonneg X
+  calc ‖A‖ * traceNorm X * ‖adjoint A‖ ≤ 1 * traceNorm X * 1 := by gcongr
+    _ = _ := by ring
+
 end CftAnyons

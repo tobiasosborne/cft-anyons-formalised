@@ -259,4 +259,18 @@ theorem extendedTraceNorm_le_finrank_mul [CompleteSpace H] [CompleteSpace K] (T 
   rw [hRHS]
   exact ENNReal.ofReal_le_ofReal hreal
 
+/-- Conjugation by a contraction into a finite-dimensional space gives an operator whose trace norm
+is at most the extended trace norm. Auxiliary to `module: extended-trace-norm.ideal`. -/
+theorem traceNorm_conj_le_toReal [CompleteSpace H] [CompleteSpace K] [FiniteDimensional ℂ K]
+    {T : H →L[ℂ] K} (hT : ‖T‖ ≤ 1) {Z : H →L[ℂ] H} (hZ : extendedTraceNorm Z ≠ ⊤) :
+    traceNorm (T ∘L Z ∘L ContinuousLinearMap.adjoint T) ≤ (extendedTraceNorm Z).toReal := by
+  have h₁ : ‖T‖ₑ ≤ 1 := by simpa [← ofReal_norm] using hT
+  have h₂ : ‖ContinuousLinearMap.adjoint T‖ₑ ≤ 1 := by simpa [← ofReal_norm] using hT
+  rw [← ENNReal.ofReal_le_iff_le_toReal hZ, ← extendedTraceNorm_eq_traceNorm]
+  calc extendedTraceNorm (T ∘L Z ∘L ContinuousLinearMap.adjoint T) ≤
+        ‖T‖ₑ * extendedTraceNorm Z * ‖ContinuousLinearMap.adjoint T‖ₑ :=
+        extendedTraceNorm_comp_comp_le _ _ _
+    _ ≤ 1 * extendedTraceNorm Z * 1 := by gcongr
+    _ = extendedTraceNorm Z := by simp
+
 end CftAnyons

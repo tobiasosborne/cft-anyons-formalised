@@ -44,24 +44,6 @@ section Words
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] {b X : C} {κ : Type*}
 
-/-- A morphism before a word with one charged letter is a morphism before the charged letter. -/
-private theorem markWord_comp_letter {a : C} (f : a ⟶ b) (c : b ⟶ X) (v : κ → (𝟙_ C ⟶ X)) {M : ℕ}
-    (j : Fin M) (w : Fin M → κ) : markWord (f ≫ c) v M j w = f ≫ markWord c v M j w := by
-  have right {Z : C} (u : 𝟙_ C ⟶ Z) :
-      (ρ_ a).inv ≫ (f ≫ c ⊗ₘ u) = f ≫ (ρ_ b).inv ≫ (c ⊗ₘ u) := by
-    rw [rightUnitor_inv_naturality_assoc, whiskerRight_comp_tensorHom]
-  have left {Z : C} (u : 𝟙_ C ⟶ X) (h : b ⟶ Z) :
-      (λ_ a).inv ≫ (u ⊗ₘ f ≫ h) = f ≫ (λ_ b).inv ≫ (u ⊗ₘ h) := by
-    rw [leftUnitor_inv_naturality_assoc, whiskerLeft_comp_tensorHom]
-  induction M with
-  | zero => exact j.elim0
-  | succ M ih =>
-    cases j using Fin.cases with
-    | zero => exact right _
-    | succ j =>
-      rw [markWord_succ, markWord_succ, ih]
-      exact left _ _
-
 /-! ### Regrouping words of groups -/
 
 variable {Y : C} {m R : ℕ}
@@ -184,22 +166,6 @@ section Letters
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
 
-/-- A word with a charged letter is orthogonal to the unit words if the letter is. -/
-private theorem markWord_comp_unitWord_dagger {b X : C} {κ : Type*} {c : b ⟶ X}
-    {v : κ → (𝟙_ C ⟶ X)} (hc : ∀ i, c ≫ (v i)† = 0) {M : ℕ} (j : Fin M) (w w₁ : Fin M → κ) :
-    markWord c v M j w ≫ (unitWord v M w₁)† = 0 := by
-  induction M with
-  | zero => exact j.elim0
-  | succ M ih =>
-    change _ ≫ ((λ_ (𝟙_ C)).inv ≫ (v (w₁ 0) ⊗ₘ unitWord v M (Fin.tail w₁)))† = 0
-    cases j using Fin.cases with
-    | zero =>
-      change ((ρ_ b).inv ≫ (c ⊗ₘ unitWord v M (Fin.tail w))) ≫ _ = 0
-      simp [hc]
-    | succ j =>
-      change ((λ_ b).inv ≫ (v (w 0) ⊗ₘ markWord c v M j (Fin.tail w))) ≫ _ = 0
-      simp [ih]
-
 private theorem comp_blockPowerIso_dagger {A A' : C} (Y : C) (m N : ℕ)
     (f : A ⟶ tensorPow (tensorPow Y m) N) (g : A' ⟶ tensorPow (tensorPow Y m) N) :
     (f ≫ (blockPowerIso Y m N).hom) ≫ (g ≫ (blockPowerIso Y m N).hom)† = f ≫ g† := by
@@ -230,13 +196,13 @@ private theorem isObjectCopies_letters {ι : Type*} {b : ι → C} {B : C} {d R 
       exact (ite_eq_left (And.intro rfl fun _ _ ↦ rfl)).trans (he.1 _)
   · rintro ⟨x, _ | ⟨s, i⟩⟩ ⟨x', _ | ⟨s', i'⟩⟩ h
     · exact hw.2 _ _ fun h' ↦ h (by rw [(groupWord_eq_iff hR).1 (congrFun h')])
-    · have h₀ := congrArg DaggerCategory.dagger (markWord_comp_unitWord_dagger
+    · have h₀ := congrArg DaggerCategory.dagger (markWord_comp_dagger_unitWord
         (v := fun o ↦ (e (o, none) : 𝟙_ C ⟶ B)) (hc (if i'.val = 0 then some x' else none) s') i'
         (fun l ↦ if l.val = 0 then some x' else none) fun l ↦ if l.val = 0 then some x else none)
       rw [DaggerCategory.dagger_comp, DaggerCategory.dagger_dagger,
         DaggerCategory.dagger_zero] at h₀
       exact h₀
-    · exact markWord_comp_unitWord_dagger (hc _ s) i _ _
+    · exact markWord_comp_dagger_unitWord (hc _ s) i _ _
     · refine (markWord_comp_dagger _ _ hv (hc _ s) (hc' _ s') R i i' _ _).trans ?_
       refine ite_eq_right_iff.2 fun ⟨hi, hx⟩ ↦ ?_
       subst hi
@@ -380,7 +346,7 @@ private theorem ringRotation_comp_groupWord {C : Type u} [Category.{v} C] [Pread
     have h := inverseTwist_comp_ringRotation_comp_markWord_last z hz a' X X' z.1 a' (f ≫ c) v M
       (𝟙 z.1) w
     obtain ⟨τ, hτ⟩ := exists_hom_f_eq_inverseTwist z hz a'
-    rw [Category.id_comp, Category.id_comp, markWord_comp_letter, markWord_comp_letter, ← hτ,
+    rw [Category.id_comp, Category.id_comp, markWord_precomp, markWord_precomp, ← hτ,
       ← ringRotation_centre_comp z hz, hτ, ← Category.assoc, hq, Linear.smul_comp, map_smul] at h
     rw [finRotate_last, ← h, smul_smul, ← pow_add]
     congr 2

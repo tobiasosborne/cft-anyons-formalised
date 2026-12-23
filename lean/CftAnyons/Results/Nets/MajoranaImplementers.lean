@@ -159,7 +159,8 @@ end
 
 /-- **The even part of the real free fermion is covariant under the diffeomorphisms of the circle**:
 if the algebras of a net are the even algebras of the arcs, the diffeomorphisms have projective
-local implementers, which are projectively continuous. `module: majorana-implementers.exists` -/
+local implementers, which are projectively continuous. They are not said to agree with the Möbius
+representation of the net on Möbius maps. `module: majorana-implementers.exists` -/
 theorem exists_implementers_of_algebras_eq {F H : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
