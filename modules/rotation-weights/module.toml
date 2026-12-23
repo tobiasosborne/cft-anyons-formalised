@@ -1,0 +1,96 @@
+id = "rotation-weights"
+title = "The weight spaces of the rotations and the heat of the conformal Hamiltonian"
+kind = "proposition"
+strand = "nets"
+status = "draft"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.RotationWeights"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G1, the reading of L94 §1 for conformal nets in the usual definition (audits/2026-12-23-next-goals.md §1, ruling 1 of briefs/goals-2026-12-23.md). negative is the form of positive energy that rotation-invariant-vector uses: the integral of e^{-inθ}U(R(θ))ξ lies in the weight space of n. dense is the decomposition of a continuous unitary representation of the circle, a Hilbert sum over the characters, with the negative ones removed. heat reads X = exp(-L₀) off the weight spaces with majorana-heat.diagonal: take an orthonormal basis of each weight space, the vacuum for the weight 0. The hypothesis on the weight 0 is supplied by rotation-invariant-vector and the uniqueness of the vacuum.'''
+
+[[input]]
+kind = "module"
+name = "diagonal"
+ref = "majorana-heat.diagonal"
+type = '''{ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (b : HilbertBasis ι ℂ H) (o : ι) (E : ι → ℝ) (hE : ∀ i, 0 ≤ E i)
+    (ho : ∀ i, E i = 0 ↔ i = o) (hs : ∀ t : ℝ, 0 < t → Summable fun i ↦ Real.exp (-(t * E i)))
+    (R : ℝ → unitary (H →L[ℂ] H))
+    (hR : ∀ t i, (R t : H →L[ℂ] H) (b i) = Complex.exp (t * E i * Complex.I) • b i) :
+    ∃ X : H →L[ℂ] H, (∀ i, X (b i) = (Real.exp (-E i) : ℂ) • b i) ∧
+      NetDynamics (b o) (fun x ↦ R (2 * Real.pi * x)) X ∧
+      ∀ t, (R t : H →L[ℂ] H) = stripUnitary X t'''
+
+[[input]]
+kind = "truth"
+name = "fourier_dense"
+ref = "mathlib-fourier-dense"
+
+[[input]]
+kind = "definition"
+ref = "rotation-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "trace-class-rotation-heat"
+
+[[input]]
+kind = "definition"
+ref = "net-positive-energy"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "negative"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {U : PSL →* unitary (H →L[ℂ] H)}
+    (hc : ∀ ξ : H, Continuous fun g ↦ (U g : H →L[ℂ] H) ξ) (hU : HasPositiveRotationEnergy U)
+    {n : ℤ} (hn : n < 0) (ξ η : H) :
+    ∫ θ in (0 : ℝ)..2 * Real.pi, Complex.exp (-((n : ℂ) * (θ : ℂ) * Complex.I)) *
+      inner ℂ η ((U (mobiusRot θ) : H →L[ℂ] H) ξ) = 0'''
+statement = '''Let $U$ be a unitary representation of $\NetMobius$ \dref{net-mobius-action} on a complex Hilbert space $H$ for which every orbit $g\mapsto U(g)\xi$ is continuous, with positive rotation energy \dref{net-positive-energy}. For every integer $n<0$ and all $\xi,\eta\in H$, $\int_0^{2\pi}\ee^{-\ii n\theta}\ip{\eta}{U(\NetRot{\theta})\xi}\,d\theta=0$ \dref{net-mobius-rotation}.'''
+lean = "CftAnyons.integral_inner_mobiusRot_eq_zero"
+
+[[output]]
+name = "dense"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {U : PSL →* unitary (H →L[ℂ] H)}
+    (hc : ∀ ξ : H, Continuous fun g ↦ (U g : H →L[ℂ] H) ξ) (hU : HasPositiveRotationEnergy U) :
+    (⨆ n : ℕ, rotationWeightSpace U n).topologicalClosure = ⊤'''
+statement = '''Let $U$ be a unitary representation of $\NetMobius$ \dref{net-mobius-action} on a complex Hilbert space $H$ for which every orbit $g\mapsto U(g)\xi$ is continuous, with positive rotation energy \dref{net-positive-energy}. The linear span of the weight spaces $\RotWeight{U}{n}$, $n\in\NN$, \dref{rotation-weight-space} is dense in $H$.'''
+lean = "CftAnyons.topologicalClosure_iSup_rotationWeightSpace"
+
+[[output]]
+name = "heat"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {U : PSL →* unitary (H →L[ℂ] H)}
+    (hc : ∀ ξ : H, Continuous fun g ↦ (U g : H →L[ℂ] H) ξ) (hU : HasPositiveRotationEnergy U)
+    (ht : HasTraceClassRotationHeat U) {Ω : H} (hΩ : ‖Ω‖ = 1)
+    (h₀ : rotationWeightSpace U 0 = Submodule.span ℂ {Ω}) :
+    ∃ X : H →L[ℂ] H,
+      (∀ n : ℕ, ∀ ξ ∈ rotationWeightSpace U n, X ξ = (Real.exp (-n) : ℂ) • ξ) ∧
+      NetDynamics Ω (fun x ↦ U (mobiusRot (2 * Real.pi * x))) X ∧
+      ∀ t : ℝ, (U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t'''
+statement = '''Let $U$ be a unitary representation of $\NetMobius$ \dref{net-mobius-action} on a complex Hilbert space $H$ for which every orbit $g\mapsto U(g)\xi$ is continuous, with positive rotation energy \dref{net-positive-energy}. Let the rotations have trace-class heat \dref{trace-class-rotation-heat}, and let $\Omega$ be a unit vector with $\RotWeight{U}{0}=\CC\Omega$. Then there is $X\in\BH{H}$ with $X\xi=\ee^{-n}\xi$ for all $n\in\NN$ and $\xi\in\RotWeight{U}{n}$, which is a heat for $\Omega$ and the unitaries $x\mapsto U(\NetRot{2\pi x})$ \dref{net-dynamics}, and $U(\NetRot{t})=\Ug{X}{t}$ for every real $t$ \dref{strip-unitary}.'''
+lean = "CftAnyons.exists_heat_of_rotationWeightSpace"

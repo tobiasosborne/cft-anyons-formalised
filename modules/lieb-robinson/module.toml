@@ -1,0 +1,62 @@
+id = "lieb-robinson"
+title = "The Lieb-Robinson bound and the local approximation of the dynamics"
+kind = "theorem"
+strand = "limits"
+status = "draft"
+rows = ["L83"]
+source_files = ["research/local-time-limit.md", "research/reviews/local-time-limit.md"]
+source_commit = "472349c"
+lean_module = "CftAnyons.Results.Limits.LiebRobinson"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''L83.2. The proof differs from the source: a Grönwall argument for the commutators weighted by exp(dist(Z,O)/R) replaces the iterated series. If two supports meet, their distances to O differ by at most R, so one overlap costs a factor e. The speed 2 e r g J is that of the source, and `collar` has its constant.
+`commutator` and `collar` are statements at one stage for bounded operators on any Hilbert space, with finitely many terms, more than the source states. `uniform` is (3) along any filter.
+The bound in `commutator` is not below the trivial one inside the cone, which is as usual. d and ℓ may be negative; an empty O or an empty complement of U satisfies the hypothesis for every ℓ and gives zero.
+The supremum over B is awkward in Lean; a suggestion is to iterate or to use Grönwall for sup_Z exp(dist/R) sup_B, which is continuous in t since each commutator is Lipschitz in t with one constant.'''
+
+[[input]]
+kind = "definition"
+ref = "local-interaction"
+
+[[input]]
+kind = "definition"
+ref = "interaction-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "interaction-evolution"
+
+[[input]]
+kind = "definition"
+ref = "interaction-bounds"
+
+[[input]]
+kind = "definition"
+ref = "uniformly-local-family"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "truth"
+name = "exp"
+ref = "mathlib-exp-series-calculus"
+
+[[output]]
+name = "commutator"
+type = '''(Φ : LocalInteraction X K T) {R b : ℝ} {g : ℕ} (hΦ : Φ.IsBoundedBy R b g) (hR : 0 < R) (O U : Set X) (z : T) {d : ℝ} (hd : ∀ x ∈ Φ.supp z, ∀ y ∈ O, d ≤ dist x y) {A B : K →L[ℂ] K} (hA : A ∈ Φ.alg O) (hB : B ∈ Φ.alg (Φ.supp z)) (t : ℝ) : ‖Φ.evolution U t B * A - A * Φ.evolution U t B‖ ≤ 2 * ‖A‖ * ‖B‖ * Real.exp (2 * Real.exp 1 * g * b * |t| - d / R)'''
+statement = '''Let $\Phi$ be a local interaction on a pseudometric space $X$ with finitely many labels, of range $R>0$, strength $b$ and overlap $g$ (\dref{interaction-bounds}). Let $O,U\subseteq X$, $z$ a label, $d\in\RR$ with $d(x,y)\ge d$ for all $x\in\sigma(z)$, $y\in O$. For $A\in M(O)$, $B\in M(\sigma(z))$ and $t\in\RR$, $\norm{\comm{\tau^U_t(B)}{A}}\le2\norm A\norm B\exp(2\ee gb\abs t-d/R)$.'''
+lean = "CftAnyons.LocalInteraction.norm_commutator_evolution_le"
+
+[[output]]
+name = "collar"
+type = '''(Φ : LocalInteraction X K T) {R b : ℝ} {g : ℕ} (hΦ : Φ.IsBoundedBy R b g) (hR : 0 < R) (O U : Set X) {ℓ : ℝ} (hℓ : ∀ x ∈ O, ∀ y ∉ U, ℓ ≤ dist x y) {A : K →L[ℂ] K} (hA : A ∈ Φ.alg O) (t : ℝ) : ‖Φ.evolution Set.univ t A - Φ.evolution U t A‖ ≤ 2 * |t| * (∑ z, ‖Φ.term z‖) * ‖A‖ * Real.exp (1 - ℓ / R + 2 * Real.exp 1 * g * b * |t|)'''
+statement = '''Let $\Phi$ be as in commutator, $O,U\subseteq X$ and $\ell\in\RR$ with $d(x,y)\ge\ell$ for all $x\in O$, $y\notin U$. For $A\in M(O)$ and $t\in\RR$, $\norm{\tau_t(A)-\tau^U_t(A)}\le2\abs t\bigl(\sum_z\norm{h_z}\bigr)\norm A\exp(1-\ell/R+2\ee gb\abs t)$.'''
+lean = "CftAnyons.LocalInteraction.norm_evolution_sub_evolution_le"
+
+[[output]]
+name = "uniform"
+type = '''{X ι : Type*} [PseudoMetricSpace X] {K T : ι → Type*} [∀ i, NormedAddCommGroup (K i)] [∀ i, InnerProductSpace ℂ (K i)] [∀ i, CompleteSpace (K i)] [∀ i, Fintype (T i)] {Φ : ∀ i, LocalInteraction X (K i) (T i)} {l : Filter ι} {a : ι → ℝ} {r J : ℝ} {g : ℕ} (hΦ : IsUniformlyLocal Φ l a r J g) (O U : Set X) {ℓ S : ℝ} (hℓ : ∀ x ∈ O, ∀ y ∉ U, ℓ ≤ dist x y) (hS : 2 * Real.exp 1 * r * g * J * S < ℓ) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ i in l, ∀ t : ℝ, |t| ≤ S → ∀ A ∈ (Φ i).alg O, ‖A‖ ≤ 1 → ‖(Φ i).evolution Set.univ t A - (Φ i).evolution U t A‖ < ε'''
+statement = '''Let $(\Phi_i)$ be uniformly local along a filter with mesh $a_i$ and constants $r,J,g$ (\dref{uniformly-local-family}), $O,U\subseteq X$, $d(x,y)\ge\ell$ for all $x\in O$, $y\notin U$, and $S\in\RR$ with $2\ee rgJS<\ell$. For every $\varepsilon>0$, eventually along the filter, $\norm{\tau_{i,t}(A)-\tau^U_{i,t}(A)}<\varepsilon$ for all $\abs t\le S$ and all $A\in M_i(O)$ with $\norm A\le1$.'''
+lean = "CftAnyons.LocalInteraction.IsUniformlyLocal.eventually_norm_evolution_sub_lt"
