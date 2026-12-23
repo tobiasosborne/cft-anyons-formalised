@@ -2,13 +2,14 @@ id = "majorana-completely-rational"
 title = "The even part of the real free fermion is a completely rational vacuum net"
 kind = "theorem"
 strand = "nets"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "dce46deedadf2106edcc1e5cfd7ba57607aaa07ccff6285a78994c0dae71ee28"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.MajoranaCompletelyRational"
 prover = "Claude Opus 5.6 (orchestrator)"
-reviewer = "GPT-6.2 Sol (high)"
+reviewer = "GPT-6.2 Sol (high); clauses of 2026-12-23: Claude Opus 5.6 (high)"
 notes = '''No upstream row. The module belongs to briefs/chiral-example.md (approved by the advisor on 2026-12-22) and to modules/chiral-example/proposal.md, module M17: the assembly of M10 to M16.
 It shows that the hypotheses which uniform-inverse-completely-rational.clauses makes on a chiral net hold together for a local Möbius-covariant net whose arc algebras do not commute. No theorem of the literature is used.
 example is the target exists_chiral_example of the brief. It has no hypothesis, and it adds that the arc algebras of every proper arc do not commute.
@@ -18,7 +19,7 @@ realised is the chiral case of uniform-inverse-completely-rational.clauses for t
 interaction from 𝒞, and 𝒞 has no relation to the net. In particular nothing says that the lattice models of a category with the centre of the Ising category realise its anyons in the sectors of the net.
 F and H lie in one universe, because the split property is stated with a type I factor on spaces of the universe of H and majorana-split needs F there.
 The clause of net on the operators W on F was added on 2026-12-22 with the approval of the advisor. It is passed on from majorana-even-net.net and used in majorana-odd-sector.
-On 2026-12-23, for majorana-diffeo-covariance: uniqueness of the vacuum and diffeomorphism covariance were added to all three outputs, and to realised the clause on W that net has (finding 5 of audits/2026-12-22-fermion-example.md). So the net has the axioms A to G of Kawahigashi and Longo, arXiv:math-ph/0201015v3, Section 2.1, pp. 5, 6, and is a conformal net in their sense; F is taken in the form of a unique invariant vector, which they state to be equivalent.'''
+On 2026-12-23, for majorana-diffeo-covariance: uniqueness of the vacuum and diffeomorphism covariance were added to all three outputs, and to realised the clause on W that net has (finding 5 of audits/2026-12-22-fermion-example.md). So the net is conformal (diffeomorphism covariant) in the sense of Weiner, arXiv:math-ph/0507066v1, Definition 2.1, p. 7. It also has the axioms A to G of Kawahigashi and Longo, arXiv:math-ph/0201015v3, Section 2.1, pp. 5-7; F is taken in the form of a unique invariant vector, which they state to be equivalent. The implementers of the field of IsCompletelyRationalVacuumNet are not asked to agree with the Möbius representation; the clause on diffeomorphism covariance is the one that says it. No central charge is computed, and the net is not compared with a Virasoro net.'''
 
 [[input]]
 kind = "definition"
@@ -198,8 +199,6 @@ type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [Comple
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
     ∃ U : circleDiffeoGroup → unitary (H →L[ℂ] H),
       LocalImplementers A circleDiffeoGroup U ∧ IsProjectivelyContinuous U ∧
-      (∀ (g : circleDiffeoGroup) (I : ProperArc), (∀ p ∈ (I : Set (OnePoint ℝ)), g.val p = p) →
-        (U g : H →L[ℂ] H) ∈ (A.algebras I).commutant) ∧
       ∀ (g : circleDiffeoGroup) (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ),
         (∀ p, g.val p = m • p) →
           ∃ (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F) (z : ℂ),
