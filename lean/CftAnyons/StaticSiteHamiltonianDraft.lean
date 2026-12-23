@@ -104,13 +104,18 @@ theorem staticHamiltonian_comp_unitWord (z : Center C) (hz : z.2.IsUnitary) (a' 
         (f ≫ unitWord b (n * R) (w ∘ ZMod.finEquiv (n * R))) := by
   sorry
 
-/-- `module: static-ring-code.selfadjoint` -/
-theorem isSelfAdjoint_staticHamiltonian (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C)
-    [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing B B'] [IsStandard B B'] {n R : ℕ}
-    {X S : Type*} [Fintype X] [Fintype S] [DecidableEq S]
-    (b : ChainLetter X S → (𝟙_ C ⟶ B)) (h : 2 ≤ n * R) {P Q : S → Matrix X X ℂ}
-    (hPQ : ∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) (c : ℝ) :
-    IsSelfAdjoint (staticHamiltonian z a' B B' h b P Q c) := by
+/-- `module: static-ring-code.terms` -/
+theorem staticTerm_spec (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing B B'] [IsStandard B B'] {R N l₁ l₂ : ℕ}
+    (h₁ : 1 + l₁ = N) (h₂ : 2 + l₂ = N) {X S : Type*} [Fintype X] [DecidableEq X] [Fintype S]
+    [DecidableEq S] {b : ChainLetter X S → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b)
+    {P Q : S → Matrix X X ℂ} (hPQ : ∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) (c : ℝ) {κ : ℝ}
+    {i : ℕ} (hκ : ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainSite R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ ∧
+      ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainBond R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ) (j : ℤ) :
+    let x : RingSpace z a' B N →L[ℂ] RingSpace z a' B N :=
+      ringOp a' (arcOp z B B' h₁ j (staticSiteTerm R b P Q c i)) +
+        ringOp a' (arcOp z B B' h₂ j (staticBondTerm R b P Q i))
+    IsSelfAdjoint x ∧ ‖x‖ ≤ (R : ℝ) ^ 36 + 2 * κ * (R : ℝ) ^ 32 + |c| := by
   sorry
 
 /-- `module: static-ring-code.bound` -/
