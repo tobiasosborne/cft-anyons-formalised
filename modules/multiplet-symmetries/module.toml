@@ -1,0 +1,104 @@
+id = "multiplet-symmetries"
+title = "Finite groups of orthogonal matrices act on the even net of n real free fermions"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MultipletSymmetries"
+prover = ""
+reviewer = ""
+notes = '''Exception granted by the advisor, goal G10 (modules/fixed-point-net/plan.md): no upstream row. The statement is by the orchestrator of G10 and was approved by the advisor on 2026-12-23. It is an input of orthogonal-fixed-points.
+A real matrix M acts on the one-particle space by (Mf)_i = Σ_k M_ik f_k. For orthogonal M it is unitary and maps every localised space into itself, because the localised spaces are real subspaces. It commutes with the maps R_g of multiplet-diffeos.exists, because one real-linear map serves all components, clause (k) there. So the second quantisation of M and an implementer of R_g commute up to a phase.
+G is the image of O and can be smaller than O: M and -M have the same restriction to the even part. The statement does not say what the kernel is.
+The Möbius representation of A commutes with G exactly, the implementers of the diffeomorphisms only up to phases.
+O is finite because the net of fixed points needs it. Nothing is said on fixed points or sectors here.'''
+
+[[input]]
+kind = "definition"
+ref = "majorana-multiplet-space"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "net-vacuum-uniqueness"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "trace-class-rotation-heat"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "net-symmetry-group"
+
+[[input]]
+kind = "definition"
+ref = "equivariant-diffeomorphism-covariance"
+
+[[output]]
+name = "exists"
+type = '''(ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {F H : Type w} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}
+    (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    (O : Subgroup (Matrix.orthogonalGroup ι ℝ)) [Finite O] :
+    ∃ (A : LocalMobiusNet H) (G : Subgroup (unitary (H →L[ℂ] H))),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaMultipletSpace ι I)) ∧
+      j A.vacuum = Ω ∧
+      A.HasUniqueVacuum ∧ A.IsCompletelyRational ∧ HasTraceClassRotationHeat A.U ∧
+      A.toCircleNet.IsHaagDual ∧ (∀ I, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) ∧
+      Finite G ∧ A.IsSymmetryGroup G ∧
+      (∀ u : unitary (H →L[ℂ] H), u ∈ G ↔ ∃ M ∈ O, ∃ W : F →L[ℂ] F, W Ω = Ω ∧
+        (∀ f f' : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2,
+          (∀ i, f' i = ∑ k, (M.val i k : ℂ) • f k) → W * c f = c f' * W) ∧
+        ∀ x, j ((u : H →L[ℂ] H) x) = W (j x)) ∧
+      A.IsDiffeomorphismCovariantWith G'''
+statement = '''Let $\iota$ be a finite nonempty set, $(c,\Omega)$ a Fock representation of $\ell^2(\NN)^{\iota}$ \dref{majorana-multiplet-space} on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $O$ be a finite group of real orthogonal matrices with rows and columns indexed by $\iota$. There are a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net}, with representation $U$ and vacuum $\omega$, and a finite group $G$ of unitaries on $H$ \dref{unitary} such that the following holds.
+
+(a) $A(I)=\EvenAlg{c}{\MultSp{\iota}{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-multiplet-space} \dref{proper-circle-arc}, and $j\omega=\Omega$.
+
+(b) Every vector that is invariant under $U$ is a multiple of $\omega$ \dref{net-vacuum-uniqueness}, $A$ is completely rational \dref{completely-rational-mobius-net}, the rotations have trace-class heat \dref{trace-class-rotation-heat}, the net on the circle of $A$ \dref{local-mobius-net-to-circle-net} is Haag dual \dref{circle-net-haag-dual}, and every $A(I)$ contains an operator that is not a multiple of $\one$.
+
+(c) $G$ is a symmetry group of $A$ \dref{net-symmetry-group}.
+
+(d) A unitary $v$ on $H$ belongs to $G$ if and only if there are $M\in O$ and $W\in\BH{F}$ with $W\Omega=\Omega$, $Wc(f)=c(Mf)W$ for all $f\in\ell^2(\NN)^{\iota}$, where $(Mf)_i=\sum_{k\in\iota}M_{ik}f_k$, and $jv=Wj$.
+
+(e) $A$ is diffeomorphism covariant with implementers that commute with every member of $G$ up to a phase \dref{equivariant-diffeomorphism-covariance}.'''
+lean = "CftAnyons.exists_orthogonal_symmetries_multiplet"
