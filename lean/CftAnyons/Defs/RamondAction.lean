@@ -13,8 +13,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 # The Möbius maps on the one-particle vectors of real periodic functions
 
 A lifted Möbius map `f` acts on the real periodic functions as densities of weight one half:
-`k` goes to the function `k'` with `k t = √(f' t) * k' (f t)`. The vector `i δ₀`, which belongs to no
-function, is fixed.
+`k` goes to the function `k'` with `k t = √(f' t) * k' (f t)`. The vector `i δ₀`, which belongs to
+no function, is fixed.
 -/
 
 @[expose] public section

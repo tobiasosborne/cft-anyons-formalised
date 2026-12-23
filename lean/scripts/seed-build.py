@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Take compiled modules from the main checkout into this worktree, so that nobody compiles again what landed.
 
-    python3 lean/scripts/seed-build.py          (from anywhere in a worktree; scripts/premerge.sh calls it)
+    python3 lean/scripts/seed-build.py [CHECKOUT]    (from anywhere in a worktree; scripts/premerge.sh calls it)
+
+With CHECKOUT the files come from that worktree instead of the main checkout; scripts/train.py does that.
 
 A module is taken if its source and the sources of all modules of the project that it imports, directly or not, are
 the same in both checkouts and the trace here is another one. This only saves time: Lake compares the hashes in the
@@ -63,6 +65,14 @@ def files(build, module):
     return sorted(found, key=lambda f: (f.name == rel.name + ".trace", str(f)))
 
 
+def stamp(f):
+    try:
+        s = f.stat()
+        return s.st_mtime_ns, s.st_size, s.st_ino
+    except OSError:
+        return None
+
+
 def counter(lean):
     try:
         return int((lean / ".lake" / SEQ).read_text())
@@ -79,7 +89,7 @@ def seed(here, main):
         return "the build of main is being written, nothing taken"
     theirs, ours = closures(main), closures(here)
     b_here, b_main = here / ".lake" / "build", main / ".lake" / "build"
-    taken = []
+    taken, stamps = [], {}
     for m, h in ours.items():
         trace = Path("lib", "lean", *m.split(".")).with_suffix(".trace")
         new = dep_hash(b_main / trace)
@@ -88,6 +98,7 @@ def seed(here, main):
         (b_here / trace).unlink(missing_ok=True)
         taken.append(b_here / trace)
         for f in files(b_main, m):
+            stamps.setdefault(b_here / trace, []).append((f, stamp(f)))
             to = b_here / f.relative_to(b_main)
             to.parent.mkdir(parents=True, exist_ok=True)
             tmp = to.with_name(to.name + ".seed")
@@ -97,13 +108,18 @@ def seed(here, main):
         for t in taken:
             t.unlink(missing_ok=True)
         return "the build of main changed meanwhile, nothing taken"
-    return f"{len(taken)} compiled modules taken from main"
+    # Somebody may compile in another worktree, which has no counter.
+    moved = [t for t, fs in stamps.items() if any(stamp(f) != old for f, old in fs)]
+    for t in moved:
+        t.unlink(missing_ok=True)
+    return f"{len(taken) - len(moved)} compiled modules taken from {main.parent.name}"
 
 
 if __name__ == "__main__":
     try:
         here = Path(git("rev-parse", "--show-toplevel").strip()) / "lean"
-        main = Path(git("worktree", "list", "--porcelain").split("\n")[0].removeprefix("worktree ")) / "lean"
+        main = Path(sys.argv[1] if len(sys.argv) > 1 else
+                    git("worktree", "list", "--porcelain").split("\n")[0].removeprefix("worktree ")).resolve() / "lean"
         print("seed-build:", "this is the main checkout" if here == main else seed(here, main))
     except Exception as e:  # a missing file must not stop a merge
         print("seed-build: nothing more taken:", e)

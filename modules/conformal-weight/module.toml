@@ -1,0 +1,112 @@
+id = "conformal-weight"
+title = "The conformal weight, the full turn and the heat of a sector"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "2134765a4f2771c9bce358c6f407526b2ec3ac7b475bf81343b979e4016df8a6"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.ConformalWeight"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G11, the conformal weight of a sector, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. The full turn is central, so V of it commutes with all represented observables and is a scalar e^{2πis}. Then x ↦ e^{-2πisx}V(rot x) is a continuous representation of the circle, K is the sum of weight spaces with weights in s + ℤ, and positive energy leaves a discrete set that is bounded below. heat: X = e^{-L₀} in the sector, without the constant -c/24. It shows that every sector in the sense of mobius-sector with trace-class heat is one in the sense of covariant-sector, whose spin is the conformal weight and not only equal to it modulo one.'''
+
+[[input]]
+kind = "module"
+name = "eigenvector"
+ref = "smeared-probe.eigenvector"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (y : ℝ) (hy : 0 < y) (ζ : H) (hζ : X ζ = (y : ℂ) • ζ) (t : ℝ) : stripUnitary X t ζ = Complex.exp (-(t * Real.log y) * Complex.I) • ζ'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover-projection"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover-rotation"
+
+[[input]]
+kind = "definition"
+ref = "mobius-sector"
+
+[[input]]
+kind = "definition"
+ref = "conformal-weight"
+
+[[input]]
+kind = "definition"
+ref = "cover-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "cover-trace-class-heat"
+
+[[input]]
+kind = "definition"
+ref = "covariant-sector"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[output]]
+name = "exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {V : mobiusCover →* unitary (K →L[ℂ] K)}
+    (hV : A.IsMobiusSector π V) : ∃ h : ℝ, 0 ≤ h ∧ HasConformalWeight V h'''
+statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net} with the representation $U$ and let $(\pi,V)$ be an irreducible Möbius covariant sector of $A$ with positive energy on $K$ \dref{mobius-sector}. $V$ has a conformal weight $h$ \dref{conformal-weight}, and $h\ge0$.'''
+lean = "CftAnyons.LocalMobiusNet.IsMobiusSector.exists_conformalWeight"
+
+[[output]]
+name = "turn"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {V : mobiusCover →* unitary (K →L[ℂ] K)}
+    (hV : A.IsMobiusSector π V) {h : ℝ} (hh : HasConformalWeight V h) :
+    (V (rot 1) : K →L[ℂ] K) = Complex.exp (2 * Real.pi * h * Complex.I) • 1 ∧
+      ∀ a : ℝ, coverWeightSpace V a ≠ ⊥ → ∃ n : ℕ, a = h + n'''
+statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net} with the representation $U$ and let $(\pi,V)$ be an irreducible Möbius covariant sector of $A$ with positive energy on $K$ \dref{mobius-sector}. Let $h$ be the conformal weight of $V$ \dref{conformal-weight}. Then $V$ of the rotation by one turn \dref{mobius-cover-rotation} is $\ee^{2\pi\ii h}\one$, and every real $a$ whose weight space is not zero \dref{cover-weight-space} is $h+n$ for some $n\in\NN$.'''
+lean = "CftAnyons.LocalMobiusNet.IsMobiusSector.rot_one"
+
+[[output]]
+name = "heat"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {V : mobiusCover →* unitary (K →L[ℂ] K)}
+    (hV : A.IsMobiusSector π V) (ht : HasTraceClassHeat V) {h : ℝ} (hh : HasConformalWeight V h) :
+    ∃! X : K →L[ℂ] K,
+      (∀ a : ℝ, ∀ ξ ∈ coverWeightSpace V a, X ξ = (Real.exp (-a) : ℂ) • ξ) ∧
+      A.toCircleNet.IsCovariantSector (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) π
+        (fun x ↦ V (rot x)) X h ∧
+      ∀ x : ℝ, (V (rot x) : K →L[ℂ] K) = stripUnitary X (2 * Real.pi * x)'''
+statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net} with the representation $U$ and let $(\pi,V)$ be an irreducible Möbius covariant sector of $A$ with positive energy on $K$ \dref{mobius-sector}. Let $V$ have trace-class heat \dref{cover-trace-class-heat} and the conformal weight $h$ \dref{conformal-weight}. Let $V_x$ be $V$ of the rotation by $x$ turns \dref{mobius-cover-rotation}. There is exactly one $X\in\BH{K}$ with the following properties: $X\xi=\ee^{-a}\xi$ for every real $a$ and every $\xi$ in the weight space of $V$ for $a$ \dref{cover-weight-space}; $(\pi,V_x,X)$ is an irreducible covariant sector of spin $h$ \dref{covariant-sector} of the net on the circle of $A$ \dref{local-mobius-net-to-circle-net} with the rotations $x\mapsto U(\NetRot{2\pi x})$ \dref{net-mobius-rotation}; and $V_x=\Ug{X}{2\pi x}$ for every real $x$ \dref{strip-unitary}.'''
+lean = "CftAnyons.LocalMobiusNet.IsMobiusSector.exists_heat"

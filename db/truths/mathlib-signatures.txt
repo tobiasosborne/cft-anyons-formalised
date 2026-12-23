@@ -5,6 +5,14 @@ AddCircle.measurePreserving_equivIoc : ∀ (T : ℝ) [hT : Fact (0 < T)] {a : �
 ## AddCircle.volume_eq_smul_haarAddCircle
 @AddCircle.volume_eq_smul_haarAddCircle : ∀ {T : ℝ} [hT : Fact (0 < T)],
   MeasureTheory.volume = ENNReal.ofReal T • AddCircle.haarAddCircle
+## AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq
+@AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {f g : 𝕜 → E} {z₀ : 𝕜} {U : Set 𝕜},
+  AnalyticOnNhd 𝕜 f U →
+    AnalyticOnNhd 𝕜 g U → IsPreconnected U → z₀ ∈ U → (∃ᶠ (z : 𝕜) in nhdsWithin z₀ {z₀}ᶜ, f z = g z) → Set.EqOn f g U
+## AnalyticOnNhd.eq_const_of_im_eq_const
+@AnalyticOnNhd.eq_const_of_im_eq_const : ∀ {f : ℂ → ℂ} {U : Set ℂ} {c₀ : ℝ},
+  AnalyticOnNhd ℂ f U → (∀ x ∈ U, (f x).im = c₀) → IsOpen U → IsConnected U → ∃ c, ∀ x ∈ U, f x = c
 ## CFC.real_exp_eq_normedSpace_exp
 @CFC.real_exp_eq_normedSpace_exp : ∀ {A : Type u_1} [inst : NormedRing A] [inst_1 : StarRing A]
   [inst_2 : NormedAlgebra ℝ A] [inst_3 : ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] {a : A},
@@ -62,6 +70,9 @@ Complex.isAlgClosed : IsAlgClosed ℂ
   {f : α → E →WOT[𝕜] F} {A : E →WOT[𝕜] F},
   Filter.Tendsto f l (nhds A) ↔
     ∀ (x : E) (y : F), Filter.Tendsto (fun a => inner 𝕜 y ((f a) x)) l (nhds (inner 𝕜 y (A x)))
+## DifferentiableOn.analyticOnNhd
+@DifferentiableOn.analyticOnNhd : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  [CompleteSpace E] {s : Set ℂ} {f : ℂ → E}, DifferentiableOn ℂ f s → IsOpen s → AnalyticOnNhd ℂ f s
 ## ExteriorAlgebra.ι_sq_zero
 @ExteriorAlgebra.ι_sq_zero : ∀ {R : Type u_1} [inst : CommRing R] {M : Type u_2} [inst_1 : AddCommGroup M]
   [inst_2 : Module R M] (m : M), (ExteriorAlgebra.ι R) m * (ExteriorAlgebra.ι R) m = 0
@@ -163,6 +174,22 @@ NumberField.Embeddings.range_eval_eq_rootSet_minpoly : ∀ (K : Type u_1) (A : T
   [inst_4 : InnerProductSpace 𝕜 F] {ι₁ : Type u_4} {ι₂ : Type u_5} [inst_5 : Fintype ι₁] [inst_6 : Fintype ι₂]
   (b₁ : OrthonormalBasis ι₁ 𝕜 E) (b₂ : OrthonormalBasis ι₂ 𝕜 F) (i : ι₁) (j : ι₂),
   (b₁.tensorProduct b₂) (i, j) = b₁ i ⊗ₜ[𝕜] b₂ j
+## PhragmenLindelof.horizontal_strip
+@PhragmenLindelof.horizontal_strip : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {a b C : ℝ} {f : ℂ → E} {z : ℂ},
+  DiffContOnCl ℂ f (Complex.im ⁻¹' Set.Ioo a b) →
+    (∃ c < Real.pi / (b - a),
+        ∃ B,
+          f =O[Filter.comap (abs ∘ Complex.re) Filter.atTop ⊓ Filter.principal (Complex.im ⁻¹' Set.Ioo a b)] fun z =>
+            Real.exp (B * Real.exp (c * |z.re|))) →
+      (∀ (z : ℂ), z.im = a → ‖f z‖ ≤ C) → (∀ (z : ℂ), z.im = b → ‖f z‖ ≤ C) → a ≤ z.im → z.im ≤ b → ‖f z‖ ≤ C
+## PhragmenLindelof.right_half_plane_of_bounded_on_real
+@PhragmenLindelof.right_half_plane_of_bounded_on_real : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {C : ℝ} {f : ℂ → E} {z : ℂ},
+  DiffContOnCl ℂ f {z | 0 < z.re} →
+    (∃ c < 2, ∃ B, f =O[Bornology.cobounded ℂ ⊓ Filter.principal {z | 0 < z.re}] fun z => Real.exp (B * ‖z‖ ^ c)) →
+      (Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop fun x => ‖f ↑x‖) →
+        (∀ (x : ℝ), ‖f (↑x * Complex.I)‖ ≤ C) → 0 ≤ z.re → ‖f z‖ ≤ C
 ## Polynomial.card_rootSet_eq_natDegree
 @Polynomial.card_rootSet_eq_natDegree : ∀ {F : Type u_1} [inst : Field F] {K : Type u_2} [inst_1 : Field K]
   [inst_2 : Algebra F K] {p : Polynomial F},

@@ -24,7 +24,10 @@ show = lambda ref: subprocess.run(["git", "show", f"{ref}:lean/CftAnyons.lean"],
 b, ours, main = show(base), show("HEAD"), show(ref)
 new = [l for l in ours if l.startswith("import ") and l not in b and l not in main]
 gone = [l for l in b if l not in ours]
-assert not gone, f"branch removed lines: {gone}"
+# A branch may remove an import only together with the file.
+bad = [l for l in gone if not l.startswith("import ") or Path("lean", *l.split()[1].split(".")).with_suffix(".lean").exists()]
+assert not bad, f"branch removed lines: {bad}"
+main = [l for l in main if l not in gone]
 for n in sorted(new):
     group = ".".join(n.split(".")[:2]) + "."
     cands = [i for i, l in enumerate(main) if l.startswith(group) and l < n]

@@ -1,0 +1,326 @@
+id = "ramond-sector"
+title = "A sector of spin one sixteenth of the even part of one real free fermion"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = ["briefs/g12-ramond.md"]
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.RamondSector"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''Goal G12, part 2, briefs/g12-ramond.md, §7 and §8. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. The statement of sector was approved by the advisor on 2026-12-23. The output covariance is its lemma on one-particle vectors, stated for use.
+The model: antiperiodic functions F of the vacuum side are cut at a point outside the arc and continued with period one. On a proper arc the two one-particle structures are equivalent, so the products of two fields of periodic functions give a representation of the even algebra of every proper arc, and these fit together. On the whole circle the two structures differ, and the energy of the vacuum of the periodic side is 1/16.
+The number 1/16 is computed, not supplied: it is the norm of L₋₁Ω₂ in ramond-vacuum-orbit, and the cover of the Möbius group fixes the constant in L₀.
+The net A is any one with the algebras and the representation of majorana-even-net.net, as in majorana-odd-weight. So this sector and that of the odd part, of spin 1/2, belong to one net.
+Words: a sector of spin 1/16 of the even part of one real free fermion. That vacuum, odd part and this sector are all sectors is literature and not used. No fusion rule, no dimension √2, no Ising category and no centre is claimed.
+In covariance the operator s is complex linear and moves the localisation, so it is the one-particle map in the hypothesis on U. The weighted composition of the library, exists_diffeoLift_representation in Results/Nets/SpinorDiffeos/HalfDensity.lean, needs one more public clause: the function of R φ x is spinPullback φ⁻¹ of that of x (allowed by the advisor on 2026-12-23).'''
+
+[[input]]
+kind = "module"
+name = "ramond_one_particle_function"
+ref = "ramond-one-particle.function"
+type = ''':
+    (∀ k : TurnL2, (∀ᵐ t, starRingEnd ℂ (k t) = k t) → ∃ y, IsRamondVector k y) ∧
+    (∀ y : lp (fun _ : ℕ ↦ ℂ) 2, (y 0).im = 0 → ∃ k, IsRamondVector k y) ∧
+    (∀ (k : TurnL2) (y : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondVector k y → (y 0).im = 0) ∧
+    ∀ (k k' : TurnL2) (y y' : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondVector k y → IsRamondVector k' y' →
+      (∀ a b : ℝ, IsRamondVector ((a : ℂ) • k + (b : ℂ) • k') (a • y + b • y')) ∧
+        (inner ℂ y y').re = (inner ℂ k k').re'''
+
+[[input]]
+kind = "module"
+name = "ramond_one_particle_cut"
+ref = "ramond-one-particle.cut"
+type = '''(a : ℝ) :
+    ∃ B : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2,
+      (∀ x y, IsRamondCut a x y ↔ B x = y) ∧ ∀ y : lp (fun _ : ℕ ↦ ℂ) 2, y ∈ Set.range B ↔ (y 0).im = 0'''
+
+[[input]]
+kind = "module"
+name = "ramond_one_particle_sign"
+ref = "ramond-one-particle.sign"
+type = '''(I : ProperArc) {a a' : ℝ}
+    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ)))
+    (ha' : circleTurnPoint a' ∉ (I : Set (OnePoint ℝ))) :
+    ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ y y' : lp (fun _ : ℕ ↦ ℂ) 2,
+      IsRamondCut a x y → IsRamondCut a' x y' → y' = σ • y'''
+
+[[input]]
+kind = "module"
+name = "ramond_local_equivalence_unitary"
+ref = "ramond-local-equivalence.unitary"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {F₂ K : Type*} [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c₂ : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j₂ : K →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂) (I : ProperArc) {a : ℝ}
+    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ))) :
+    ∃ W : K ≃ₗᵢ[ℂ] H, ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+      ∀ x' ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ y y', IsRamondCut a x y →
+        IsRamondCut a x' y' → ∀ ξ η, j₂ η = c₂ y (c₂ y' (j₂ ξ)) → j (W η) = c x (c x' (j (W ξ)))'''
+
+[[input]]
+kind = "module"
+name = "ramond_irreducible_scalar"
+ref = "ramond-irreducible.scalar"
+type = '''{F₂ K : Type*} [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c₂ : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j₂ : K →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂)
+    {T : K →L[ℂ] K}
+    (hT : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+      ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x' ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+        ∀ y y', IsRamondCut a x y → IsRamondCut a x' y' → ∀ ξ η,
+          j₂ η = c₂ y (c₂ y' (j₂ ξ)) → j₂ (T η) = c₂ y (c₂ y' (j₂ (T ξ)))) :
+    ∃ z : ℂ, T = z • 1'''
+
+[[input]]
+kind = "module"
+name = "ramond_mobius_representation_action"
+ref = "ramond-mobius-representation.action"
+type = ''':
+    ∃ r : mobiusCover →* (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+      (∀ (g : mobiusCover) (s : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+        IsRamondAction g s ↔ ∀ y, s y = r g y) ∧
+      (∀ y, Continuous fun g ↦ r g y) ∧
+      ∀ (x : ℝ) (n : ℕ), r (rot x) (lp.single 2 n 1) =
+        Complex.exp (2 * Real.pi * n * x * Complex.I) • lp.single 2 n 1'''
+
+[[input]]
+kind = "module"
+name = "ramond_mobius_representation_exists"
+ref = "ramond-mobius-representation.exists"
+type = '''{F₂ K : Type*} [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c₂ : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j₂ : K →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂) :
+    ∃ (V : mobiusCover →* unitary (K →L[ℂ] K)) (b : HilbertBasis {S : Finset ℕ // Even S.card} ℂ K),
+      (∀ ξ : K, Continuous fun g ↦ (V g : K →L[ℂ] K) ξ) ∧
+      (∀ (g : mobiusCover) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+        IsRamondAction g r → ∀ y y' ξ η, j₂ η = c₂ y (c₂ y' (j₂ ξ)) →
+          j₂ ((V g : K →L[ℂ] K) η) = c₂ (r y) (c₂ (r y') (j₂ ((V g : K →L[ℂ] K) ξ)))) ∧
+      ∀ (x : ℝ) (S : {S : Finset ℕ // Even S.card}), (V (rot x) : K →L[ℂ] K) (b S) =
+        Complex.exp (2 * Real.pi * ((∑ n ∈ S.1, n : ℕ) + 1 / 16) * x * Complex.I) • b S'''
+
+[[input]]
+kind = "module"
+name = "spinor_diffeos_exists"
+ref = "spinor-diffeos.exists"
+type = ''':
+    ∃ R : circleDiffeoGroup → (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+    (∀ (g : circleDiffeoGroup) (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+      R g x ∈ majoranaSpace (g.val '' S) ↔ x ∈ majoranaSpace S) ∧
+    (∀ g h : circleDiffeoGroup, ∃ σ : ℤˣ, ∀ x, R g (R h x) = σ • R (g * h) x) ∧
+    (∀ (g : circleDiffeoGroup) (I : ProperArc), closure {p | g.val p ≠ p} ⊆ (I : Set (OnePoint ℝ)) →
+      ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I.compl : Set (OnePoint ℝ)), R g x = σ • x) ∧
+    (∀ (g : circleDiffeoGroup) (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)),
+      Summable fun i ↦ ‖R g (e i) + Complex.I • R g (Complex.I • e i)‖ ^ 2) ∧
+    (∀ (n : ℕ) (S : Set (Fin n → ℝ)) (F : (Fin n → ℝ) → ℝ → ℝ) (h : S → circleDiffeoGroup),
+      (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ F p.1 p.2) (s, t)) →
+      (∀ (s : S) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) →
+      (∃ σ : S → ℤˣ, ∀ x, Continuous fun s : S ↦ σ s • R (h s) x) ∧
+      ∀ (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)) (s₀ : S),
+        Tendsto (fun s : S ↦ ∑' i, ‖(R (h s₀)).symm (R (h s) (e i)) +
+          Complex.I • (R (h s₀)).symm (R (h s) (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0)) ∧
+    ∀ (g : circleDiffeoGroup) (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ),
+      (∀ p, g.val p = m • p) → ∀ x, R g (Complex.I • x) = Complex.I • R g x'''
+
+[[input]]
+kind = "module"
+name = "majorana_one_particle_function"
+ref = "majorana-one-particle.function"
+type = ''': ∃ ι : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] TurnL2, (∀ f x, IsMajoranaVector f x ↔ ι x = f) ∧
+    ∀ f : TurnL2, (∀ᵐ t, starRingEnd ℂ (f t) = fourier (1 : ℤ) t * f t) → ∃ x, ι x = f'''
+
+[[input]]
+kind = "module"
+name = "even_algebra_rules_invariant"
+ref = "even-algebra-rules.invariant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (f g : h) (x : H) :
+    c f (c g (j x)) ∈ Set.range j'''
+
+[[input]]
+kind = "module"
+name = "even_algebra_rules_generator"
+ref = "even-algebra-rules.generator"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {j : H →ₗᵢ[ℂ] F} (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (f g : h) (x : H) :
+    j (adjoint j.toContinuousLinearMap (c f (c g (j x)))) = c f (c g (j x))'''
+
+[[input]]
+kind = "module"
+name = "even_algebra_rules_commutant"
+ref = "even-algebra-rules.commutant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (V : Set h) (T : H →L[ℂ] H) :
+    T ∈ (evenAlgebra c j V).commutant ↔
+      ∀ f ∈ V, ∀ g ∈ V, ∀ x, c f (c g (j (T x))) = j (T (adjoint j.toContinuousLinearMap (c f (c g (j x)))))'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_unitary"
+ref = "fock-representation-rules.unitary"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ Γ : unitary (h →L[ℂ] h) →* unitary (F →L[ℂ] F),
+      (∀ u, (Γ u : F →L[ℂ] F) Ω = Ω ∧
+        ∀ f, (Γ u : F →L[ℂ] F) * c f = c ((u : h →L[ℂ] h) f) * (Γ u : F →L[ℂ] F)) ∧
+      ∀ {X : Type*} [TopologicalSpace X] (u : X → unitary (h →L[ℂ] h)),
+        (∀ f, Continuous fun x ↦ (u x : h →L[ℂ] h) f) →
+        ∀ ξ, Continuous fun x ↦ (Γ (u x) : F →L[ℂ] F) ξ'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_even_part"
+ref = "fock-representation-rules.even_part"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] {F : Type u}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] {c : h →ₗ[ℝ] (F →L[ℂ] F)}
+    {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j'''
+
+[[input]]
+kind = "module"
+name = "majorana_heat_sum"
+ref = "majorana-heat.sum"
+type = '''{t : ℝ} (ht : 0 < t) :
+    Summable fun S : Finset ℕ ↦ Real.exp (-(t * ∑ n ∈ S, ((n : ℝ) + 1 / 2)))'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "majorana-vector"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover-projection"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover-rotation"
+
+[[input]]
+kind = "definition"
+ref = "cover-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "mobius-sector"
+
+[[input]]
+kind = "definition"
+ref = "conformal-weight"
+
+[[input]]
+kind = "definition"
+ref = "cover-trace-class-heat"
+
+[[input]]
+kind = "definition"
+ref = "ramond-vector"
+
+[[input]]
+kind = "definition"
+ref = "ramond-cut"
+
+[[input]]
+kind = "definition"
+ref = "ramond-action"
+
+[[output]]
+name = "covariance"
+type = '''(g : mobiusCover) :
+    ∃ s : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2,
+      (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+        s x ∈ majoranaSpace ((fun p ↦ toMobius g • p) '' S) ↔ x ∈ majoranaSpace S) ∧
+      ∀ r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2, IsRamondAction g r →
+        ∀ (a : ℝ) (x y : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondCut a x y →
+          IsRamondCut (g.1.2 a) (s x) (r y)'''
+statement = '''Let $\gamma=(g,f)$ be an element of the covering group \dref{mobius-cover} with the projection $\bar\gamma$ \dref{mobius-cover-projection}. There is a bounded complex-linear map $s$ of $\ell^2(\NN)$ into itself such that $sx\in\MajSp{\bar\gamma S}$ if and only if $x\in\MajSp{S}$, for every set $S$ of points of the circle and every $x$ \dref{majorana-space} \dref{net-mobius-action}, and such that the following holds. If $r$ is the action of $\gamma$ on the periodic vectors \dref{ramond-action} and $y$ is the periodic vector of $x$ cut at $a\in\RR$ \dref{ramond-cut}, then $ry$ is the periodic vector of $sx$ cut at $f(a)$.'''
+lean = "CftAnyons.mobiusCover.exists_isRamondCut_covariance"
+
+[[output]]
+name = "sector"
+type = '''{F H F₂ K : Type*}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {c₂ : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j₂ : K →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂) {A : LocalMobiusNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    (hU : ∀ (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+      (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+        r x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
+      W Ω = Ω → (∀ f, W * c f = c (r f) * W) → ∀ x, j ((A.U m : H →L[ℂ] H) x) = W (j x)) :
+    ∃ (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (V : mobiusCover →* unitary (K →L[ℂ] K))
+      (b : HilbertBasis {S : Finset ℕ // Even S.card} ℂ K),
+      A.IsMobiusSector π V ∧ HasTraceClassHeat V ∧ HasConformalWeight V (1 / 16) ∧
+      (∀ (x : ℝ) (S : {S : Finset ℕ // Even S.card}), (V (rot x) : K →L[ℂ] K) (b S) =
+        Complex.exp (2 * Real.pi * ((∑ n ∈ S.1, n : ℕ) + 1 / 16) * x * Complex.I) • b S) ∧
+      ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+        ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x' ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+          ∀ y y', IsRamondCut a x y → IsRamondCut a x' y' → ∀ ξ,
+            j₂ (π I (adjoint j.toContinuousLinearMap ∘L (c x * c x') ∘L j.toContinuousLinearMap) ξ) =
+              c₂ y (c₂ y' (j₂ ξ))'''
+statement = '''Let $(c,\Omega)$ and $(c_2,\Omega_2)$ be Fock representations of $\ell^2(\NN)$ on $F$ and $F_2$ \dref{fock-representation} with even parts $j\colon H\to F$ and $j_2\colon K\to F_2$ \dref{fock-even-part}. Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net} with representation $U$ and $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}. Suppose $jU(m)=Wj$ whenever $m\in\NetMobius$ \dref{net-mobius-group}, $r\in\BH{\ell^2(\NN)}$ and $W\in\BH{F}$ satisfy $W\Omega=\Omega$, $Wc(f)=c(rf)W$ for all $f$, and $rx\in\MajSp{mS}$ if and only if $x\in\MajSp{S}$, for every set $S$ of points of the circle and every $x$ \dref{net-mobius-action}. Then there are maps $\pi_I\colon\BH{H}\to\BH{K}$ for all proper arcs $I$, a homomorphism $V$ of the covering group \dref{mobius-cover} into the unitaries of $K$ and a Hilbert basis $(b_S)$ of $K$, indexed by the finite sets $S\subseteq\NN$ with an even number of elements, such that
+(a) $(\pi,V)$ is an irreducible Möbius covariant sector of $A$ with positive energy on $K$ \dref{mobius-sector}, and $V$ has trace-class heat \dref{cover-trace-class-heat} and the conformal weight $\tfrac1{16}$ \dref{conformal-weight};
+(b) $V(\rho)b_S=\ee^{2\pi\ii x(\sum_{n\in S}n+1/16)}b_S$ for the rotation $\rho$ by $x$ turns \dref{mobius-cover-rotation};
+(c) $j_2\pi_I(\adj{j}c(x)c(x')j)=c_2(y)c_2(y')j_2$ for every proper arc $I$, all $x,x'\in\MajSp{I}$ and their periodic vectors $y,y'$ cut at one turn $a$ \dref{ramond-cut} whose point \dref{circle-turn-point} is not in $I$.
+Not claimed: that the vacuum, the odd part and this sector are all sectors of $A$, and anything on fusion or braiding.'''
+lean = "CftAnyons.exists_isMobiusSector_ramond"

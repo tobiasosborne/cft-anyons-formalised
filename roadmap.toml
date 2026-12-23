@@ -76,7 +76,7 @@ title = "Complete rationality: finite two-interval index"
 definitions = ["bounded-arc", "locally-normal-representation", "localised-endomorphism", "transportable-endomorphism", "circle-net-local-rigidity", "normal-expectation", "finite-index", "one-element-basis", "two-arc-algebra", "two-arc-dual", "circle-net-finite-two-interval-index", "completely-rational-vacuum-net"]
 needs = ["interval-properties"]
 coverage = "all"
-note = "Defined in Lean by the Pimsner-Popa inequality, as Kawahigashi, Longo and Müger define it (p. 6 and Definition 8 (d)). In Lean the trivial net and the ultralocal net have it with index one, and the even part of the real free fermion has it with the constant 1/4 (majorana-two-interval); the value of its index is not proved."
+note = "Defined in Lean by the Pimsner-Popa inequality, as Kawahigashi, Longo and Müger define it (p. 6 and Definition 8 (d)). In Lean the trivial net and the ultralocal net have it with index one, and the even part of the real free fermion has it with the constant 1/4 (majorana-two-interval), which is the best one (majorana-index-four)."
 
 [[item]]
 id = "diffeomorphism-implementers"
@@ -486,7 +486,7 @@ rows = ["L94"]
 planned = ["uniform-inverse-of-code", "uniform-inverse", "circle-net-consequences", "reducing-products", "lattice-realisation-clauses", "ultralocal-example", "ultralocal-lattice-realised", "ultralocal-two-interval"]
 needs = ["bridge-split", "bridge-rigid", "vector-code", "L40", "lattice-half", "L48", "double-cones"]
 coverage = "all"
-note = "Verified: uniform-inverse-completely-rational, for completely rational nets with trace-class heat, chiral and full, with all clauses of L94 §1 and no theorem of the literature as a hypothesis. uniform-inverse is the more general form with charge cancellation in place of finite index. How to read the headline (audits/2026-12-22-star-statement.md): each term of the Hamiltonian acts on two neighbouring blocks of O(log M) sites, but its coefficients are computed from the energy of the supplied net, and only copies of the unit are used. So every such net is realised on every category; the theorem selects no interaction from the category and says nothing on the locality of the dynamics. The identification of the sectors with the centre is not part of the statement, and L94 §1 does not use it. Examples in Lean: the even part of the real free fermion satisfies all hypotheses of the chiral case (majorana-completely-rational); for the full case only the trivial net is known."
+note = "Verified: uniform-inverse-completely-rational, for completely rational nets with trace-class heat, chiral and full, with all clauses of L94 §1 and no theorem of the literature as a hypothesis. uniform-inverse is the more general form with charge cancellation in place of finite index. How to read the headline (audits/2026-12-22-star-statement.md): each term of the Hamiltonian acts on two neighbouring blocks of O(log M) sites, but its coefficients are computed from the energy of the supplied net, and only copies of the unit are used. So every such net is realised on every category; the theorem selects no interaction from the category and says nothing on the locality of the dynamics. The identification of the sectors with the centre is not part of the statement, and L94 §1 does not use it. Examples in Lean: the even part of the real free fermion satisfies all hypotheses of the chiral case (majorana-completely-rational); the tensor product of two copies of it, one of them reflected, satisfies all hypotheses of the full case (product-cylinder-example)."
 
 [[item]]
 id = "ex-fock"
@@ -607,7 +607,7 @@ title = "Every hypothesis holds"
 planned = ["majorana-completely-rational"]
 needs = ["ex-implementers", "ex-split", "ex-index"]
 coverage = "all"
-note = "M17. Verified: every hypothesis of the chiral case of uniform-inverse-completely-rational holds, so this net has the lattice clauses on every unit site of every category. An independent audit found no blocker and no major finding (audits/2026-12-22-fermion-example.md). Not proved: that the diffeomorphism implementers extend the Möbius representation (planned: majorana-diffeo-covariance), a central charge, the value of the index, and any comparison with the Virasoro net at c = 1/2."
+note = "M17. Verified: every hypothesis of the chiral case of uniform-inverse-completely-rational holds, so this net has the lattice clauses on every unit site of every category. An independent audit found no blocker and no major finding (audits/2026-12-22-fermion-example.md). The net is also diffeomorphism covariant (majorana-diffeo-covariance, verified 2026-12-23), so it is a conformal net in the usual sense. Not proved: a central charge, the value of the index, and any comparison with the Virasoro net at c = 1/2."
 
 [[item]]
 id = "se-defs"
@@ -617,7 +617,7 @@ kind = "definition"
 title = "Covariant sectors, lists, matchings with simple punctures"
 planned = ["sector-examples", "exterior-example", "odd-part-rules", "majorana-odd-sector", "minus-one-matching", "graded-minus-one-puncture"]
 needs = []
-coverage = "part"
+coverage = "all"
 note = "D1 to D6, D10 and D12 are in Lean. First examples are verified. The odd part of the real free fermion, a sector that is no shifted vacuum, is verified (spin 1/2, no intertwiner with the vacuum), with a concrete puncture of twist −1."
 
 [[item]]
@@ -691,13 +691,11 @@ id = "se-target"
 star = "L68"
 group = "The theorem"
 kind = "result"
-title = "The main theorem T"
-planned = []
+title = "The main theorem T, and its application to the free fermion with its odd part"
+planned = ["uniform-inverse-sectors", "majorana-sectors-realised"]
 needs = ["se-tower", "se-joint"]
-coverage = "none"
-note = "Tranche A. The statement is approved (modules/sector-definitions/Assembly.lean): any finite list of covariant sectors, with the vacuum added by the theorem. Not proved yet. Then the application to the real free fermion with its odd part."
-
-# The goals of 2026-12-23 (briefs/goals-2026-12-23.md). G8 is a reserve and has no item.
+coverage = "all"
+note = "Verified on 2026-12-23 (bb2525d0). Any finite list of covariant sectors, with the vacuum added by the theorem. The sectors, their rotations and the net are supplied, and a sector is matched with its puncture by the twist alone. Nothing says that the sectors realise the centre, and nothing is said on fusion or braiding."
 
 [[star]]
 id = "usual-nets"
@@ -726,9 +724,10 @@ star = "usual-nets"
 group = "The theorem"
 kind = "result"
 title = "G1. The hypotheses of the theorem follow from those of the literature"
-modules = ["conformal-net-hypotheses", "rotation-invariant-vector", "rotation-weights", "four-point-diffeo", "index-from-one-pair"]
+modules = ["conformal-net-hypotheses", "heat-weight-spaces", "two-arc-dual-circle", "rotation-invariant-vector", "rotation-weights", "four-point-diffeo", "index-from-one-pair"]
+planned = ["conformal-net-sectors"]
 coverage = "part"
-note = "The statement for the vacuum is approved, the lemmas are in Lean work. Haag duality, split, strong additivity and trace-class heat stay visible hypotheses. The version for sectors has no statement yet. Which known models satisfy them is literature: audits/2026-12-23-known-rational-nets.md."
+note = "For the vacuum it is verified since 2026-12-23 (cb65558f; module conformal-net-hypotheses, two forms). Haag duality, split, strong additivity and trace-class heat stay visible hypotheses. The version for sectors (conformal-net-sectors) is accepted on paper, its Lean proof comes next. Which known models satisfy them is literature: audits/2026-12-23-known-rational-nets.md."
 
 [[item]]
 id = "g6-index-bound"
@@ -738,7 +737,17 @@ kind = "result"
 title = "G6. Finite two-interval index bounds the number of disjoint sectors"
 modules = ["index-lower-bound", "intertwiner-slices", "disjoint-endomorphism-bound", "half-parity", "even-index-four", "majorana-index-four"]
 coverage = "all"
-note = "The statements are approved, Lean is running. For the even part of the real free fermion the best constant is 1/4. Nothing is said on conjugates or on a tensor category."
+note = "Verified (52409297). For the even part of the real free fermion the best constant is 1/4. Nothing is said on conjugates or on a tensor category."
+
+[[item]]
+id = "g14-haag-duality"
+star = "usual-nets"
+group = "The index"
+kind = "result"
+title = "G14. Haag duality on the circle for every local Möbius covariant net"
+planned = ["commutant-from-real-vectors", "positive-translations", "standard-subspace-modular", "one-particle-borchers", "reeh-schlieder", "standard-net-duality", "mobius-net-haag-duality", "uniform-inverse-mobius-net"]
+coverage = "none"
+note = "The statements are approved and proved on paper (audits/2026-12-23-haag-duality-plan.md); interfaces and Lean are starting. It would remove Haag duality from the hypotheses of the chiral theorem on conformal nets. The split property and strong additivity stay hypotheses."
 
 [[item]]
 id = "g2-lattice-limit"
@@ -748,7 +757,7 @@ kind = "result"
 title = "G2. A subsequence of lattice models has a limit net"
 modules = ["lieb-robinson", "heat-selection", "collar-representatives", "weak-limit-selection", "lattice-limit-net", "recoverable-commutant", "lattice-limit-duality"]
 coverage = "all"
-note = "The statements are approved, Lean is running. The limit may be scalar and is not unique. The heat bound is a hypothesis."
+note = "The main theorem lattice-limit-net is verified since 2026-12-23 (f974f1e4). The two modules on duality are proved on their branch and wait for the merge. The limit may be scalar and is not unique. The heat bound is a hypothesis."
 
 [[item]]
 id = "g3-ising-ring"
@@ -787,17 +796,19 @@ star = "more-examples"
 group = "Nets"
 kind = "result"
 title = "G10. Fixed points of a finite group satisfy the hypotheses again"
+planned = ["fixed-point-net", "orthogonal-fixed-points"]
 coverage = "none"
-note = "Planned on 2026-12-23, no statement yet. In the literature this is a theorem of Xu for completely rational nets. It is open whether a proof is within our reach for every finite group."
+note = "The statement is approved (2026-12-23), for every finite group of symmetries, with one more hypothesis: the net has diffeomorphism implementers that commute with the group up to phases. The proof is a paper sketch without review. In the literature this is a theorem of Xu. Example: a finite group of orthogonal matrices on n real fermions."
 
 [[item]]
 id = "g11-conformal-weight"
 star = "usual-nets"
 group = "Sectors"
 kind = "result"
-title = "G11. For Moebius covariant sectors the twist of the puncture is the full turn of the conformal weight"
+title = "G11. For Möbius covariant sectors the twist of the puncture is the full turn of the conformal weight"
+planned = ["mobius-cover", "mobius-sector-unique", "conformal-weight", "mobius-sector-vacuum", "majorana-odd-weight", "mobius-sectors-realised"]
 coverage = "none"
-note = "Planned on 2026-12-23, no statement yet. Until then a sector is tied to its puncture only by the supplied rotations, which are fixed up to a character. The representation of the universal cover would be a hypothesis on the sector."
+note = "Definitions and statements are approved (2026-12-23), nothing is proved yet. The representation of the universal cover is a hypothesis on the sector; it is then unique. The weights enter with the supplied sectors and are not derived from the category, and the twist fixes them only modulo one."
 
 [[item]]
 id = "g12-ramond-sector"
@@ -805,9 +816,30 @@ star = "more-examples"
 group = "Nets"
 kind = "result"
 title = "G12. A sector of spin 1/16 of the even part of one real free fermion"
-planned = ["cyclic-punctures", "ramond-sector"]
+planned = ["cyclic-punctures", "ramond-one-particle", "ramond-local-equivalence", "ramond-irreducible", "mobius-cover-cocycle", "ramond-vacuum-orbit", "ramond-mobius-representation", "ramond-sector", "ramond-sectors-realised"]
 coverage = "none"
-note = "Planned on 2026-12-23, no statement yet. The zero mode is an open difficulty. The category would be graded Hilbert spaces, not the Ising category, and only the twists would match."
+note = "The statements are approved (2026-12-23), with a paper proof that is not reviewed yet (briefs/g12-ramond.md). The value 1/16 comes out of the representation of the universal cover. The category would be graded Hilbert spaces, not the Ising category, and only the twists match. That the net has no further sectors is literature."
+
+[[item]]
+id = "g13-virasoro"
+star = "more-examples"
+group = "Nets"
+kind = "result"
+title = "G13. The Virasoro algebra on the Fock space of one real free fermion"
+coverage = "none"
+planned = ["fermion-virasoro", "fock-modes", "fock-virasoro", "fock-generators", "spinor-generators", "majorana-virasoro"]
+note = "The statements are approved; provers are starting. One construction for half-integer and integer modes; G12 uses the latter. It would give a representation with the central element 1/2 on the finite-energy vectors, in which L_{-1}, L_0, L_1 are the generators of the Möbius representation of the net. That alone is not a statement on the central charge of the net."
+
+[[item]]
+id = "g8-static"
+star = "more-examples"
+group = "Lattice models"
+kind = "result"
+title = "G8. The common vacuum theorem without a clock"
+rows = ["A19", "A20", "A21", "A22"]
+planned = ["bottom-band", "band-heat", "link-interaction", "static-chain", "static-site-hamiltonian", "static-stage-tower", "static-vacuum-limit", "static-clauses", "static-uniform-inverse"]
+coverage = "none"
+note = "Planned on 2026-12-23; the statements exist in Lean, nothing is proved. The hypotheses on the net are those of the main theorem. The Hamiltonians have no clock or history register, are nonnegative at every puncture and have product codes as comparison maps. The energies still come from the supplied net, the couplings grow, and nothing selects an interaction from the category. The thermal response of A22 is left out."
 
 [[item]]
 id = "g9-tensor-product"
@@ -815,9 +847,9 @@ star = "more-examples"
 group = "Nets"
 kind = "result"
 title = "G9. The tensor product of two chiral halves satisfies the full case"
-planned = ["tensor-net", "reflected-net", "tensor-heat", "tensor-implementers", "tensor-split", "tensor-expectation", "product-cylinder-net"]
-coverage = "none"
-note = "All statements are approved, for any two nets that satisfy the chiral case; Lean is running. It is the product theory, not the diagonal one."
+modules = ["tensor-net", "reflected-net", "tensor-heat", "tensor-implementers", "tensor-split", "tensor-expectation", "tensor-two-interval", "product-cylinder-net", "product-cylinder-example"]
+coverage = "all"
+note = "Verified (32a4dde0), for any two nets that satisfy the chiral case, with two copies of the even part of the real free fermion as example. It is the product theory of the two halves, not the diagonal one."
 
 [[item]]
 id = "g7-centre"
