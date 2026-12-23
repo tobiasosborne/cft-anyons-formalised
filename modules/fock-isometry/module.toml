@@ -2,15 +2,18 @@ id = "fock-isometry"
 title = "Second quantisation of an isometry, and the basis of occupied modes"
 kind = "proposition"
 strand = "fermion"
-status = "open"
+status = "verified"
+accepted_sha256 = "79e222b66891ee501618e9815477aeb148f47ef7031d8db1072cc32e11482c28"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Fermion.FockIsometry"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 171ebc28"
 notes = '''No upstream row. isometry generalises fock-representation-rules.functor from unitaries to isometries that need not be onto; the proof is the same: the inner products of the vectors c(f_1)…c(f_k)Ω depend only on the inner products of the f_i. Reuse the lemmas of Results/Fermion/FockRepresentationRules.lean.
-basis is stronger than fock-representation-rules.basis: the vectors are explicit words of creation operators in the order of the index set, so an isometry that maps basis vectors to basis vectors in the same order maps the words to words. The number operators replace the clause on diagonal unitaries.'''
+basis is stronger than fock-representation-rules.basis: the vectors are explicit words of creation operators in the order of the index set, so an isometry that maps basis vectors to basis vectors in the same order maps the words to words. The number operators replace the clause on diagonal unitaries.
+even does not assume that the pairs are Fock representations. It is true without that: on the vectors TΩ with T in the even algebra U gives T₂Ω₂, so U maps the range of j into that of j₂ by continuity (review 1, finding 1). Use this argument in Lean instead of step 8.'''
 
 [[input]]
 kind = "module"
@@ -29,15 +32,6 @@ type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f : h) :
     ‖c f‖ = ‖f‖'''
-
-[[input]]
-kind = "module"
-name = "inner"
-ref = "fock-representation-rules.inner"
-type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f g : h) :
-    inner ℂ (c f Ω) (c g Ω) = inner ℂ f g'''
 
 [[input]]
 kind = "module"

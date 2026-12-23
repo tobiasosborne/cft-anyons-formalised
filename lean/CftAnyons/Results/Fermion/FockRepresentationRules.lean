@@ -205,7 +205,7 @@ theorem eq_smul_one {T : F →L[ℂ] F} (hT : ∀ f, Commute T (c f)) : ∃ z : 
 include hc₂ in
 /-- The span of the pairs of a word in `F` and its image under `u` in `F₂`. An isometry `u`
 preserves the inner products, so this is the graph of an isometry on the span of the words. -/
-private theorem exists_pairs (u : h →ₗᵢ[ℂ] h₂) : ∃ R : Submodule ℂ (F × F₂), (Ω, Ω₂) ∈ R ∧
+theorem exists_pairs (u : h →ₗᵢ[ℂ] h₂) : ∃ R : Submodule ℂ (F × F₂), (Ω, Ω₂) ∈ R ∧
     (∀ f, ∀ p ∈ R, (c f p.1, c₂ (u f) p.2) ∈ R) ∧
     ∀ p ∈ R, ∀ q ∈ R, inner ℂ p.1 q.1 = inner ℂ p.2 q.2 := by
   let w (l : List h) : F × F₂ :=
