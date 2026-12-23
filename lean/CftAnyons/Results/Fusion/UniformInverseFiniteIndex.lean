@@ -20,7 +20,6 @@ public import CftAnyons.Defs.TwistMatching
 public import CftAnyons.Defs.UnitSite
 import CftAnyons.Results.Fusion.MobiusNetCorollaries
 import CftAnyons.Results.Fusion.UniformInverseMobiusNet
-import CftAnyons.Results.Nets.MobiusNetHaagDuality
 import CftAnyons.Results.Nets.RotationWeights
 import CftAnyons.Results.Nets.SplitFromTraceClass
 import CftAnyons.Results.Nets.StrongAdditivityFromFiniteIndex
@@ -76,7 +75,7 @@ theorem LocalMobiusNet.isCompletelyRational_of_heat
     (hind : A.toCircleNet.HasFiniteIndexPair) (htr : HasTraceClassRotationHeat A.U) :
     A.IsCompletelyRational := by
   have := A.separableSpace_of_heat htr
-  exact ⟨hdiff.isStronglyAdditive hvac A.isHaagDual (A.hasSpatialSplit_of_heat hvac htr) hind,
+  exact ⟨hdiff.isStronglyAdditive hvac (A.hasSpatialSplit_of_heat hvac htr) hind,
     A.hasSplitProperty_of_heat hvac htr, hind⟩
 
 end CftAnyons
