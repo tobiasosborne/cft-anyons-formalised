@@ -411,6 +411,7 @@ import CftAnyons.ForMathlib.ScalarOfCommute
 import CftAnyons.ForMathlib.SelfAdjointParts
 import CftAnyons.ForMathlib.SequenceFromIndex
 import CftAnyons.ForMathlib.ShiftedHeatConvergence
+import CftAnyons.ForMathlib.SimpleFuncUniformApprox
 import CftAnyons.ForMathlib.SincBounds
 import CftAnyons.ForMathlib.SmoothJoining
 import CftAnyons.ForMathlib.SpanClosureDense
@@ -897,6 +898,7 @@ import CftAnyons.Results.Nets.MajoranaCompletelyRational
 import CftAnyons.Results.Nets.MajoranaDuality
 import CftAnyons.Results.Nets.MajoranaDuality.Contraction
 import CftAnyons.Results.Nets.MajoranaDuality.WeakLimit
+import CftAnyons.Results.Nets.MajoranaSpaceRigidity
 import CftAnyons.Results.Nets.MovingSector
 import CftAnyons.Results.Nets.SectorMoveDefect
 import CftAnyons.Results.Nets.SectorCutCode
