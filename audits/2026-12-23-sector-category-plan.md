@@ -3,13 +3,13 @@
 Orchestrator *index*, Claude Opus 5.6, 2026-12-23. A study. No prover has started, and nobody else has read the arguments.
 
 Marks: **[Lean]** compiled by me in `scratch/index/g19/` (untracked). **[library]** verified on `main`. **[paper]** my argument, unreviewed. **[guess]** neither.
-Literature carries a page that I read in the source.
- **KLM** = Kawahigashi–Longo–Müger, arXiv:math/9903104v2; **GL** = Guido–Longo, arXiv:hep-th/9505059;
+Literature carries a page that I read in the source:
+**KLM** = Kawahigashi–Longo–Müger, arXiv:math/9903104v2; **GL** = Guido–Longo, arXiv:hep-th/9505059;
 **LR** = Longo–Roberts, arXiv:funct-an/9604008. Sizes are Lean lines, estimated.
 
 ## 0. In short
 
-1. **The finite sectors of a completely rational Möbius net form a unitary braided fusion category, and this looks provable with what we have** (§§2, 3). About 6 modules and 2400 lines.
+1. **The finite sectors of a completely rational, diffeomorphism covariant Möbius net form a unitary braided fusion category, and this looks provable with what we have** (§§2, 3). About 6 modules and 2400 lines.
    No theorem of the literature is needed as a hypothesis.
 2. **The step that I expected to be hard is short.** Every irreducible transportable endomorphism has an irreducible conjugate, with both conjugate equations. The only input beyond duality and
    additivity is charge cancellation, which we have from finite index. No PCT, no minimal index, no statistics parameter (§2).
@@ -34,6 +34,9 @@ A is a `LocalMobiusNet`, completely rational, with unique vacuum, on a separable
 
 ## 2. Conjugates from charge cancellation [paper, the algebra in Lean]
 
+**Read by an independent reader on 2026-12-23** (`audits/2026-12-23-sector-conjugates-review.md`): sound with repairs. The text below is the version that was read. The interface of `sector-conjugate` has the repaired form:
+one isometry in (id, ρη) for the given ρ is enough, the second use of charge cancellation in step 4 is not needed, step 3 goes the first way, and neither the split property nor separability nor irreducibility of the net is used.
+
 Let ρ be irreducible and localised in I₁. Take arcs I₁ < I₂ < I₃ on the line.
 
 1. Charge cancellation gives η, localised in I₂, and an isometry T ∈ (id, ρη). T is in the algebra of the hull of I₁ and I₂.
@@ -53,7 +56,8 @@ standard axioms only. Steps 1 to 3, and the proof that its hypotheses hold for a
 - For this p alone: transport ρ into the left half of an arc L and η into the right half. The transported T is an isometry into the range of the transported p, and it commutes with A(J) for J disjoint from L. With the inclusion
   of the range as the second isometry, `intertwiner-bernstein.main` [library] gives the unitary. This works for the trivial net too.
 - For every nonzero projection e ∈ A(K), with K compactly inside I: e = ww* with w ∈ A(I). Take a type I factor N between A(K) and a slightly larger arc algebra, and infinitely many isometries of an arc algebra in I that is disjoint
-  from it (`split-arc-algebras.isometries`). In the type I factor that they generate, e has infinite rank. This needs a net that is not scalar. No type III is used. I asked *sectors* whether G20 can supply it, since the same argument occurs there.
+  from it (`split-arc-algebras.isometries`). In the type I factor that they generate, e has infinite rank. This needs a net that is not scalar. No type III is used. The core will come from G20 (`IsTypeIFactor.exists_equiv`, planned there and not proved); the
+  step to w also uses Haag duality, which we have.
 
 **Comparison.** GL get conjugates from the modular conjugation, ρ̄ = jρj (Theorem 2.11, p. 12), and KLM use the same (Theorem 9, pp. 10–11). `bridge-rigid`, Route D, gave the first isometry without it. The argument above adds the conjugate equations.
 I have not found it in the sources that I read, and it has to be reviewed as a new argument.
@@ -99,7 +103,7 @@ covariance of products ρσ, would at best give the twist up to a character of t
 ```
 theorem LocalMobiusNet.IsCompletelyRational.exists_conjugate
     [TopologicalSpace.SeparableSpace H] {A : LocalMobiusNet H} (hv : A.HasUniqueVacuum)
-    (hA : A.IsCompletelyRational) {ρ : (H →L[ℂ] H) → (H →L[ℂ] H)} {I : ProperArc}
+    (hd : A.IsDiffeomorphismCovariant) (hA : A.IsCompletelyRational) {ρ : (H →L[ℂ] H) → (H →L[ℂ] H)} {I : ProperArc}
     (hρ : A.toCircleNet.IsLocalisedIn ρ I) (ht : A.toCircleNet.IsTransportable ρ)
     (hirr : ∀ T, A.toCircleNet.IsIntertwiner ρ ρ T → ∃ c : ℂ, T = c • 1)
     {C : ProperArc} (hC : C.IsBounded) :
@@ -109,7 +113,9 @@ theorem LocalMobiusNet.IsCompletelyRational.exists_conjugate
       A.toCircleNet.IsIntertwiner id (σ ∘ ρ) R ∧ A.toCircleNet.IsIntertwiner id (ρ ∘ σ) R' ∧
       star R' * ρ R = 1 ∧ star R * σ R' = 1
 ```
+Corrected on 2026-12-23: diffeomorphism covariance was missing here and in §4.2. Complete rationality is the index of one pair of arcs, and `index-from-one-pair.main`, which carries it to all pairs, needs the diffeomorphisms.
 The proof goes through a form for a `CircleNet` with Haag duality, strong additivity, inner continuity, irreducibility and charge cancellation. §2 gives σ in an arc I₂ to the right of I. For an arbitrary C transport σ and R, R' at the end.
+The interface of `sector-conjugate` is stronger than the statement above: it has a form for one ρ, and `hv` is dropped. It no longer needs `sector-subobject`.
 Two modules: `sector-subobject` (row 3) and `sector-conjugate` (row 4, with what it needs of row 2), about 900 lines. Test: the even part of the free fermion with its odd sector, where σ = ρ up to equivalence.
 
 ### 4.2 The category
@@ -124,7 +130,7 @@ structure LineSector (A : CircleNet H) where
 
 theorem LocalMobiusNet.IsCompletelyRational.isUnitaryFusionCategory
     [TopologicalSpace.SeparableSpace H] {A : LocalMobiusNet H} (hv : A.HasUniqueVacuum)
-    (hA : A.IsCompletelyRational) (hne : ∃ I, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) :
+    (hd : A.IsDiffeomorphismCovariant) (hA : A.IsCompletelyRational) (hne : ∃ I, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) :
     haveI := hA.hasLineDuality
     ∃ _ : (isFiniteSector A.toCircleNet).IsMonoidal,
       IsUnitaryFusionCategory (FiniteSector A.toCircleNet)
