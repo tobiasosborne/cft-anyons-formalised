@@ -1,0 +1,98 @@
+id = "tensor-heat"
+title = "The heat of a tensor product and its evolution"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "2ecc32bedc52e426efb94b516db3a828048c0a360b5443c246ae32d6e67ee164"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.TensorHeat"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G9 (audits/2026-12-23-next-goals.md §4; the exception of ruling 1 of briefs/goals-2026-12-23.md covers it, message of the advisor of 2026-12-23).
+eigenbasis is the converse of majorana-heat.diagonal: X is compact, because a positive operator of finite trace is, so the spectral theorem gives a basis of eigenvectors; the vacuum spans the eigenspace of the eigenvalue 1. Then X ⊗ Y is diagonal in the basis of the products, with energies E_i + E'_j, which vanish only for the pair of the vacua, and ∑ exp(−t(E_i + E'_j)) is the product of the two sums. majorana-heat.diagonal gives main and evolution; its heat agrees with X ⊗ Y because both are diagonal with the same eigenvalues in one basis.
+The Lamport proof derives the density of the eigenvectors directly; the inputs from smeared-probe state it and the action of the evolution on an eigenvector, and Lean may use them instead of steps 1 to 4 and 10.
+Only the rotation clause of main sees T. The generator of the evolution is −log(X ⊗ Y) = L₀ + L̄₀ for the net on the cylinder, whatever T is.'''
+
+[[input]]
+kind = "module"
+name = "diagonal"
+ref = "majorana-heat.diagonal"
+type = '''a Hilbert basis b with energies E ≥ 0, zero only at o, summable exp(−tE), and unitaries R t with R t b_i = exp(itE_i) b_i give a heat X with X b_i = exp(−E_i) b_i and R t = stripUnitary X t'''
+
+[[input]]
+kind = "module"
+name = "eigenvectors_dense"
+ref = "smeared-probe.eigenvectors"
+type = '''0 ≤ X ≤ 1 injective with finite extended trace norm: the eigenvectors with eigenvalue in (0, 1] span a dense subspace'''
+
+[[input]]
+kind = "module"
+name = "strip_eigenvector"
+ref = "smeared-probe.eigenvector"
+type = '''X ζ = y ζ with y > 0 → stripUnitary X t ζ = exp(−i t log y) ζ'''
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[output]]
+name = "eigenbasis"
+type = '''{H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {Ω : H} {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    (h : NetDynamics Ω R X) :
+    ∃ (ι : Type u) (b : HilbertBasis ι ℂ H) (o : ι) (E : ι → ℝ), b o = Ω ∧ (∀ i, 0 ≤ E i) ∧
+      (∀ i, E i = 0 ↔ i = o) ∧
+      (∀ t : ℝ, 0 < t → Summable fun i ↦ Real.exp (-(t * E i))) ∧
+      ∀ i, X (b i) = (Real.exp (-E i) : ℂ) • b i'''
+statement = '''Let $X$ be a heat for the unit vector $\Omega$ and unitaries $R(x)$ on a complex Hilbert space $H$ \dref{net-dynamics}. There are a Hilbert basis $(b_i)$ of $H$, an index $o$ and real numbers $E_i\ge0$ with $b_o=\Omega$, with $E_i=0$ if and only if $i=o$, with $\sum_i\ee^{-tE_i}<\infty$ for every $t>0$, and $Xb_i=\ee^{-E_i}b_i$ for every $i$.'''
+lean = "CftAnyons.NetDynamics.exists_hilbertBasis"
+
+[[output]]
+name = "main"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {Ω : H} {Ω' : K} {R : ℝ → unitary (H →L[ℂ] H)}
+    {S : ℝ → unitary (K →L[ℂ] K)} {T : ℝ → unitary (H ⊗̂ K →L[ℂ] H ⊗̂ K)} {X : H →L[ℂ] H}
+    {Y : K →L[ℂ] K} (hX : NetDynamics Ω R X) (hY : NetDynamics Ω' S Y)
+    (hT : ∀ x, (T x : H ⊗̂ K →L[ℂ] H ⊗̂ K) = HilbertTensor.map (R x : H →L[ℂ] H) (S x)) :
+    NetDynamics (HilbertTensor.tmul Ω Ω') T (HilbertTensor.map X Y)'''
+statement = '''Let $X$ be a heat for $\Omega\in H$ and $R$, and $Y$ a heat for $\Omega'\in K$ and $S$ \dref{net-dynamics}. Let $T(x)$ be unitaries on $\HTensor{H}{K}$ with $T(x)=R(x)\otimes S(x)$ for every real $x$ \dref{operator-tensor}. Then $X\otimes Y$ is a heat for $\Omega\otimes\Omega'$ and $T$.'''
+lean = "CftAnyons.NetDynamics.tensor"
+
+[[output]]
+name = "evolution"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {Ω : H} {Ω' : K} {R : ℝ → unitary (H →L[ℂ] H)}
+    {S : ℝ → unitary (K →L[ℂ] K)} {X : H →L[ℂ] H} {Y : K →L[ℂ] K} (hX : NetDynamics Ω R X)
+    (hY : NetDynamics Ω' S Y) (t : ℝ) :
+    stripUnitary (HilbertTensor.map X Y) t =
+      HilbertTensor.map (stripUnitary X t) (stripUnitary Y t)'''
+statement = '''Let $X$ be a heat for $\Omega\in H$ and $R$, and $Y$ a heat for $\Omega'\in K$ and $S$ \dref{net-dynamics}. Then $\Ug{X\otimes Y}{t}=\Ug{X}{t}\otimes\Ug{Y}{t}$ for every real $t$ \dref{strip-unitary}.'''
+lean = "CftAnyons.NetDynamics.stripUnitary_map"
