@@ -49,7 +49,7 @@ theorem seamInsert_apply (z : Center C) (z' : C) [ExactPairing z.1 z'] {X : C} (
         ((k : HomSpace z.1 z' X) ⊗ₜ[ℂ] (ψ : HomSpace d d' z.1)) i : d ⊗ S i ⟶ S i ⊗ X) =
       ((√(objDim (S i) (S' i) * objDim z.1 z') / √(∑ j, objDim (S j) (S' j) ^ 2) : ℝ) : ℂ) •
         (ψ ▷ S i ≫ (z.2.β (S i)).hom ≫ S i ◁ k) := by
-  sorry
+  rfl
 
 omit [∀ i, IsStandard (S i) (S' i)] in
 /-- The insertion commutes with morphisms of words. `module: seam-path-unitary.natural` -/
@@ -59,7 +59,10 @@ theorem seamPost_seamInsert (z : Center C) (z' : C) [ExactPairing z.1 z'] {X X�
         ((k : HomSpace z.1 z' X) ⊗ₜ[ℂ] (ψ : HomSpace d d' z.1))) =
       seamInsert S S' d d' z z' X₁
         ((k ≫ t : HomSpace z.1 z' X₁) ⊗ₜ[ℂ] (ψ : HomSpace d d' z.1)) := by
-  sorry
+  ext i
+  refine (congrArg (· ≫ S i ◁ t) (seamInsert_apply S S' d d' z z' k ψ i)).trans
+    (Eq.trans ?_ (seamInsert_apply S S' d d' z z' (k ≫ t) ψ i).symm)
+  simp only [Linear.smul_comp, Category.assoc, whiskerLeft_comp]
 
 omit [∀ i, IsStandard (S i) (S' i)] in
 /-- The insertion of a family on the summand of one puncture.
@@ -68,7 +71,12 @@ theorem seamMap_single {m : ℕ} (Z : Fin m → Center C) (Z' : Fin m → C)
     [∀ i, ExactPairing (Z i).1 (Z' i)] (X : C) (j : Fin m)
     (x : HomSpace (Z j).1 (Z' j) X ⊗[ℂ] HomSpace d d' (Z j).1) :
     seamMap S S' d d' Z Z' X (PiLp.single 2 j x) = seamInsert S S' d d' (Z j) (Z' j) X x := by
-  sorry
+  let β (i : Fin m) := HomSpace (Z i).1 (Z' i) X ⊗[ℂ] HomSpace d d' (Z i).1
+  rw [seamMap, LinearMap.sum_apply, Finset.sum_eq_single j]
+  · exact congrArg _ (PiLp.single_eq_same (β := β) 2 j x)
+  · intro i _ hij
+    exact (congrArg _ (PiLp.single_eq_of_ne (β := β) 2 hij x)).trans (map_zero _)
+  · simp
 
 variable [IsStandard d d'] {m : ℕ} (Z : Fin m → (Center.isUnitary C).FullSubcategory)
   (Z' : Fin m → C) [∀ i, ExactPairing (Z i).obj.1 (Z' i)] [∀ i, IsStandard (Z i).obj.1 (Z' i)]
