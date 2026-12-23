@@ -1,12 +1,37 @@
 # G16: the critical Ising spin chain with both seams. Plan
 
-*star*, 2026-12-23. **Nothing here is proved in Lean.** The definitions compile and the statements type-check with `sorry` on the branch
-`t3/ising-chain-statements` (`lean/scratch/IsingChainStatements.lean`). Formulas marked [N] were tested by exact diagonalisation for 2, 3, 4, 5, 6 and 8 spins, or numerically as stated.
+*star*, 2026-12-23.
+
+## State, 2026-12-23, end of the day
+
+Stage 1 is complete: the heat theorem of the chain, for even numbers of spins, and everything below it.
+
+| # | Module | State |
+|---|---|---|
+| 1, 2, 3, 4, 5, 6 | `periodic-majorana-ring`, `periodic-ring-energy`, `ising-chain-majoranas`, `ising-chain-vacua`, `ising-chain-sectors`, `critical-ising-chain` | verified |
+| 7, 8 | `two-branch-periodic-cut`, `two-branch-local-equivalence` | verified |
+| 9 | `periodic-sampled-fields` | accepted, no Lean proof begun |
+| 10 | `ising-chain-local-limit` | open, no proof written |
+| 12 | `ising-chain-evolution` (new, after the plan) | open, no proof written; statements approved |
+| 11 | `ising-chain-and-net` | open; Lean derives it from 6, 10 and 12, see the appendix |
+
+**Next steps, in this order.**
+1. Lean proof of 9, about 350 lines. The density and Riemann sum lemmas in `lean/CftAnyons/Results/Nets/SampledFields.lean` are private; make them public or move them to `ForMathlib`, do not copy them.
+2. Lamport proof of 10 and a normal review, then Lean. The ideas are in the notes of the interface. All its inputs are verified except 9.
+3. Lamport proof of 12 and a normal review, then Lean. The ideas are in the notes of the interface; the numerical test is described there too. It does not need 9 or 10, only the pair formula that 10 proves.
+4. The headline theorem 11: the final type is in its interface, with the two clauses of 12. The advisor has seen it. Accept it when 6, 10 and 12 are verified.
+
+**What changed against the plan below.**
+- `ising-chain-vacua` has a shorter proof than section 2: an overlap with the sum of all words of one spin flip value, without Hamiltonian, energies or absolute values.
+- Module 12 is new: the second heat moves the represented operators as the first moves the operators themselves, in arcs that contain the whole way, and the two representations are not equivalent.
+- The statements file is no longer on a branch. The statements are the output types in the interfaces.
+
+The rest of this file is the plan as approved. Formulas marked [N] were tested by exact diagonalisation for 2, 3, 4, 5, 6 and 8 spins, or numerically as stated.
 Scripts: `scratch/star/chain/ed.py`, `ed2.py` in the main checkout.
 
 **Repaired after the reader** (`2026-12-23-ising-chain-definitions.md`). The reader found that the final statement of stage 2 was false in my first version: the conditions on the comparison isometry did not fix where the vacuum goes. The conditions are now one definition,
 `ising-chain-embedding`, with two clauses on the vacuum, and modules 5, 6 and 10 use it. Also repaired: module 9 now puts the spins of its sites into the arc, and modules 1, 2 and 3 have the outputs that later modules need. New is the headline theorem, module 11. Lean derives it from 6 and 10.
-The repaired statements have not been read a second time.
+The repaired statements were read by the advisor and, module by module, by the reviewers of the proofs.
 
 ## Answers in short
 
