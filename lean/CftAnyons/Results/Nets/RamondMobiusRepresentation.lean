@@ -15,6 +15,7 @@ import CftAnyons.ForMathlib.IsometryRestrictHom
 import CftAnyons.ForMathlib.IsometryStrongContinuity
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Nets.MobiusCoverCocycle
+import CftAnyons.Results.Nets.RamondVacuumOrbit
 
 /-!
 # The covering group of the Möbius group acts on the periodic fermion
@@ -331,5 +332,48 @@ private theorem exists_even_of_orbit [CompleteSpace K] (hc₂ : IsFockRep c₂ �
   · rw [hV, hb, map_smul, hb, hUr]
 
 end IsFockRep
+
+/-! ### The two representations -/
+
+open mobiusCover
+
+/-- **The covering group of the Möbius group acts on the periodic fermion.** On the space `F₂` of a
+Fock representation there is a strongly continuous unitary representation of the covering group that
+moves the fields by the action on the periodic one-particle vectors and commutes with the parity. In
+a Hilbert basis indexed by the finite sets `S` of modes, the rotation by `x` turns is multiplication
+by `exp (2πi x (∑ n ∈ S, n + 1/16))`. `module: ramond-mobius-representation.whole` -/
+theorem IsFockRep.exists_ramond_representation_whole
+    {F₂ : Type*} [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c₂ : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂) :
+    ∃ (V : mobiusCover →* unitary (F₂ →L[ℂ] F₂)) (b : HilbertBasis (Finset ℕ) ℂ F₂),
+      (∀ ξ : F₂, Continuous fun g ↦ (V g : F₂ →L[ℂ] F₂) ξ) ∧
+      (∀ (g : mobiusCover) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+        IsRamondAction g r → ∀ y, (V g : F₂ →L[ℂ] F₂) * c₂ y = c₂ (r y) * (V g : F₂ →L[ℂ] F₂)) ∧
+      (∀ P : F₂ →L[ℂ] F₂, P Ω₂ = Ω₂ → (∀ y, P * c₂ y = -(c₂ y * P)) →
+        ∀ g, Commute P (V g : F₂ →L[ℂ] F₂)) ∧
+      ∀ (x : ℝ) (S : Finset ℕ), (V (rot x) : F₂ →L[ℂ] F₂) (b S) =
+        Complex.exp (2 * Real.pi * ((∑ n ∈ S, n : ℕ) + 1 / 16) * x * Complex.I) • b S := by
+  obtain ⟨K, _, _, _, j₂, hj₂⟩ := hc₂.exists_isEvenPart
+  obtain ⟨V, b, h, -⟩ := hc₂.exists_whole_of_orbit hj₂ (hc₂.exists_ramond_orbit hj₂)
+  exact ⟨V, b, h⟩
+
+/-- **The covering group of the Möbius group acts on the even part of the periodic fermion** with
+lowest weight `1/16`. The representation moves the products of two fields by the action on the
+periodic one-particle vectors. In a Hilbert basis indexed by the finite sets `S` of modes with an
+even number of elements, the rotation by `x` turns is multiplication by
+`exp (2πi x (∑ n ∈ S, n + 1/16))`. `module: ramond-mobius-representation.exists` -/
+theorem IsFockRep.exists_ramond_representation
+    {F₂ K : Type*} [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c₂ : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j₂ : K →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂) :
+    ∃ (V : mobiusCover →* unitary (K →L[ℂ] K)) (b : HilbertBasis {S : Finset ℕ // Even S.card} ℂ K),
+      (∀ ξ : K, Continuous fun g ↦ (V g : K →L[ℂ] K) ξ) ∧
+      (∀ (g : mobiusCover) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+        IsRamondAction g r → ∀ y y' ξ η, j₂ η = c₂ y (c₂ y' (j₂ ξ)) →
+          j₂ ((V g : K →L[ℂ] K) η) = c₂ (r y) (c₂ (r y') (j₂ ((V g : K →L[ℂ] K) ξ)))) ∧
+      ∀ (x : ℝ) (S : {S : Finset ℕ // Even S.card}), (V (rot x) : K →L[ℂ] K) (b S) =
+        Complex.exp (2 * Real.pi * ((∑ n ∈ S.1, n : ℕ) + 1 / 16) * x * Complex.I) • b S :=
+  hc₂.exists_even_of_orbit hj₂ (hc₂.exists_ramond_orbit hj₂)
 
 end CftAnyons
