@@ -637,6 +637,7 @@ import CftAnyons.Results.Fusion.SectorIntervalAlgebras
 import CftAnyons.Results.Fusion.SectorSchedule
 import CftAnyons.Results.Fusion.SectorSiteCode
 import CftAnyons.Results.Fusion.SectorStageTower
+import CftAnyons.Results.Fusion.SectorTimeWidth
 import CftAnyons.Results.Fusion.SiteClockHamiltonian
 import CftAnyons.Results.Fusion.SiteSpinLift
 import CftAnyons.Results.Fusion.SphericalTrace
