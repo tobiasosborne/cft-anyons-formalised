@@ -18,7 +18,9 @@ local notation "ℓ" => lp (fun _ : ℕ ↦ ℂ) 2
 local notation "ℓ^" ι => PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2
 
 /-- new definition: `B` puts the vectors of the real periodic functions of several fermions into a complex
-Hilbert space, complex linear away from the mean values, and leaves out at most one real direction. -/
+Hilbert space, complex linear away from the mean values, and leaves out at most one real direction.
+Only the restriction of `B` to vectors with real mean values has a meaning: nothing is said about its values
+on the imaginary parts of the mean values. -/
 structure IsRamondFrame {ι : Type*} [Fintype ι] {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     (B : (ℓ^ ι) →L[ℝ] h) : Prop where
   norm_map : ∀ y : ℓ^ ι, (∀ i, (y i 0).im = 0) → ‖B y‖ = ‖y‖
@@ -152,6 +154,8 @@ theorem IsRamondFrame.exists_equiv [Nonempty ι] {h h' F F' : Type*} [NormedAddC
 end frame
 
 open CategoryTheory CategoryTheory.Center GradedHilb CategoryTheory.ExactPairing in
+/-- For one fermion this contains `ramond-sectors-realised.realised` up to the choice of the frame, which is
+the identity there. That module stays as it is. -/
 theorem realised (ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι] :
     ∃ (u : UnitSite (GradedHilb (Multiplicative (ZMod 16))))
       (D' : (Center.isUnitary (GradedHilb (Multiplicative (ZMod 16)))).FullSubcategory)
