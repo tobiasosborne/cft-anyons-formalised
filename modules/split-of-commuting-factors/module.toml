@@ -2,13 +2,15 @@ id = "split-of-commuting-factors"
 title = "Commuting factors with a normal product functional are spatially split"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "verified"
+accepted_sha256 = "14bda2138987488c0eac9a8eb2cee482649d50d96951e8aa4b6d0bc099091901"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.SplitOfCommutingFactors"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 468005bedf63690a5fa6612f959b2b2f96dd8310"
 notes = '''No upstream row states this module: it belongs to goal G15, the split property from trace-class heat, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-split-from-trace-class-plan.md. Step 6 of the plan. Known in substance in the literature on split inclusions; the proof is direct and uses no modular theory. Factoriality is needed: for M = N the diagonal algebra on ℂ² and Ω = (1,1)/√2 all other hypotheses hold and the conclusion fails. Examples: H = ℂ. For type I factors M = B(K₁), N = B(K₂) on K₁ ⊗ K₂ ⊗ K₃ the common commutant is B(K₃), and the hypotheses on Ω can hold only if all three spaces are lines or all are infinite dimensional. M = B(K) ⊗ 1 and N = 1 ⊗ B(K) on K ⊗ K is no example for dim K > 1, since the common commutant is then scalar. The example that is used is a net: split-from-trace-class.'''
 
 [[input]]
@@ -68,8 +70,6 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
     (hN : ∀ z ∈ N, z ∈ N.commutant → ∃ c : ℂ, z = c • 1)
     (hΩM : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (M : Set (H →L[ℂ] H))))
     (hΩN : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (N : Set (H →L[ℂ] H))))
-    (hΩM' : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (M.commutant : Set (H →L[ℂ] H))))
-    (hΩN' : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (N.commutant : Set (H →L[ℂ] H))))
     (hΩMN : Dense ((fun T : H →L[ℂ] H ↦ T Ω) ''
       ((M.commutant : Set (H →L[ℂ] H)) ∩ (N.commutant : Set (H →L[ℂ] H)))))
     {X : Type*} [MeasurableSpace X] {μ : Measure X} (χ₁ χ₂ : Lp (H ⊗̂ H) 2 μ)
@@ -78,5 +78,5 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
         inner ℂ χ₂ ((HilbertTensor.map a b).compLpL 2 μ χ₁)) :
     ∃ W : H ≃ₗᵢ[ℂ] H ⊗̂ H, ∀ a ∈ M, ∀ b ∈ N,
       W.conjStarAlgEquiv (a * b) = HilbertTensor.map a b'''
-statement = '''Let $M$ and $N$ be von Neumann algebras on $H$ \dref{von-neumann-algebra} with $ab=ba$ for $a\in M$ and $b\in N$, both with a centre that consists of scalars. Let $\Omega\in H$ be such that each of the sets $M\Omega$, $N\Omega$, $M'\Omega$, $N'\Omega$ and $(M'\cap N')\Omega$ is dense in $H$ \dref{commutant}. Let $\mu$ be a measure and $\chi_1,\chi_2$ square-integrable functions with values in $\HTensor{H}{H}$ \dref{hilbert-tensor} such that, with $a\otimes b$ \dref{operator-tensor} acting pointwise, $\ip{\Omega}{ab\Omega}=\ip{\chi_1}{(a\otimes b)\chi_2}+\ip{\chi_2}{(a\otimes b)\chi_1}$ for all $a\in M$ and $b\in N$. Then there is a unitary $W\colon H\to\HTensor{H}{H}$ \dref{unitary} with $Wab\adj{W}=a\otimes b$ for all $a\in M$ and $b\in N$.'''
+statement = '''Let $M$ and $N$ be von Neumann algebras on $H$ \dref{von-neumann-algebra} with $ab=ba$ for $a\in M$ and $b\in N$, both with a centre that consists of scalars. Let $\Omega\in H$ be such that each of the sets $M\Omega$, $N\Omega$ and $(M'\cap N')\Omega$ is dense in $H$ \dref{commutant}. Let $\mu$ be a measure and $\chi_1,\chi_2$ square-integrable functions with values in $\HTensor{H}{H}$ \dref{hilbert-tensor} such that, with $a\otimes b$ \dref{operator-tensor} acting pointwise, $\ip{\Omega}{ab\Omega}=\ip{\chi_1}{(a\otimes b)\chi_2}+\ip{\chi_2}{(a\otimes b)\chi_1}$ for all $a\in M$ and $b\in N$. Then there is a unitary $W\colon H\to\HTensor{H}{H}$ \dref{unitary} with $Wab\adj{W}=a\otimes b$ for all $a\in M$ and $b\in N$.'''
 lean = "CftAnyons.exists_equiv_tensor_of_factors"

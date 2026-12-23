@@ -2,18 +2,21 @@ id = "ramond-local-equivalence"
 title = "On every arc the periodic fermion is unitarily equivalent to the antiperiodic one"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "verified"
+accepted_sha256 = "f12dbc3c6246dc06ae3f343f7556a609bcb5012fb1ba8b745fafa15941116213"
 rows = []
 source_files = ["briefs/g12-ramond.md"]
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.RamondLocalEquivalence"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, d6a3c691"
 notes = '''Goal G12, part 2, briefs/g12-ramond.md, §3. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. Statements approved by the advisor on 2026-12-23.
 This is what makes the periodic fermion a sector: for every arc one unitary carries its operators to those of the net. Normality and the condition of localisation follow together, without type I factors.
-The map S is composed of three maps. The absorption E_N of the antiperiodic vectors, with pairs in arcs outside I. The inverse of the rotation Q(G, F) = (κG − sF, sG + κF) of a periodic and an antiperiodic function, with a smooth antiperiodic s that is 1 on the lift of I, and κ² + s² = 1. The inverse of the absorption E_R of the periodic vectors. That the images of almost complex pairs are again almost complex follows from a rotation Q for another arc.
-Numerical check of the Hilbert–Schmidt sum of Q before Lean (scratch/sectors/G12/hs_check.py, 2026-12-23): with a smooth s the partial sums over 8, 16, 32, 64, 256 modes are 2.799569, 2.807737, 2.807866, 2.807866, 2.807866. With a jump they grow by about 0.5 with every doubling, up to 6.21 at 256 modes. So a sign flip with a jump at the end of an arc would not do.
-The unitary of output unitary is made even, if necessary, with the field of a unit vector outside the arc. This changes the sign of the fields of the arc and not of the products of two.'''
+The map is S = T'⁻¹ Q⁻¹ T. T absorbs an orthogonal copy of ℓ²(ℕ) into the antiperiodic vectors, with almost complex pairs in arcs outside I. Q is a rotation of a periodic and an antiperiodic function by an angle α with α(t+1) = −α(t), which is π/2 on an arc J that contains I and the arcs of all pairs; so Q(Bx, 0) = (x, 0) for x localised in J, B the cut. T' absorbs into the periodic vectors, with the images of the same pairs under B, which are almost complex because Q⁻¹ has a Hilbert–Schmidt antilinear part. The point of a may be an end point of I.
+Numerical check of the Hilbert–Schmidt sum of Q before Lean (scratch/sectors/G12/hs_check.py, 2026-12-23): with a smooth angle the partial sums over 8, 16, 32, 64, 256 modes are 2.799569, 2.807737, 2.807866, 2.807866, 2.807866. With a jump they grow by about 0.5 with every doubling, up to 6.21 at 256 modes. So a sign flip with a jump at the end of an arc would not do.
+The unitary of output unitary is made even, if necessary, with the field of a unit vector outside the arc. This changes the sign of the fields of the arc and not of the products of two.
+The output even_localisation (added on 2026-12-23) is this argument for two arbitrary one-particle spaces, for the tranche of n real fermions (G17). It knows no arc and no periodic function: X is any set of vectors that are real-orthogonal to one unit vector g, and S is any real-linear isometry with a Hilbert-Schmidt antilinear part. unitary is the special case with S from one_particle and X the vectors of the arc.'''
 
 [[input]]
 kind = "module"
@@ -34,16 +37,6 @@ ref = "ramond-one-particle.cut"
 type = '''(a : ℝ) :
     ∃ B : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2,
       (∀ x y, IsRamondCut a x y ↔ B x = y) ∧ ∀ y : lp (fun _ : ℕ ↦ ℂ) 2, y ∈ Set.range B ↔ (y 0).im = 0'''
-
-[[input]]
-kind = "module"
-name = "ramond_one_particle_sign"
-ref = "ramond-one-particle.sign"
-type = '''(I : ProperArc) {a a' : ℝ}
-    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ)))
-    (ha' : circleTurnPoint a' ∉ (I : Set (OnePoint ℝ))) :
-    ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ y y' : lp (fun _ : ℕ ↦ ℂ) 2,
-      IsRamondCut a x y → IsRamondCut a' x y' → y' = σ • y'''
 
 [[input]]
 kind = "module"
@@ -181,6 +174,31 @@ type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
 
 [[input]]
+kind = "module"
+name = "oscillatory_fourier_bound"
+ref = "oscillatory-fourier.bound"
+type = '''{c : ℝ} (hc : 0 < c) (A B : ℝ) : ∃ C : ℝ, ∀ (a : ℝ → ℂ) (φ : ℝ → ℝ),
+    ContDiff ℝ 2 a → ContDiff ℝ 3 φ → (∀ t, a (t + 1) = a t) → (∀ t, φ (t + 1) = φ t + 1) →
+    (∀ t, ‖a t‖ ≤ A ∧ ‖deriv a t‖ ≤ A ∧ ‖deriv (deriv a) t‖ ≤ A) →
+    (∀ t, c ≤ deriv φ t ∧ |deriv (deriv φ) t| ≤ B ∧ |deriv (deriv (deriv φ)) t| ≤ B) →
+    ∀ (r q : ℝ) (N : ℕ), 0 ≤ r → 0 ≤ q → 0 < N → r + q = N →
+      ‖∫ t in (0 : ℝ)..1, a t * Complex.exp (2 * Real.pi * Complex.I * (r * t + q * φ t))‖ ≤
+        C / N ^ 2'''
+
+[[input]]
+kind = "module"
+name = "oscillatory_fourier_summable"
+ref = "oscillatory-fourier.summable"
+type = ''': Summable fun p : ℕ × ℕ ↦ 1 / ((p.1 + p.2 + 1 : ℕ) : ℝ) ^ 4'''
+
+[[input]]
+kind = "module"
+name = "arc_lifts_exists_turn_arc"
+ref = "arc-lifts.exists_turn_arc"
+type = '''(I : ProperArc) :
+    ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), I = ProperArc.ofTurnIoo a b hab hb'''
+
+[[input]]
 kind = "definition"
 ref = "fock-representation"
 
@@ -222,15 +240,15 @@ ref = "circle-turn-point"
 
 [[input]]
 kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
 ref = "real-orthocomplement"
 
 [[input]]
 kind = "truth"
 ref = "mathlib-smooth-transition"
-
-[[input]]
-kind = "truth"
-ref = "mathlib-addcircle-haar-volume"
 
 [[output]]
 name = "one_particle"
@@ -259,3 +277,22 @@ type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [Comple
         IsRamondCut a x' y' → ∀ ξ η, j₂ η = c₂ y (c₂ y' (j₂ ξ)) → j (W η) = c x (c x' (j (W ξ)))'''
 statement = '''Let $(c,\Omega)$ and $(c_2,\Omega_2)$ be Fock representations of $\ell^2(\NN)$ on $F$ and $F_2$ \dref{fock-representation} with the even parts $j\colon H\to F$ and $j_2\colon K\to F_2$ \dref{fock-even-part}. Let $I$ be a proper arc \dref{proper-circle-arc} and $a\in\RR$ with $\TurnPt{a}\notin I$ \dref{circle-turn-point}. There is a unitary $W\colon K\to H$ with the following property. Let $x,x'\in\MajSp{I}$ \dref{majorana-space} with the periodic vectors $y,y'$ cut at $a$ \dref{ramond-cut}, and $\xi,\eta\in K$ with $j_2\eta=c_2(y)c_2(y')j_2\xi$. Then $jW\eta=c(x)c(x')jW\xi$.'''
 lean = "CftAnyons.IsFockRep.exists_ramond_localisation"
+
+[[output]]
+name = "even_localisation"
+type = '''{h h₂ F F₂ H H₂ : Type*}
+    [NormedAddCommGroup h] [InnerProductSpace ℂ h] [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₂ : H₂ →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂)
+    (S : h ≃ₗᵢ[ℝ] h₂) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hS : Summable fun i ↦ ‖S (e i) + Complex.I • S (Complex.I • e i)‖ ^ 2) {g : h}
+    (hg : ‖g‖ = 1) {X : Set h} (hX : ∀ x ∈ X, (inner ℂ g x).re = 0) :
+    ∃ W : H₂ ≃ₗᵢ[ℂ] H, ∀ x ∈ X, ∀ x' ∈ X, ∀ ξ η, j₂ η = c₂ (S x) (c₂ (S x') (j₂ ξ)) →
+      j (W η) = c x (c x' (j (W ξ)))'''
+statement = '''Let $(c,\Omega)$ and $(c_2,\Omega_2)$ be Fock representations of $h$ on $F$ and of $h_2$ on $F_2$ \dref{fock-representation} with the even parts $j\colon H\to F$ and $j_2\colon K\to F_2$ \dref{fock-even-part}. Let $S$ be a real-linear isometry of $h$ onto $h_2$ and $(e_i)_{i\in\iota}$ a Hilbert basis of $h$ with $\sum_i\norm{Se_i+\ii S(\ii e_i)}^2<\infty$. Let $g\in h$ with $\norm g=1$, and $X\subseteq h$ with $\RePart\ip gx=0$ for all $x\in X$. There is a unitary $W\colon K\to H$ with the following property. Let $x,x'\in X$ and $\xi,\eta\in K$ with $j_2\eta=c_2(Sx)c_2(Sx')j_2\xi$. Then $jW\eta=c(x)c(x')jW\xi$.'''
+lean = "CftAnyons.IsFockRep.exists_even_localisation"

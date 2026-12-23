@@ -1,0 +1,91 @@
+\modulehead{vector-state-transport}{Vector states in two representations of a monoid with involution}
+\begin{statement}
+\textbf{vector.} Let $S$ be a monoid with involution, and let $\rho$ and $\sigma$ be unital multiplicative maps from $S$ to $\BH{K}$ and $\BH{L}$, for complex Hilbert spaces $K$ and $L$,
+that carry the involution to the adjoint. Let $\eta\in K$ and $\chi\in L$, and let $\chi$ be in the closure of the set of all $C\eta$, where $C\colon K\to L$ is linear and bounded with
+$C\rho(s)=\sigma(s)C$ for every $s\in S$. Then there is $\xi\in K$ with $\ip{\xi}{\rho(s)\xi}=\ip{\chi}{\sigma(s)\chi}$ for every $s\in S$.
+
+\textbf{equivalence.} Let $S$, $\rho$ and $\sigma$ be as in the output vector. If there are linear isometries $V\colon K\to L$ and $V'\colon L\to K$ with $V\rho(s)=\sigma(s)V$ and
+$V'\sigma(s)=\rho(s)V'$ for every $s\in S$, then there is a unitary $W\colon K\to L$ \dref{unitary} with $W\rho(s)=\sigma(s)W$ for every $s\in S$.
+\end{statement}
+
+\begin{proof}
+Write $\adj{s}$ for the involution of $s\in S$. So $\rho(\adj{s})=\adj{\rho(s)}$ and $\sigma(\adj{s})=\adj{\sigma(s)}$. An \emph{intertwiner} is a bounded linear map $C\colon K\to L$ with
+$C\rho(s)=\sigma(s)C$ for every $s\in S$. Steps $\langle1\rangle2$ to $\langle1\rangle8$ use the hypotheses of \textbf{vector}, steps $\langle1\rangle9$ to $\langle1\rangle13$ those of
+\textbf{equivalence}.
+
+\step{1}{1} If $C$ is an intertwiner, then $\rho(s)\adj{C}=\adj{C}\sigma(s)$ for every $s\in S$.
+\pf Take the adjoint of $C\rho(\adj{s})=\sigma(\adj{s})C$.
+
+\step{1}{2} There are intertwiners $C_n$, $n\ge0$, with $\norm{C_n\eta}\le4^{-n}$ for $n\ge1$ and $\sum_{n\ge0}C_n\eta=\chi$.
+\pf The set of all $C\eta$, with $C$ an intertwiner, is a linear space, and $\chi$ is in its closure. For $n\ge0$ choose an intertwiner $B_n$ with $\norm{B_n\eta-\chi}\le4^{-n-1}/2$. Let
+$C_0=B_0$ and $C_n=B_n-B_{n-1}$ for $n\ge1$. Then $\norm{C_n\eta}\le4^{-n-1}/2+4^{-n}/2\le4^{-n}$ for $n\ge1$. The partial sums of $\sum_nC_n\eta$ are the vectors $B_n\eta$, which
+converge to $\chi$.
+
+Let $G$ be the space of all pairs $(x,(y_n)_{n\ge0})$ with $x\in K$, $y_n\in L$, $\sum_n\norm{y_n}^2<\infty$ and $y_n=2^nC_nx$ for every $n$, with the inner product
+$\ip{x}{x'}+\sum_n\ip{y_n}{y'_n}$. Let $p\colon G\to K$ be the map $(x,(y_n)_n)\mapsto x$.
+
+\step{1}{3} $G$ is a Hilbert space, $p$ is linear with $\norm{p}\le1$, $\norm{2^nC_np}\le1$ for every $n$, and $g=(\eta,(2^nC_n\eta)_n)$ is in $G$ with $pg=\eta$.
+\pf The conditions $y_n=2^nC_nx$ are linear and closed, since $C_n$ is bounded. So $G$ is a closed subspace of the Hilbert sum of $K$ and countably many copies of $L$. The norms of $x$ and of
+$y_n=2^nC_np(x,(y_n)_n)$ are at most that of $(x,(y_n)_n)$. By $\langle1\rangle2$, $\norm{2^nC_n\eta}^2\le4^{-n}$ for $n\ge1$, so the sum over $n$ is finite.
+
+\step{1}{4} $p\adj{p}$ commutes with $\rho(s)$ for every $s\in S$.
+\pf For $w=(x,(y_n)_n)\in G$ let $\hat s(w)=(\rho(s)x,(\sigma(s)y_n)_n)$. It is in $G$, because $\norm{\sigma(s)y_n}\le\norm{\sigma(s)}\norm{y_n}$ and
+$\sigma(s)y_n=2^n\sigma(s)C_nx=2^nC_n\rho(s)x$. Let $t=\adj{s}$, and define $\hat t$ in the same way. For $w,w'\in G$ the definition of the inner product gives
+$\ip{\hat s(w)}{w'}=\ip{w}{\hat t(w')}$. For $x\in K$ and $w'\in G$,
+\[
+  \ip{\adj{p}\rho(s)x}{w'}=\ip{\rho(s)x}{pw'}=\ip{x}{\rho(t)pw'}=\ip{x}{p\hat t(w')}=\ip{\adj{p}x}{\hat t(w')}=\ip{\hat s(\adj{p}x)}{w'}.
+\]
+So $\adj{p}\rho(s)x=\hat s(\adj{p}x)$, and $p\adj{p}\rho(s)x=p\hat s(\adj{p}x)=\rho(s)p\adj{p}x$.
+
+Let $q$ be the positive square root of $p\adj{p}$.
+
+\step{1}{5} $q$ commutes with $\rho(s)$ for every $s\in S$, and $\norm{C_nq}\le2^{-n}$ for every $n\ge0$.
+\pf $q$ is a norm limit of polynomials in $p\adj{p}$, so the first claim follows from $\langle1\rangle4$. As $\adj{q}=q$ and $q^2=p\adj{p}$,
+$\norm{C_nq}^2=\norm{C_nq^2\adj{C_n}}=\norm{C_np\adj{p}\adj{C_n}}=\norm{C_np}^2$, and this is at most $4^{-n}$ by $\langle1\rangle3$.
+
+\step{1}{6} There is $\zeta\in K$ with $q\zeta=\eta$.
+\pf For $x,x'\in K$, $\ip{qx}{qx'}=\ip{x}{p\adj{p}x'}=\ip{\adj{p}x}{\adj{p}x'}$. So $qx\mapsto\adj{p}x$ is well defined, linear and isometric on the range of $q$. As $G$ is complete by
+$\langle1\rangle3$, it extends to an isometry $f$ from the closure $K_0$ of the range of $q$ into $G$. Let $\zeta=\adj{f}g\in K_0$ with $g$ from $\langle1\rangle3$. For every $x\in K$,
+$\ip{x}{q\zeta}=\ip{qx}{\zeta}=\ip{f(qx)}{g}=\ip{\adj{p}x}{g}=\ip{x}{pg}=\ip{x}{\eta}$.
+
+\step{1}{7} There is an intertwiner $R$ with $R\zeta=\chi$.
+\pf By $\langle1\rangle5$ the series $R=\sum_nC_nq$ converges in norm. For $s\in S$, $C_nq\rho(s)=C_n\rho(s)q=\sigma(s)C_nq$ by $\langle1\rangle5$ and since $C_n$ is an intertwiner. Summation over $n$
+gives $R\rho(s)=\sigma(s)R$. By $\langle1\rangle6$ and $\langle1\rangle2$, $R\zeta=\sum_nC_n\eta=\chi$.
+
+\step{1}{8} \textbf{vector} holds.
+\pf Let $r$ be the positive square root of $\adj{R}R$ with $R$ from $\langle1\rangle7$. By $\langle1\rangle1$, $\adj{R}R\rho(s)=\adj{R}\sigma(s)R=\rho(s)\adj{R}R$. As $r$ is a norm limit of
+polynomials in $\adj{R}R$, it commutes with $\rho(s)$. Let $\xi=r\zeta$. Then
+$\ip{\xi}{\rho(s)\xi}=\ip{r\zeta}{r\rho(s)\zeta}=\ip{\zeta}{\adj{R}R\rho(s)\zeta}=\ip{R\zeta}{\sigma(s)R\zeta}=\ip{\chi}{\sigma(s)\chi}$.
+
+For the rest of the proof let $V$ and $V'$ be as in \textbf{equivalence}, let $T=V'V$, let $N$ be the set of $w\in K$ with $\adj{V'}w=0$, and let $Z$ be the closed span of all $T^nw$ with $n\ge0$ and
+$w\in N$. Let $e$ be the orthogonal projection of $K$ onto $Z$.
+
+\step{1}{9} $T$ maps $Z$ into $Z$, and $V'\adj{V'}x=x$ for every $x\in\orth{Z}$.
+\pf $T$ is bounded and maps each $T^nw$ to $T^{n+1}w$. Let $x\in\orth{Z}$ and $d=x-V'\adj{V'}x$. As $\adj{V'}V'=\one$, $\adj{V'}d=0$, so $d\in N\subseteq Z$. Hence $\ip{d}{x}=0$. Also
+$\ip{d}{V'\adj{V'}x}=\ip{\adj{V'}d}{\adj{V'}x}=0$. So $\ip{d}{d}=0$.
+
+\step{1}{10} For every $s\in S$, $\adj{V'}\rho(s)=\sigma(s)\adj{V'}$ and $e\rho(s)=\rho(s)e$.
+\pf The first identity is the adjoint of $V'\sigma(\adj{s})=\rho(\adj{s})V'$. So $\rho(s)$ maps $N$ into $N$. It commutes with $T$, since $V'V\rho(s)=V'\sigma(s)V=\rho(s)V'V$. So $\rho(s)$ maps each
+$T^nw$ with $w\in N$ to $T^n\rho(s)w$, and $Z$ into $Z$. This holds for every element of $S$, in particular for $\adj{s}$, and $\rho(\adj{s})=\adj{\rho(s)}$. So $\rho(s)$ also maps $\orth{Z}$ into
+$\orth{Z}$, and it commutes with $e$.
+
+Let $W=Ve+\adj{V'}(\one-e)$. So $Wx=Vx$ for $x\in Z$ and $Wx=\adj{V'}x$ for $x\in\orth{Z}$.
+
+\step{1}{11} $\norm{Wx}=\norm{x}$ for every $x\in K$.
+\pf By $\langle1\rangle9$, $V'Wx=Tex+(\one-e)x$ with $Tex\in Z$ and $(\one-e)x\in\orth{Z}$. As $V'$ and $T$ are isometric,
+$\norm{Wx}^2=\norm{V'Wx}^2=\norm{ex}^2+\norm{(\one-e)x}^2=\norm{x}^2$.
+
+\step{1}{12} $W$ is onto, so it is a unitary \dref{unitary}.
+\pf By $\langle1\rangle11$ the range of $W$ is closed, so it suffices that a vector $y\in L$ orthogonal to it is zero. For $x\in\orth{Z}$, $\ip{x}{V'y}=\ip{\adj{V'}x}{y}=\ip{Wx}{y}=0$. So
+$V'y\in Z$. Let $w\in N$. Then $\ip{w}{V'y}=\ip{\adj{V'}w}{y}=0$. For $n\ge0$, $T^nw\in Z$ and $\ip{T^{n+1}w}{V'y}=\ip{V'VT^nw}{V'y}=\ip{VT^nw}{y}=\ip{WT^nw}{y}=0$. So
+$V'y\in\orth{Z}$. Hence $V'y=0$ and $y=0$. An isometry onto $L$ satisfies $\adj{W}W=\one$ and $W\adj{W}=\one$.
+
+\step{1}{13} $W\rho(s)=\sigma(s)W$ for every $s\in S$.
+\pf By $\langle1\rangle10$ and the hypothesis on $V$, $Ve\rho(s)=V\rho(s)e=\sigma(s)Ve$ and $\adj{V'}(\one-e)\rho(s)=\adj{V'}\rho(s)(\one-e)=\sigma(s)\adj{V'}(\one-e)$.
+
+\qedstep{1} \pf $\langle1\rangle8$ is \textbf{vector}. $\langle1\rangle12$ and $\langle1\rangle13$ give \textbf{equivalence}.
+\end{proof}
+
+\begin{remark}
+The regularising operator $q$ takes the place of the polar decomposition of the plan. No isometry of $G$ into $K$ is needed, only the operators $q$ and $r$ on $K$.
+\end{remark}

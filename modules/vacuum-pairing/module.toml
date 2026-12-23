@@ -2,13 +2,15 @@ id = "vacuum-pairing"
 title = "The vacuum functional on two separated algebras as a pairing of two vectors"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "verified"
+accepted_sha256 = "a43f84410de935c2ceef4dbf64f112139be1809c2968d9b2210498f290e9c8b8"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.VacuumPairing"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 468005bedf63690a5fa6612f959b2b2f96dd8310"
 notes = '''No upstream row states this module: it belongs to goal G15, the split property from trace-class heat, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-split-from-trace-class-plan.md. Step 4 of the plan. With gℝ₊ = I and J = gkℝ₊, k a product of two squeezing maps, locality in the form A(I) and A(I)′ joins the functions ⟨b*Ω, S(z)aΩ⟩ and ⟨S(z̄)a*Ω, bΩ⟩ along the real line. Uniqueness of the vacuum is not used: the statement holds for the constant diagonal net on ℂ² too. No Haag duality. In Lean the measure lives on ℝ × ℕ, with weight dt/(2π cosh t) in the first variable.'''
 
 [[input]]
@@ -61,40 +63,12 @@ type = '''(s : ℝ) :
     mobiusDilate s • ProperArc.positiveHalfLine = ProperArc.positiveHalfLine'''
 
 [[input]]
-kind = "module"
-name = "translate_le"
-ref = "mobius-generators.translate_le"
-type = '''{a : ℝ} (ha : 0 ≤ a) :
-    mobiusTranslate a • ProperArc.positiveHalfLine ≤ ProperArc.positiveHalfLine'''
-
-[[input]]
-kind = "module"
-name = "conj_translate_le"
-ref = "mobius-generators.conj_translate_le"
-type = '''{a : ℝ} (ha : 0 ≤ a) :
-    (mobiusRot Real.pi * mobiusTranslate (-a) * mobiusRot (-Real.pi)) •
-      ProperArc.positiveHalfLine ≤ ProperArc.positiveHalfLine'''
-
-[[input]]
-kind = "module"
-name = "dense"
-ref = "rotation-weights.dense"
-type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    {U : PSL →* unitary (H →L[ℂ] H)}
-    (hc : ∀ ξ : H, Continuous fun g ↦ (U g : H →L[ℂ] H) ξ) (hU : HasPositiveRotationEnergy U) :
-    (⨆ n : ℕ, rotationWeightSpace U n).topologicalClosure = ⊤'''
-
-[[input]]
 kind = "definition"
 ref = "local-mobius-net"
 
 [[input]]
 kind = "definition"
 ref = "trace-class-rotation-heat"
-
-[[input]]
-kind = "definition"
-ref = "rotation-weight-space"
 
 [[input]]
 kind = "definition"

@@ -1,0 +1,144 @@
+id = "split-from-heat-example"
+title = "The even part of the real free fermion is split because its heat is trace class"
+kind = "proposition"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "eeb186f7c00c70412b19ad285e2b5cdc181772b0c0157b52db7b8b4d15838318"
+rows = []
+source_files = []
+source_commit = ""
+review_waived = "briefs/goals-2026-12-23.md @ 670a81b3"
+lean_module = "CftAnyons.Results.Nets.SplitFromHeatExample"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+statements_checked = "Claude Opus 5.6, 2026-12-23, 468005bedf63690a5fa6612f959b2b2f96dd8310"
+notes = '''No upstream row states this module: it belongs to goal G15, the split property from trace-class heat, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-split-from-trace-class-plan.md. An instance of split-from-trace-class in which the algebras are not commutative, and existence without any hypothesis. The Lamport review is waived: the outputs are verified theorems with hypotheses filled in by verified ones. The split property of this net was proved before in another way (majorana-split, majorana-completely-rational); here it is an application of the general theorem.'''
+
+[[input]]
+kind = "module"
+name = "net"
+ref = "conformal-net-example.majorana"
+type = '''{F H : Type u} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) :
+    ∃ A : LocalMobiusNet H,
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      j A.vacuum = Ω ∧ A.HasUniqueVacuum ∧ A.IsDiffeomorphismCovariant ∧ A.IsCompletelyRational ∧
+      HasTraceClassRotationHeat A.U ∧ A.toCircleNet.IsHaagDual'''
+
+[[input]]
+kind = "module"
+name = "noncommutative"
+ref = "majorana-even-net.noncommutative"
+type = '''{F H : Type*}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (I : ProperArc) :
+    ∃ a ∈ evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))),
+      ∃ b ∈ evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))), ¬ Commute a b'''
+
+[[input]]
+kind = "module"
+name = "split"
+ref = "split-from-trace-class.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) (hA : A.HasUniqueVacuum)
+    (hh : HasTraceClassRotationHeat A.U) : A.toCircleNet.HasSplitProperty'''
+
+[[input]]
+kind = "module"
+name = "spatial"
+ref = "split-from-trace-class.spatial"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) (hA : A.HasUniqueVacuum)
+    (hh : HasTraceClassRotationHeat A.U) : A.toCircleNet.HasSpatialSplit'''
+
+[[input]]
+kind = "module"
+name = "fock"
+ref = "fock-representation-exists.exists"
+type = '''(h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [CompleteSpace h] : ∃ (F : Type u) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℂ F)
+      (_ : CompleteSpace F) (c : h →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F), IsFockRep c Ω'''
+
+[[input]]
+kind = "module"
+name = "even_part"
+ref = "fock-representation-rules.even_part"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] {F : Type u}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] {c : h →ₗ[ℝ] (F →L[ℂ] F)}
+    {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-vacuum-uniqueness"
+
+[[input]]
+kind = "definition"
+ref = "trace-class-rotation-heat"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[output]]
+name = "majorana"
+type = '''{F H : Type u} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) :
+    ∃ A : LocalMobiusNet H,
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      A.HasUniqueVacuum ∧ HasTraceClassRotationHeat A.U ∧
+      (∀ I : ProperArc, ∃ a ∈ A.algebras I, ∃ b ∈ A.algebras I, ¬ Commute a b) ∧
+      A.toCircleNet.HasSplitProperty ∧ A.toCircleNet.HasSpatialSplit'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. There is a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}, whose vacuum is the only invariant vector up to scalars \dref{net-vacuum-uniqueness}, whose rotations have trace-class heat \dref{trace-class-rotation-heat}, and in which every $A(I)$ contains two elements that do not commute. Its net on the circle \dref{local-mobius-net-to-circle-net} has the split property \dref{split-property} and is spatially split \dref{circle-net-spatial-split}.'''
+lean = "CftAnyons.exists_split_majorana"
+
+[[output]]
+name = "existence"
+type = '''∃ (H : Type) (_ : NormedAddCommGroup H)
+    (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H) (A : LocalMobiusNet H), A.HasUniqueVacuum ∧
+      HasTraceClassRotationHeat A.U ∧
+      (∀ I : ProperArc, ∃ a ∈ A.algebras I, ∃ b ∈ A.algebras I, ¬ Commute a b) ∧
+      A.toCircleNet.HasSplitProperty ∧ A.toCircleNet.HasSpatialSplit'''
+statement = '''There are a complex Hilbert space $H$ and a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net} whose vacuum is the only invariant vector up to scalars \dref{net-vacuum-uniqueness}, whose rotations have trace-class heat \dref{trace-class-rotation-heat}, and in which the algebra of every proper arc \dref{proper-circle-arc} contains two elements that do not commute. The net on the circle of $A$ \dref{local-mobius-net-to-circle-net} has the split property \dref{split-property} and is spatially split \dref{circle-net-spatial-split}.'''
+lean = "CftAnyons.exists_split_not_commute"

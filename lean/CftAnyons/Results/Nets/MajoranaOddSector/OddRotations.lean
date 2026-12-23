@@ -10,10 +10,8 @@ public import CftAnyons.Defs.MajoranaSpace
 public import CftAnyons.Defs.MobiusAction
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 import CftAnyons.ForMathlib.Ell2Basis
-import CftAnyons.ForMathlib.HilbertBasisSum
 import CftAnyons.ForMathlib.IsometryStrongContinuity
-import CftAnyons.ForMathlib.LinearIsometryRestrict
-import CftAnyons.Results.Fermion.FockRepresentationRules
+import CftAnyons.Results.Nets.LocalisedOddSector
 import CftAnyons.Results.Nets.SpinorMobius
 
 /-!
@@ -30,64 +28,6 @@ sets `S` with an odd number of elements.
 open ContinuousLinearMap Submodule
 
 namespace CftAnyons
-
-section general
-
-variable {h F H K : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-  [NormedAddCommGroup F] [InnerProductSpace ℂ F]
-  [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-  [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-  {j : H →ₗᵢ[ℂ] F} {j₁ : K →ₗᵢ[ℂ] F}
-
-/-- The vectors of the occupation basis with an odd number of elements are a Hilbert basis of the
-odd part. -/
-private theorem exists_odd_basis {ι : Type*} (b : HilbertBasis (Finset ι) ℂ F)
-    (hb : ∀ S : Finset ι, (Even S.card → b S ∈ Set.range j) ∧
-      (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ))
-    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ) :
-    ∃ b' : HilbertBasis {S : Finset ι // ¬ Even S.card} ℂ K, ∀ S, j₁ (b' S) = b S := by
-  have hv (S : {S : Finset ι // ¬ Even S.card}) : ∃ v, j₁ v = b S := by
-    have h := (hb S).2 S.2
-    rwa [← hj₁] at h
-  choose v hv using hv
-  have ho : Orthonormal ℂ v := by
-    rw [← j₁.orthonormal_comp_iff]
-    exact (funext hv : j₁ ∘ v = _) ▸ b.orthonormal.comp _ Subtype.val_injective
-  obtain ⟨b', hb'⟩ := ho.exists_hilbertBasis fun x hx ↦ by
-    refine j₁.injective ((b.eq_zero_of_inner_eq_zero fun S ↦ ?_).trans (map_zero j₁).symm)
-    by_cases hS : Even S.card
-    · have hx' : j₁ x ∈ (LinearMap.range j.toLinearMap)ᗮ := hj₁ ▸ ⟨x, rfl⟩
-      exact inner_right_of_mem_orthogonal ((hb S).1 hS) hx'
-    · rw [← hv ⟨S, hS⟩, j₁.inner_map_map, hx]
-  exact ⟨b', fun S ↦ hb' ▸ hv S⟩
-
-variable [CompleteSpace F] [CompleteSpace H] {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}
-
-/-- A unitary that fixes the vacuum and maps fields to fields restricts to the odd part. -/
-private theorem exists_restrict_odd (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
-    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ) {u : h →L[ℂ] h}
-    {W : unitary (F →L[ℂ] F)} (hW : (W : F →L[ℂ] F) Ω = Ω)
-    (hWc : ∀ f, (W : F →L[ℂ] F) * c f = c (u f) * (W : F →L[ℂ] F)) :
-    ∃ U : unitary (K →L[ℂ] K), ∀ ξ, j₁ ((U : K →L[ℂ] K) ξ) = (W : F →L[ℂ] F) (j₁ ξ) := by
-  obtain ⟨P, -, -, hP, hPc⟩ := hc.exists_parity
-  have hodd (y : F) : y ∈ Set.range j₁ ↔ P y = -y := by
-    rw [← (hc.mem_range_iff hj hP hPc y).2, ← hj₁]
-    rfl
-  have hPc' (f x) : P (c f x) = -c f (P x) := DFunLike.congr_fun (hPc f) x
-  have hWc' (f x) : (W : F →L[ℂ] F) (c f x) = c (u f) ((W : F →L[ℂ] F) x) :=
-    DFunLike.congr_fun (hWc f) x
-  have hPW : P * (W : F →L[ℂ] F) = (W : F →L[ℂ] F) * P :=
-    hc.ext_of_intertwine (by simp [hP, hW]) (fun f x ↦ -c (u f) x)
-      (fun f x ↦ by simp [hWc', hPc']) fun f x ↦ by simp [hWc', hPc']
-  have hPW' (y : F) : P ((W : F →L[ℂ] F) y) = (W : F →L[ℂ] F) (P y) := DFunLike.congr_fun hPW y
-  obtain ⟨V, hV⟩ := (Unitary.linearIsometryEquiv W).exists_restrict (j := j₁) (j₂ := j₁)
-    fun y ↦ by
-      change (W : F →L[ℂ] F) y ∈ _ ↔ _
-      rw [hodd, hodd, hPW', ← map_neg]
-      exact (Unitary.linearIsometryEquiv W).injective.eq_iff
-  exact ⟨Unitary.linearIsometryEquiv.symm V, hV⟩
-
-end general
 
 /-- Unitaries that are diagonal in a Hilbert basis with the eigenvalues `exp (2 π i x E)` are a
 strongly continuous representation of `ℝ`. -/
@@ -141,32 +81,28 @@ theorem IsEvenPart.exists_odd_rotations (hc : IsFockRep c Ω) (hj : IsEvenPart c
       (U 1 : K →L[ℂ] K) = -1 ∧
       ∀ x S, (U x : K →L[ℂ] K) (b S) = Complex.exp
         ((2 * Real.pi * x : ℝ) * (∑ n ∈ S.1, ((n : ℝ) + 1 / 2) : ℝ) * Complex.I) • b S := by
-  obtain ⟨u, -, -, hsupp, hrot⟩ := exists_spinor_mobius
-  obtain ⟨Γ, hΓ, -⟩ := IsFockRep.exists_unitary.{0, _, 0} hc
+  obtain ⟨u, hneg, hu, hsupp, hrot⟩ := exists_spinor_mobius
+  obtain ⟨W, T, b, hWΩ, hWc, hT, -, hTb⟩ :=
+    hj.exists_odd_secondQuantisation hc hj₁ (ell2Basis ℕ) u hu hneg Commute.neg_one_left
   choose g hg hgx using fun x : ℝ ↦ mobiusRot_matrix (2 * Real.pi * x)
-  choose U hU using fun x ↦ exists_restrict_odd hc hj hj₁ (hΓ (u (g x))).1 (hΓ (u (g x))).2
-  obtain ⟨B, -, hBj, hBu⟩ := hc.exists_occupation_basis (ell2Basis ℕ)
-  obtain ⟨b, hb⟩ := exists_odd_basis B (hBj j hj) hj₁
   have hr (x : ℝ) (n : ℕ) : (u (g x) : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2)
       (lp.single 2 n 1) =
         Complex.exp ((n + 1 / 2) * (2 * Real.pi * x) * Complex.I) • lp.single 2 n 1 := by
     simpa using hrot (2 * Real.pi * x) (g x) (hgx x) n
-  have hprod (x : ℝ) (S : {S : Finset ℕ // ¬ Even S.card}) : (U x : K →L[ℂ] K) (b S) =
-      (∏ n ∈ S.1, Complex.exp ((n + 1 / 2) * (2 * Real.pi * x) * Complex.I)) • b S := by
-    refine j₁.injective ?_
-    rw [hU, hb, map_smul, hb]
-    exact hBu (u (g x) : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2).toLinearMap _ _
-      (fun n ↦ by rw [ell2Basis_apply]; exact hr x n) (hΓ _).1 (hΓ _).2 S
-  have hUb (x : ℝ) (S : {S : Finset ℕ // ¬ Even S.card}) : (U x : K →L[ℂ] K) (b S) = Complex.exp
-      ((2 * Real.pi * x : ℝ) * (∑ n ∈ S.1, ((n : ℝ) + 1 / 2) : ℝ) * Complex.I) • b S := by
+  have hprod (x : ℝ) (S : {S : Finset ℕ // ¬ Even S.card}) : (T (g x) : K →L[ℂ] K) (b S) =
+      (∏ n ∈ S.1, Complex.exp ((n + 1 / 2) * (2 * Real.pi * x) * Complex.I)) • b S :=
+    hTb (g x) _ (fun n ↦ by rw [ell2Basis_apply]; exact hr x n) S
+  have hUb (x : ℝ) (S : {S : Finset ℕ // ¬ Even S.card}) : (T (g x) : K →L[ℂ] K) (b S) =
+      Complex.exp
+        ((2 * Real.pi * x : ℝ) * (∑ n ∈ S.1, ((n : ℝ) + 1 / 2) : ℝ) * Complex.I) • b S := by
     rw [hprod, ← Complex.exp_sum]
     congr 2
     push_cast
     rw [Finset.mul_sum, Finset.sum_mul]
     exact Finset.sum_congr rfl fun n _ ↦ by ring
   obtain ⟨hadd, hcont⟩ := map_add_and_continuous b hUb
-  refine ⟨fun x ↦ u (g x), fun x ↦ Γ (u (g x)), U, b, hr, fun x I ↦ ?_, fun x ↦ (hΓ _).1,
-    fun x ↦ (hΓ _).2, hU, hadd, hcont, b.ext_clm fun S ↦ ?_, hUb⟩
+  refine ⟨fun x ↦ u (g x), fun x ↦ W (g x), fun x ↦ T (g x), b, hr, fun x I ↦ ?_, fun x ↦ hWΩ _,
+    fun x ↦ hWc _, fun x ↦ hT _, hadd, hcont, b.ext_clm fun S ↦ ?_, hUb⟩
   · rw [coe_mobius_smul_arc, ← hg]
     refine Set.Subset.antisymm (Set.image_subset_iff.mpr fun y hy ↦ (hsupp _ _ y).mpr hy)
       fun y hy ↦ ?_
