@@ -1,0 +1,30 @@
+id = "weak-limit-selection"
+title = "A subsequence along which every weak limit point is a limit"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L83"]
+source_files = ["research/local-time-limit.md", "research/reviews/local-time-limit.md"]
+source_commit = "472349c"
+lean_module = "CftAnyons.Results.Limits.WeakLimitSelection"
+prover = ""
+reviewer = ""
+notes = '''L83.3 ⟨1⟩2, for countably many arbitrary families of nonempty sets of contractions. The source uses distance functions in a compact metric. A shorter route: in a second countable space every sequence of sets has a subsequence along which, for each basic open set, either almost all or almost none of the sets meet it. That needs compactness only of {0,1}^ℕ. The matrix elements between vectors of a dense sequence map the unit ball into a second countable space; 𝓗 is separable because it carries an injective heat of finite trace norm.'''
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "heat-limit-comap"
+
+[[input]]
+kind = "definition"
+ref = "probe-family"
+
+[[output]]
+name = "subsequence"
+type = '''{K : ℕ → Type*} [∀ n, NormedAddCommGroup (K n)] [∀ n, InnerProductSpace ℂ (K n)] [∀ n, FiniteDimensional ℂ (K n)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] (P : HeatLimit atTop K G 𝓗) {κ : Type*} [Countable κ] (S : κ → ∀ n, Set (K n →L[ℂ] K n)) (hS : ∀ k n, (S k n).Nonempty) (hS1 : ∀ k n, ∀ A ∈ S k n, ‖A‖ ≤ 1) : ∃ (φ : ℕ → ℕ) (hφ : StrictMono φ), ∀ (k : κ) (l' : Filter ℕ) [l'.NeBot] (hl' : l' ≤ atTop) (B : ∀ n, K (φ n) →L[ℂ] K (φ n)) (b : 𝓗 →L[ℂ] 𝓗), (∀ n, B n ∈ S k (φ n)) → (P.comap φ (hφ.tendsto_atTop.mono_left hl')).HasWeakLimit B b → ∃ C : ∀ n, K (φ n) →L[ℂ] K (φ n), (∀ n, C n ∈ S k (φ n)) ∧ (P.comap φ hφ.tendsto_atTop).HasWeakLimit C b'''
+statement = '''Let a heat limit along $\NN$ be given (\dref{heat-limit}), $\kappa$ a countable set and for $k\in\kappa$, $n\in\NN$ a nonempty set $S^k_n$ of contractions in $\BH{K_n}$. There is a strictly increasing $\varphi\colon\NN\to\NN$ with the following property. Let $k\in\kappa$, $l'$ a proper filter on $\NN$ finer than the filter of cofinite sets, $B_n\in S^k_{\varphi(n)}$ and $b$ the weak physical limit of $(B_n)$ along $l'$ (\dref{probe-family}, \dref{heat-limit-comap}). Then there are $C_n\in S^k_{\varphi(n)}$ whose weak physical limit along $\NN$ is $b$.'''
+lean = "CftAnyons.HeatLimit.exists_subseq_hasWeakLimit"
