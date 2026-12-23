@@ -1,0 +1,57 @@
+id = "centre-multiplicity-count"
+title = "The multiplicities of the punctures in the ring with a seam"
+kind = "lemma"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "b34d6d1dfda716827513deab323ce5d778cda08e2795741031060af0ca570a57"
+rows = ["L3"]
+source_files = ["research/tube-paths.md"]
+source_commit = "a209bdb"
+lean_module = "CftAnyons.Results.Fusion.CentreMultiplicity"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''For goal G7. The equality case of the dimension count in L3 item 1. Upstream gets it from FPdim Z(C) = FPdim(C)^2 (Etingof, Nikshych and Ostrik, Proposition 8.12). Here no literature is used, so the argument is new and the module is reviewed.
+Route. Let I(X) be the induced object of X (induced-half-braiding.exists): F I(X) is the orthogonal sum of the S_i ⊗ (X ⊗ S_i'), and g ↦ η ≫ g is a bijection from Hom_Z(I(X), z) to Hom(X, Fz). (1) Bending S_i gives dim Hom(d ⊗ S_i, S_i ⊗ X) = dim Hom(d, S_i ⊗ (X ⊗ S_i')), so the left side is dim Hom(d, F I(X)). (2) By centre-semisimple.simples I(X) is an orthogonal sum of simple objects of the unitary centre. The number of summands isomorphic to z_j is dim Hom_Z(I(X), z_j), by Schur, which is dim Hom(X, Fz_j) and so dim Hom(Fz_j, X) by the adjoint. (3) So dim Hom(d, F I(X)) = Σ_j dim Hom(Fz_j, X) dim Hom(d, Fz_j). In place of (2) and (3) one may show for each object w of the unitary centre that dim Hom(d, Fw) = Σ_j dim Hom_Z(w, z_j) dim Hom(d, Fz_j), which is additive in w and clear for simple w.
+Of a duality step (1) uses only the bending bijection. The solutions are standard because induced-half-braiding.exists asks for it. The Lean statement has S, Z and their hypotheses as variables of the file.'''
+
+[[input]]
+kind = "module"
+name = "simples"
+ref = "centre-semisimple.simples"
+type = '''finite list of simple objects of the unitary centre, orthogonal decomposition of every object, simple iff nonzero with scalar endomorphisms'''
+
+[[input]]
+kind = "module"
+name = "induced"
+ref = "induced-half-braiding.exists"
+type = '''∃ D, u, η: D.obj.1 is the orthogonal sum of the S i ⊗ (X ⊗ S' i), and ∀ (z : Center C) (f : X ⟶ z.1), ∃! g : D.obj ⟶ z, η ≫ g.f = f'''
+
+[[input]]
+kind = "module"
+name = "standard_exists"
+ref = "standard-duals-exist.exists"
+type = "ExactPairing.HasStandardDuals C"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre-adjoint"
+
+[[output]]
+name = "count"
+type = '''(d X : C) :
+    ∑ i, Module.finrank ℂ (d ⊗ S i ⟶ S i ⊗ X) =
+      ∑ j, Module.finrank ℂ ((Z j).obj.1 ⟶ X) * Module.finrank ℂ (d ⟶ (Z j).obj.1)'''
+statement = '''Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}) and $S_1,\dots,S_n$ pairwise non-isomorphic simple objects such that every simple object is isomorphic to one of them. Let $z_1,\dots,z_m$ be pairwise non-isomorphic simple objects of the unitary centre (\dref{unitary-centre}), $z_l=(a_l,e_l)$, such that every simple object of the unitary centre is isomorphic to one of them. For all objects $d$ and $X$ of $\cat$, $\sum_i\dim\Hom{d\otimes S_i}{S_i\otimes X}=\sum_l\dim\Hom{a_l}{X}\cdot\dim\Hom{d}{a_l}$.'''
+lean = "CategoryTheory.Center.sum_finrank_seam"

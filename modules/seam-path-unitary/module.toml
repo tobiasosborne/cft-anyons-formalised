@@ -1,0 +1,138 @@
+id = "seam-path-unitary"
+title = "The ring with a seam splits into punctures"
+kind = "theorem"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "6c45defa1a615801b9584d740870ce811c6c96ec4039d4d1082a29bc151a0a91"
+rows = ["L3"]
+source_files = ["research/tube-paths.md"]
+source_commit = "a209bdb"
+lean_module = "CftAnyons.Results.Fusion.SeamPath"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+review_waived = "research/reviews/tube-paths.md @ a209bdb"
+statements_checked = "Claude Opus 5.6, 2026-12-23, a10da039faa2cc046b75b4868f01188f166f651c"
+notes = '''For goal G7: L3 items 1 and 2. Follows the reviewed argument: the averaging lemma gives the isometry, a count of dimensions makes it onto. The count is centre-multiplicity-count and not the literature. The averaging lemma is centre-averaging.projection for the probe that is the sum of all duals S_i'.
+Difference in form: Hom(d, a) has the trace form without upstream's factor 1/d_a, so √d_a is in the weight of the insertion (see seam-insertion).
+isometric is stated for a list of simple objects that need not be complete, unitary for a complete one.'''
+
+[[input]]
+kind = "module"
+name = "count"
+ref = "centre-multiplicity-count.count"
+type = '''∑ i, finrank ℂ (d ⊗ S i ⟶ S i ⊗ X) = ∑ j, finrank ℂ ((Z j).obj.1 ⟶ X) * finrank ℂ (d ⟶ (Z j).obj.1)'''
+
+[[input]]
+kind = "module"
+name = "simples"
+ref = "centre-semisimple.simples"
+type = '''every endomorphism of a simple object of the unitary centre is a scalar'''
+
+[[input]]
+kind = "module"
+name = "averaging"
+ref = "centre-averaging.projection"
+type = '''the centre average is the orthogonal projection onto the morphisms of the centre'''
+
+[[input]]
+kind = "module"
+name = "partial_right"
+ref = "spherical-trace.partial_right"
+type = '''the trace over W ⊗ X' is the trace over W of the right partial trace'''
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "centre-average"
+
+[[input]]
+kind = "definition"
+ref = "dimension-weighted-probe"
+
+[[input]]
+kind = "definition"
+ref = "seam-space"
+
+[[input]]
+kind = "definition"
+ref = "seam-post"
+
+[[input]]
+kind = "definition"
+ref = "seam-insertion"
+
+[[input]]
+kind = "definition"
+ref = "seam-map"
+
+[[input]]
+kind = "definition"
+ref = "object-dimension"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre-adjoint"
+
+[[output]]
+name = "formula"
+type = '''(z : Center C) (z' : C) [ExactPairing z.1 z'] {X : C} (k : z.1 ⟶ X)
+    (ψ : d ⟶ z.1) (i : Fin n) :
+    (seamInsert S S' d d' z z' X
+        ((k : HomSpace z.1 z' X) ⊗ₜ[ℂ] (ψ : HomSpace d d' z.1)) i : d ⊗ S i ⟶ S i ⊗ X) =
+      ((√(objDim (S i) (S' i) * objDim z.1 z') / √(∑ j, objDim (S j) (S' j) ^ 2) : ℝ) : ℂ) •
+        (ψ ▷ S i ≫ (z.2.β (S i)).hom ≫ S i ◁ k)'''
+statement = '''Let $S_1,\dots,S_n$ and $d$ be objects with pairings and $z=(a,e)$ in the centre with a pairing of $a$. For $k\in\Hom aX$ and $\psi\in\Hom da$ the component at $i$ of the insertion of $k\otimes\psi$ (\dref{seam-insertion}) is $\frac{\sqrt{d_id_a}}D(\one_{S_i}\otimes k)e_{S_i}(\psi\otimes\one_{S_i})$.'''
+lean = "CategoryTheory.Center.seamInsert_apply"
+
+[[output]]
+name = "natural"
+type = '''(z : Center C) (z' : C) [ExactPairing z.1 z'] {X X₁ : C} (t : X ⟶ X₁)
+    (k : z.1 ⟶ X) (ψ : d ⟶ z.1) :
+    seamPost S S' d d' t (seamInsert S S' d d' z z' X
+        ((k : HomSpace z.1 z' X) ⊗ₜ[ℂ] (ψ : HomSpace d d' z.1))) =
+      seamInsert S S' d d' z z' X₁
+        ((k ≫ t : HomSpace z.1 z' X₁) ⊗ₜ[ℂ] (ψ : HomSpace d d' z.1))'''
+statement = '''In the situation of \texttt{formula}, for $t\colon X\to X_1$ the action of $t$ (\dref{seam-post}) sends the insertion of $k\otimes\psi$ to the insertion of $(tk)\otimes\psi$.'''
+lean = "CategoryTheory.Center.seamPost_seamInsert"
+
+[[output]]
+name = "single"
+type = '''{m : ℕ} (Z : Fin m → Center C) (Z' : Fin m → C)
+    [∀ i, ExactPairing (Z i).1 (Z' i)] (X : C) (j : Fin m)
+    (x : HomSpace (Z j).1 (Z' j) X ⊗[ℂ] HomSpace d d' (Z j).1) :
+    seamMap S S' d d' Z Z' X (PiLp.single 2 j x) = seamInsert S S' d d' (Z j) (Z' j) X x'''
+statement = '''The insertion of a family (\dref{seam-map}) is the insertion of $z_l$ on the summand $l$.'''
+lean = "CategoryTheory.Center.seamMap_single"
+
+[[output]]
+name = "isometric"
+type = '''(X : C)
+    (x y : PiLp 2 fun i ↦ HomSpace (Z i).obj.1 (Z' i) X ⊗[ℂ] HomSpace d d' (Z i).obj.1) :
+    inner ℂ (seamMap S S' d d' (fun i ↦ (Z i).obj) Z' X x)
+      (seamMap S S' d d' (fun i ↦ (Z i).obj) Z' X y) = inner ℂ x y'''
+statement = '''Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}) and $S_1,\dots,S_n$ pairwise non-isomorphic simple objects with standard solutions (\dref{standard-solution}) such that every simple object is isomorphic to one of them. Let $z_1,\dots,z_m$ be pairwise non-isomorphic simple objects of the unitary centre (\dref{unitary-centre}), $z_l=(a_l,e_l)$, with standard solutions for the $a_l$ and for $d$. The insertion of the family (\dref{seam-map}) preserves the inner product, for every word $X$.'''
+lean = "CategoryTheory.Center.inner_seamMap"
+
+[[output]]
+name = "unitary"
+type = '''(X : C) :
+    ∃ Ψ : (PiLp 2 fun i ↦ HomSpace (Z i).obj.1 (Z' i) X ⊗[ℂ] HomSpace d d' (Z i).obj.1) ≃ₗᵢ[ℂ]
+        SeamSpace S S' d d' X,
+      ∀ x, Ψ x = seamMap S S' d d' (fun i ↦ (Z i).obj) Z' X x'''
+statement = '''In the situation of \texttt{isometric}, if every simple object of the unitary centre is isomorphic to one of the $z_l$, the insertion of the family is a unitary from the Hilbert sum of the spaces $\Hom{a_l}X\otimes\Hom d{a_l}$ onto the space of the ring with the word $X$ and the seam $d$ (\dref{seam-space}).'''
+lean = "CategoryTheory.Center.exists_seamMap_unitary"

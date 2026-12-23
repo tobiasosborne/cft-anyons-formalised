@@ -1,0 +1,247 @@
+id = "tube-action"
+title = "The ring with a seam is the sum of the punctured rings over the simple objects of the unitary centre"
+kind = "theorem"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "2e981d39035a09829ea2e01ba5bfab75a9cdea24ae1c592e8fb744e44699e27c"
+rows = ["L3"]
+source_files = ["research/tube-paths.md"]
+source_commit = "a209bdb"
+lean_module = "CftAnyons.Results.Fusion.TubeAction"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+review_waived = "research/reviews/tube-paths.md @ a209bdb"
+statements_checked = "Claude Opus 5.6, 2026-12-23, a10da039faa2cc046b75b4868f01188f166f651c"
+notes = '''For goal G7: L3 item 5, and all of L3 in one theorem (sectors). Follows the reviewed argument, with the mirror of the fusion-trace lemma. c is any object with a standard solution, upstream takes it simple.
+A summand of sectors is zero if Hom(d, z) = 0, and it is not claimed that the summands are irreducible or inequivalent. The composition of two seam moves is only in seam-move.compose.
+Not claimed, as upstream: the product of two tubes, and that the ρ_z(t) exhaust the operators on the multiplicity spaces.
+sectors is stated for given complete lists of simple objects. That such lists exist is induced-half-braiding.representatives and centre-semisimple.simples.'''
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "seam-path-unitary.unitary"
+type = '''the insertion of all simple objects of the unitary centre is unitary'''
+
+[[input]]
+kind = "module"
+name = "natural"
+ref = "seam-path-unitary.natural"
+type = '''seamPost t (seamInsert (k ⊗ₜ ψ)) = seamInsert ((k ≫ t) ⊗ₜ ψ)'''
+
+[[input]]
+kind = "module"
+name = "insertion"
+ref = "seam-path-unitary.formula"
+type = '''the insertion on an elementary tensor'''
+
+[[input]]
+kind = "module"
+name = "single"
+ref = "seam-path-unitary.single"
+type = '''the insertion of a family on one summand'''
+
+[[input]]
+kind = "module"
+name = "bend"
+ref = "seam-move.bend"
+type = '''the seam move acts as the bend map'''
+
+[[input]]
+kind = "module"
+name = "turn"
+ref = "seam-move.turn"
+type = '''the turn acts as the inverse rotation'''
+
+[[input]]
+kind = "module"
+name = "full_turn"
+ref = "seam-move.full_turn"
+type = '''the full turn acts as the inverse twist'''
+
+[[input]]
+kind = "module"
+name = "hamiltonian"
+ref = "seam-move.hamiltonian"
+type = '''the Hamiltonian acts as the Hamiltonian of the punctured ring'''
+
+[[input]]
+kind = "module"
+name = "scalar"
+ref = "inverse-twist-scalar.scalar"
+type = '''the inverse twist of an object with scalar endomorphisms is a phase'''
+
+[[input]]
+kind = "module"
+name = "simples"
+ref = "centre-semisimple.simples"
+type = '''the simple objects of the unitary centre and their endomorphisms'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "spherical-trace.cyclic"
+type = '''trace Y Y' (g ≫ f) = trace X X' (f ≫ g) for standard solutions'''
+
+[[input]]
+kind = "module"
+name = "standard_exists"
+ref = "standard-duals-exist.exists"
+type = "ExactPairing.HasStandardDuals C"
+
+[[input]]
+kind = "definition"
+ref = "seam-space"
+
+[[input]]
+kind = "definition"
+ref = "seam-post"
+
+[[input]]
+kind = "definition"
+ref = "seam-insertion"
+
+[[input]]
+kind = "definition"
+ref = "seam-map"
+
+[[input]]
+kind = "definition"
+ref = "seam-move"
+
+[[input]]
+kind = "definition"
+ref = "seam-turn"
+
+[[input]]
+kind = "definition"
+ref = "seam-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "seam-tube"
+
+[[input]]
+kind = "definition"
+ref = "tube-charge"
+
+[[input]]
+kind = "definition"
+ref = "object-dimension"
+
+[[input]]
+kind = "definition"
+ref = "bend-map"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "inverse-twist"
+
+[[input]]
+kind = "definition"
+ref = "ring-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[output]]
+name = "formula"
+type = '''{c : C} (t : d₂ ⊗ c ⟶ c ⊗ d) (X : C) (j : Fin n) {K : Fin n → Type}
+    [∀ i, Fintype (K i)] [∀ i, DecidableEq (K i)] (γ : ∀ i, K i → (S j ⟶ c ⊗ S i))
+    (hγ : ∀ i k l, γ i k ≫ (γ i l)† = if k = l then 𝟙 (S j) else 0)
+    (hγ' : ∀ i (x : S j ⟶ c ⊗ S i), ∑ k, (x ≫ (γ i k)†) ≫ γ i k = x)
+    (f : SeamSpace S S' d d' X) :
+    (seamTube S S' d' d₂' t X f j : d₂ ⊗ S j ⟶ S j ⊗ X) =
+      ∑ i, ∑ k, ((√(objDim (S i) (S' i) / objDim (S j) (S' j)) : ℝ) : ℂ) •
+        (d₂ ◁ γ i k ⊗≫ t ▷ S i ⊗≫ c ◁ (f i : d ⊗ S i ⟶ S i ⊗ X) ⊗≫ (γ i k)† ▷ X)'''
+statement = '''Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}) and $S_1,\dots,S_n$ simple objects with pairings. Fix $t\colon d_2\otimes c\to c\otimes d$, $j$, and for each $i$ a finite family of $\gamma\colon S_j\to c\otimes S_i$ with $\adj\gamma\gamma^{\prime}=\delta_{\gamma\gamma^{\prime}}\one$ and $\sum_\gamma\gamma\adj\gamma x=x$ for every $x\colon S_j\to c\otimes S_i$. The component at $j$ of the tube operator of $t$ on $f$ (\dref{seam-tube}) is $\sum_i\sum_\gamma\sqrt{d_i/d_j}\,(\adj\gamma\otimes\one_X)(\one_c\otimes f_i)(t\otimes\one_{S_i})(\one_{d_2}\otimes\gamma)$.'''
+lean = "CategoryTheory.seamTube_apply_eq_sum"
+
+[[output]]
+name = "charge"
+type = '''(z : Center C) (z' : C)
+    [ExactPairing z.1 z'] {c : C} (c' : C) [ExactPairing c c'] [IsStandard c c']
+    (t : d₂ ⊗ c ⟶ c ⊗ d) {X : C} (k : z.1 ⟶ X) (ψ : d ⟶ z.1) :
+    seamTube S S' d' d₂' t X (seamInsert S S' d d' z z' X
+        ((k : HomSpace z.1 z' X) ⊗ₜ[ℂ] (ψ : HomSpace d d' z.1))) =
+      seamInsert S S' d₂ d₂' z z' X
+        ((k : HomSpace z.1 z' X) ⊗ₜ[ℂ] (tubeCharge z c' t ψ : HomSpace d₂ d₂' z.1))'''
+statement = '''Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}) and $S_1,\dots,S_n$ pairwise non-isomorphic simple objects with standard solutions (\dref{standard-solution}) such that every simple object is isomorphic to one of them. Let $z=(a,e)$ be in the centre with a pairing of $a$, $c$ an object with a standard solution and $t\colon d_2\otimes c\to c\otimes d$. The tube operator of $t$ (\dref{seam-tube}) sends the insertion of $k\otimes\psi$ (\dref{seam-insertion}) to the insertion of $k\otimes\rho_z(t)\psi$, where $\rho_z(t)$ is the action of $t$ on the multiplicity space (\dref{tube-charge}).'''
+lean = "CategoryTheory.Center.seamTube_seamInsert"
+
+[[output]]
+name = "commute"
+type = '''[IsStandard d d'] [IsStandard d₂ d₂'] {c : C} (t : d₂ ⊗ c ⟶ c ⊗ d) :
+    (∀ (X X₁ : C) (g : X ⟶ X₁), seamTube S S' d' d₂' t X₁ ∘ₗ seamPost S S' d d' g =
+      seamPost S S' d₂ d₂' g ∘ₗ seamTube S S' d' d₂' t X) ∧
+    (∀ Y V : C, seamTube S S' d' d₂' t (V ⊗ Y) ∘ₗ seamMove S S' d d' Y V =
+      seamMove S S' d₂ d₂' Y V ∘ₗ seamTube S S' d' d₂' t (Y ⊗ V)) ∧
+    ∀ (Y : C) (M : ℕ),
+      seamTube S S' d' d₂' t (tensorPow Y M) ∘ₗ seamTurn S S' d d' Y M =
+        seamTurn S S' d₂ d₂' Y M ∘ₗ seamTube S S' d' d₂' t (tensorPow Y M) ∧
+      ∀ (k m : ℕ) (h : k + m = M) (B : tensorPow Y k ⟶ tensorPow Y k),
+        seamTube S S' d' d₂' t (tensorPow Y M) ∘ₗ seamHamiltonian S S' d d' Y h B =
+          seamHamiltonian S S' d₂ d₂' Y h B ∘ₗ seamTube S S' d' d₂' t (tensorPow Y M)'''
+statement = '''Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}) and $S_1,\dots,S_n$ pairwise non-isomorphic simple objects with standard solutions (\dref{standard-solution}) such that every simple object is isomorphic to one of them. Let $d$ and $d_2$ have standard solutions. The tube operator of $t\colon d_2\otimes c\to c\otimes d$ commutes with the morphisms of words, the seam moves, the turn and the Hamiltonian.'''
+lean = "CategoryTheory.seamTube_comm"
+
+[[output]]
+name = "sectors"
+type = '''{m : ℕ} (Z : Fin m → (Center.isUnitary C).FullSubcategory)
+    (Z' : Fin m → C) [∀ i, ExactPairing (Z i).obj.1 (Z' i)] [∀ i, IsStandard (Z i).obj.1 (Z' i)]
+    (hZ : ∀ i, Simple (Z i)) (hZinj : ∀ i j, Nonempty (Z i ≅ Z j) → i = j)
+    (hZall : ∀ z : (Center.isUnitary C).FullSubcategory, Simple z → ∃ i, Nonempty (z ≅ Z i)) :
+    ∃ Ψ : ∀ (d d' X : C) [ExactPairing d d'] [IsStandard d d'],
+        (PiLp 2 fun i ↦ HomSpace (Z i).obj.1 (Z' i) X ⊗[ℂ] HomSpace d d' (Z i).obj.1) ≃ₗᵢ[ℂ]
+          SeamSpace S S' d d' X,
+      ∀ (d d' : C) [ExactPairing d d'] [IsStandard d d'],
+        (∀ X x, Ψ d d' X x = seamMap S S' d d' (fun i ↦ (Z i).obj) Z' X x) ∧
+        (∀ j, ∃ ω : ℂ, ‖ω‖ = 1 ∧ ω • inverseTwist (Z j).obj (Z' j) = 𝟙 (Z j).obj.1 ∧
+          ∀ (Y : C) (M : ℕ), 0 < M → ∀ x,
+            (seamTurn S S' d d' Y M ^ M) (Ψ d d' (tensorPow Y M) (PiLp.single 2 j x)) =
+              ω⁻¹ • Ψ d d' (tensorPow Y M) (PiLp.single 2 j x)) ∧
+        ∀ (j : Fin m) (ψ : HomSpace d d' (Z j).obj.1),
+          (∀ (X X₁ : C) (t : X ⟶ X₁) (k : (Z j).obj.1 ⟶ X),
+            seamPost S S' d d' t (Ψ d d' X
+                (PiLp.single 2 j ((k : HomSpace (Z j).obj.1 (Z' j) X) ⊗ₜ[ℂ] ψ))) =
+              Ψ d d' X₁ (PiLp.single 2 j
+                ((k ≫ t : HomSpace (Z j).obj.1 (Z' j) X₁) ⊗ₜ[ℂ] ψ))) ∧
+          (∀ (Y Y' V : C) [ExactPairing Y Y'] [IsStandard Y Y'] (k : (Z j).obj.1 ⟶ Y ⊗ V),
+            seamMove S S' d d' Y V (Ψ d d' (Y ⊗ V)
+                (PiLp.single 2 j ((k : HomSpace (Z j).obj.1 (Z' j) (Y ⊗ V)) ⊗ₜ[ℂ] ψ))) =
+              Ψ d d' (V ⊗ Y) (PiLp.single 2 j
+                ((bend ℂ (Z j).obj Y Y' V k : HomSpace (Z j).obj.1 (Z' j) (V ⊗ Y)) ⊗ₜ[ℂ] ψ))) ∧
+          (∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ)
+              (k : (Z j).obj.1 ⟶ tensorPow Y M),
+            seamTurn S S' d d' Y M (Ψ d d' (tensorPow Y M)
+                (PiLp.single 2 j ((k : HomSpace (Z j).obj.1 (Z' j) (tensorPow Y M)) ⊗ₜ[ℂ] ψ))) =
+              Ψ d d' (tensorPow Y M) (PiLp.single 2 j
+                (((ringRotation (Z j).obj Y Y' M).symm k :
+                  HomSpace (Z j).obj.1 (Z' j) (tensorPow Y M)) ⊗ₜ[ℂ] ψ)) ∧
+            ∀ (r l : ℕ) (h : r + l = M) (B : tensorPow Y r ⟶ tensorPow Y r),
+              seamHamiltonian S S' d d' Y h B (Ψ d d' (tensorPow Y M)
+                  (PiLp.single 2 j ((k : HomSpace (Z j).obj.1 (Z' j) (tensorPow Y M)) ⊗ₜ[ℂ] ψ))) =
+                Ψ d d' (tensorPow Y M) (PiLp.single 2 j
+                  ((ringHamiltonian (Z j).obj Y Y' h B k :
+                    HomSpace (Z j).obj.1 (Z' j) (tensorPow Y M)) ⊗ₜ[ℂ] ψ))) ∧
+          ∀ (d₂ d₂' c c' : C) [ExactPairing d₂ d₂'] [IsStandard d₂ d₂'] [ExactPairing c c']
+              [IsStandard c c'] (t : d₂ ⊗ c ⟶ c ⊗ d) (X : C) (k : (Z j).obj.1 ⟶ X),
+            seamTube S S' d' d₂' t X (Ψ d d' X
+                (PiLp.single 2 j ((k : HomSpace (Z j).obj.1 (Z' j) X) ⊗ₜ[ℂ] ψ))) =
+              Ψ d₂ d₂' X (PiLp.single 2 j ((k : HomSpace (Z j).obj.1 (Z' j) X) ⊗ₜ[ℂ]
+                (tubeCharge (Z j).obj c' t ψ : HomSpace d₂ d₂' (Z j).obj.1)))'''
+statement = '''Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}) and $S_1,\dots,S_n$ pairwise non-isomorphic simple objects with standard solutions (\dref{standard-solution}) such that every simple object is isomorphic to one of them. Let $z_1,\dots,z_m$ be pairwise non-isomorphic simple objects of the unitary centre (\dref{unitary-centre}), $z_l=(a_l,e_l)$, with standard solutions for the $a_l$, such that every simple object of the unitary centre is isomorphic to one of them. For all $d$ with a standard solution and all words $X$ the insertion of the $z_l$ (\dref{seam-map}) is a unitary $\Psi$ from the Hilbert sum of the spaces $\Hom{a_l}X\otimes\Hom d{a_l}$ onto the space of the ring with the word $X$ and the seam $d$ (\dref{seam-space}), and on each summand $l$: a morphism of words $t$ is $k\otimes\psi\mapsto tk\otimes\psi$; the seam move (\dref{seam-move}) of $Y$ with a standard solution is $L_Y\otimes\one$ with the bend map (\dref{bend-map}); the turn is $U^{-1}\otimes\one$ with the rotation $U$ of the ring round $z_l$; for $M>0$ cells the full turn is the number $\omega_l^{-1}$, where $\abs{\omega_l}=1$ and $\omega_l\itw{z_l}=\one$; the Hamiltonian is $\Hz{z_l}M\otimes\one$; the tube operator of $t\colon d_2\otimes c\to c\otimes d$ is $\one\otimes\rho_{z_l}(t)$, for $c$ and $d_2$ with standard solutions.'''
+lean = "CategoryTheory.Center.ring_sectors"
