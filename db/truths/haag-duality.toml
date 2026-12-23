@@ -1,0 +1,41 @@
+# Mathlib results for goal G14, Haag duality of Möbius covariant nets.
+
+[[truth]]
+id = "mathlib-phragmen-lindelof-strip"
+statement = '''Phragmén–Lindelöf principle in a strip. Let $E$ be a complex normed space, $a<b$ and $C$ real, and let $f\colon\CC\to E$ be complex differentiable for $a<\ImPart z<b$ and continuous on the closure of this strip. If $f$ is bounded on the open strip and $\norm{f(z)}\le C$ whenever $\ImPart z=a$ or $\ImPart z=b$, then $\norm{f(z)}\le C$ for $a\le\ImPart z\le b$. (Mathlib allows the growth $\exp(B\exp(c\abs{\RePart z}))$ with $c<\pi/(b-a)$ in place of boundedness.)'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/Complex/PhragmenLindelof.lean:113, PhragmenLindelof.horizontal_strip"
+quote = "theorem horizontal_strip (hfd : DiffContOnCl ℂ f (im ⁻¹' Ioo a b)) (hB : ∃ c < π / (b - a), ∃ B, f =O[comap (_root_.abs ∘ re) atTop ⊓ 𝓟 (im ⁻¹' Ioo a b)] fun z ↦ expR (B * expR (c * |z.re|))) (hle_a : ∀ z : ℂ, im z = a → ‖f z‖ ≤ C) (hle_b : ∀ z, im z = b → ‖f z‖ ≤ C) (hza : a ≤ im z) (hzb : im z ≤ b) : ‖f z‖ ≤ C"
+status = "blessed"
+checked_by = "Claude Opus 5.6 (orchestrator), 2026-12-23, read in lean/.lake/packages/mathlib at the pinned version"
+lean = "PhragmenLindelof.horizontal_strip"
+
+[[truth]]
+id = "mathlib-phragmen-lindelof-half-plane"
+statement = '''Phragmén–Lindelöf principle in a half-plane. Let $E$ be a complex normed space, $C$ real, and let $f\colon\CC\to E$ be complex differentiable for $\RePart z>0$ and continuous for $\RePart z\ge0$. If $f$ is bounded for $\RePart z>0$ and $\norm{f(\ii x)}\le C$ for all real $x$, then $\norm{f(z)}\le C$ for $\RePart z\ge0$. (Mathlib allows the growth $\exp(B\abs{z}^c)$ with $c<2$ if $f$ is bounded for large real arguments.) The substitution $z\mapsto-\ii z$ gives the same for the upper half-plane.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/Complex/PhragmenLindelof.lean:717, PhragmenLindelof.right_half_plane_of_bounded_on_real"
+quote = "theorem right_half_plane_of_bounded_on_real (hd : DiffContOnCl ℂ f {z | 0 < z.re}) (hexp : ∃ c < (2 : ℝ), ∃ B, f =O[cobounded ℂ ⊓ 𝓟 {z | 0 < z.re}] fun z => expR (B * ‖z‖ ^ c)) (hre : IsBoundedUnder (· ≤ ·) atTop fun x : ℝ => ‖f x‖) (him : ∀ x : ℝ, ‖f (x * I)‖ ≤ C) (hz : 0 ≤ z.re) : ‖f z‖ ≤ C"
+status = "blessed"
+checked_by = "Claude Opus 5.6 (orchestrator), 2026-12-23, read in lean/.lake/packages/mathlib at the pinned version"
+lean = "PhragmenLindelof.right_half_plane_of_bounded_on_real"
+
+[[truth]]
+id = "mathlib-identity-theorem"
+statement = '''Identity theorem. Let $E$ be a complex Banach space, $U\subset\CC$ open and connected, and let $f,g\colon U\to E$ be holomorphic. If $f$ and $g$ agree at points of $U\setminus\{z_0\}$ that accumulate at some $z_0\in U$, then $f=g$ on $U$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/Analytic/IsolatedZeros.lean:234, AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq, with Mathlib/Analysis/Complex/CauchyIntegral.lean, DifferentiableOn.analyticOnNhd"
+quote = "theorem eqOn_of_preconnected_of_frequently_eq (hf : AnalyticOnNhd 𝕜 f U) (hg : AnalyticOnNhd 𝕜 g U) (hU : IsPreconnected U) (h₀ : z₀ ∈ U) (hfg : ∃ᶠ z in 𝓝[≠] z₀, f z = g z) : EqOn f g U"
+status = "blessed"
+checked_by = "Claude Opus 5.6 (orchestrator), 2026-12-23, read in lean/.lake/packages/mathlib at the pinned version"
+lean = "AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq, DifferentiableOn.analyticOnNhd"
+
+[[truth]]
+id = "mathlib-holomorphic-real-constant"
+statement = '''Let $U\subset\CC$ be open and connected and $f\colon U\to\CC$ holomorphic with constant imaginary part. Then $f$ is constant on $U$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/Complex/OpenMapping.lean:214, AnalyticOnNhd.eq_const_of_im_eq_const"
+quote = "theorem AnalyticOnNhd.eq_const_of_im_eq_const {U : Set ℂ} {c₀ : ℝ} (h₁f : AnalyticOnNhd ℂ f U) (h₂f : ∀ x ∈ U, (f x).im = c₀) (h₁U : IsOpen U) (h₂U : IsConnected U) : ∃ c, ∀ x ∈ U, f x = c"
+status = "blessed"
+checked_by = "Claude Opus 5.6 (orchestrator), 2026-12-23, read in lean/.lake/packages/mathlib at the pinned version"
+lean = "AnalyticOnNhd.eq_const_of_im_eq_const"

@@ -1,0 +1,102 @@
+id = "invariant-standard-subspace"
+title = "A standard subspace that the modular unitaries preserve"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.InvariantStandardSubspace"
+prover = ""
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G14, Haag duality of Möbius covariant nets (ruling 1 of briefs/goals-2026-12-23.md). The plan is audits/2026-12-23-haag-duality-plan.md. No new theorem is claimed. Step 3 of the plan. The statement is Longo, Lectures on Conformal Nets I (refs/longo/LN-Part1.pdf), Proposition 2.1.10. The argument is different: it compares the linear parts of the two real projections, with bounded operators only.'''
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[input]]
+kind = "definition"
+ref = "real-projection-linear-part"
+
+[[input]]
+kind = "definition"
+ref = "modular-unitary"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "module"
+name = "linear_part"
+ref = "standard-subspace-modular.linear_part"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    :
+    0 ≤ realProjLinearPart K.toClosedSubmodule ∧ realProjLinearPart K.toClosedSubmodule ≤ 1 ∧
+      Function.Injective (realProjLinearPart K.toClosedSubmodule) ∧
+      Function.Injective (1 - realProjLinearPart K.toClosedSubmodule : H →L[ℂ] H) ∧
+      realProjLinearPart K.symplComp.toClosedSubmodule =
+        1 - realProjLinearPart K.toClosedSubmodule ∧
+      ∃ B : H →SL[starRingEnd ℂ] H,
+        (∀ x, K.toClosedSubmodule.toSubmodule.starProjection x =
+          realProjLinearPart K.toClosedSubmodule x + B x) ∧
+        (∀ x, B (realProjLinearPart K.toClosedSubmodule x) =
+          B x - realProjLinearPart K.toClosedSubmodule (B x)) ∧
+        ∀ x, B (B x) = realProjLinearPart K.toClosedSubmodule x -
+          realProjLinearPart K.toClosedSubmodule (realProjLinearPart K.toClosedSubmodule x)'''
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "standard-subspace-modular.unitary"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    (t : ℝ) : modularUnitary K t ∈ unitary (H →L[ℂ] H)'''
+
+[[input]]
+kind = "module"
+name = "add"
+ref = "standard-subspace-modular.add"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    (s t : ℝ) :
+    modularUnitary K (s + t) = modularUnitary K s * modularUnitary K t'''
+
+[[input]]
+kind = "module"
+name = "basic"
+ref = "strip-generator-calculus.basic"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) : Function.Injective (logResolvent X) ∧ 0 ≤ logResolvent X ∧ logResolvent X ≤ 1 ∧
+  Dense ((stripGenerator X).domain : Set H) ∧ IsSelfAdjoint (stripGenerator X) ∧ (stripGenerator X).IsClosed ∧ (∀ x : (stripGenerator X).domain, 0 ≤ (⟪(x : H), stripGenerator X x⟫_ℂ).re) ∧
+  (∀ t, stripUnitary X t ∘L X = cfc (fun z : ℂ ↦ z * Complex.exp (-(t * Real.log ‖z‖) * Complex.I)) X ∧ (∀ V : H →L[ℂ] H, V ∘L X = cfc (fun z : ℂ ↦ z * Complex.exp (-(t * Real.log ‖z‖) * Complex.I)) X → V = stripUnitary X t) ∧ stripUnitary X t ∈ unitary (H →L[ℂ] H)) ∧ ∀ s t, stripUnitary X (s + t) = stripUnitary X s * stripUnitary X t'''
+
+[[input]]
+kind = "truth"
+name = "calculus"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "commute"
+ref = "mathlib-cfc-commute-real"
+
+[[input]]
+kind = "truth"
+name = "identity"
+ref = "mathlib-identity-theorem"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K L : StandardSubspace H}
+    (hLK : L.toClosedSubmodule ≤ K.toClosedSubmodule)
+    (hL : ∀ t : ℝ, ∀ x ∈ L.toClosedSubmodule, modularUnitary K t x ∈ L.toClosedSubmodule) :
+    L = K'''
+statement = '''Let $H$ be a complex Hilbert space. Let $L\subseteq K$ be standard subspaces of $H$ \dref{standard-subspace} with $\ModUn{K}{t}x\in L$ \dref{modular-unitary} for all $t\in\RR$ and $x\in L$. Then $L=K$.'''
+lean = "CftAnyons.eq_of_modularUnitary_invariant"

@@ -1,0 +1,32 @@
+id = "band-heat"
+title = "Heat and real time of a band approximation"
+kind = "lemma"
+strand = "limits"
+status = "open"
+rows = ["A21"]
+source_files = ["research/static-tower.md", "research/reviews/static-tower.md"]
+source_commit = "ef53f4f"
+lean_module = "CftAnyons.Results.Limits.BandHeat"
+prover = ""
+reviewer = ""
+notes = '''A21 §1 step 1. The source takes the supremum over 1/T ≤ s ≤ T; here the bound is stated at every time t ≥ 0 with its own constants, which is stronger.'''
+
+[[input]]
+kind = "definition"
+ref = "band-approximation"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[output]]
+name = "main"
+type = '''{X E : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X] [FiniteDimensional ℂ X] [CompleteSpace X] [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [CompleteSpace E] {h : E →L[ℂ] E} {K : X →L[ℂ] X} {J : X →ₗᵢ[ℂ] E} {p q g : ℝ} (hB : IsBandApproximation h K J.toContinuousLinearMap p q g) (hh : 0 ≤ h) (hK : 0 ≤ K) (hg : 0 ≤ g) : (∀ t : ℝ, 0 ≤ t → extendedTraceNorm (exp ((-t : ℂ) • h) - J.toContinuousLinearMap ∘L exp ((-t : ℂ) • K) ∘L adjoint J.toContinuousLinearMap) ≤ ENNReal.ofReal (Module.finrank ℂ X * (t * q + 2 * p) + Module.finrank ℂ E * Real.exp (-(t * g)))) ∧ ∀ t : ℝ, ‖exp (((t : ℂ) * Complex.I) • h) ∘L J.toContinuousLinearMap - J.toContinuousLinearMap ∘L exp (((t : ℂ) * Complex.I) • K)‖ ≤ |t| * q + 2 * p'''
+statement = '''Let $X$, $E$ be finite-dimensional complex Hilbert spaces of dimensions $d_X$, $d_E$, $J\colon X\to E$ an isometry, $0\le h\in\BH E$ and $0\le K\in\BH X$, and let $h$ have the energy $K$ as a band (\dref{band-approximation}) with comparison map $J$, errors $p$, $q$ and energies at least $g\ge0$ off the band. For $t\ge0$
+\[ \xtnorm{\ee^{-th}-J\ee^{-tK}\adj J}\le d_X(tq+2p)+d_E\ee^{-tg}, \]
+and for every real $t$, $\norm{\ee^{\ii th}J-J\ee^{\ii tK}}\le|t|q+2p$.'''
+lean = "CftAnyons.IsBandApproximation.heat"

@@ -23,7 +23,8 @@ arc algebras that do not commute, every hypothesis proved in Lean and no literat
 5. **Early tests** come first in each tranche: the degree induction of M4; `exists_absorption`; M6 for one diffeomorphism; whether the outputs of `diffeo-unitaries` suffice for M8;
    descent of `SL(2,ℝ)` to the library's `PSL`. Say early what fails.
 6. If the direct split proof fails, stop and report. The fallback with the truth `trace-class-implies-split` as a hypothesis is the advisor's decision, since it changes what we claim.
-7. A finite two-interval index is shown as a bound with constant 1/4. Nobody writes "index four" as a result of ours.
+7. A finite two-interval index is shown as a bound with constant 1/4. Since 52409297 (`majorana-index-four`) we may write "the best constant is 1/4", and "two-interval index
+   four" only in the sense of Pimsner and Popa. Nothing is said on an index in the sense of Jones, Kosaki or Longo.
 
 ## Tranches
 
