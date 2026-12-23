@@ -82,10 +82,10 @@ private theorem hasUniqueVacuum_of_hilbertBasis {κ H : Type*} [NormedAddCommGro
 representation of `ℓ²(ℕ)` with an even part `j` there are a local Möbius-covariant net, whose
 algebra of an arc is the even algebra of the one-particle vectors localised in the arc, and a heat
 `X` such that the net with its rotations and `X` is a completely rational vacuum net and `X`
-generates the rotations. The net has a unique vacuum and is diffeomorphism covariant. The rotation through `θ` is the restriction of every operator of the Fock
-space that fixes the vacuum and implements the phases `exp (i (n + 1 / 2) θ)` of the one-particle
-modes. There is exactly one such operator, see `CftAnyons.IsFockRep.exists_unitary` for its
-existence.
+generates the rotations. The net has a unique vacuum and is diffeomorphism covariant. The rotation
+through `θ` is the restriction of every operator of the Fock space that fixes the vacuum and
+implements the phases `exp (i (n + 1 / 2) θ)` of the one-particle modes. There is exactly one such
+operator, see `CftAnyons.IsFockRep.exists_unitary` for its existence.
 `module: majorana-completely-rational.net` -/
 theorem exists_isCompletelyRationalVacuumNet_majorana {F H : Type u} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] [CompleteSpace F]
@@ -133,7 +133,8 @@ theorem exists_isCompletelyRationalVacuumNet_majorana {F H : Type u} [NormedAddC
 /-- **A completely rational chiral net exists.** There is a local Möbius-covariant net that
 satisfies every hypothesis of the chiral case of
 `CategoryTheory.Center.uniformInverse_completelyRational`, has a unique vacuum and is diffeomorphism
-covariant, and the algebra of every proper arc is not commutative. The proof takes the even part of the real free fermion.
+covariant, and the algebra of every proper arc is not commutative. The proof takes the even part of
+the real free fermion.
 `module: majorana-completely-rational.example` -/
 theorem exists_chiral_example :
     ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
@@ -144,7 +145,8 @@ theorem exists_chiral_example :
         ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∃ b ∈ A.algebras I, ¬ Commute a b := by
   obtain ⟨F, _, _, _, c, Ω, hc⟩ := exists_isFockRep (lp (fun _ : ℕ ↦ ℂ) 2)
   obtain ⟨H, _, _, _, j, hj⟩ := hc.exists_isEvenPart
-  obtain ⟨A, X, hA, -, -, hX, ht, hvac, hdiff⟩ := exists_isCompletelyRationalVacuumNet_majorana hc hj
+  obtain ⟨A, X, hA, -, -, hX, ht, hvac, hdiff⟩ :=
+    exists_isCompletelyRationalVacuumNet_majorana hc hj
   exact ⟨H, _, _, _, A, X, hX, ht, hvac, hdiff, fun I ↦
     hA I ▸ exists_not_commute_evenAlgebra_majoranaSpace hc hj I⟩
 
@@ -190,7 +192,8 @@ theorem exists_hasLatticeClauses_majorana {F H : Type w} [NormedAddCommGroup F]
           IsCentralPairing u.unitaryObj D' ∧
             HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet
               (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X := by
-  obtain ⟨A, X, hA, hΩ, hW, hX, ht, hvac, hdiff⟩ := exists_isCompletelyRationalVacuumNet_majorana hc hj
+  obtain ⟨A, X, hA, hΩ, hW, hX, ht, hvac, hdiff⟩ :=
+    exists_isCompletelyRationalVacuumNet_majorana hc hj
   refine ⟨A, X, hA, hΩ, hW, hX, ht, hvac, hdiff, fun u ↦ ?_⟩
   obtain ⟨D', P, hP, hD, h, -⟩ := uniformInverse_completelyRational u
   exact ⟨D', P, hP, hD, h A X hX ht⟩
