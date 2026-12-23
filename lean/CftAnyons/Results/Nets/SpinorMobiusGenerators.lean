@@ -22,14 +22,17 @@ subspaces is differentiable at the unit vectors. The derivatives are those of th
 
 namespace CftAnyons
 
-/-- There is a homomorphism `u` of `SL(2, ℝ)` into the unitary group of `ℓ²(ℕ)` that moves the
-localised one-particle subspaces as the Möbius group moves the points of the circle, with the
-following derivatives. If a curve `g` in `SL(2, ℝ)` with `g 0 = 1` has the derivative with the rows
-`(p, q)` and `(r, -p)` at `0`, then the derivative of `t ↦ u (g t) δₙ` at `0` is
+/-- There is a strongly continuous homomorphism `u` of `SL(2, ℝ)` into the unitary group of `ℓ²(ℕ)`
+that maps `-1` to `-1` and moves the localised one-particle subspaces as the Möbius group moves the
+points of the circle, with the following derivatives. If a curve `g` in `SL(2, ℝ)` with `g 0 = 1`
+has the derivative with the rows `(p, q)` and `(r, -p)` at `0`, then the derivative of
+`t ↦ u (g t) δₙ` at `0` is
 `i ((q - r) (n + 1 / 2) δₙ + ((q + r) / 2 - i p) n δₙ₋₁ + ((q + r) / 2 + i p) (n + 1) δₙ₊₁)`.
 `module: spinor-generators.main` -/
 theorem exists_spinor_mobius_hasDerivAt : ∃ u : Matrix.SpecialLinearGroup (Fin 2) ℝ →*
       unitary (lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2),
+    (u (-1) : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) = -1 ∧
+    (∀ x, Continuous fun g ↦ (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
     (∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
       (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x ∈
         majoranaSpace ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔

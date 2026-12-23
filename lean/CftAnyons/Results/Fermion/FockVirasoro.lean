@@ -19,8 +19,8 @@ import CftAnyons.Results.Fermion.FockModes
 # The Virasoro algebra on the Fock space of the real free fermion
 
 On the vectors of finite energy in the Fock space the quadratic operators of the half-integer modes
-satisfy the Virasoro relations with the central term `1 / 2`. The operator `L 0` is the generator of
-the second quantised rotations, for which the vector `e n` of the Hilbert basis has the energy
+satisfy the Virasoro relations with the central element `1 / 2`. The operator `L 0` is the generator
+of the second quantised rotations, for which the vector `e n` of the Hilbert basis has the energy
 `n + 1 / 2`. Its lowest eigenvalue is `0` on the even part, with the vacuum as the only eigenvector
 up to a factor, and `1 / 2` on the orthogonal complement of the even part.
 
@@ -42,8 +42,9 @@ variable {h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
 /-- **The Virasoro algebra on the Fock space of the real free fermion.** The modes `ψ k` of a Fock
 representation along a Hilbert basis `e` of the one-particle space act on the dense subspace of the
 vectors of finite energy, and their operators `L n` satisfy the Virasoro relations with the central
-term `1 / 2`. `L n` is adjoint to `L (-n)`, and `L n` maps the vacuum to zero for `n ≥ -1`. The
-subspace is spanned by eigenvectors of `L 0` with eigenvalues in `0, 1 / 2, 1, …`.
+element `1 / 2`. `L n` is adjoint to `L (-n)`. The vacuum lies in the subspace, and `L n` maps it to
+zero for `n ≥ -1`. The subspace is spanned by eigenvectors of `L 0` with eigenvalues in
+`0, 1 / 2, 1, …`.
 `module: fock-virasoro.main` -/
 theorem exists_virasoro (hc : IsFockRep c Ω) (e : HilbertBasis ℕ ℂ h) :
     let D := finiteModeSpace (fieldMode c e)
@@ -52,7 +53,7 @@ theorem exists_virasoro (hc : IsFockRep c Ω) (e : HilbertBasis ℕ ℂ h) :
       Dense (D : Set F) ∧
       IsVirasoro ℂ hψ.virasoro ((2 : ℂ)⁻¹ • (1 : Module.End ℂ D)) ∧
       (∀ n v w, inner ℂ (hψ.virasoro n v) w = inner ℂ v (hψ.virasoro (-n) w)) ∧
-      (∀ v : D, (v : F) = Ω → ∀ n : ℤ, -1 ≤ n → hψ.virasoro n v = 0) ∧
+      (∃ hΩ : Ω ∈ D, ∀ n : ℤ, -1 ≤ n → hψ.virasoro n ⟨Ω, hΩ⟩ = 0) ∧
       ⨆ n : ℕ, Module.End.eigenspace (hψ.virasoro 0) ((n : ℂ) / 2) = ⊤ := by
   sorry
 

@@ -17,7 +17,7 @@ The operators `L n` of the modes of one real fermion satisfy the Virasoro relati
 term `1 / 2`, for half-integer and for integer modes. The commutator with a mode is a multiple of
 one mode. If the mode `k` is adjoint to the mode of opposite energy, then `L n` is adjoint to
 `L (-n)`. The sums of the operators of `N` families of modes that anticommute with each other
-satisfy the relations with the central term `N / 2`.
+satisfy the relations with the central element `N / 2`.
 
 This is a statement on linear maps of a vector space. Nothing is said on a net of algebras.
 -/
@@ -36,7 +36,7 @@ theorem lie_virasoro_mode (hψ : IsFermionModes ε ψ) (m k : ℤ) :
     ⁅hψ.virasoro m, ψ k⁆ = -((m : ℂ) / 2 + (k + ε / 2)) • ψ (k + m) := by
   sorry
 
-/-- The operators `L n` of one real fermion satisfy the Virasoro relations with the central term
+/-- The operators `L n` of one real fermion satisfy the Virasoro relations with the central element
 `1 / 2`. `module: fermion-virasoro.relations` -/
 theorem isVirasoro (hψ : IsFermionModes ε ψ) :
     IsVirasoro ℂ hψ.virasoro ((2 : ℂ)⁻¹ • (1 : Module.End ℂ V)) := by
@@ -54,7 +54,7 @@ theorem virasoro_vacuum (hψ : IsFermionModes ε ψ) {Ω : V}
   sorry
 
 /-- The sums of the operators `L n` of `N` real fermions, whose modes anticommute with each other,
-satisfy the Virasoro relations with the central term `N / 2`. `module: fermion-virasoro.sum` -/
+satisfy the Virasoro relations with the central element `N / 2`. `module: fermion-virasoro.sum` -/
 theorem isVirasoro_sum {ι : Type*} [Fintype ι] {ε : ι → ℤ} {ψ : ι → ℤ → Module.End ℂ V}
     (hψ : ∀ i, IsFermionModes (ε i) (ψ i))
     (hanti : ∀ i i', i ≠ i' → ∀ j k, ψ i j * ψ i' k + ψ i' k * ψ i j = 0) :

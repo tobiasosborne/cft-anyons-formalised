@@ -33,7 +33,8 @@ variable {h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
 `R 0 = 1`, and `W t` operators on the Fock space that fix the vacuum and intertwine the field with
 `R t`. If the derivative of `t ↦ R t eₙ` at `0` is
 `i (x (n + 1 / 2) eₙ + y n eₙ₋₁ + z (n + 1) eₙ₊₁)` for every `n`, then the derivative of `t ↦ W t v`
-at `0` is `i (x L 0 + y L 1 + z L (-1)) v` for every `v` of finite energy.
+at `0` is `i (x L 0 + y L 1 + z L (-1)) v` for every `v` of finite energy. That such `W t` exist
+forces `R t` to be isometric, so `x` is real and `z` is the conjugate of `y`.
 `module: fock-generators.main` -/
 theorem hasDerivAt_of_intertwine (hc : IsFockRep c Ω) (e : HilbertBasis ℕ ℂ h)
     {ψ : ℤ → Module.End ℂ (finiteModeSpace (fieldMode c e))}
