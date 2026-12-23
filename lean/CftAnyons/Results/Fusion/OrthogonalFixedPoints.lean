@@ -25,7 +25,7 @@ phases (`multiplet-symmetries`). So the theorem on fixed points of a finite grou
 of fixed points is a completely rational local conformal net with trace-class heat, Haag dual on the
 circle, and its arc algebras are not commutative.
 
-The matrices `M` and `-M` give the same member of `G`. Nothing is said on the sectors of the net of
+The matrices `M` and `-M` give the same member of `G`, so `G` can be smaller. Nothing is said on the sectors of the net of
 fixed points, on its index or on a known model for it.
 
 ## Main result
@@ -41,7 +41,7 @@ namespace CftAnyons
 
 /-- **Fixed points of a finite group of orthogonal matrices.** Let `A` be the net of the even part
 of the real free fermions indexed by `ι`, and `O` a finite group of real orthogonal matrices. It
-acts on `A` by the group `G` of the restrictions of the second quantisations. The net of fixed
+acts on `A` by the finite group `G` of the restrictions of the second quantisations. The net of fixed
 points of `G` in `A`, on the space `K` of the vectors invariant under `G`, has a unique vacuum, is
 diffeomorphism covariant, completely rational and Haag dual on the circle, and its rotations have
 trace-class heat. Its arc algebras are not commutative. `module: orthogonal-fixed-points.exists` -/
@@ -54,6 +54,7 @@ theorem exists_orthogonal_fixedPointNet (ι : Type) [Fintype ι] [DecidableEq ι
     ∃ (A : LocalMobiusNet H) (G : Subgroup (unitary (H →L[ℂ] H)))
       (K : Submodule ℂ H) (_ : CompleteSpace K) (B : LocalMobiusNet K),
       (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaMultipletSpace ι I)) ∧
+      j A.vacuum = Ω ∧ Finite G ∧ A.IsSymmetryGroup G ∧
       (∀ u : unitary (H →L[ℂ] H), u ∈ G ↔ ∃ M ∈ O, ∃ W : F →L[ℂ] F, W Ω = Ω ∧
         (∀ f f' : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2,
           (∀ i, f' i = ∑ k, (M.val i k : ℂ) • f k) → W * c f = c f' * W) ∧
@@ -62,7 +63,7 @@ theorem exists_orthogonal_fixedPointNet (ι : Type) [Fintype ι] [DecidableEq ι
       B.HasUniqueVacuum ∧ B.IsDiffeomorphismCovariant ∧ B.IsCompletelyRational ∧
       HasTraceClassRotationHeat B.U ∧ B.toCircleNet.IsHaagDual ∧
       ∀ I : ProperArc, ∃ a ∈ B.algebras I, ∃ b ∈ B.algebras I, ¬ Commute a b := by
-  obtain ⟨A, G, hA, -, hvac, hrat, htr, hhaag, hns, hfin, hG, hmem, hdiff⟩ :=
+  obtain ⟨A, G, hA, hΩ, hvac, hrat, htr, hhaag, hns, hfin, hG, hmem, hdiff⟩ :=
     exists_orthogonal_symmetries_multiplet ι hc hj O
   -- the space of the invariant vectors is closed
   let K : Submodule ℂ H :=
@@ -79,7 +80,7 @@ theorem exists_orthogonal_fixedPointNet (ι : Type) [Fintype ι] [DecidableEq ι
   obtain ⟨B, hB, h₁, h₂, h₃, h₄, h₅, h₆⟩ :=
     hG.exists_isFixedPointNet_isCompletelyRational hvac hrat htr hhaag hdiff (j := K.subtypeₗᵢ)
       (by rw [← hK]; simp)
-  refine ⟨A, G, K, this, B, hA, hmem, hB, h₁, h₂, h₃, h₄, h₅, h₆ fun h1 ↦ ?_⟩
+  refine ⟨A, G, K, this, B, hA, hΩ, hfin, hG, hmem, hB, h₁, h₂, h₃, h₄, h₅, h₆ fun h1 ↦ ?_⟩
   -- on a line every operator is a scalar
   obtain ⟨a, -, ha⟩ := hns (Classical.arbitrary ProperArc)
   obtain ⟨v, -, hv⟩ := finrank_eq_one_iff'.1 h1

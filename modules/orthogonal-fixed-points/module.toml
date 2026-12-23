@@ -8,10 +8,11 @@ source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Fusion.OrthogonalFixedPoints"
 prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''No upstream row states this module: it belongs to goal G10 (modules/fixed-point-net/plan.md; ruling 1 of briefs/goals-2026-12-23.md covers it, approved by the advisor on 2026-12-23).
 The example of G10: a family of nets and groups that satisfy all hypotheses of fixed-point-net.exists, the condition on the phases included. The net A, the group G and their properties are multiplet-symmetries.exists.
-G is the image of O and can be smaller than O: M and -M have the same restriction to the even part. For O = {1} or O = {1, -1} the group G is trivial and B is A. The statement does not say what the kernel is.
-B satisfies the hypotheses of conformal-net-hypotheses.uniform. So the common vacuum theorem holds for it (fixed-point-net.uniform).
+n is the number of elements of ι. G consists of the restrictions of the second quantisations of the members of O (fock-representation-rules.unitary gives one for every M). It can be smaller than O, because M and -M give the same restriction (fock-representation-rules.parity). This is not part of the statement. For O = {1} or O = {1, -1} the group G is trivial and B is A, up to the identification of K with H.
+B satisfies the hypotheses of conformal-net-hypotheses.uniform. So the common vacuum theorem holds for it (fixed-point-net.uniform), for the vacuum only: its sectors are not compared with Z(𝒞).
 Words for outside: the fixed points of a finite group of orthogonal matrices in the even part of n real free fermions. Not proved: that B is a known model, a value of its index, anything on its sectors.
 A Fock representation exists (fock-representation-exists).'''
 
@@ -80,6 +81,10 @@ kind = "definition"
 ref = "equivariant-diffeomorphism-covariance"
 
 [[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
 kind = "module"
 name = "symmetries"
 ref = "multiplet-symmetries.exists"
@@ -130,6 +135,7 @@ type = '''(ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι]
     ∃ (A : LocalMobiusNet H) (G : Subgroup (unitary (H →L[ℂ] H)))
       (K : Submodule ℂ H) (_ : CompleteSpace K) (B : LocalMobiusNet K),
       (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaMultipletSpace ι I)) ∧
+      j A.vacuum = Ω ∧ Finite G ∧ A.IsSymmetryGroup G ∧
       (∀ u : unitary (H →L[ℂ] H), u ∈ G ↔ ∃ M ∈ O, ∃ W : F →L[ℂ] F, W Ω = Ω ∧
         (∀ f f' : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2,
           (∀ i, f' i = ∑ k, (M.val i k : ℂ) • f k) → W * c f = c f' * W) ∧
@@ -138,11 +144,11 @@ type = '''(ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι]
       B.HasUniqueVacuum ∧ B.IsDiffeomorphismCovariant ∧ B.IsCompletelyRational ∧
       HasTraceClassRotationHeat B.U ∧ B.toCircleNet.IsHaagDual ∧
       ∀ I : ProperArc, ∃ a ∈ B.algebras I, ∃ b ∈ B.algebras I, ¬ Commute a b'''
-statement = '''Let $\iota$ be a finite nonempty set, $(c,\Omega)$ a Fock representation of $\ell^2(\NN)^{\iota}$ \dref{majorana-multiplet-space} on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $O$ be a finite group of real orthogonal matrices with rows and columns indexed by $\iota$. There are a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net}, a group $G$ of unitaries on $H$ \dref{unitary}, a complete subspace $K$ of $H$ and a local Möbius-covariant net $B$ on $K$ such that the following holds.
+statement = '''Let $\iota$ be a finite nonempty set with $n$ elements, $(c,\Omega)$ a Fock representation of $\ell^2(\NN)^{\iota}$ \dref{majorana-multiplet-space} on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $O$ be a finite group of real orthogonal matrices with rows and columns indexed by $\iota$. There are a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net}, a group $G$ of unitaries on $H$ \dref{unitary}, a complete subspace $K$ of $H$ and a local Möbius-covariant net $B$ on $K$ such that the following holds.
 
-(a) $A(I)=\EvenAlg{c}{\MultSp{\iota}{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-multiplet-space} \dref{proper-circle-arc}.
+(a) $A(I)=\EvenAlg{c}{\MultSp{\iota}{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-multiplet-space} \dref{proper-circle-arc}, and $j$ maps the vacuum of $A$ to $\Omega$.
 
-(b) A unitary $v$ on $H$ belongs to $G$ if and only if there are $M\in O$ and $W\in\BH{F}$ with $W\Omega=\Omega$, $Wc(f)=c(Mf)W$ for all $f\in\ell^2(\NN)^{\iota}$, where $(Mf)_i=\sum_{k\in\iota}M_{ik}f_k$, and $jv=Wj$.
+(b) $G$ is a finite symmetry group of $A$ \dref{net-symmetry-group}. A unitary $v$ on $H$ belongs to $G$ if and only if there are $M\in O$ and $W\in\BH{F}$ with $W\Omega=\Omega$, $Wc(f)=c(Mf)W$ for all $f\in\ell^2(\NN)^{\iota}$, where $(Mf)_i=\sum_{k\in\iota}M_{ik}f_k$, and $jv=Wj$.
 
 (c) $B$ is the net of fixed points of $G$ in $A$ along the inclusion of $K$ into $H$ \dref{fixed-point-net}. In particular $K$ is the space of all vectors that are invariant under $G$.
 
