@@ -181,7 +181,39 @@ theorem seamTube_comm [IsStandard d d'] [IsStandard d₂ d₂'] {c : C} (t : d�
       ∀ (k m : ℕ) (h : k + m = M) (B : tensorPow Y k ⟶ tensorPow Y k),
         seamTube S S' d' d₂' t (tensorPow Y M) ∘ₗ seamHamiltonian S S' d d' Y h B =
           seamHamiltonian S S' d₂ d₂' Y h B ∘ₗ seamTube S S' d' d₂' t (tensorPow Y M) := by
-  sorry
+  obtain ⟨c', _, _⟩ := hasStandardDuals C c
+  have hpost (X X₁ : C) (g : X ⟶ X₁) : seamTube S S' d' d₂' t X₁ ∘ₗ seamPost S S' d d' g =
+      seamPost S S' d₂ d₂' g ∘ₗ seamTube S S' d' d₂' t X := by
+    refine seamSpace_hom_ext S S' hS hinj hall d d' fun z hz z' _ _ k ψ ↦ ?_
+    simp only [LinearMap.comp_apply]
+    rw [seamPost_seamInsert, seamTube_seamInsert S S' hS hinj hall d d' d₂ d₂' z z' c',
+      seamTube_seamInsert S S' hS hinj hall d d' d₂ d₂' z z' c', seamPost_seamInsert]
+  have hmove (Y V : C) : seamTube S S' d' d₂' t (V ⊗ Y) ∘ₗ seamMove S S' d d' Y V =
+      seamMove S S' d₂ d₂' Y V ∘ₗ seamTube S S' d' d₂' t (Y ⊗ V) := by
+    obtain ⟨Y', _, _⟩ := hasStandardDuals C Y
+    refine seamSpace_hom_ext S S' hS hinj hall d d' fun z hz z' _ _ k ψ ↦ ?_
+    simp only [LinearMap.comp_apply]
+    rw [seamMove_seamInsert S S' hS hinj hall d d' z z' Y Y',
+      seamTube_seamInsert S S' hS hinj hall d d' d₂ d₂' z z' c',
+      seamTube_seamInsert S S' hS hinj hall d d' d₂ d₂' z z' c',
+      seamMove_seamInsert S S' hS hinj hall d₂ d₂' z z' Y Y']
+  have hturn (Y V W : C) (u : V ⊗ Y ⟶ W) :
+      seamTube S S' d' d₂' t W ∘ₗ (seamPost S S' d d' u ∘ₗ seamMove S S' d d' Y V) =
+        (seamPost S S' d₂ d₂' u ∘ₗ seamMove S S' d₂ d₂' Y V) ∘ₗ
+          seamTube S S' d' d₂' t (Y ⊗ V) := by
+    rw [← LinearMap.comp_assoc, hpost, LinearMap.comp_assoc, hmove, LinearMap.comp_assoc]
+  refine ⟨hpost, hmove, fun Y M ↦ ⟨?_, fun k m h B ↦ ?_⟩⟩
+  · cases M with
+    | zero => rfl
+    | succ m =>
+      exact hturn Y (tensorPow Y m) (tensorPow Y (m + 1)) _
+  · obtain ⟨Y', _, _⟩ := hasStandardDuals C Y
+    refine seamSpace_hom_ext S S' hS hinj hall d d' fun z hz z' _ _ x ψ ↦ ?_
+    simp only [LinearMap.comp_apply]
+    rw [seamHamiltonian_seamInsert S S' hS hinj hall d d' z z' Y Y',
+      seamTube_seamInsert S S' hS hinj hall d d' d₂ d₂' z z' c',
+      seamTube_seamInsert S S' hS hinj hall d d' d₂ d₂' z z' c',
+      seamHamiltonian_seamInsert S S' hS hinj hall d₂ d₂' z z' Y Y']
 
 omit d d' d₂ d₂' [ExactPairing d d'] [ExactPairing d₂ d₂'] in
 include hS hinj hall in
