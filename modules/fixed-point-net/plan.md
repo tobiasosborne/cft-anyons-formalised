@@ -1,12 +1,11 @@
 # G10: fixed points of a finite group. Plan (*fock*, 2026-12-23)
 
-**Result of step 1.** A general finite group G is within reach, without modular theory, type III factors or sector theory.
-Every hypothesis has an elementary proof from what is verified, plus `reeh-schlieder` (Lean done, in the queue of G5).
-No restriction to abelian G, to ℤ/2 or to fermions is needed. No literature truth enters.
-The proofs below are my own paper sketches. Nobody has reviewed them yet; each goes through a Lamport proof and one review.
+The plan of the goal, kept for its proof sketches. All its modules now have a reviewed Lamport proof and a Lean proof, and the state of each is
+in its `module.toml`. Where a sketch below and a Lamport proof differ, the Lamport proof counts.
+A general finite group G needs no modular theory, no type III factors and no sector theory. No restriction to abelian G, to ℤ/2 or to fermions is
+made. No literature truth enters.
 
-Statement: `Statement.lean` in this folder. It elaborates. Two theorems have `sorry`: the general one and the action of
-O(n) on the fermions. The example, the form of L94 and the uniform inverse theorem for fixed points are derived from them.
+Statements: `fixed-point-net` for the theorem, the form of L94 and the uniform inverse theorem, `orthogonal-fixed-points` for the example.
 
 ## Setting
 
@@ -89,12 +88,10 @@ E(a₁a₂) ∈ N₀, and A(I)^G = E(A(I)) ⊆ N₀ by strong additivity of A. *
 | `fixed-point-net` | the theorem, the form of L94, the uniform inverse theorem | all | A |
 | `multiplet-symmetries`, `orthogonal-fixed-points` | finite G ⊆ O(n) on n real fermions | G4, all | D |
 
-Four provers can start at once: the general lemmas and (3) need nothing from the others, and the statement of (3) is fixed above.
+## Definitions
 
-## Definitions to be ruled on
-
-`net-symmetry-group`, `fixed-point-net`, `equivariant-diffeomorphism-covariance` (in `Statement.lean`). The last one is `diffeomorphism-covariant-net` with one more
-clause; for the trivial group the two agree (proved in the file). `fixed-point-net` is a relation between A, G, j and B, in the style of
+`net-symmetry-group`, `fixed-point-net`, `equivariant-diffeomorphism-covariance` (`db/definitions/fixed-points.toml`). The last one is `diffeomorphism-covariant-net` with one more
+clause; for the trivial group the two agree (`isDiffeomorphismCovariantWith_bot`). `fixed-point-net` is a relation between A, G, j and B, in the style of
 `fock-even-part`, so that no proof is needed inside a definition.
 
 ## What the theorem does not say
