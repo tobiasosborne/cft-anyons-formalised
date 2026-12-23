@@ -8,7 +8,6 @@ module
 public import CftAnyons.Defs.FullOutput
 public import CftAnyons.Defs.HasWeakLimit
 public import CftAnyons.Defs.SmearedProbe
-public import Mathlib.Order.Filter.CountablyGenerated
 
 /-! # Representatives in a collar -/
 
@@ -29,11 +28,12 @@ variable {ι : Type*} {l : Filter ι} {K : ι → Type*}
   [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗]
 
 /-- Let contractions `B i` have the weak limit `b`, and let their averages over the times
-`[-s, s]` be approximated in norm by contractions from given sets `S i`, for every small width `s`.
-Then `b` is the full output limit of contractions from the sets `S i`. The proof lets the width tend
-to zero along the filter. `module: collar-representatives.representatives` -/
-theorem HeatLimit.exists_fullOutput_of_average [l.IsCountablyGenerated] (P : HeatLimit l K G 𝓗)
-    (S : ∀ i, Set (K i →L[ℂ] K i)) (B : ∀ i, K i →L[ℂ] K i) (hB : ∀ i, ‖B i‖ ≤ 1)
+`[-s, s]` be approximated in norm by contractions from given closed sets `S i`, for every small width
+`s`. Then `b` is the full output limit of contractions from the sets `S i`. At every stage the proof
+takes a best contraction in `S i`; closedness is needed if a stage lies in every set of the filter. `module: collar-representatives.representatives` -/
+theorem HeatLimit.exists_fullOutput_of_average (P : HeatLimit l K G 𝓗)
+    (S : ∀ i, Set (K i →L[ℂ] K i)) (hS : ∀ i, IsClosed (S i))
+    (B : ∀ i, K i →L[ℂ] K i) (hB : ∀ i, ‖B i‖ ≤ 1)
     (b : 𝓗 →L[ℂ] 𝓗) (hw : P.HasWeakLimit B b) {s₀ : ℝ} (hs₀ : 0 < s₀)
     (h : ∀ s : ℝ, 0 < s → s < s₀ → ∃ C : ∀ i, K i →L[ℂ] K i, (∀ i, C i ∈ S i ∧ ‖C i‖ ≤ 1) ∧
       Tendsto (fun i ↦ ‖smearedProbe (P.heat i) (B i)

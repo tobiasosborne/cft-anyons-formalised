@@ -89,7 +89,7 @@ theorem timeTranslate_mem_limitNet (hΦ : LocalInteraction.IsUniformlyLocal Φ l
 
 /-- A weak limit of contractions from `O` is the full output limit of contractions from every open
 set that contains the closure of `O`. `module: lattice-limit-net.collar` -/
-theorem exists_fullOutput_of_hasWeakLimit [l.IsCountablyGenerated]
+theorem exists_fullOutput_of_hasWeakLimit
     (hΦ : LocalInteraction.IsUniformlyLocal Φ l a r J g)
     (P : HeatLimit l K G 𝓗) {θ : ℝ} (hθ : 0 < θ) (e : ι → ℝ)
     (hP : ∀ i, P.heat i = NormedSpace.exp

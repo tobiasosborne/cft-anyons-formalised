@@ -6,7 +6,6 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.LimitNet
-public import Mathlib.Order.Filter.CountablyGenerated
 public import Mathlib.Topology.Instances.Real.Lemmas
 import CftAnyons.Results.Limits.LatticeLimitNet
 import CftAnyons.Results.Limits.RecoverableCommutant
@@ -34,7 +33,7 @@ If for a dense set of levels `s` the stage algebra of `{h > s}` is the commutant
 at almost every stage, then the limit algebras of `{h < t}` and `{h > t}` are commutants of each other
 for all but countably many `t`. `module: lattice-limit-duality.levels` -/
 theorem HeatLimit.countable_setOf_limitNet_ne_commutant {X : Type*} [TopologicalSpace X]
-    [CompactSpace X] [l.NeBot] [l.IsCountablyGenerated] (P : HeatLimit l K G 𝓗)
+    [CompactSpace X] [l.NeBot] (P : HeatLimit l K G 𝓗)
     (𝓐 : ∀ i, Set X → StarSubalgebra ℂ (K i →L[ℂ] K i)) (hmono : ∀ i, Monotone (𝓐 i))
     (hcomm : ∀ i, ∀ S S' : Set X, Disjoint S S' → ∀ a ∈ 𝓐 i S, ∀ b ∈ 𝓐 i S', Commute a b)
     (hP : P.CapturesWeakLimits 𝓐) {h : X → ℝ} (hh : Continuous h) {D : Set ℝ} (hD : Dense D)
