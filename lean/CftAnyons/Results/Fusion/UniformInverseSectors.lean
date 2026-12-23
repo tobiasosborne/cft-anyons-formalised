@@ -43,10 +43,12 @@ open MonoidalCategory ExactPairing CftAnyons ContinuousLinearMap
 `ζ`. The clauses are about the list on `Option ι`: its entry `none` is the vacuum representation on
 `H` itself, at the unit puncture. The list `S` need not be complete and may be empty. The
 punctures, with the unit, are simple and pairwise not isomorphic, and their twists are the full
-turns of the sectors. Only `D'` and the solution are chosen before the net. The theorem covers
-sectors of the time-zero net of a full theory, but it does not say that their heats are the time
-evolution of a representation of the net on the cylinder; there is no separate clause for full
-theories, since L68 does not treat them. `module: uniform-inverse-sectors.main` -/
+turns of the sectors. A sector is here a representation with its rotations and its heat, not a
+class. Only `D'` and the solution are chosen before the net. The theorem covers sectors of the
+time-zero net of a full theory, but it does not say that their heats are the time evolution of a
+representation of the net on the cylinder; there is no separate clause for full theories, since L68
+does not treat them.
+`module: uniform-inverse-sectors.main` -/
 theorem uniformInverse_sectors {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
     [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
     (u : UnitSite C) (hu : IsGeneratingSite u.unitaryObj.obj.1) :
@@ -88,22 +90,38 @@ theorem uniformInverse_sectors {C : Type u} [Category.{v} C] [Preadditive C] [Li
 
 /-- **The headline.** Take a completely rational chiral net and a finite list `S` of its sectors,
 and simple punctures `ζ` of `𝒞`, pairwise not isomorphic and not the unit, whose twists are the
-full turns of the sectors. Then the list with the vacuum of the net is a scaling limit of one
-lattice model on a generating site of `𝒞`, one sector at each puncture, for every bound `ℓ < 1` on
-the length of the arcs. The heat of every member is `e^{-D}` for the generator `D` of its
+full turns of the sectors. Then for every bound `ℓ < 1` on the length of the arcs there is one
+lattice model on a generating site of `𝒞` whose scaling limit is the list with the vacuum of the
+net, one sector at each puncture. The heat of every member is `e^{-D}` for the generator `D` of its
 rotations, `U(x) = e^{2πixD}`; this hypothesis says which dynamics is realised, and the proof does
-not use it.
+not use it. A sector is here an irreducible representation with its rotations and its heat, not a
+class, and only covariance under rotations is asked.
 
-What it does not say. The energies of the sectors are put into the Hamiltonian as programs; they
-are not derived from `𝒞`. Nothing in the hypotheses ties a sector to its puncture except the twist:
-by `exists_vacuum_matching` every finite family of simple, pairwise different punctures is matched
-by the vacuum representation with shifted energies, and two entries of the list may be equivalent
-sectors at different punctures. Nothing is claimed on fusion, on braiding or on an identification
-of `DHR(A)` with `Z(𝒞)`. The matching of `Option ι` excludes the unit puncture and every repetition
-from `ζ`. The clause on interval algebras is about reducing elements, with equality on arcs shorter
-than `ℓ`, in a model that may depend on `ℓ`; the compression of all elements can be larger. Real
-time is strong convergence, uniform for bounded times; time averages of width `1/n_k` (L68 §2) are
-not included. Of the punctures outside the list only the lower bound of the Hamiltonian is said.
+What it does not say.
+
+* The energies of the sectors are put into the Hamiltonian as programs; they are not derived from
+  `𝒞`. One term contains the whole matrix of the truncated energies of a member, which need not be
+  local on the spins.
+* The terms act on two neighbouring blocks of `O(log M)` sites of a ring of `M` sites. Their
+  couplings grow with the number `N = n_k R_k` of blocks, up to `N ^ 108`. The Hamiltonian has the
+  period of one group of `R_k` blocks and not of one site.
+* Only the site and its dual are chosen before the net. Everything else depends on the net, the
+  list, the punctures and `ℓ`.
+* `ζ s` is the incoming puncture, the source in `Hom(ζ s, Y ^ M)`. It is matched to `S s` by the
+  twist only. Under an identification of the sectors of the net with `Z(𝒞)` as in L68 it can be the
+  dual of the label of `S s`, and nothing here fixes this.
+* Nothing in the hypotheses ties a sector to its puncture except the twist: by
+  `exists_vacuum_matching` every finite family of simple, pairwise different punctures is matched
+  by the vacuum representation with shifted energies, and two entries of the list may be equivalent
+  sectors at different punctures. Nothing is claimed on fusion, on braiding or on an identification
+  of `DHR(A)` with `Z(𝒞)`. The matching of `Option ι` excludes the unit puncture and every
+  repetition from `ζ`.
+* The clause on interval algebras is about reducing elements, with equality on arcs shorter than
+  `ℓ`, in a model that may depend on `ℓ`; the compression of all elements can be larger.
+* Real time is strong convergence, uniform for bounded times; time averages of width `1/n_k` (L68
+  §2) are not included. Of the punctures outside the list only the lower bound of the Hamiltonian
+  is said.
+
 `module: uniform-inverse-sectors.chiral` -/
 theorem uniformInverse_sectors_chiral {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
     [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
