@@ -45,30 +45,6 @@ open NormedSpace (exp)
 
 namespace CategoryTheory.Center
 
-/-- The idle letters of orthonormal letters of the clock are orthonormal copies of the unit and of
-the objects of the punctures. -/
-private theorem isObjectCopies_idleLetters {C : Type u} [Category.{v} C] [Preadditive C]
-    [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
-    {ι : Type*} {ζ : ι → Puncture C} (P : SectorProbe ζ) {n R d : ℕ} {X : C}
-    {v : ∀ a : SectorLetter ι n R (Fin d), P.trials.obj a.1 ⟶ X} (hv : IsObjectCopies v) :
-    IsObjectCopies (idleLetters P v) := by
-  refine ⟨?_, ?_⟩
-  · rintro ⟨o, _ | s⟩
-    · exact hv.1 ⟨.R, ⟨fun _ ↦ o, trivial⟩⟩
-    · exact hv.1 ⟨.B0 s, ⟨fun _ ↦ o, trivial⟩⟩
-  · rintro ⟨o, _ | s⟩ ⟨o', _ | s'⟩ h
-    · refine hv.2 ⟨.R, ⟨fun _ ↦ o, trivial⟩⟩ ⟨.R, ⟨fun _ ↦ o', trivial⟩⟩ fun h' ↦ h ?_
-      have h1 := congrArg Subtype.val (eq_of_heq (Sigma.mk.inj h').2)
-      exact congrArg (·, none) (congrFun h1 (0 : Fin 1))
-    · exact hv.2 ⟨.R, ⟨fun _ ↦ o, trivial⟩⟩ ⟨.B0 s', ⟨fun _ ↦ o', trivial⟩⟩ fun h' ↦
-        nomatch congrArg Sigma.fst h'
-    · exact hv.2 ⟨.B0 s, ⟨fun _ ↦ o, trivial⟩⟩ ⟨.R, ⟨fun _ ↦ o', trivial⟩⟩ fun h' ↦
-        nomatch congrArg Sigma.fst h'
-    · refine hv.2 ⟨.B0 s, ⟨fun _ ↦ o, trivial⟩⟩ ⟨.B0 s', ⟨fun _ ↦ o', trivial⟩⟩ fun h' ↦ h ?_
-      obtain rfl : s = s' := ClockLetter.B0.inj (congrArg Sigma.fst h')
-      have h1 := congrArg Subtype.val (eq_of_heq (Sigma.mk.inj h').2)
-      exact congrArg (·, some s) (congrFun h1 (0 : Fin 1))
-
 /-- The lattice half of the theorem for a finite list of sectors. For a finite spin tower of a net
 with at least two bins, the spins of finitely many representations on it, punctures that match these
 spins, a probe and a schedule, there is one lattice model such that at the puncture of every sector
