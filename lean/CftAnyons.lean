@@ -1145,3 +1145,4 @@ import CftAnyons.ForMathlib.InvariantVectors
 import CftAnyons.Results.Nets.FixedPointCommutant
 import CftAnyons.Results.Nets.FixedPointNetExists
 import CftAnyons.Results.Nets.FixedPointDiffeos
+import CftAnyons.Results.Nets.MultipletProductCylinder
