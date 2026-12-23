@@ -1,0 +1,84 @@
+id = "two-branch-space"
+title = "The localised one-particle vectors of two branches are standard subspaces with duality"
+kind = "proposition"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.TwoBranchSpace"
+prover = ""
+reviewer = ""
+notes = '''G3 of briefs/goals-2026-12-23.md; no upstream row of its own (F5.6 uses the space, not its duality). Both copies come from majorana-one-particle. The conjugation of the first component is a real-linear isometry, so it keeps closed real subspaces, real orthogonal complements and the two density conditions of a standard subspace.
+For the orthogonal complement: the real part of the inner product of TwoBr is the sum of the real parts of the components, and the space is a product of two spaces.'''
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "majorana-one-particle.mono"
+type = '''{S T : Set (OnePoint ℝ)} (h : (S \ T).Finite) : majoranaSpace S ≤ majoranaSpace T'''
+
+[[input]]
+kind = "module"
+name = "arc_compl"
+ref = "majorana-one-particle.arc_compl"
+type = '''(I : ProperArc) :
+    (majoranaSpace (I : Set (OnePoint ℝ)))ᗮ = majoranaSpace (I.compl : Set (OnePoint ℝ))'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "majorana-one-particle.standard"
+type = '''{S : Set (OnePoint ℝ)} (hS : (interior S).Nonempty)
+    (hS' : (interior Sᶜ).Nonempty) :
+    ∃ K : StandardSubspace (lp (fun _ : ℕ ↦ ℂ) 2), K.toClosedSubmodule = majoranaSpace S'''
+
+[[input]]
+kind = "definition"
+ref = "two-branch-one-particle"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-space"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "real-orthocomplement"
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[output]]
+name = "mono"
+type = '''{S T : Set (OnePoint ℝ)} (h : S ⊆ T) :
+    twoBranchSpace S ≤ twoBranchSpace T'''
+statement = '''If $S\subseteq T$ are sets of points of the circle, then $\TwoBrSp{S}\subseteq\TwoBrSp{T}$ \dref{two-branch-space}.'''
+lean = "CftAnyons.twoBranchSpace_mono"
+
+[[output]]
+name = "arc_compl"
+type = '''(I : ProperArc) :
+    (twoBranchSpace (I : Set (OnePoint ℝ)))ᗮ = twoBranchSpace (I.compl : Set (OnePoint ℝ))'''
+statement = '''For every proper arc $I$ \dref{proper-circle-arc}, $\rperp{\TwoBrSp{I}}=\TwoBrSp{\NetArcCompl{I}}$ \dref{real-orthocomplement} \dref{complementary-circle-arc}.'''
+lean = "CftAnyons.twoBranchSpace_arc_orthogonal"
+
+[[output]]
+name = "standard"
+type = '''(I : ProperArc) :
+    ∃ K : StandardSubspace TwoBranchL2,
+      K.toClosedSubmodule = twoBranchSpace (I : Set (OnePoint ℝ))'''
+statement = '''For every proper arc $I$ the space $\TwoBrSp{I}$ is a standard subspace of $\TwoBr$ \dref{standard-subspace}.'''
+lean = "CftAnyons.exists_standardSubspace_twoBranchSpace"
