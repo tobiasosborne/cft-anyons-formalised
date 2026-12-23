@@ -46,8 +46,7 @@ private theorem conj_mem_evenAlgebra {u : h → h} {W : unitary (F →L[ℂ] F)}
 /-- The odd part carries a locally normal family of representations of a net of even algebras. On
 every arc it is the vacuum representation up to a unitary, on the generators it is the restriction
 of the products of two fields, and it is covariant under every second quantisation that permutes the
-sets of one-particle vectors. This is the part of `module: majorana-odd-sector.sector` on the maps
-`π`. -/
+sets of one-particle vectors. `module: localised-odd-sector.family` -/
 theorem IsEvenPart.exists_charged_family (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ) {A : CircleNet H}
     {V : ProperArc → Set h} (hV : Monotone V) (hA : ∀ I, A.algebras I = evenAlgebra c j (V I))
