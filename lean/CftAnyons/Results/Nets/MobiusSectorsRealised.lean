@@ -45,9 +45,9 @@ Haag dual local conformal net with trace-class heat and a finite family of its i
 covariant sectors `(π i, V i)` with positive energy, trace-class heat and conformal weights `h i`.
 Take simple punctures `ζ i`, pairwise not isomorphic and not the unit, whose twists are
 `exp (2πi h i)`. Then the family with the vacuum is lattice realised at these punctures, on the
-object of every unit site whose object is a generating site. The heat of the sector `i` is `exp (-L₀)` for
-the generator `L₀` of its rotations, and its spin is `h i`. Every sector may live on another space.
-The family may be empty and need not be complete.
+object of every unit site whose object is a generating site. The heat of the sector `i` is `exp
+(-L₀)` for the generator `L₀` of its rotations, and its spin is `h i`. Every sector may live on
+another space. The family may be empty and need not be complete.
 
 What it does not say.
 
