@@ -1027,3 +1027,4 @@ import CftAnyons.Results.Nets.FixedPointSplit
 import CftAnyons.Results.Nets.FixedPointAdditive
 import CftAnyons.Results.Nets.DualExpectation
 import CftAnyons.Results.Nets.FixedPointIndex
+import CftAnyons.Results.Fusion.FixedPointNet
