@@ -1,0 +1,128 @@
+\modulehead{tensor-heat}{The heat of a tensor product and its evolution}
+\begin{statement}
+\textbf{eigenbasis.} Let $X$ be a heat for the unit vector $\Omega$ and unitaries $R(x)$ on a complex Hilbert space $H$ \dref{net-dynamics}. There are a Hilbert basis $(b_i)$ of $H$, an index $o$ and real numbers $E_i\ge0$ with $b_o=\Omega$, with
+$E_i=0$ if and only if $i=o$, with $\sum_i\ee^{-tE_i}<\infty$ for every $t>0$, and $Xb_i=\ee^{-E_i}b_i$ for every $i$.
+
+\textbf{main.} Let $X$ be a heat for $\Omega\in H$ and $R$, and $Y$ a heat for $\Omega'\in K$ and $S$ \dref{net-dynamics}. Let $T(x)$ be unitaries on $\HTensor{H}{K}$ \dref{hilbert-tensor} with $T(x)=R(x)\otimes S(x)$ for every real $x$
+\dref{operator-tensor}. Then $X\otimes Y$ is a heat for $\Omega\otimes\Omega'$ and $T$.
+
+\textbf{evolution.} Let $X$ be a heat for $\Omega\in H$ and $R$, and $Y$ a heat for $\Omega'\in K$ and $S$. Then $\Ug{X\otimes Y}{t}=\Ug{X}{t}\otimes\Ug{Y}{t}$ for every real $t$ \dref{strip-unitary}.
+\end{statement}
+
+\begin{proof}
+\textbf{Conventions.} Index sets are arbitrary. A Hilbert basis is an orthonormal family whose linear span is dense. Two bounded operators that agree on a Hilbert basis are equal; this is used as (B). ``Eigenvector'' means a nonzero vector $\zeta$
+with $X\zeta=y\zeta$ for a real $y$.
+
+\medskip\noindent\emph{Proof of} \textbf{eigenbasis}. In $\langle1\rangle1$ to $\langle1\rangle8$ let $X$ be a heat for $\Omega$ and $R$ on $H$. So $0\le X\le\one$ \dref{loewner-order}, $X$ is injective, and $\xtnorm{X^t}<\infty$ for $t>0$ \dref{net-dynamics}.
+
+\step{1}{1} Let $V\subseteq H$ be a linear subspace with $XV\subseteq V$ and $\lambda\ge0$ a real number with $\ip{v}{Xv}\le\lambda\norm{v}^2$ for all $v\in V$. Then $\norm{Xv}^2\le\lambda\ip{v}{Xv}$ for all $v\in V$. In particular
+$\norm{Xv}^2\le\ip{v}{Xv}$ for all $v\in H$.
+\pf $(u,v)\mapsto\ip{u}{Xv}$ is a positive semidefinite Hermitian form, since $X\ge0$. The Cauchy--Schwarz inequality for it, with $u=Xv\in V$, gives
+$\norm{Xv}^4=\abs{\ip{Xv}{Xv}}^2\le\ip{Xv}{X(Xv)}\ip{v}{Xv}\le\lambda\norm{Xv}^2\ip{v}{Xv}$. If $Xv\ne0$, divide by $\norm{Xv}^2$. If $Xv=0$, both sides of the claim are $0$. For the last claim take $V=H$ and $\lambda=1$, which is allowed as $X\le\one$.
+
+\step{1}{2} For every $\varepsilon>0$ there is a finite orthonormal family $e_0,\dots,e_{n-1}$ in $H$ such that $\ip{v}{Xv}\le\varepsilon\norm{v}^2$ for every $v\in H$ with $\ip{e_k}{v}=0$ for all $k<n$.
+\pf Let $s$ be the supremum of $\sum_{k<n}\ip{e_k}{Xe_k}$ over $n\in\NN$ and orthonormal $(e_k)_{k<n}$. The terms are nonnegative, and $n=0$ gives the sum $0$. By \dref{extended-trace-norm} with $f_k=e_k$, $0\le s\le\xtnorm{X}$, and
+$\xtnorm{X}=\xtnorm{X^1}<\infty$. Choose $(e_k)_{k<n}$ with $\sum_{k<n}\ip{e_k}{Xe_k}>s-\varepsilon$. Let $v$ be orthogonal to all $e_k$. For $v=0$ the claim holds. Otherwise let $v'=v/\norm{v}$. Then $(e_0,\dots,e_{n-1},v')$ is orthonormal, so
+$\sum_{k<n}\ip{e_k}{Xe_k}+\ip{v'}{Xv'}\le s$. Hence $\ip{v'}{Xv'}<\varepsilon$. Multiply by $\norm{v}^2$.
+
+\step{1}{3} $X$ is a compact operator: if $(v_n)_{n\in\NN}$ is a bounded sequence in $H$, then $(Xv_n)$ has a convergent subsequence.
+\step{2}{1} For every $\varepsilon>0$ there is a bounded operator $A$ of finite rank with $\norm{X-A}\le\sqrt\varepsilon$.
+\pf Take $(e_k)_{k<n}$ from $\langle1\rangle2$, let $P$ be the orthogonal projection onto their span, and $A=XP$. Let $v\in H$ and $u=v-Pv$. Then $u$ is orthogonal to all $e_k$ and $\norm{u}\le\norm{v}$. By $\langle1\rangle1$ and
+$\langle1\rangle2$, $\norm{(X-A)v}^2=\norm{Xu}^2\le\ip{u}{Xu}\le\varepsilon\norm{u}^2\le\varepsilon\norm{v}^2$.
+\qedstep{2} \pf Let $\norm{v_n}\le C$ for all $n$, and let $\varepsilon>0$. By $\langle2\rangle1$ every $Xv_n$ has distance at most $C\sqrt\varepsilon$ from a point of $\{Av:\norm{v}\le C\}$, a bounded subset of the finite-dimensional range of $A$. A
+bounded subset of a finite-dimensional space is totally bounded. As $\varepsilon$ is arbitrary, $\{Xv_n:n\in\NN\}$ is totally bounded. $H$ is complete, so its closure is compact.
+
+\step{1}{4} If $\eta\in H$ is orthogonal to every eigenvector of $X$, then $\eta=0$.
+\pf Let $V$ be the set of all $v\in H$ that are orthogonal to every eigenvector of $X$. It is a closed linear subspace. Suppose $V\ne0$.
+\step{2}{1} $XV\subseteq V$.
+\pf Let $v\in V$ and let $\zeta$ be an eigenvector with $X\zeta=y\zeta$. Since $X$ is self-adjoint, $\ip{\zeta}{Xv}=\ip{X\zeta}{v}=y\ip{\zeta}{v}=0$.
+\step{2}{2} Let $\lambda$ be the supremum of $\ip{v}{Xv}$ over the unit vectors $v\in V$. Then $0<\lambda\le1$, and $\norm{Xv}^2\le\lambda\ip{v}{Xv}$ for all $v\in V$.
+\pf There is a unit vector $v\in V$, since $V\ne0$. For it $\ip{v}{Xv}\le1$ as $X\le\one$, and $\ip{v}{Xv}\ge\norm{Xv}^2>0$ by $\langle1\rangle1$ and injectivity. So $0<\lambda\le1$. By scaling $\ip{v}{Xv}\le\lambda\norm{v}^2$ for all $v\in V$. Use
+$\langle1\rangle1$ for $V$ and $\lambda$, with $\langle2\rangle1$.
+\step{2}{3} There are unit vectors $v_n\in V$ with $Xv_n-\lambda v_n\to0$.
+\pf Choose unit vectors $v_n\in V$ with $\ip{v_n}{Xv_n}\to\lambda$. By $\langle2\rangle2$, $\norm{Xv_n-\lambda v_n}^2=\norm{Xv_n}^2-2\lambda\ip{v_n}{Xv_n}+\lambda^2\le\lambda^2-\lambda\ip{v_n}{Xv_n}$, and the right-hand side tends to $0$.
+\step{2}{4} There is $w\in V$ with $\norm{w}=\lambda$ and $Xw=\lambda w$.
+\pf By $\langle1\rangle3$ we may pass to a subsequence with $Xv_n\to w$ for some $w\in H$. By $\langle2\rangle3$, $\lambda v_n\to w$. So $w\in V$, since $V$ is closed, and $\norm{w}=\lim\norm{\lambda v_n}=\lambda$. By continuity of $X$,
+$Xw=\lim X(\lambda v_n)=\lambda\lim Xv_n=\lambda w$.
+\qedstep{2} \pf By $\langle2\rangle4$ and $\langle2\rangle2$ $w$ is an eigenvector of $X$ and is in $V$. So $\ip{w}{w}=0$, against $\norm{w}=\lambda>0$. Hence $V=0$.
+
+For $y\in\RR$ let $V_y$ be the set of all $\zeta\in H$ with $X\zeta=y\zeta$. It is a closed linear subspace, hence a Hilbert space.
+
+\step{1}{5} (a) $\ip{\zeta}{\zeta'}=0$ for $\zeta\in V_y$, $\zeta'\in V_{y'}$ and $y\ne y'$. (b) If $V_y\ne0$, then $0<y\le1$. (c) $\Omega\in V_1$, and $V_1$ is the set of multiples of $\Omega$.
+\pf (a) $y\ip{\zeta}{\zeta'}=\ip{X\zeta}{\zeta'}=\ip{\zeta}{X\zeta'}=y'\ip{\zeta}{\zeta'}$, since $y$ is real and $X$ is self-adjoint. (b) Let $\zeta\in V_y$ be a unit vector. Then $y=\ip{\zeta}{X\zeta}\in[0,1]$, since $0\le X\le\one$. If $y=0$, then
+$X\zeta=0$, against injectivity. (c) $X\Omega=\Omega$, and $X\xi=\xi$ implies that $\xi$ is a multiple of $\Omega$ \dref{net-dynamics}.
+
+\step{1}{6} There are a Hilbert basis $(b_i)_{i\in I}$ of $H$, real numbers $y_i\in(0,1]$ and an index $o\in I$ with $Xb_i=y_ib_i$ for all $i\in I$, $b_o=\Omega$, and $y_i=1$ if and only if $i=o$.
+\pf For $y\in\RR$ let $B_y\subseteq V_y$ be an orthonormal set whose linear span is dense in $V_y$, and $B_1=\{\Omega\}$. This is possible for $y=1$ by $\langle1\rangle5$(c) and $\norm{\Omega}=1$. Let $I$ be the set of pairs $(y,\zeta)$ with $y\in\RR$ and
+$\zeta\in B_y$. For $i=(y,\zeta)$ let $b_i=\zeta$ and $y_i=y$. Let $o=(1,\Omega)$.
+\step{2}{1} $(b_i)$ is orthonormal.
+\pf Every $b_i$ is a unit vector. Let $(y,\zeta)\ne(y',\zeta')$ be in $I$. If $y=y'$, then $\zeta\ne\zeta'$ are in the orthonormal set $B_y$. If $y\ne y'$, use $\langle1\rangle5$(a).
+\step{2}{2} The linear span of $(b_i)$ is dense in $H$.
+\pf Let $\eta\in H$ be orthogonal to all $b_i$. For every $y$ it is orthogonal to $B_y$, hence to the closed linear span $V_y$ of $B_y$. So $\eta$ is orthogonal to every eigenvector of $X$, and $\eta=0$ by $\langle1\rangle4$. A linear subspace of a
+Hilbert space whose orthogonal complement is $0$ is dense.
+\qedstep{2} \pf $Xb_i=y_ib_i$ since $b_i\in V_{y_i}$, and $y_i\in(0,1]$ by $\langle1\rangle5$(b), since $b_i\ne0$. $b_o=\Omega$ and $y_o=1$. If $y_i=1$, then $i=(1,\zeta)$ with $\zeta\in B_1=\{\Omega\}$, so $i=o$.
+
+Let $(b_i)_{i\in I}$, $y_i$ and $o$ be as in $\langle1\rangle6$, and $E_i=-\log y_i$.
+
+\step{1}{7} $\sum_{i\in I}\ee^{-tE_i}<\infty$ for every real $t>0$.
+\step{2}{1} $X^tb_i=\ee^{-tE_i}b_i$ for $i\in I$ and $t>0$.
+\pf $X^t$ is the value at $X$ of the continuous function $h(x)=x^t$ on $[0,1]$, which contains the spectrum of $X$. Let $p_n$ be polynomials that converge to $h$ uniformly on $[0,1]$. Then $p_n(X)\to X^t$ in norm, $p_n(X)b_i=p_n(y_i)b_i$ by
+$\langle1\rangle6$, and $p_n(y_i)\to y_i^t=\ee^{-tE_i}$.
+\qedstep{2} \pf Let $J\subseteq I$ be finite, with the distinct elements $i_0,\dots,i_{n-1}$. The family $(b_{i_k})_{k<n}$ is orthonormal. By \dref{extended-trace-norm} with $e_k=f_k=b_{i_k}$ and $\langle2\rangle1$,
+$\sum_{i\in J}\ee^{-tE_i}=\sum_{k<n}\abs{\ip{b_{i_k}}{X^tb_{i_k}}}\le\xtnorm{X^t}$. The bound is finite \dref{net-dynamics} and does not depend on $J$, and the terms are positive.
+
+\step{1}{8} \textbf{eigenbasis} holds.
+\pf Take $(b_i)$, $o$ and $E_i$. $E_i\ge0$ since $0<y_i\le1$, and $E_i=0$ if and only if $y_i=1$, that is, $i=o$, by $\langle1\rangle6$. $\ee^{-E_i}=y_i$, so $Xb_i=\ee^{-E_i}b_i$. The sums are $\langle1\rangle7$.
+
+\medskip\noindent\emph{The evolution in the basis.}
+
+\step{1}{9} Let $(b_i)_{i\in I}$ be a Hilbert basis of a complex Hilbert space $H$ and $\theta_i$, $i\in I$, real numbers. There is a unitary $V\in\BH{H}$ \dref{unitary} with $Vb_i=\ee^{\ii\theta_i}b_i$ for all $i$.
+\pf For $\xi\in H$ the numbers $\ip{b_i}{\xi}$ are square summable, and so are $\ee^{\ii\theta_i}\ip{b_i}{\xi}$, with the same sum of squares. So $V\xi=\sum_i\ee^{\ii\theta_i}\ip{b_i}{\xi}b_i$ converges, $V$ is linear, and $\norm{V\xi}=\norm{\xi}$ by
+Parseval's identity. Let $V'$ be the operator with $-\theta_i$ in place of $\theta_i$. Then $V'Vb_i=b_i=VV'b_i$ for all $i$, so $V'V=\one=VV'$ by (B). An isometry satisfies $\adj{V}V=\one$. So $V'=\adj{V}VV'=\adj{V}$.
+
+\step{1}{10} Let $X$ be a heat for $\Omega$ and $R$ on $H$, and let $(b_i)$, $o$ and $E_i$ have the properties in \textbf{eigenbasis}. Then for every $t\in\RR$ the operator $\Ug{X}{t}$ is unitary, and $\Ug{X}{t}b_i=\ee^{\ii tE_i}b_i$ for all $i$.
+\pf For every $t\in\RR$ let $V(t)$ be a unitary with $V(t)b_i=\ee^{\ii tE_i}b_i$, by $\langle1\rangle9$ with $\theta_i=tE_i$. Apply \mref{majorana-heat.diagonal} to $(b_i)$, $o$, $E_i$ and $V$. There is $X_0\in\BH{H}$ with $X_0b_i=\ee^{-E_i}b_i$ for all
+$i$ and $V(t)=\Ug{X_0}{t}$ for all $t$. As $X_0b_i=Xb_i$ for all $i$, $X_0=X$ by (B).
+
+\medskip\noindent\emph{Proof of} \textbf{main} \emph{and} \textbf{evolution}. In $\langle1\rangle11$ to $\langle1\rangle16$ let $X$ be a heat for $\Omega\in H$ and $R$, and $Y$ a heat for $\Omega'\in K$ and $S$. By $\langle1\rangle8$ let $(b_i)_{i\in I}$, $o$,
+$E_i$ be as in \textbf{eigenbasis} for $X$, and $(c_j)_{j\in J}$, $o'$, $E'_j$ for $Y$. For $(i,j)\in I\times J$ let $F_{ij}=E_i+E'_j$. For $t\in\RR$ let $W(t)=\Ug{X}{t}\otimes\Ug{Y}{t}$ \dref{operator-tensor}.
+
+\step{1}{11} $(b_i\otimes c_j)_{(i,j)\in I\times J}$ is a Hilbert basis of $\HTensor{H}{K}$, and $b_o\otimes c_{o'}=\Omega\otimes\Omega'$.
+\pf It is orthonormal, since $\ip{b_i\otimes c_j}{b_k\otimes c_l}=\ip{b_i}{b_k}\ip{c_j}{c_l}$ \dref{hilbert-tensor}. Let $D$ be its closed linear span. The map $(\xi,\eta)\mapsto\xi\otimes\eta$ is bilinear with
+$\norm{\xi\otimes\eta}=\norm{\xi}\norm{\eta}$, so it is continuous in each variable. Hence $\xi\otimes c_j\in D$ for all $\xi\in H$ and $j\in J$, and then $\xi\otimes\eta\in D$ for all $\xi\in H$, $\eta\in K$. The span of these vectors is dense
+\dref{hilbert-tensor}. The last claim is $b_o=\Omega$ and $c_{o'}=\Omega'$.
+
+\step{1}{12} $F_{ij}\ge0$ for all $(i,j)$, and $F_{ij}=0$ if and only if $(i,j)=(o,o')$.
+\pf $E_i\ge0$ and $E'_j\ge0$. So $F_{ij}=0$ if and only if $E_i=0$ and $E'_j=0$, that is, $i=o$ and $j=o'$.
+
+\step{1}{13} $\sum_{(i,j)\in I\times J}\ee^{-tF_{ij}}<\infty$ for every real $t>0$.
+\pf $\ee^{-tF_{ij}}=\ee^{-tE_i}\ee^{-tE'_j}$. Every finite subset of $I\times J$ is contained in $I_0\times J_0$ with finite $I_0\subseteq I$ and $J_0\subseteq J$. The terms are positive, so the sum over it is at most
+$\bigl(\sum_{i\in I_0}\ee^{-tE_i}\bigr)\bigl(\sum_{j\in J_0}\ee^{-tE'_j}\bigr)\le\bigl(\sum_{i\in I}\ee^{-tE_i}\bigr)\bigl(\sum_{j\in J}\ee^{-tE'_j}\bigr)<\infty$.
+
+\step{1}{14} For every $t\in\RR$ the operator $W(t)$ is unitary, and $W(t)(b_i\otimes c_j)=\ee^{\ii tF_{ij}}\,b_i\otimes c_j$ for all $(i,j)$.
+\pf By $\langle1\rangle10$ for $X$ and for $Y$, $\Ug{X}{t}$ and $\Ug{Y}{t}$ are unitary. On elementary tensors $(a\otimes b)(a'\otimes b')=aa'\otimes bb'$ and $\adj{(a\otimes b)}=\adj{a}\otimes\adj{b}$, hence everywhere, because their span is dense
+\dref{operator-tensor}, \dref{hilbert-tensor}. So $\adj{W(t)}W(t)=\one\otimes\one=\one=W(t)\adj{W(t)}$. By $\langle1\rangle10$ again, $W(t)(b_i\otimes c_j)=\ee^{\ii tE_i}b_i\otimes\ee^{\ii tE'_j}c_j=\ee^{\ii tF_{ij}}\,b_i\otimes c_j$.
+
+\step{1}{15} $X\otimes Y$ is a heat for $\Omega\otimes\Omega'$ and the unitaries $x\mapsto W(2\pi x)$, and $W(t)=\Ug{X\otimes Y}{t}$ for every $t\in\RR$.
+\pf By $\langle1\rangle11$ to $\langle1\rangle14$, \mref{majorana-heat.diagonal} applies to the Hilbert basis $(b_i\otimes c_j)$, the index $(o,o')$, the numbers $F_{ij}$ and the unitaries $W(t)$. It gives $Z\in\BH{\HTensor{H}{K}}$ with
+$Z(b_i\otimes c_j)=\ee^{-F_{ij}}\,b_i\otimes c_j$ for all $(i,j)$, which is a heat for $b_o\otimes c_{o'}=\Omega\otimes\Omega'$ and $x\mapsto W(2\pi x)$, with $W(t)=\Ug{Z}{t}$ for all $t$. Moreover
+$(X\otimes Y)(b_i\otimes c_j)=Xb_i\otimes Yc_j=\ee^{-E_i}b_i\otimes\ee^{-E'_j}c_j=\ee^{-F_{ij}}\,b_i\otimes c_j$. So $Z=X\otimes Y$ by (B) and $\langle1\rangle11$.
+
+\step{1}{16} Let $T(x)$, $x\in\RR$, be unitaries on $\HTensor{H}{K}$ with $T(x)=R(x)\otimes S(x)$. Then $T(x)(X\otimes Y)=(X\otimes Y)T(x)$ for every $x\in\RR$.
+\pf $R(x)X=XR(x)$ and $S(x)Y=YS(x)$ \dref{net-dynamics}. So $T(x)(X\otimes Y)=R(x)X\otimes S(x)Y=XR(x)\otimes YS(x)=(X\otimes Y)T(x)$, by the product rule in $\langle1\rangle14$.
+
+\qedstep{1} \pf \textbf{eigenbasis} is $\langle1\rangle8$. \textbf{evolution} is the last claim of $\langle1\rangle15$ and the definition of $W(t)$. For \textbf{main}, the conditions of \dref{net-dynamics} other than the one on the rotations do not mention the
+unitaries, so they hold by $\langle1\rangle15$. The condition on the rotations for $T$ is $\langle1\rangle16$.
+\end{proof}
+
+\begin{remark}\sloppy\emergencystretch=6em \emph{For Lean.} The density in $\langle1\rangle4$ is already in the library: the output \texttt{eigenvectors} of the module \texttt{smeared-probe}, \texttt{dense\_span\_eigenvectors\_of\_extendedTraceNorm}, states that the
+eigenvectors with eigenvalue in $(0,1]$ span a dense subspace. With it $\langle1\rangle1$ to $\langle1\rangle4$ are not needed. It is a declared input for the Lean proof; the steps are written out here all the same. Without it, $\langle2\rangle1$ of $\langle1\rangle3$ and
+Mathlib's \texttt{isCompactOperator\_of\_tendsto} give compactness, and $\langle1\rangle4$ is Mathlib's \texttt{orthogonalComplement\_iSup\_eigenspaces\_eq\_bot} for compact symmetric operators, in \texttt{Analysis/InnerProductSpace/Spectrum}. That
+theorem ranges over complex eigenvalues; they are real by \texttt{LinearMap.IsSymmetric.conj\_eigenvalue\_eq\_self}.
+
+$\langle1\rangle6$ has the form of \texttt{exists\_hilbertBasis\_of\_periodic\_unitary}: \texttt{Orthonormal.exists\_hilbertBasis\_extension} in each $V_y$, extending the set of those vectors of $V_y$ that equal $\Omega$, then
+\texttt{OrthogonalFamily.orthonormal\_sigma\_orthonormal} and \texttt{HilbertBasis.mkOfOrthogonalEqBot}. A member of the basis of $V_1$ other than $\Omega$ would be a unit multiple of $\Omega$ orthogonal to $\Omega$, so there is none. The index type is
+a sum over $\RR$ of subsets of $V_y$, in the universe of $H$. $\langle2\rangle1$ of $\langle1\rangle7$ is \texttt{ContinuousLinearMap.rpow\_apply\_of\_apply\_eq\_smul\_of\_nonneg}, $\langle1\rangle11$ is \texttt{HilbertBasis.tensor},
+$\langle1\rangle13$ is \texttt{Summable.mul\_of\_nonneg}, unitarity in $\langle1\rangle14$ is \texttt{HilbertTensor.map\_mem\_unitary}, and (B) is \texttt{HilbertBasis.ext\_clm}. The formula in $\langle1\rangle10$ is also the output
+\texttt{eigenvector} of \texttt{smeared-probe} with $y=\ee^{-E_i}$: the phase $\ee^{-\ii t\log y}$ there is $\ee^{\ii tE_i}$.
+\end{remark}
