@@ -27,9 +27,9 @@ interval, covariance and heat hypotheses of L94 on the supplied net. It is `IsRa
 with finite two-interval index in place of charge cancellation. In the full case `A` is the
 time-zero net, and the index is that of the time-zero net.
 
-Every field is a hypothesis of L94 §1. The fields are not independent: in the chiral case Haag
-duality and the split property follow from the other hypotheses by theorems of the literature, which
-are not used here.
+Every field is a hypothesis of L94 §1. The fields are not independent. A local Möbius-covariant net
+is Haag dual by `LocalMobiusNet.isHaagDual`. In the chiral case the split property follows from the
+other hypotheses by theorems of the literature, which are not used here.
 
 The field `dynamics` ties the heat to the vacuum and to `Rot`, not to the algebras. The theorems on
 the chiral and the full case ask in addition that it is the rotation group or the time evolution.

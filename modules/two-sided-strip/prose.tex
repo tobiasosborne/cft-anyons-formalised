@@ -1,0 +1,30 @@
+Throughout $U_0=\{z\in\CC:\abs{\ImPart z}<\pi/2\}$ and $S=\{z\in\CC:\abs{\ImPart z}\le\pi/2\}$. Three theorems on holomorphic functions are used in the form in which Mathlib has them: Cauchy's theorem for a rectangle, for a function that is continuous on
+the closed rectangle and holomorphic inside; Morera's theorem, that a continuous function on an open set is holomorphic if its integral over the boundary of every closed rectangle in the set is zero; and Liouville's theorem.
+
+\paragraph{The idea.} The two functions are one holomorphic function, by Morera's theorem. Its value at $0$ is found from Cauchy's theorem for a quotient with denominator $\sinh z$, because $\sinh(t\pm\ii\pi/2)=\pm\ii\cosh t$.
+
+\paragraph{Crossing the real line.} Let $U\subseteq\CC$ be open and $f\colon U\to\CC$ continuous, and let $f$ be holomorphic at every point of $U$ that is not real. Then $f$ is holomorphic on $U$. For let $Q\subseteq U$ be a closed rectangle with sides parallel to the
+axes. If its interior contains no real point, the integral of $f$ over its boundary is $0$ by Cauchy's theorem, since a side of $Q$ may lie on the real line. If the interior contains a real point, the real line cuts $Q$ into two closed rectangles of the first kind. The
+integral over the boundary of $Q$ is the sum of the integrals over the boundaries of the two parts, because the common side is run through twice in opposite directions. So it is $0$ in both cases, and Morera's theorem applies.
+
+\paragraph{Gluing.} Let $F$ and $G$ be as in the statement \textbf{average}, both bounded by $C$. Put $H(z)=F(z)$ for $0\le\ImPart z\le\pi/2$ and $H(z)=G(z)$ for $-\pi/2\le\ImPart z<0$. On the real line $F=G$, so $H$ agrees with $F$ and with $G$ on two closed sets that cover $S$, and
+is continuous on $S$. It is holomorphic at every point of $U_0$ that is not real. So it is holomorphic on $U_0$, and $\abs H\le C$ on $S$.
+
+\paragraph{The quotient.} For $z=x+\ii y$ with real $x$, $y$ we have $\sinh z=\sinh x\cos y+\ii\cosh x\sin y$, so
+\[\abs{\sinh z}^2=\sinh^2x\,\cos^2y+(1+\sinh^2x)\sin^2y=\sinh^2x+\sin^2y .\]
+Hence $0$ is the only zero of $\sinh$ in $S$, and $\abs{\sinh z}\ge\abs{\sinh x}$. Let $q(z)=(H(z)-H(0))/\sinh z$ for $z\in S$, $z\ne0$. Both $(H(z)-H(0))/z$ and $\sinh(z)/z$ have a removable singularity at $0$, and the second has the value $1$ there. So $q$ extends
+to a function that is continuous on $S$ and holomorphic on $U_0$. For $z\in S$ with $\abs{\RePart z}=R>0$ we have $\abs{q(z)}\le2C/\sinh R$.
+
+\paragraph{Cauchy's theorem.} Let $k(t)=\bigl(H(t+\ii\pi/2)+H(t-\ii\pi/2)-2H(0)\bigr)/\cosh t$ for $t\in\RR$. Since $\sinh(t\pm\ii\pi/2)=\pm\ii\cosh t$ and $1/\ii=-\ii$, we have $q(t-\ii\pi/2)-q(t+\ii\pi/2)=\ii k(t)$. Cauchy's theorem for $q$ on the rectangle with
+corners $\pm R\pm\ii\pi/2$ gives
+\[\ii\int_{-R}^{R}k(t)\,dt+\ii\int_{-\pi/2}^{\pi/2}q(R+\ii y)\,dy-\ii\int_{-\pi/2}^{\pi/2}q(-R+\ii y)\,dy=0 .\]
+So $\abs{\int_{-R}^{R}k(t)\,dt}\le4\pi C/\sinh R$, which tends to $0$ for $R\to\infty$.
+
+\paragraph{The average.} The derivative of $\arctan(\sinh t)$ is $\cosh t/(1+\sinh^2t)=1/\cosh t$, and $\arctan(\sinh t)$ tends to $\pm\pi/2$ for $t\to\pm\infty$. So $1/\cosh t$, which is positive, is integrable with $\int_{\RR}dt/\cosh t=\pi$. As $\abs{k(t)}\le4C/\cosh t$ and $k$ is
+continuous, $k$ is integrable, and $\int_{\RR}k(t)\,dt=0$ by the last paragraph. Hence
+\[\int_{\RR}\frac{H(t+\ii\pi/2)+H(t-\ii\pi/2)}{\cosh t}\,dt=2H(0)\int_{\RR}\frac{dt}{\cosh t}=2\pi H(0).\]
+Divide by $2\pi$. Since $H(0)=F(0)$, $H(t+\ii\pi/2)=F(t+\ii\pi/2)$ and $H(t-\ii\pi/2)=G(t-\ii\pi/2)$, this is \textbf{average}.
+
+\paragraph{Real boundary values.} Let $f$ be as in the statement \textbf{constant}, with $\abs f\le C$. Put $h(z)=f(z)$ for $\ImPart z\ge0$ and $h(z)=\conj{f(\conj z)}$ for $\ImPart z<0$. For real $t$ we have $\conj{f(\conj t)}=\conj{f(t)}=f(t)$, so $h$ is continuous on
+$\CC$, as before. It is holomorphic at every $z$ that is not real: for $\ImPart z<0$ because $z\mapsto\conj{f(\conj z)}$ is complex differentiable at $z$ if $f$ is at $\conj z$. So $h$ is entire, and $\abs h\le C$. By Liouville's theorem $h$ is constant. For
+$\ImPart z\ge0$ this says $f(z)=h(z)=h(0)=f(0)$.
