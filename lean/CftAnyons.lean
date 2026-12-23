@@ -913,7 +913,6 @@ import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.PoissonTail
 import CftAnyons.Results.Nets.PositiveTranslations
 import CftAnyons.Results.Nets.RealCommutantCriterion
-import CftAnyons.Results.Nets.ReehSchlieder
 import CftAnyons.Results.Nets.ReferenceSectorCopy
 import CftAnyons.Results.Nets.ReferenceVacuumCopy
 import CftAnyons.Results.Nets.RefinementGates
