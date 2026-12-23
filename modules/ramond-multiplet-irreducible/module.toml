@@ -110,6 +110,25 @@ ref = "majorana-space"
 kind = "truth"
 ref = "mathlib-addcircle-ioc"
 
+[[input]]
+kind = "module"
+name = "ramond_frame_rules_parity"
+ref = "ramond-frame-rules.parity"
+type = '''{ι : Type} [Fintype ι]
+    {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B) :
+    Even (Fintype.card ι) ↔ ∀ v, ∃ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) ∧ B y = v'''
+
+[[input]]
+kind = "module"
+name = "ramond_frame_rules_missing"
+ref = "ramond-frame-rules.missing"
+type = '''{ι : Type} [Fintype ι]
+    {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B) (hι : ¬ Even (Fintype.card ι)) :
+    ∃ d : h, ‖d‖ = 1 ∧ (∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → (inner ℂ (B y) d).re = 0) ∧
+      ∀ v : h, ∃ (y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) (t : ℝ), (∀ i, (y i 0).im = 0) ∧ v = B y + t • d'''
+
 [[output]]
 name = "pairs"
 lean = "CftAnyons.IsRamondFrame.commute_pairs"
