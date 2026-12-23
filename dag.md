@@ -474,9 +474,11 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [ramond-multiplet-localisation](modules/ramond-multiplet-localisation/module.toml) | On an arc several periodic fermions are a rotation of the antiperiodic ones, close to a complex linear one |  | hilbert-schmidt-absorption, majorana-multiplet, ramond-local-equivalence, ramond-one-particle, split-rotation | none | open |
 | [ramond-multiplet-irreducible](modules/ramond-multiplet-irreducible/module.toml) | Pairs of periodic fields of all arcs have only the parity in their commutant |  | fock-representation-rules, odd-part-rules, ramond-one-particle | none | open |
 | [ramond-frame-rules](modules/ramond-frame-rules/module.toml) | Frames of several real periodic fermions exist, and two frames give the same pair of parts |  | fock-representation-rules, majorana-multiplet, shale-stinespring | none | open |
-| [ramond-multiplet-sector](modules/ramond-multiplet-sector/module.toml) | The periodic modes of n real fermions give sectors of conformal weight n/16 |  | even-algebra-rules, fock-representation-rules, majorana-multiplet, ramond-frame-rules, ramond-local-equivalence, ramond-multiplet-irreducible, ramond-multiplet-localisation, ramond-multiplet-representation, ramond-one-particle, shale-stinespring | none | open |
+| [ramond-irreducible](modules/ramond-irreducible/module.toml) | The products of two periodic fields in arcs are irreducible on the even part |  | fock-representation-rules, ramond-one-particle | mathlib-addcircle-ioc | verified |
+| [ramond-sector](modules/ramond-sector/module.toml) | A sector of spin one sixteenth of the even part of one real free fermion |  | even-algebra-rules, fock-representation-rules, majorana-heat, majorana-one-particle, ramond-irreducible, ramond-local-equivalence, ramond-mobius-representation, ramond-one-particle | mathlib-fourier-l2-basis, mathlib-addcircle-ioc, mathlib-change-of-variables-real-line | verified |
+| [ramond-multiplet-sector](modules/ramond-multiplet-sector/module.toml) | The periodic modes of n real fermions give sectors of conformal weight n/16 |  | even-algebra-rules, fock-representation-rules, majorana-multiplet, odd-part-rules, ramond-frame-rules, ramond-multiplet-irreducible, ramond-multiplet-localisation, ramond-multiplet-representation, ramond-one-particle, ramond-sector, shale-stinespring | none | open |
 | [ramond-multiplet-inequivalent](modules/ramond-multiplet-inequivalent/module.toml) | The sectors of the periodic modes are inequivalent to the vacuum, to the odd part and to each other |  | fock-representation-rules, odd-part-rules, ramond-frame-rules, ramond-multiplet-irreducible, ramond-one-particle | none | open |
-| [multiplet-sectors-realised](modules/multiplet-sectors-realised/module.toml) | The vacuum, the odd part and the sectors of the periodic modes of n real fermions are limits of one lattice model |  | cyclic-punctures, even-algebra-rules, fock-representation-rules, localised-odd-sector, mobius-sectors-realised, multiplet-completely-rational, multiplet-odd-sector, ramond-frame-rules, ramond-multiplet-inequivalent, ramond-multiplet-sector | none | open |
+| [multiplet-sectors-realised](modules/multiplet-sectors-realised/module.toml) | The vacuum, the odd part and the sectors of the periodic modes of n real fermions are limits of one lattice model |  | cyclic-punctures, even-algebra-rules, fock-representation-exists, fock-representation-rules, heat-weight-spaces, localised-odd-sector, mobius-sectors-realised, multiplet-completely-rational, multiplet-odd-sector, ramond-frame-rules, ramond-multiplet-inequivalent, ramond-multiplet-sector | none | open |
 | [multiplet-symmetries](modules/multiplet-symmetries/module.toml) | Finite groups of orthogonal matrices act on the even net of n real free fermions |  | even-algebra-rules, fock-isometry, fock-representation-rules, heat-weight-spaces, localised-even-covariance, localised-even-duality, localised-even-index, localised-even-net, majorana-heat, majorana-multiplet, mobius-diffeo, multiplet-completely-rational, multiplet-diffeos | none | verified |
 | [nonintegral-no-tower](modules/nonintegral-no-tower/module.toml) | A non-integral fusion ring has no infinite tower of full-support powers | K3 | fpdim-conjugate, fpdim-unique | mathlib-bounded-algebraic-integers-finite, mathlib-complex-algebraically-closed | verified |
 | [normal-representation-isometry](modules/normal-representation-isometry/module.toml) | A normal representation of all bounded operators contains the identity representation | L94 | none | none | verified |
@@ -500,8 +502,6 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [poisson-tail](modules/poisson-tail/module.toml) | The Poisson failure probabilities and the comparison errors are summable | L39 | none | none | verified (Lamport review waived) |
 | [product-cylinder-example](modules/product-cylinder-example/module.toml) | The tensor product of two chiral halves of the real free fermion satisfies the hypotheses of the full case |  | majorana-completely-rational, product-cylinder-net, uniform-inverse-completely-rational | none | verified |
 | [program-polar-step](modules/program-polar-step/module.toml) | The last polar step: a low band of a perturbed program is close to the exact label inclusion | L57 | polar-isometry | mathlib-selfadjoint-eigenbasis | verified |
-| [ramond-irreducible](modules/ramond-irreducible/module.toml) | The products of two periodic fields in arcs are irreducible on the even part |  | fock-representation-rules, ramond-one-particle | mathlib-addcircle-ioc | verified |
-| [ramond-sector](modules/ramond-sector/module.toml) | A sector of spin one sixteenth of the even part of one real free fermion |  | even-algebra-rules, fock-representation-rules, majorana-heat, majorana-one-particle, ramond-irreducible, ramond-local-equivalence, ramond-mobius-representation, ramond-one-particle | mathlib-fourier-l2-basis, mathlib-addcircle-ioc, mathlib-change-of-variables-real-line | verified |
 | [ramond-sectors-realised](modules/ramond-sectors-realised/module.toml) | The vacuum and two sectors of the even part of the real free fermion, of spin one half and one sixteenth, on one sequence of lattice models for every bound on the arcs |  | circle-net-consequences, conformal-net-sectors, conformal-weight, cyclic-punctures, fock-representation-exists, fock-representation-rules, heat-weight-spaces, majorana-diffeo-covariance, majorana-duality, majorana-even-net, majorana-heat, majorana-odd-weight, majorana-split, majorana-two-interval, mobius-sector-unique, mobius-sector-vacuum, ramond-sector, spatial-split-from-split-property | none | verified |
 | [range-central-charge](modules/range-central-charge/module.toml) | Commutator range one forces zero central charge; range two fixes the second-neighbour moment | R3 | none | none | verified |
 | [ratio-bank-unitary](modules/ratio-bank-unitary/module.toml) | The bank of any ratio is unitary at every twist and fills each run | W42 | plane-waves | none | verified |
@@ -1020,6 +1020,8 @@ graph BT
   ramond-multiplet-localisation["ramond-multiplet-localisation<br/>open"]
   ramond-multiplet-irreducible["ramond-multiplet-irreducible<br/>open"]
   ramond-frame-rules["ramond-frame-rules<br/>open"]
+  ramond-irreducible["ramond-irreducible<br/>verified"]
+  ramond-sector["ramond-sector<br/>verified"]
   ramond-multiplet-sector["ramond-multiplet-sector<br/>open"]
   ramond-multiplet-inequivalent["ramond-multiplet-inequivalent<br/>open"]
   multiplet-sectors-realised["multiplet-sectors-realised<br/>open"]
@@ -1046,8 +1048,6 @@ graph BT
   poisson-tail["poisson-tail<br/>verified"]
   product-cylinder-example["product-cylinder-example<br/>verified"]
   program-polar-step["program-polar-step<br/>verified"]
-  ramond-irreducible["ramond-irreducible<br/>verified"]
-  ramond-sector["ramond-sector<br/>verified"]
   ramond-sectors-realised["ramond-sectors-realised<br/>verified"]
   range-central-charge["range-central-charge<br/>verified"]
   ratio-bank-unitary["ratio-bank-unitary<br/>verified"]
@@ -2323,15 +2323,26 @@ graph BT
   fock-representation-rules --> ramond-frame-rules
   majorana-multiplet --> ramond-frame-rules
   shale-stinespring --> ramond-frame-rules
+  fock-representation-rules --> ramond-irreducible
+  ramond-one-particle --> ramond-irreducible
+  even-algebra-rules --> ramond-sector
+  fock-representation-rules --> ramond-sector
+  majorana-heat --> ramond-sector
+  majorana-one-particle --> ramond-sector
+  ramond-irreducible --> ramond-sector
+  ramond-local-equivalence --> ramond-sector
+  ramond-mobius-representation --> ramond-sector
+  ramond-one-particle --> ramond-sector
   even-algebra-rules --> ramond-multiplet-sector
   fock-representation-rules --> ramond-multiplet-sector
   majorana-multiplet --> ramond-multiplet-sector
+  odd-part-rules --> ramond-multiplet-sector
   ramond-frame-rules --> ramond-multiplet-sector
-  ramond-local-equivalence --> ramond-multiplet-sector
   ramond-multiplet-irreducible --> ramond-multiplet-sector
   ramond-multiplet-localisation --> ramond-multiplet-sector
   ramond-multiplet-representation --> ramond-multiplet-sector
   ramond-one-particle --> ramond-multiplet-sector
+  ramond-sector --> ramond-multiplet-sector
   shale-stinespring --> ramond-multiplet-sector
   fock-representation-rules --> ramond-multiplet-inequivalent
   odd-part-rules --> ramond-multiplet-inequivalent
@@ -2340,7 +2351,9 @@ graph BT
   ramond-one-particle --> ramond-multiplet-inequivalent
   cyclic-punctures --> multiplet-sectors-realised
   even-algebra-rules --> multiplet-sectors-realised
+  fock-representation-exists --> multiplet-sectors-realised
   fock-representation-rules --> multiplet-sectors-realised
+  heat-weight-spaces --> multiplet-sectors-realised
   localised-odd-sector --> multiplet-sectors-realised
   mobius-sectors-realised --> multiplet-sectors-realised
   multiplet-completely-rational --> multiplet-sectors-realised
@@ -2388,16 +2401,6 @@ graph BT
   product-cylinder-net --> product-cylinder-example
   uniform-inverse-completely-rational --> product-cylinder-example
   polar-isometry --> program-polar-step
-  fock-representation-rules --> ramond-irreducible
-  ramond-one-particle --> ramond-irreducible
-  even-algebra-rules --> ramond-sector
-  fock-representation-rules --> ramond-sector
-  majorana-heat --> ramond-sector
-  majorana-one-particle --> ramond-sector
-  ramond-irreducible --> ramond-sector
-  ramond-local-equivalence --> ramond-sector
-  ramond-mobius-representation --> ramond-sector
-  ramond-one-particle --> ramond-sector
   circle-net-consequences --> ramond-sectors-realised
   conformal-net-sectors --> ramond-sectors-realised
   conformal-weight --> ramond-sectors-realised

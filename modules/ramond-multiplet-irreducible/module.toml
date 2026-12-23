@@ -10,7 +10,7 @@ lean_module = "CftAnyons.Results.Nets.RamondMultipletIrreducible"
 prover = "Claude Opus 5.6 (high)"
 reviewer = ""
 notes = '''Goal G17, stage 2, briefs/g17-multiplet-sectors.md, section 2. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. Statement approved by the advisor on 2026-12-23.
-The hypothesis that T commutes with P is needed for an odd number of fermions only: there c₂(e) of the missing direction e commutes with all pairs of fields of the frame.'''
+The hypothesis that T commutes with P is needed for an odd number of fermions only: there c₂(e) of the missing direction e commutes with all pairs of fields of the frame. pairs has no such hypothesis; it is what ramond-multiplet-inequivalent.parts uses, where the operator exchanges the parts.'''
 
 [[input]]
 kind = "definition"
@@ -84,6 +84,21 @@ type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {T : F →L[ℂ] F}
     (hT : ∀ f, Commute T (c f)) : ∃ z : ℂ, T = z • 1'''
+
+[[output]]
+name = "pairs"
+lean = "CftAnyons.IsRamondFrame.commute_pairs"
+type = '''{ι : Type} [Fintype ι]
+    {h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] [Nonempty ι]
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B)
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {T : F →L[ℂ] F}
+    (hT : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+      ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I, ∀ y y' : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2,
+        (∀ i, IsRamondCut a (x i) (y i)) → (∀ i, IsRamondCut a (x' i) (y' i)) → Commute T (c (B y) * c (B y')))
+    {y y' : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2} (hy : ∀ i, (y i 0).im = 0) (hy' : ∀ i, (y' i 0).im = 0) :
+    Commute T (c (B y) * c (B y'))'''
+statement = '''Let $\iota$ be a finite nonempty set and $B$ a frame of the periodic vectors of the fermions indexed by $\iota$ in a complex Hilbert space $h_2$ \dref{ramond-frame}. Let $(c_2,\Omega_2)$ be a Fock representation of $h_2$ on $F_2$ \dref{fock-representation}. Let $T\in\BH{F_2}$ commute with $c_2(By)c_2(By')$ for every proper arc $I$ \dref{proper-circle-arc}, every $a\in\RR$ with $\TurnPt{a}\notin I$ \dref{circle-turn-point}, all $x,x'\in\MultSp{\iota}{I}$ \dref{majorana-multiplet-space} and the periodic vectors $y_i,y_i'$ of $x_i,x_i'$ cut at $a$ \dref{ramond-cut}. Then $T$ commutes with $c_2(By)c_2(By')$ for all $y,y'\in\ell^2(\NN)^{\iota}$ with real mean values $(y_i)_0,(y_i')_0$.'''
 
 [[output]]
 name = "commutant"

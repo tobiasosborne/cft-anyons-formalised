@@ -38,7 +38,7 @@ theorem IsRamondFrame.even_card_iff {h : Type*} [NormedAddCommGroup h] [InnerPro
     {B : (ℓ^ ι) →L[ℝ] h} (hB : IsRamondFrame B) :
     Even (Fintype.card ι) ↔ ∀ v, ∃ y : ℓ^ ι, (∀ i, (y i 0).im = 0) ∧ B y = v := sorry
 
-/-- the frame is adapted to the energies: a basis of `h` with natural energies. -/
+/-- the covering group acts on the whole Fock space of the frame. -/
 theorem IsRamondFrame.exists_representation [Nonempty ι] {h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [CompleteSpace h] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     {B : (ℓ^ ι) →L[ℝ] h} (hB : IsRamondFrame B)
@@ -61,7 +61,18 @@ theorem IsRamondFrame.exists_extension {h : Type*} [NormedAddCommGroup h] [Inner
       ∀ (κ : Type) (e : HilbertBasis κ ℂ (ℓ^ ι)),
         Summable fun k ↦ ‖S (e k) + Complex.I • S (Complex.I • e k)‖ ^ 2 := sorry
 
-/-- `T` commutes with the pairs of fields of every arc. -/
+/-- An operator that commutes with the pairs of fields of every arc commutes with all pairs. -/
+theorem IsRamondFrame.commute_pairs {h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] [Nonempty ι]
+    {B : (ℓ^ ι) →L[ℝ] h} (hB : IsRamondFrame B)
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {T : F →L[ℂ] F}
+    (hT : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+      ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I, ∀ y y' : ℓ^ ι,
+        (∀ i, IsRamondCut a (x i) (y i)) → (∀ i, IsRamondCut a (x' i) (y' i)) → Commute T (c (B y) * c (B y')))
+    {y y' : ℓ^ ι} (hy : ∀ i, (y i 0).im = 0) (hy' : ∀ i, (y' i 0).im = 0) :
+    Commute T (c (B y) * c (B y')) := sorry
+
+/-- `T` commutes with the parity and with the pairs of fields of every arc. -/
 theorem IsRamondFrame.eq_smul_add_smul {h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] [Nonempty ι]
     {B : (ℓ^ ι) →L[ℝ] h} (hB : IsRamondFrame B)
@@ -139,7 +150,8 @@ theorem IsRamondFrame.eq_zero_of_even_of_odd {ι : Type} [Fintype ι] [Nonempty 
     {T : K →L[ℂ] K'} (hT : ∀ I : ProperArc, ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I,
       T ∘L π I (q x x') = π' I (q x x') ∘L T) : T = 0 := sorry
 
-/-- two frames give the same pair of parts up to a unitary: nothing depends on the choice of the frame. -/
+/-- two frames give the same pair of parts up to a unitary. For an even number of fermions the unitary may
+exchange the two parts, so the pair does not depend on the frame, but the label `σ` does. -/
 theorem IsRamondFrame.exists_equiv [Nonempty ι] {h h' F F' : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
     [NormedAddCommGroup h'] [InnerProductSpace ℂ h'] [CompleteSpace h']
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
@@ -192,13 +204,16 @@ theorem realised (ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι] :
           j A.vacuum = Ω ∧
           (A.HasUniqueVacuum ∧ A.IsDiffeomorphismCovariant ∧ A.IsCompletelyRational ∧
             HasTraceClassRotationHeat A.U ∧ A.toCircleNet.IsHaagDual) ∧
+          (∀ n : ℕ, ∀ ξ ∈ rotationWeightSpace A.U n, X₀ ξ = (Real.exp (-n) : ℂ) • ξ) ∧
           (∀ x : ℝ, (Rot x : H →L[ℂ] H) = stripUnitary X₀ (2 * Real.pi * x)) ∧
           (A.IsMobiusSector π₁ V₁ ∧ HasTraceClassHeat V₁ ∧ HasConformalWeight V₁ (1 / 2) ∧
+            (∀ a : ℝ, ∀ ξ ∈ coverWeightSpace V₁ a, X₁ ξ = (Real.exp (-a) : ℂ) • ξ) ∧
             ∀ x : ℝ, (V₁ (rot x) : K₁ →L[ℂ] K₁) = stripUnitary X₁ (2 * Real.pi * x)) ∧
           (∀ I : ProperArc, ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I, ∀ ξ,
               j₁ (π₁ I (q x x') ξ) = c x (c x' (j₁ ξ))) ∧
           (∀ σ, A.IsMobiusSector (π₂ σ) (V₂ σ) ∧ HasTraceClassHeat (V₂ σ) ∧
             HasConformalWeight (V₂ σ) (Fintype.card ι / 16) ∧
+            (∀ a : ℝ, ∀ ξ ∈ coverWeightSpace (V₂ σ) a, X₂ σ ξ = (Real.exp (-a) : ℂ) • ξ) ∧
             ∀ x : ℝ, (V₂ σ (rot x) : K₂ σ →L[ℂ] K₂ σ) = stripUnitary (X₂ σ) (2 * Real.pi * x)) ∧
           (∀ (σ) (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
             ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I, ∀ y y' : ℓ^ ι,

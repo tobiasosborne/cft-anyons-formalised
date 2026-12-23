@@ -132,20 +132,28 @@ type = '''{ι : Type} [Fintype ι]
 
 [[input]]
 kind = "module"
-name = "ramond_local_equivalence_unitary"
-ref = "ramond-local-equivalence.unitary"
-type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+name = "ramond_sector_covariance"
+ref = "ramond-sector.covariance"
+type = '''(g : mobiusCover) :
+    ∃ s : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2,
+      (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+        s x ∈ majoranaSpace ((fun p ↦ toMobius g • p) '' S) ↔ x ∈ majoranaSpace S) ∧
+      ∀ r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2, IsRamondAction g r →
+        ∀ (a : ℝ) (x y : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondCut a x y →
+          IsRamondCut (g.1.2 a) (s x) (r y)'''
+
+[[input]]
+kind = "module"
+name = "odd_part_rules_charge"
+ref = "odd-part-rules.charge"
+type = '''{h F H K : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
-    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
-    {F₂ K : Type*} [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
     [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    {c₂ : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
-    {j₂ : K →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂) (I : ProperArc) {a : ℝ}
-    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ))) :
-    ∃ W : K ≃ₗᵢ[ℂ] H, ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)),
-      ∀ x' ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ y y', IsRamondCut a x y →
-        IsRamondCut a x' y' → ∀ ξ η, j₂ η = c₂ y (c₂ y' (j₂ ξ)) → j (W η) = c x (c x' (j (W ξ)))'''
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ) {g : h} (hg : ‖g‖ = 1) :
+    ∃ V : K ≃ₗᵢ[ℂ] H, ∀ x, j (V x) = c g (j₁ x)'''
 
 [[input]]
 kind = "module"
