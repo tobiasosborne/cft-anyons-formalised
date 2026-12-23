@@ -111,7 +111,7 @@ theorem exists_completelyRational_finrank_ne_one :
       (A : LocalMobiusNet H) (X : H →L[ℂ] H),
       IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
         Module.finrank ℂ H ≠ 1 := by
-  obtain ⟨H, _, _, _, A, X, hA, -, h⟩ := exists_chiral_example
+  obtain ⟨H, _, _, _, A, X, hA, -, -, -, h⟩ := exists_chiral_example
   refine ⟨H, _, _, _, A, X, hA, fun hH ↦ ?_⟩
   obtain ⟨I, J, -⟩ := exists_isSeparatedBy (r := 1 / 4) (by norm_num) (by norm_num)
   obtain ⟨a, -, b, -, hab⟩ := h I
