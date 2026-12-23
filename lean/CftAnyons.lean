@@ -243,6 +243,7 @@ import CftAnyons.ForMathlib.BoundedListBlocks
 import CftAnyons.ForMathlib.CategoryTheory.AdjunctionOfExistsUnique
 import CftAnyons.ForMathlib.CategoryTheory.CenterCarry
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
+import CftAnyons.ForMathlib.CategoryTheory.DaggerSemisimple
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingInverse
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingOfSplit
@@ -584,6 +585,8 @@ import CftAnyons.Results.Fusion.BankLocality
 import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary
 import CftAnyons.Results.Fusion.BlockGate
+import CftAnyons.Results.Fusion.CentreFusion
+import CftAnyons.Results.Fusion.CentreFusion.Sums
 import CftAnyons.Results.Fusion.ChargedGateLift
 import CftAnyons.Results.Fusion.ChargedGateLift.Words
 import CftAnyons.Results.Fusion.ChargedLetters
