@@ -203,6 +203,7 @@ import CftAnyons.Defs.StripGenerator
 import CftAnyons.Defs.StripSystem
 import CftAnyons.Defs.StripUnitary
 import CftAnyons.Defs.StripUnitaryExponential
+import CftAnyons.Defs.StripUnitaryLogit
 import CftAnyons.Defs.SymmetricTransition
 import CftAnyons.Defs.TensorPairPlace
 import CftAnyons.Defs.TensorPlaceAll
@@ -267,6 +268,7 @@ import CftAnyons.ForMathlib.CfcEigenvector
 import CftAnyons.ForMathlib.CfcFiniteSpectrum
 import CftAnyons.ForMathlib.CfcIntertwining
 import CftAnyons.ForMathlib.CfcIsometryComp
+import CftAnyons.ForMathlib.CfcLogitPower
 import CftAnyons.ForMathlib.CfcVanishingSplit
 import CftAnyons.ForMathlib.CircleLift
 import CftAnyons.ForMathlib.CircleLiftHomeomorph
