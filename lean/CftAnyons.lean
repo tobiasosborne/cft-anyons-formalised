@@ -68,6 +68,7 @@ import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.Dagger.SignedLine
 import CftAnyons.Defs.DeformationComplex
 import CftAnyons.Defs.DiagonalOperator
+import CftAnyons.Defs.DiffeomorphismCovariantNet
 import CftAnyons.Defs.DominationDefect
 import CftAnyons.Defs.DoubleCone
 import CftAnyons.Defs.DualPower
@@ -409,6 +410,7 @@ import CftAnyons.ForMathlib.SelfAdjointParts
 import CftAnyons.ForMathlib.SequenceFromIndex
 import CftAnyons.ForMathlib.ShiftedHeatConvergence
 import CftAnyons.ForMathlib.SincBounds
+import CftAnyons.ForMathlib.SmoothJoining
 import CftAnyons.ForMathlib.SpanClosureDense
 import CftAnyons.ForMathlib.SqrtDerivBound
 import CftAnyons.ForMathlib.StandardSubspaceNonzero
@@ -835,6 +837,7 @@ import CftAnyons.Results.Nets.MajoranaOddSector.OddHeat
 import CftAnyons.Results.Nets.MajoranaOddSector.OddRotations
 import CftAnyons.Results.Nets.MajoranaImplementers
 import CftAnyons.Results.Nets.MajoranaOneParticle
+import CftAnyons.Results.Nets.MobiusDiffeo
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension
 import CftAnyons.Results.Nets.PairGateLayers
@@ -877,6 +880,7 @@ import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.OscillatoryFourier
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
+import CftAnyons.Results.Nets.FixedArcImplementers
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.CommonCodeLifts
 import CftAnyons.Results.Nets.MajoranaCompletelyRational
@@ -910,6 +914,7 @@ import CftAnyons.Results.Nets.SectorExteriorComparison.Transfer
 import CftAnyons.Results.Nets.SectorSpinsExist
 import CftAnyons.Results.Nets.SectorTowerExists
 import CftAnyons.Results.Nets.SectorTowerVacuum
+import CftAnyons.Results.Nets.SmoothProjectiveContinuity
 import CftAnyons.Results.Nets.SpatialSplit
 import CftAnyons.Results.Nets.SpinorDiffeos
 import CftAnyons.Results.Nets.SpinorDiffeos.HalfDensity

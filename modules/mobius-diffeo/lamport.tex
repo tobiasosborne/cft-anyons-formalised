@@ -1,0 +1,71 @@
+\modulehead{mobius-diffeo}{Möbius maps are smooth diffeomorphisms of the circle}
+\begin{statement}
+\textbf{cayley.} Write $w(p)\in\CC$ for the Cayley coordinate of a point $p$ of the circle \dref{net-cayley}. For every $m\in\NetMobius$ \dref{net-mobius-group} there are $\alpha,\beta\in\CC$ with
+$|\alpha|^2-|\beta|^2=1$ and $w(mp)\,(\conj\beta\,w(p)+\conj\alpha)=\alpha\,w(p)+\beta$ for all points $p$ \dref{net-mobius-action}.
+
+\textbf{mem.} For every $m\in\NetMobius$ \dref{net-mobius-group} there is $g\in\CircDiff$ \dref{circle-diffeo-group} with $gp=mp$ for all points $p$ of the circle \dref{net-mobius-action}.
+\end{statement}
+
+\begin{proof}
+Let $m\in\NetMobius$. It is the class of a real matrix with rows $(a,b)$ and $(c,d)$ and $ad-bc=1$ \dref{net-mobius-group}. A nonzero real column $(x,y)$ gives the point $x/y$ of the circle if $y\ne0$, and the point
+$\infty$ if $y=0$. Every point is given by such a column.
+
+\textit{The form in the Cayley coordinate.} Let $\alpha=\frac12(a+d+\ii(b-c))$ and $\beta=\frac12(d-a+\ii(b+c))$.
+
+\step{1}{1} $\abs\alpha^2-\abs\beta^2=1$.
+\pf $4\abs\alpha^2-4\abs\beta^2=(a+d)^2-(d-a)^2+(b-c)^2-(b+c)^2=4ad-4bc=4$.
+
+\step{1}{2} If the column $(x,y)\ne0$ gives the point $p$ and $\zeta=y+\ii x$, then $\zeta\ne0$ and $w(p)=\zeta/\conj\zeta$.
+\pf $\zeta\ne0$, since $x,y$ are real and not both zero. If $y\ne0$, then $w(p)=\frac{1+\ii x/y}{1-\ii x/y}=\frac{y+\ii x}{y-\ii x}$ \dref{net-cayley}. If $y=0$, then $w(p)=w(\infty)=-1$ and
+$\zeta/\conj\zeta=\ii x/(-\ii x)=-1$.
+
+\step{1}{3} $cx+dy+\ii(ax+by)=\alpha(y+\ii x)+\beta(y-\ii x)$ for all real $x,y$.
+\pf The right-hand side is $(\alpha+\beta)y+\ii(\alpha-\beta)x$. Here $\alpha+\beta=d+\ii b$ and $\alpha-\beta=a-\ii c$, so $\ii(\alpha-\beta)=c+\ii a$.
+
+\step{1}{4} $w(mp)\,(\conj\beta\,w(p)+\conj\alpha)=\alpha\,w(p)+\beta$ for all points $p$. So \textbf{cayley} holds.
+\pf Let $(x,y)$ be a column of $p$ and $\zeta=y+\ii x$. The column $(ax+by,cx+dy)$ is not zero, since the matrix is invertible, and gives $mp$ \dref{net-mobius-action}. Let $\zeta'=cx+dy+\ii(ax+by)$. By
+$\langle1\rangle3$ $\zeta'=\alpha\zeta+\beta\conj\zeta$, so $\conj{\zeta'}=\conj\alpha\,\conj\zeta+\conj\beta\zeta$. By $\langle1\rangle2$ for $p$ and for $mp$, $\zeta$ and $\zeta'$ are not zero and
+\[w(mp)\,(\conj\beta w(p)+\conj\alpha)=\frac{\zeta'}{\conj{\zeta'}}\cdot\frac{\conj\beta\zeta+\conj\alpha\,\conj\zeta}{\conj\zeta}=\frac{\zeta'}{\conj\zeta}=\alpha\frac{\zeta}{\conj\zeta}+\beta=\alpha w(p)+\beta.\]
+The other claim of \textbf{cayley} is $\langle1\rangle1$.
+
+\textit{The lift.} For real $t$ let $z(t)=\ee^{2\pi\ii t}$ and $D(t)=\conj\beta z(t)+\conj\alpha$. Let $\arg$ be the principal argument, with values in $(-\pi,\pi]$.
+
+\step{1}{5} $\alpha\ne0$, and $\gamma=\conj\beta/\conj\alpha$ satisfies $\abs\gamma<1$. For all real $t$, $D(t)=\conj\alpha(1+\gamma z(t))$, the real part of $1+\gamma z(t)$ is positive, and $D(t)\ne0$.
+\pf By $\langle1\rangle1$ $\abs\alpha^2=1+\abs\beta^2>\abs\beta^2$. The real part of $1+\gamma z(t)$ is at least $1-\abs\gamma$, since $\abs{z(t)}=1$.
+
+\step{1}{6} Let $\varphi(t)=t+\frac1\pi\arg\alpha-\frac1\pi\arg(1+\gamma z(t))$ for real $t$. Then $\varphi\colon\RR\to\RR$ is smooth and $\varphi(t+1)=\varphi(t)+1$ for all $t$.
+\pf $\arg$ is smooth on the set of numbers of positive real part, and $z$ is smooth with $z(t+1)=z(t)$. Use $\langle1\rangle5$.
+
+\step{1}{7} $\ee^{2\pi\ii\varphi(t)}D(t)=\alpha z(t)+\beta$ for all real $t$.
+\pf For $u\in\CC$ with $u\ne0$, $u=\abs u\ee^{\ii\arg u}$ gives $\ee^{2\ii\arg u}=u/\conj u$. For $u=\alpha$ and $u=1+\gamma z(t)$ this gives with $\conj{z(t)}=z(t)^{-1}$
+\[\ee^{2\pi\ii\varphi(t)}=z(t)\cdot\frac{\alpha}{\conj\alpha}\cdot\frac{1+\conj\gamma z(t)^{-1}}{1+\gamma z(t)}=\frac{\alpha z(t)+\alpha\conj\gamma}{\conj\alpha(1+\gamma z(t))}.\]
+The denominator is $D(t)$ by $\langle1\rangle5$, and $\alpha\conj\gamma=\beta$.
+
+\step{1}{8} $\varphi'(t)=\abs{D(t)}^{-2}>0$ for all real $t$.
+\step{2}{1} $\varphi'(t)\,(\alpha z(t)+\beta)\,D(t)=z(t)$.
+\pf Let $\omega(t)=\ee^{2\pi\ii\varphi(t)}$. Then $\omega'=2\pi\ii\varphi'\omega$, $z'=2\pi\ii z$ and $D'=2\pi\ii\conj\beta z$. The derivative of $\langle1\rangle7$, divided by $2\pi\ii$, is
+$\varphi'\omega D+\omega\conj\beta z=\alpha z$. Multiply it with $D$ and use $\langle1\rangle7$: $\varphi'(\alpha z+\beta)D=\alpha zD-\conj\beta z(\alpha z+\beta)=(\alpha\conj\alpha-\beta\conj\beta)z$. This is $z$ by $\langle1\rangle1$.
+\step{2}{2} $\alpha z(t)+\beta=z(t)\conj{D(t)}$.
+\pf $z(t)\conj{D(t)}=z(t)(\beta\conj{z(t)}+\alpha)$ and $z(t)\conj{z(t)}=1$.
+\qedstep{2} \pf By $\langle2\rangle1$ and $\langle2\rangle2$ $\varphi'(t)z(t)\abs{D(t)}^2=z(t)$. Here $z(t)\ne0$, and $D(t)\ne0$ by $\langle1\rangle5$.
+
+\textit{The diffeomorphism.}
+
+\step{1}{9} $\varphi$ is a strictly increasing bijection of $\RR$. Its inverse is smooth, and $\varphi^{-1}(t+1)=\varphi^{-1}(t)+1$ for all $t$.
+\pf $\varphi'>0$ by $\langle1\rangle8$. By $\langle1\rangle6$ $\varphi(t+k)=\varphi(t)+k$ for all $k\in\ZZ$, so $\varphi$ is unbounded in both directions, and it is continuous. So it is a bijection, and the inverse is smooth by the
+inverse function theorem. Apply $\varphi$ to $\varphi^{-1}(t)+1$ for the last claim.
+
+\step{1}{10} There is $g\in\CircDiff$ with $g(\TurnPt{t})=\TurnPt{\varphi(t)}$ for all real $t$.
+\pf $w(\TurnPt{t})=z(t)$ \dref{circle-turn-point}. So $t\mapsto\TurnPt{t}$ is continuous and onto, and $\TurnPt{s}=\TurnPt{t}$ if and only if $s-t\in\ZZ$. It induces a continuous bijection of the compact space $\RR/\ZZ$ onto the
+circle, which is a Hausdorff space, so a homeomorphism. By $\langle1\rangle6$ and $\langle1\rangle9$ $\varphi$ and $\varphi^{-1}$ commute with the shift by one, so they induce continuous maps of $\RR/\ZZ$ that are inverse to each other. So
+there is a homeomorphism $g$ of the circle with $g(\TurnPt{t})=\TurnPt{\varphi(t)}$ for all $t$. The function $\varphi$ is a lift of $g$ as in \dref{circle-diffeo-group} by $\langle1\rangle6$ and $\langle1\rangle9$.
+
+\step{1}{11} $gp=mp$ for all points $p$ of the circle, for the $g$ of $\langle1\rangle10$. So \textbf{mem} holds.
+\pf Every point is $\TurnPt{t}$ for some real $t$ \dref{circle-turn-point}. By $\langle1\rangle10$ and $\langle1\rangle7$ $w(g\TurnPt{t})D(t)=\ee^{2\pi\ii\varphi(t)}D(t)=\alpha z(t)+\beta$. By $\langle1\rangle4$ for $p=\TurnPt{t}$
+$w(m\TurnPt{t})D(t)=\alpha z(t)+\beta$. As $D(t)\ne0$ by $\langle1\rangle5$, $w(g\TurnPt{t})=w(m\TurnPt{t})$. The Cayley coordinate is injective \dref{net-cayley}, so $g\TurnPt{t}=m\TurnPt{t}$.
+
+\qedstep{1} \pf $\langle1\rangle4$ and $\langle1\rangle11$, as $m$ was arbitrary.
+\end{proof}
+\begin{remark}
+The pair $(\alpha,\beta)$ is determined by $m$ up to a common sign, the choice of the matrix. This is not claimed here.
+\end{remark}
