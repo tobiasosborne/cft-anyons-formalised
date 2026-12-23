@@ -32,11 +32,12 @@ net is isotone, local and inner continuous, and the limit dynamics has finite pr
 
 The first section treats one heat limit. The limit algebras are bicommutants of sets of limits, so
 each property is proved for the limits first. Finite propagation comes from the Lieb-Robinson bound:
-the evolution with the terms in a neighbourhood of a region approximates the full one. The same bound
-turns weak limits into full output limits from a larger region, through averages over short times.
+the evolution with the terms in a neighbourhood of a region approximates the full one. The same
+bound turns weak limits into full output limits from a larger region, through averages over short
+times.
 
-The main theorem chooses two subsequences. Along the first the heats converge, along the second every
-weak limit point of contractions from finite unions of basic open sets is a limit.
+The main theorem chooses two subsequences. Along the first the heats converge. Along the second
+every weak limit point of contractions from finite unions of basic open sets is a limit.
 -/
 
 @[expose] public section
