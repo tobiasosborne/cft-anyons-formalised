@@ -90,7 +90,8 @@ theorem isBandApproximation_link {V E : Type*} [Fintype V] [DecidableEq V] [Fint
     let r : ℝ := (8 * max 1 ‖linkInteraction s t K‖)⁻¹
     let N := Fintype.card V
     ∀ τ : ℝ, 0 < τ → τ ≤ r / 2 → ∃ e : ℝ,
-      let L := ((τ⁻¹ ^ N : ℝ) : ℂ) • (linkCost V E d + (τ : ℂ) • linkInteraction s t K - (e : ℂ) • 1)
+      let L := ((τ⁻¹ ^ N : ℝ) : ℂ) •
+        (linkCost V E d + (τ : ℂ) • linkInteraction s t K - (e : ℂ) • 1)
       0 ≤ L ∧ (∃ ψ, ψ ≠ 0 ∧ L ψ = 0) ∧
         IsBandApproximation L K (linkInsert V E d) (2 * τ / r) (4 * τ / r ^ (N + 1))
           (3 / 4 * τ⁻¹ ^ N) := by
@@ -136,13 +137,19 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
 
 /-- A19 and A20 on the rings of a site: every nonnegative cyclic spin energy with minimum zero is
 the low band of a static Hamiltonian, nonnegative at all punctures. The parameter `τ` is chosen
-first, then the number `R` of blocks. `module: static-site-hamiltonian.main` -/
+first, then the number `R` of blocks. The energies off the band are only bounded below by the
+prescribed `G`: the discarded states of the links cost about `τ⁻¹ ^ n`, which does not grow with
+`R`. So the heat is not a consequence of the band estimate, because the dimension of the ring grows
+with `R`. It is a separate output, for blocks of logarithmic size.
+`module: static-site-hamiltonian.main` -/
 theorem exists_staticSiteHamiltonian (D D' : (Center.isUnitary C).FullSubcategory)
     [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
     {n d : ℕ} [NeZero n] [NeZero d] (hn : 2 ≤ n) (K : SpinWords n d →L[ℂ] SpinWords n d)
     (hK : 0 ≤ K) (hK0 : ∃ ψ, ψ ≠ 0 ∧ K ψ = 0) {sh : SpinWords n d →L[ℂ] SpinWords n d}
-    (hsh : IsBinShift (spinWordBasis n d) sh) (hKsh : sh ∘L K = K ∘L sh) {ε : ℝ} (hε : 0 < ε) :
-    ∃ (τ : ℝ) (R₀ : ℕ), 0 < τ ∧ ∀ (R m : ℕ) (hm : 0 < m) (hR : R₀ ≤ R) (h : 2 ≤ n * R)
+    (hsh : IsBinShift (spinWordBasis n d) sh) (hKsh : sh ∘L K = K ∘L sh) {ε : ℝ} (hε : 0 < ε)
+    (G T a : ℝ) (hT : 1 ≤ T) :
+    ∃ (τ : ℝ) (R₀ : ℕ), 0 < τ ∧ ∀ (R m : ℕ) (_ : 0 < m) (_ : R₀ ≤ R)
+      (_ : (m : ℝ) ≤ a * (1 + Real.log (n * R : ℕ))) (h : 2 ≤ n * R)
       (_ : NeZero (n * (R * m)))
       (b : ChainLetter (LinkLetter n d) (LinkLetter n d × LinkLetter n d) →
         (𝟙_ C ⟶ tensorPow D.obj.1 m)), IsUnitCopies b →
@@ -160,8 +167,11 @@ theorem exists_staticSiteHamiltonian (D D' : (Center.isUnitary C).FullSubcategor
             (R * m))
           (block ((stageEquiv D.obj.1 _ S : naturalFamilyAlgebra C D.obj.1 (n * (R * m))) :
             PunctureSum C D.obj.1 _ →L[ℂ] _) p p)) ∧
-        IsBandApproximation (stageProjection D.obj.1 _ S) K (staticCode b) ε ε
-          ((R : ℝ) ^ 30 / 2) := by
+        IsBandApproximation (stageProjection D.obj.1 _ S) K (staticCode b) ε ε G ∧
+        ∀ t : ℝ, T⁻¹ ≤ t → t ≤ T → extendedTraceNorm
+          (exp ((-t : ℂ) • stageProjection D.obj.1 _ S) -
+            staticCode b ∘L exp ((-t : ℂ) • K) ∘L adjoint (staticCode b)) ≤
+              ENNReal.ofReal ε := by
   sorry
 
 /-- A21.2 and A22.1: every net with a finite spin tower is statically realised on every unit site.

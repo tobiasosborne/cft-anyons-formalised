@@ -149,7 +149,8 @@ abbrev StaticVacuumModel.obs {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {A
 
 /-- A net is statically realised on the site `Y` with dual `Y'`: a finite spin tower, a static
 schedule and a static vacuum model that has the spin energies as low bands and represents the net,
-whose vacuum scaling limit is the net, and whose rotations by whole groups converge to those of the net. `db: static-realisation` -/
+whose vacuum scaling limit is the net, and whose rotations by whole groups converge to those of the
+net. `db: static-realisation` -/
 def IsStaticallyRealised (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (A : CircleNet H)
     (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) : Prop :=
   ∃ (T : FiniteSpinTower A Rot X) (W : StaticSchedule Y T.n T.d) (𝓛 : StaticVacuumModel Y Y' T W)
