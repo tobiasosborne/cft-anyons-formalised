@@ -660,7 +660,6 @@ import CftAnyons.Results.Fusion.RingRotation
 import CftAnyons.Results.Fusion.SectorLatticeLimit
 import CftAnyons.Results.Fusion.SectorRingHeat
 import CftAnyons.Results.Fusion.SectorIntervalAlgebras
-import CftAnyons.Results.Fusion.SectorLatticeLimit
 import CftAnyons.Results.Fusion.SectorSchedule
 import CftAnyons.Results.Fusion.SectorSiteCode
 import CftAnyons.Results.Fusion.SectorStageTower
