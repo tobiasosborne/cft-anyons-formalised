@@ -213,7 +213,7 @@ theorem exists_isCompletelyRationalVacuumNet_multiplet (ι : Type) [Fintype ι] 
       IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
       (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) ∧
       A.HasUniqueVacuum ∧ A.IsDiffeomorphismCovariant := by
-  obtain ⟨u, R, hneg, hcont, hu, hrot, hRV, hRmul, hRloc, hRsum, hRfam, hRu⟩ :=
+  obtain ⟨u, R, hneg, hcont, hu, hrot, hRV, hRmul, hRloc, hRsum, hRfam, hRu, -⟩ :=
     exists_multiplet_symmetries ι
   obtain ⟨e, he⟩ := exists_hilbertBasis_multiplet ι
   have hV := isFermionicLocalisation_majoranaMultipletSpace ι
