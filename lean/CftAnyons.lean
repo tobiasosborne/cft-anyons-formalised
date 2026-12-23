@@ -129,6 +129,7 @@ import CftAnyons.Defs.LocalisedEndomorphism
 import CftAnyons.Defs.LocallyNormalFamily
 import CftAnyons.Defs.LogResolvent
 import CftAnyons.Defs.LowBand
+import CftAnyons.Defs.MajoranaRing
 import CftAnyons.Defs.MajoranaSpace
 import CftAnyons.Defs.MarkWave
 import CftAnyons.Defs.MarkWord
@@ -218,6 +219,7 @@ import CftAnyons.Defs.TransitionProfiles
 import CftAnyons.Defs.TrialTest
 import CftAnyons.Defs.TrivialMobiusNet
 import CftAnyons.Defs.TwistMatching
+import CftAnyons.Defs.TwoBranchSpace
 import CftAnyons.Defs.TwoCopyTransition
 import CftAnyons.Defs.TwoIntervalIndex
 import CftAnyons.Defs.TypeIFactor
@@ -593,6 +595,7 @@ import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.EvenDuality
 import CftAnyons.Results.Fermion.EvenExpectations
 import CftAnyons.Results.Fermion.EvenSplit
+import CftAnyons.Results.Fermion.FockIsometry
 import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.GradedTensorFock
@@ -993,6 +996,8 @@ import CftAnyons.Results.Nets.VacuumMoveDefect
 import CftAnyons.Results.Nets.VacuumMoveDefect.Sector
 import CftAnyons.Results.Nets.WindowLifts
 import CftAnyons.Results.Nets.WordFibres
+import CftAnyons.Results.Nets.TwoBranchNet
+import CftAnyons.Results.Nets.TwoBranchSpace
 import CftAnyons.Results.Reconstruction.DefectIdentities
 import CftAnyons.Results.Reconstruction.DetailNumberOperator
 import CftAnyons.Results.Reconstruction.DominationInequality
