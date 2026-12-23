@@ -1,0 +1,181 @@
+id = "ramond-multiplet-localisation"
+title = "On an arc several periodic fermions are a rotation of the antiperiodic ones, close to a complex linear one"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "2a9ec6eb5afa6b04282211b1a856424d783f7155b90f3bc315f39173b2947cfa"
+rows = []
+source_files = ["briefs/g17-multiplet-sectors.md"]
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.RamondMultipletLocalisation"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''Goal G17, stage 2, briefs/g17-multiplet-sectors.md, section 2. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. Statement approved by the advisor on 2026-12-23.
+Copy by copy the real isometry of ramond-local-equivalence.one_particle gives a map onto h₂ and ⌊n/2⌋ further modes. The further modes are absorbed: one absorption, hilbert-schmidt-absorption.absorption on h₂, with almost complex pairs of an arc that is disjoint from I (split-rotation.pairs).
+State of the Lean, 2026-12-23: the statements stand with `sorry` in the file of this module on the branch t3/ramond-multiplet; nothing is proved yet. The arcs of step 2 follow from two lemmas that are private in the file of ramond-local-equivalence, `exists_turns_of_notMem` and `exists_larger_turns`.'''
+
+[[input]]
+kind = "definition"
+ref = "ramond-frame"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "majorana-multiplet-space"
+
+[[input]]
+kind = "definition"
+ref = "ramond-cut"
+
+[[input]]
+kind = "module"
+name = "ramond_local_equivalence_one_particle"
+ref = "ramond-local-equivalence.one_particle"
+type = '''(I : ProperArc) {a : ℝ}
+    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ))) :
+    ∃ S : lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2,
+      (∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ y, IsRamondCut a x y → S x = y) ∧
+      ∀ (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)),
+        Summable fun i ↦ ‖S (e i) + Complex.I • S (Complex.I • e i)‖ ^ 2'''
+
+[[input]]
+kind = "module"
+name = "hilbert_schmidt_absorption_basis"
+ref = "hilbert-schmidt-absorption.basis"
+type = '''{ι κ h h₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [CompleteSpace h₂]
+    (e : HilbertBasis ι ℂ h) (e' : HilbertBasis κ ℂ h) (R : h →L[ℝ] h₂) :
+    ∑' i, ‖R (e i) + Complex.I • R (Complex.I • e i)‖ₑ ^ 2 =
+      ∑' k, ‖R (e' k) + Complex.I • R (Complex.I • e' k)‖ₑ ^ 2'''
+
+[[input]]
+kind = "module"
+name = "hilbert_schmidt_absorption_symm"
+ref = "hilbert-schmidt-absorption.symm"
+type = '''{ι κ h h₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    (e : HilbertBasis ι ℂ h) (e₂ : HilbertBasis κ ℂ h₂) (R : h ≃ₗᵢ[ℝ] h₂) :
+    ∑' k, ‖R.symm (e₂ k) + Complex.I • R.symm (Complex.I • e₂ k)‖ₑ ^ 2 =
+      ∑' i, ‖R (e i) + Complex.I • R (Complex.I • e i)‖ₑ ^ 2'''
+
+[[input]]
+kind = "module"
+name = "hilbert_schmidt_absorption_comp"
+ref = "hilbert-schmidt-absorption.comp"
+type = '''{ι κ h h₂ h₃ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup h₃] [InnerProductSpace ℂ h₃] [CompleteSpace h₃]
+    (e : HilbertBasis ι ℂ h) (e₂ : HilbertBasis κ ℂ h₂) (R : h →L[ℝ] h₂) (S : h₂ →L[ℝ] h₃)
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2)
+    (hS : Summable fun k ↦ ‖S (e₂ k) + Complex.I • S (Complex.I • e₂ k)‖ ^ 2) :
+    Summable fun i ↦ ‖S (R (e i)) + Complex.I • S (R (Complex.I • e i))‖ ^ 2'''
+
+[[input]]
+kind = "module"
+name = "hilbert_schmidt_absorption_absorption"
+ref = "hilbert-schmidt-absorption.absorption"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    (e : HilbertBasis ℕ ℂ h) (g g' : ℕ → h)
+    (hg : ∀ m n, (inner ℂ (g m) (g n)).re = if m = n then 1 else 0)
+    (hg' : ∀ m n, (inner ℂ (g' m) (g' n)).re = if m = n then 1 else 0)
+    (hgg' : ∀ m n, (inner ℂ (g m) (g' n)).re = 0)
+    (hJ : Summable fun n ↦ ‖Complex.I • g n - g' n‖ ^ 2) :
+    ∃ T : h ≃ₗᵢ[ℝ] WithLp 2 (h × h),
+      (∀ x, (∀ n, (inner ℂ (g n) x).re = 0 ∧ (inner ℂ (g' n) x).re = 0) →
+        T x = WithLp.toLp 2 (x, 0)) ∧
+      Summable fun n ↦ ‖T (e n) + Complex.I • T (Complex.I • e n)‖ ^ 2'''
+
+[[input]]
+kind = "module"
+name = "split_rotation_pairs"
+ref = "split-rotation.pairs"
+type = '''(K : ProperArc) {ε : ℝ} (hε : 0 < ε) :
+    ∃ g ∈ majoranaSpace (K : Set (OnePoint ℝ)), ∃ g' ∈ majoranaSpace (K : Set (OnePoint ℝ)),
+      ‖g‖ = 1 ∧ ‖g'‖ = 1 ∧ (inner ℂ g g').re = 0 ∧ ‖Complex.I • g - g'‖ < ε'''
+
+[[input]]
+kind = "module"
+name = "ramond_one_particle_cut"
+ref = "ramond-one-particle.cut"
+type = '''(a : ℝ) :
+    ∃ B : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2,
+      (∀ x y, IsRamondCut a x y ↔ B x = y) ∧ ∀ y : lp (fun _ : ℕ ↦ ℂ) 2, y ∈ Set.range B ↔ (y 0).im = 0'''
+
+[[input]]
+kind = "module"
+name = "majorana_multiplet_basis"
+ref = "majorana-multiplet.basis"
+type = '''(ι : Type*) [Fintype ι] [DecidableEq ι] :
+    ∃ e : HilbertBasis (ℕ × ι) ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2),
+      ∀ n i, e (n, i) = PiLp.single 2 i (lp.single 2 n 1 : lp (fun _ : ℕ ↦ ℂ) 2)'''
+
+[[input]]
+kind = "module"
+name = "ramond_frame_rules_extension"
+ref = "ramond-frame-rules.extension"
+type = '''{ι : Type} [Fintype ι]
+    {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B) :
+    ∃ R : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) ≃ₗᵢ[ℝ] WithLp 2 (EuclideanSpace ℂ (Fin (Fintype.card ι / 2)) × h),
+      (∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → R y = WithLp.toLp 2 (0, B y)) ∧
+      (∀ (κ : Type) (e : HilbertBasis κ ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)),
+        Summable fun k ↦ ‖R (e k) + Complex.I • R (Complex.I • e k)‖ ^ 2) ∧
+      ∀ (w : EuclideanSpace ℂ (Fin (Fintype.card ι / 2))) (v : h),
+        (∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → (inner ℂ (B y) v).re = 0) →
+          ∀ i, ∃ t : ℝ, (R.symm (WithLp.toLp 2 (w, v))) i = lp.single 2 0 (t * Complex.I)'''
+
+[[input]]
+kind = "module"
+name = "arc_lifts_exists_turn_arc"
+ref = "arc-lifts.exists_turn_arc"
+type = '''(I : ProperArc) :
+    ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), I = ProperArc.ofTurnIoo a b hab hb'''
+
+[[input]]
+kind = "module"
+name = "majorana_one_particle_mono"
+ref = "majorana-one-particle.mono"
+type = '''{S T : Set (OnePoint ℝ)} (h : (S \ T).Finite) : majoranaSpace S ≤ majoranaSpace T'''
+
+[[input]]
+kind = "module"
+name = "majorana_one_particle_arc_compl"
+ref = "majorana-one-particle.arc_compl"
+type = '''(I : ProperArc) :
+    (majoranaSpace (I : Set (OnePoint ℝ)))ᗮ = majoranaSpace (I.compl : Set (OnePoint ℝ))'''
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "real-orthocomplement"
+
+[[output]]
+name = "one_particle"
+lean = "CftAnyons.IsRamondFrame.exists_extension"
+type = '''{ι : Type} [Fintype ι]
+    {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [CompleteSpace h] [Nonempty ι] {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B) (I : ProperArc) {a : ℝ}
+    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ))) :
+    ∃ S : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) ≃ₗᵢ[ℝ] h,
+      (∀ x ∈ majoranaMultipletSpace ι I, ∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, IsRamondCut a (x i) (y i)) → S x = B y) ∧
+      ∀ (κ : Type) (e : HilbertBasis κ ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)),
+        Summable fun k ↦ ‖S (e k) + Complex.I • S (Complex.I • e k)‖ ^ 2'''
+statement = '''Let $\iota$ be a finite nonempty set and $B$ a frame of the periodic vectors of the fermions indexed by $\iota$ in a complex Hilbert space $h_2$ \dref{ramond-frame}. Let $I$ be a proper arc \dref{proper-circle-arc} and $a\in\RR$ with $\TurnPt{a}\notin I$ \dref{circle-turn-point}. There is a real-linear isometry $S$ of $\ell^2(\NN)^{\iota}$ onto $h_2$ such that $Sx=By$ for every $x\in\MultSp{\iota}{I}$ \dref{majorana-multiplet-space} with the periodic vectors $y_i$ of $x_i$ cut at $a$ \dref{ramond-cut}, and $\sum_k\norm{Se_k+\ii S(\ii e_k)}^2<\infty$ for every Hilbert basis $(e_k)$ of $\ell^2(\NN)^{\iota}$.'''
