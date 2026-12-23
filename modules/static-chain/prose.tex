@@ -1,0 +1,61 @@
+\modulehead{static-chain}{A chain of registers between neighbouring spins}
+
+Two neighbouring spins of a ring are pulled apart by $R-1$ registers. A register is empty or carries an excitation of a type $\alpha\in S$. The excitations hop with the Dirichlet
+Laplacian of the path of $R-1$ sites. A spin creates and annihilates them at the two ends next to it. In second order an excitation runs from one end to the other, with the amplitude $1/R$ of the
+inverse Laplacian, and this gives back the coupling of the two spins. All other second-order terms are cancelled by a term on the spins alone.
+
+\paragraph{Setting.} Let $n\ge2$, $X\ne\emptyset$ and $S$ finite sets, $P_\alpha,Q_\alpha$ Hermitian, $L$ their cyclic pair energy (\dref{cyclic-pair-energy}) on $H=\ell^2(\Zmod n\to X)$, and
+$e_0\in\RR$ such that $L-e_0\one$ is nonnegative with nonzero kernel, so $e_0$ is the least eigenvalue of $L$. Put
+$\kappa=\sum_\alpha(\norm{P_\alpha}+\norm{Q_\alpha}+\norm{P_\alpha}^2+\norm{Q_\alpha}^2)$. Let $R_0$ be an integer with $R_0\ge\max(4,n\kappa,\abs{e_0})$, and let $R\ge R_0$. Write $t=R^{-16}$ and
+$g=R^{-2}$, let $E$ be the word space of $nR$ letters (\dref{chain-word-space}), $J\colon H\to E$ the insertion of empty registers (\dref{chain-insertion}) and $h$ the chain Hamiltonian
+(\dref{chain-hamiltonian}).
+
+For a matrix $a$ on one letter and a site $j$ let $a^{(j)}$ be the operator that acts by $a$ on the letter $j$ of a word. The map $a\mapsto a^{(j)}$ is linear, multiplicative, unital and respects adjoints. It does not
+increase the norm, because the word space is an orthogonal sum of copies of the one-letter space on which $a^{(j)}$ acts as $a$. Operators at different sites commute. If $j\ne j'$, then
+$a^{(j)}b^{(j')}$ has the matrix of \dref{pair-placement}. For $n\ge2$ the sites $k$ and $k+1$ of $\Zmod n$ differ, so $L=\sum_{k,\alpha}P_\alpha^{(k)}Q_\alpha^{(k+1)}$. This includes $n=2$, where the two
+bonds $0\to1$ and $1\to0$ join the same two spins. They have different registers in the chain.
+
+The sites of the chain are $kR+i$ with $k\in\Zmod n$ and $0\le i<R$, and the site after $kR+R-1$ is $(k+1)R$, also across the seam. Let $a_{k,i,\alpha}$ for $1\le i\le R-1$ be the operator at $kR+i$ that turns the
+excitation $\alpha$ into the empty letter and kills all other letters, and $x_{k,i,\alpha}=a_{k,i,\alpha}+\adj{a_{k,i,\alpha}}$. Let $p_{k,\alpha}$ act as $P_\alpha$ on a spin letter at $kR$ and as zero on the other letters
+there, and $q_{k,\alpha}$ in the same way with $Q_\alpha$ at $(k+1)R$.
+
+\paragraph{The Hamiltonian in these terms.} The matrices of \dref{chain-site-matrix} and \dref{chain-bond-matrix} have the input as first index, and \dref{chain-placement} transposes them. The entry from the spin $x$ to
+the spin $y$ is $P_\alpha(y,x)$, so the placed operator acts on the spin by $P_\alpha$ and not by its transpose. The bond at $i=0$ gives $t\sqrt{R/2}\sum_\alpha p_{k,\alpha}x_{k,1,\alpha}$, the bond at $i=R-1$ gives
+$-t\sqrt{R/2}\sum_\alpha x_{k,R-1,\alpha}q_{k,\alpha}$, the bonds between them hop with amplitude $-1$, and an excitation costs $2$. Hence $h=R^{32}(D+tV+t^2W)$ with $D=T+R^4C$,
+\[ T=\sum_{k,\alpha}\Bigl(2\sum_{i=1}^{R-1}\adj{a_{k,i,\alpha}}a_{k,i,\alpha}-\sum_{i=1}^{R-2}(\adj{a_{k,i,\alpha}}a_{k,i+1,\alpha}+\adj{a_{k,i+1,\alpha}}a_{k,i,\alpha})\Bigr), \]
+\[ V=\sqrt{R/2}\sum_{k,\alpha}(p_{k,\alpha}x_{k,1,\alpha}-q_{k,\alpha}x_{k,R-1,\alpha}),\qquad W=\frac{R-1}2\sum_{k,\alpha}(p_{k,\alpha}^2+q_{k,\alpha}^2), \]
+where $C$ counts the letters that are not allowed (\dref{allowed-chain-letter}). In $W$ the squares of $Q_\alpha$ at the site $kR$ were moved to $(k+1)R$ by a shift of $k$. These identities hold on the whole word space,
+also on words with letters that are not allowed. So the cost of these letters can be counted as a part of the unperturbed operator $D$, and the word space need not be split.
+
+\paragraph{The unperturbed operator.} A word in the range of $J$ has only empty registers, so all $a_{k,i,\alpha}$ kill it, and all its letters are allowed. So $DJ=0$. We claim that $\RePart\ip y{Dy}\ge g\norm y^2$ for
+$y\perp\ran J$. Let $v_0=v_R=0$ and $v_1,\dots,v_{R-1}$ be vectors. Expanding squares,
+\[ 2\sum_{i=1}^{R-1}\norm{v_i}^2-2\sum_{i=1}^{R-2}\RePart\ip{v_i}{v_{i+1}}=\sum_{i=1}^R\norm{v_i-v_{i-1}}^2. \]
+Since $v_i=\sum_{l\le i}(v_l-v_{l-1})$, the Cauchy--Schwarz inequality bounds $\norm{v_i}^2$ by $R$ times the right side, and $\sum_i\norm{v_i}^2$ by $R^2$ times the right side. With $v_i=a_{k,i,\alpha}y$ and a sum over $k$ and
+$\alpha$ this gives $\ip y{Ty}\ge R^{-2}\sum_{k,i,\alpha}\norm{a_{k,i,\alpha}y}^2$. If $y=\sum_wy_we_w$, the last sum is $\sum_wm(w)\abs{y_w}^2$, where $m(w)$ is the number of excitations of $w$ at sites $kR+i$, $i\ne0$. A
+word without such excitations and without letters that are not allowed has spins at the sites $kR$ and empty registers elsewhere, so $J$ maps a basis vector to it, and $y_w=0$. For all other words
+$R^{-2}m(w)+R^4c(w)\ge R^{-2}$, where $c(w)$ is the number of letters that are not allowed. The claim follows.
+
+\paragraph{The perturbation.} $D$, $V$ and $W$ are self-adjoint, as $P_\alpha$, $Q_\alpha$ are Hermitian and operators at different sites commute. Since $\norm{x_{k,i,\alpha}}\le1$ and $n\kappa\le R$,
+$\norm V\le\sqrt{R/2}\,R\le R^2$ and $\norm W\le\frac{R-1}2R\le R^2$.
+
+The operators satisfy $p_{k,\alpha}J=JP_\alpha^{(k)}$, $q_{k,\alpha}J=JQ_\alpha^{(k+1)}$, $a_{k,i,\alpha}J=0$, and $a_{k,i,\alpha}\adj{a_{l,m,\beta}}J$ is $J$ if $(k,i,\alpha)=(l,m,\beta)$ and $0$ otherwise. So
+\[ VJ=\sqrt{R/2}\sum_{k,\alpha}(\adj{a_{k,1,\alpha}}JP_\alpha^{(k)}-\adj{a_{k,R-1,\alpha}}JQ_\alpha^{(k+1)}). \]
+On one excitation $T$ is the matrix $2\one$ minus the adjacency matrix of the path $1,\dots,R-1$. The vector $u_i=1-\frac iR$ is affine with $u_0=1$ and $u_R=0$, so this matrix sends it to the first unit vector. It sends
+$u_i=\frac iR$ to the last one. Therefore
+\[ G=\sqrt{R/2}\sum_{k,\alpha}\sum_{i=1}^{R-1}\adj{a_{k,i,\alpha}}J\Bigl(\bigl(1-\tfrac iR\bigr)P_\alpha^{(k)}-\tfrac iRQ_\alpha^{(k+1)}\Bigr) \]
+satisfies $TG=VJ$. One excitation at a register is an allowed letter, so $CG=0$ and $DG=VJ$. Also $\adj J\adj{a_{k,i,\alpha}}=\adj{(a_{k,i,\alpha}J)}=0$, so $\adj JG=0$ and $\adj JVJ=0$. In $\adj JVG=\adj{(VJ)}G$ only equal registers and
+types meet. With $P=P_\alpha^{(k)}$ and $Q=Q_\alpha^{(k+1)}$ the summand of $k$, $\alpha$ is
+\[ \frac R2\Bigl(P\bigl(\tfrac{R-1}RP-\tfrac1RQ\bigr)-Q\bigl(\tfrac1RP-\tfrac{R-1}RQ\bigr)\Bigr)=\frac{R-1}2(P^2+Q^2)-PQ, \]
+because $PQ=QP$. The squares are the summand of $\adj JWJ$. So $\adj J(WJ-VG)=\sum_{k,\alpha}P_\alpha^{(k)}Q_\alpha^{(k+1)}=L$.
+
+\paragraph{The band.} Apply \mref{bottom-band.main} with $r=\frac1{16}R^{-4}$ and $k=2$. Its condition holds, since $r\norm V+r^2\norm W\le\frac1{16}R^{-2}+\frac1{256}R^{-6}\le\frac18R^{-2}$, and $t\le\frac r2$ as $R^{12}\ge32$. The
+coefficients are $F_0=0$, $F_1=\adj JVJ=0$ and $F_2=\adj J(WJ-VG)=L$. So there is an isometry $B\colon H\to E$ (\dref{band-approximation}) with a range that is invariant under $D+tV+t^2W$, with $\norm{B-J}\le2t/r=32R^{-12}$, with
+compression $t^2L$ up to $2g(t/r)^3=8192R^{-38}$, and with energies at least $\frac78R^{-2}$ on $\orth{(\ran B)}$. Multiply by $R^{32}=t^{-2}$: the range of $B$ is invariant under $h$, $\norm{\adj BhB-L}\le\delta$ with
+$\delta=8192R^{-6}$, and $\RePart\ip y{hy}\ge\frac78R^{30}\norm y^2$ for $y\in\orth{(\ran B)}$.
+
+\paragraph{The subtraction.} Let $e$ be the least eigenvalue of the self-adjoint operator $h$ on $E\ne0$ (\tref{mathlib-selfadjoint-eigenbasis}). Then $h-e\one\ge0$ (\dref{loewner-order}) with nonzero kernel. A unit vector $\psi$ with
+$L\psi=e_0\psi$ gives $e\le\ip{B\psi}{hB\psi}\le e_0+\delta$. Conversely let $\phi$ be a unit vector with $h\phi=e\phi$ and write $\phi=Bz+y$ with $y\in\orth{(\ran B)}$. The range of $B$ is invariant and $h$ self-adjoint, so the mixed terms
+vanish and
+\[ e=\ip z{\adj BhBz}+\ip y{hy}\ge(e_0-\delta)\norm z^2+\tfrac78R^{30}\norm y^2\ge e_0-\delta, \]
+since $\frac78R^{30}\ge R\ge\abs{e_0}$. So $\abs{e-e_0}\le\delta$, whatever the sign of $e_0$. The compression of $h-e\one$ differs from $L-e_0\one$ by at most $2\delta=16384R^{-6}$. Finally $\delta\le2$ for $R\ge4$, so
+$e\le R+2\le2R\le\frac18R^{30}$, and on $\orth{(\ran B)}$ the energies of $h-e\one$ are at least $\frac78R^{30}-\frac18R^{30}=\frac34R^{30}$. This is the claim.
