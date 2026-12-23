@@ -492,6 +492,8 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
 time width, ring heat and lattice limit, *sectors* the assembly of T and its application to the fermion, *fock* `majorana-diffeo-covariance`, *law* a study
 of the next goals (`audits/2026-12-23-next-goals.md`). An independent audit of the statement of T runs (`audits/2026-12-23-theorem-t-statement.md`).
 09:20: six more goals run, with rulings in `briefs/goals-2026-12-23.md`: *law* the headline theorem for conformal nets in the usual definition, *limit* L83, *star* the critical Ising ring, *multiplet* n real fermions, *sectors* V2, *index* the index and the number of sectors.
+10:24: **theorem T (`uniform-inverse-sectors`) and `majorana-sectors-realised` are verified** (bb2525d0; axioms checked on main by the advisor: propext, Classical.choice, Quot.sound). What may be said of T stands in the notes of its module.
+New goals: *fock* G10 (fixed points of a finite group), *law* G11 (conformal weight of a sector with a representation of the universal cover), *sectors* G12 (a sector of spin 1/16 of the even part of one real fermion).
 
 **State from which it goes on. Work stopped on 2026-12-22 at 22:28 (Tobias).** The machine was shut down during the last merges; they ran again on the morning
 of 2026-12-23 and nothing was lost. No worker runs. The branches below have no worktree; `scripts/regmerge.sh` needs one.
@@ -499,7 +501,7 @@ of 2026-12-23 and nothing was lost. No worker runs. The branches below have no w
 - **Verified in the last merges:** `sector-tower-vacuum`, `sector-interval-algebras` (tranche J complete), `sector-clock-form`, `sector-schedule`,
   `sector-site-code`, `sector-spin-heat`, and the odd part of the fermion: `odd-part-rules`, `majorana-odd-sector`, `minus-one-matching`,
   `graded-minus-one-puncture`.
-- **Theorem T (`uniform-inverse-sectors`) is accepted on paper and NOT proved in Lean.** Five modules below it are open, and
+- *(State of 2026-12-22, superseded: T is verified since 2026-12-23, 10:24, bb2525d0.)* Theorem T (`uniform-inverse-sectors`) was accepted on paper and not proved in Lean. Five modules below it were open, and
   `sector-time-width`, which T does not use. The order:
 
   | Step | Module | Branch (on origin) | What is missing |
@@ -514,7 +516,8 @@ of 2026-12-23 and nothing was lost. No worker runs. The branches below have no w
 
   Then an independent audit of the statement of T, and its application to the fermion with its odd part. First elaborate that application with `sorry`
   for T: so far the fit of the hypotheses is checked on paper only.
-- **Not started:** `majorana-diffeo-covariance` (plan and conditions in its folder). Until it is verified, do not call the fermion net a conformal net.
+- **`majorana-diffeo-covariance` is verified** (2026-12-23, merge 7e48e4a8). The even part of the real free fermion has a unique vacuum and is diffeomorphism covariant
+  (`diffeomorphism-covariant-net`), so it may be called a conformal net. Still not proved: a central charge, the value of the index, any comparison with a Virasoro net.
 - **Two lessons for Lean workers.** `lake.sh env lean FILE` does not set the options of the project and accepts files that the build rejects; only
   `lake.sh build` of the module counts. And run `python3 scripts/db.py check` on the branch before the gate: it finds a forbidden import first.
 - Before new work: read the live quota (`pace.py` reads a stale cache), and start the watch on the merge queue.

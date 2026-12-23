@@ -1,0 +1,64 @@
+# The modes of one real fermion and their quadratic operators (goal G13 of briefs/goals-2026-12-23.md; the
+# integer modes are used by goal G12). Approved by the advisor on 2026-12-23 after an independent reading,
+# audits/2026-12-23-fermion-virasoro-definitions.md. Orchestrator: arcs.
+
+[[definition]]
+id = "fermion-modes"
+term = "modes of one real fermion"
+statement = '''Let $V$ be a complex vector space and $\varepsilon\in\ZZ$. Linear maps $\psi_k\colon V\to V$, $k\in\ZZ$, are the modes of one real fermion with the energies $k+\varepsilon/2$ if $\psi_j\psi_k+\psi_k\psi_j=\kron{j+k+\varepsilon}{0}\,\one$ for all $j,k\in\ZZ$, and if for every $v\in V$ there is $N\in\ZZ$ with $\psi_kv=0$ for all $k\ge N$.'''
+notes = '''Goals G13 and G12. The mode ψ_k lowers the energy by r = k + ε/2, and the relation says {ψ_r, ψ_s} = δ_{r+s,0}. ε = 1 gives half-integer energies (Neveu–Schwarz), ε = 0 integer energies (Ramond); then ψ_0² = 1/2 follows. Only the parity of ε matters: ψ'_k = ψ_{k+1} belongs to ε + 2. The integer index avoids a type of half-integers.
+The second condition makes every quadratic sum below finite on every vector, so V needs no norm. It is not a condition on the size of V: V need not be irreducible, and V = 0 satisfies it. The bounded modes of a Fock representation satisfy it on finite-mode-space only.
+Adjoints are no part of the definition. A module that needs ⟨ψ_k v, w⟩ = ⟨v, ψ_{-k-ε} w⟩ states it as a hypothesis.'''
+lean = "CftAnyons.IsFermionModes"
+lean_status = "project"
+uses = ["integers", "one", "kronecker"]
+lean_form = '''structure IsFermionModes (ε : ℤ) (ψ : ℤ → Module.End ℂ V) : Prop where
+  anticomm : ∀ j k : ℤ, ψ j * ψ k + ψ k * ψ j = if j + k + ε = 0 then 1 else 0
+  eventually_zero : ∀ v : V, ∃ N : ℤ, ∀ k : ℤ, N ≤ k → ψ k v = 0'''
+
+[[definition]]
+id = "fermion-virasoro-operators"
+term = "Virasoro operators of the modes of one real fermion"
+statement = '''Let $\psi_k$, $k\in\ZZ$, be the modes of one real fermion with the energies $k+\varepsilon/2$ on $V$ \dref{fermion-modes}. For $n\in\ZZ$ the operator $L_n\colon V\to V$ is given on every $v\in V$ by the finite sum $L_nv=\sum_{k\in\ZZ,\,2k+\varepsilon>n}\frac{2k+\varepsilon-n}{2}\,\psi_{n-\varepsilon-k}\psi_kv$, with the additional term $\frac1{16}v$ if $n=0$ and $\varepsilon$ is even.'''
+notes = '''Goals G13 and G12. With r = k + ε/2 the term is (r − n/2) ψ_{n−r} ψ_r, summed over r > n/2. This is ½ ∑_r (r − n/2) :ψ_{n−r} ψ_r: with the sum over all r: r ↦ n − r changes the sign of the weight and of the ordered product, so both halves are equal, and the term r = n/2 has weight zero. The order of the two modes matters only for n = 0, where the annihilation operator stands on the right.
+The weight r − n/2 is the antisymmetric choice. In the sum over all r the weight r + const gives the same operator for n ≠ 0; in the sum over r > n/2 it does not. All r of L_0 are positive, so L_0 = ∑_{r>0} r ψ_{−r} ψ_r for odd ε.
+The constant 1/16 is not a convention: for V ≠ 0 the relation [L_1, L_{−1}] = 2 L_0 holds with this constant and with no other. The first half is part of fermion-virasoro.relations, the second follows from it at once. The name of the operators is justified by the same output: they satisfy virasoro-relations with the central element 1/2.
+The operators belong to one real fermion. For several fermions the sums over the fermions are used (fermion-virasoro.sum). The operators say nothing on a net of algebras.
+The formulas were tested in exact arithmetic on a truncated Fock space for both parities of ε (2026-12-23).'''
+lean = "CftAnyons.IsFermionModes.virasoro"
+lean_status = "project"
+uses = ["fermion-modes", "integers"]
+lean_form = '''noncomputable def IsFermionModes.virasoro (hψ : IsFermionModes ε ψ) (n : ℤ) : Module.End ℂ V where
+  toFun v := (∑ᶠ k : ℤ, if n < 2 * k + ε then
+      (((2 * k + ε - n : ℤ) : ℂ) / 2) • ψ (n - ε - k) (ψ k v) else 0) +
+    (if n = 0 ∧ Even ε then (16 : ℂ)⁻¹ else 0) • v
+  map_add' := _
+  map_smul' := _'''
+
+[[definition]]
+id = "field-mode"
+term = "half-integer modes of a real-linear field"
+statement = '''Let $c\colon h\to\BH{F}$ be a real-linear map and $e_0,e_1,\dots\in h$. The modes $\psi_k\in\BH{F}$, $k\in\ZZ$, of $c$ along the sequence are $\psi_n=a(e_n)$ and $\psi_{-n-1}=a^*(e_n)$ for $n\in\NN$, where $a(f)$ is the annihilation part \dref{field-annihilation} and $a^*(f)$ the creation part \dref{field-creation} of $c$ at $f$.'''
+notes = '''Goal G13. Meant for a Fock representation (fock-representation) and a Hilbert basis e, where e_n has the energy n + 1/2. Then ψ_k lowers the energy by k + 1/2, and on finite-mode-space these are the modes of fermion-modes with ε = 1 (fock-modes.modes). For the fermion on the circle e_n is the unit vector δ_n of ℓ²(ℕ), whose energy is n + 1/2 by spinor-mobius.exists.
+The modes for integer energies have a zero mode and are not of this form.'''
+lean = "CftAnyons.fieldMode"
+lean_status = "project"
+uses = ["field-annihilation", "field-creation", "integers", "naturals", "bounded-operators"]
+lean_form = '''noncomputable def fieldMode (c : h →ₗ[ℝ] (F →L[ℂ] F)) (e : ℕ → h) : ℤ → (F →L[ℂ] F)
+  | Int.ofNat n => fieldAnnihilation c (e n)
+  | Int.negSucc n => fieldCreation c (e n)'''
+
+[[definition]]
+id = "finite-mode-space"
+term = "space of the vectors with finitely many modes"
+statement = '''Let $\psi_k\in\BH{F}$, $k\in\ZZ$. The space of the vectors with finitely many modes is the subspace of all $v\in F$ for which there is $N\in\ZZ$ with $\psi_kv=0$ for all $k\ge N$.'''
+notes = '''Goals G13 and G12. For the modes of a Fock representation along a Hilbert basis e (field-mode) it is the algebraic span of the vectors a*(e_{n_1})⋯a*(e_{n_m})Ω, the vectors of finite energy, and it is dense (fock-modes). It depends on the basis e. It is not closed.
+It is the largest subspace on which the second condition of fermion-modes holds.'''
+lean = "CftAnyons.finiteModeSpace"
+lean_status = "project"
+uses = ["integers", "bounded-operators"]
+lean_form = '''def finiteModeSpace (ψ : ℤ → F →L[ℂ] F) : Submodule ℂ F where
+  carrier := {v | ∃ N : ℤ, ∀ k : ℤ, N ≤ k → ψ k v = 0}
+  zero_mem' := _
+  add_mem' := _
+  smul_mem' := _'''

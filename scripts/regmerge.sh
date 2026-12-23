@@ -14,10 +14,27 @@ W=$(git -C "$ROOT" worktree list | awk -v b="[$branch]" '$3==b {print $1}')
 # Before the lock: bring the branch up to the last pushed main and build it in its worktree, among the workers' builds.
 # So a branch that does not build blocks nobody, and under the lock only what landed meanwhile is compiled.
 PREMERGE_REF=origin/main "$ROOT/scripts/premerge.sh" "$branch" || { echo "premerge failed, nothing merged"; exit 1; }
+mkdir -p "$W/lean/scratch"
 (cd "$W/lean" && scripts/lake.sh build > "$W/lean/scratch/prebuild.log" 2>&1) \
   || { echo "the branch does not build, see $W/lean/scratch/prebuild.log"; exit 1; }
 # One lock from here to the landing, so main cannot move between the last merge of main into the branch and
 # the merge of the branch. Several orchestrators share the checkout.
+# With several branches ready, whoever gets the merge lock merges all of them in one group, see scripts/train.py. So
+# this branch may be on main already when the lock comes. CFTAF_ALONE=1 keeps a branch out of groups.
+exec {mfd}>"$ROOT/.git/merge.lock"
+if [ "${CFTAF_ALONE:-0}" != 1 ]; then
+  ticket=$(TRAIN_PID=$$ python3 -B "$ROOT/scripts/train.py" ticket "$branch" "$sha" "$CHECKER" "$by" "$@")
+  # Until we have the lock, or until another group has taken this branch and written the result.
+  flock -n "$mfd" || { echo "regmerge.sh: waiting for the merge lock"; until [ -e "$ticket/result" ] || flock -w 5 "$mfd"; do :; done; }
+  rc=0; CFTAF_LOCKED=1 python3 -B "$ROOT/scripts/train.py" run "$ticket" || rc=$?
+  [ "$rc" != 0 ] || exit 0
+  [ "$rc" != 3 ] || { echo "gate failed, nothing merged"; exit 1; }
+  [ "$rc" = 2 ] || echo "train.py failed, $branch goes alone"
+  rm -rf "$ticket"
+fi
+# Alone: the landing lock from here to the landing, so main cannot move between the last merge of main into the
+# branch and the merge of the branch.
+flock "$mfd"
 exec {fd}>"$ROOT/.git/land.lock"
 flock -n "$fd" || { echo "regmerge.sh: waiting for the lock"; flock "$fd"; }
 export CFTAF_LOCKED=1
@@ -37,7 +54,8 @@ line = f'statements_checked = "{checker}, {today}, {sha}"'
 if re.search(r"^statements_checked = .*$", t, flags=re.M):
     t = re.sub(r"^statements_checked = .*$", line, t, count=1, flags=re.M)
 else:
-    t = re.sub(r"^(reviewer = .*)$", r"\1\n" + line, t, count=1, flags=re.M)
+    after = r"^(reviewer = .*)$" if re.search(r"^reviewer = ", t, flags=re.M) else r'^(status = "verified")$'
+    t = re.sub(after, r"\1\n" + line, t, count=1, flags=re.M)
 assert line in t, f"{mid}: could not place statements_checked"
 p.write_text(t)
 PY

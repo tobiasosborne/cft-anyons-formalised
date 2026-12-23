@@ -1,20 +1,22 @@
 id = "majorana-ring-net"
-title = "The lattice algebras of an arc of the critical Ising ring converge to the algebra of the arc"
+title = "The lattice algebras of an arc of the critical Majorana ring converge to the algebra of the arc"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "verified"
+accepted_sha256 = "7d476ba64b76f51dffb81914ae14202851ac741b5c359384a2bf72fe619daa7c"
 rows = ["F5"]
 source_files = ["research/ising-limit.md", "research/reviews/ising-limit.md"]
 source_commit = "d0661a7"
 lean_module = "CftAnyons.Results.Nets.MajoranaRingNet"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "Claude Opus 5.6 (xhigh)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, ace1a38c"
 notes = '''F5.6 in the form of G3 (c), for even algebras on the even part. weak is new and uses Haag duality of the limit; the source claims no duality. The argument is NOT that of the source, so it gets a normal review.
-limits, from left to right. Let f_1,…,f_{2k} be in the space of I and g_{i,r} their lattice vectors (sampled-fields.dense). The even word in c_r(g_{i,r}) is the compression of the even word P_r in c(w_r g_{i,r}), since V_r intertwines, and P_r tends in norm to the word P in c(f_i) because ‖c(f)‖ = ‖f‖. So V_r A_r V_r† → P strongly with the adjoints, since V_r V_r† → 1 strongly, and limsup ‖A_r‖ ≤ ‖P‖; rescale to get ‖A_r‖ ≤ ‖P‖.
-The even words span a *-algebra whose weak closure is the algebra of I. Kaplansky for the self-adjoint and the anti-self-adjoint part of T gives a sequence of norm at most 2‖T‖ that converges strongly* to T, as H is separable, and a diagonal sequence finishes. T = 0 is trivial. The factor 2 only avoids a matrix trick.
+limits, from left to right. The operators on H with lattice approximants (X_r in the algebra of the sites of I and Q_r on H with V_r X_r = Q_r V_r and V_r X_r† = Q_r† V_r, and Q_r → P in norm) form a unital *-algebra that contains the generators, by sampled-fields.dense and ‖c(f)‖ = ‖f‖. V_r V_r† → 1 strongly, which also shows that H is separable. Kaplansky for the norm closure, for the self-adjoint and the anti-self-adjoint part of T, gives the bound 2‖T‖; the factor 2 only avoids a matrix trick. A_r = 0 is allowed at early stages.
 From right to left, and weak: let f, g be in the space of the complementary arc and g_r, h_r their lattice vectors, which are combinations of sites in that arc. The lattice algebras of disjoint sets of sites commute, so A_r commutes with the pair c_r(g_r)c_r(h_r). In the limit T commutes with the pair c(f)c(g): the weak limit of A_r times a strongly* convergent bounded sequence is the product.
 So T lies in the commutant of the algebra of the complementary arc, which is the algebra of I by two-branch-net.net (Haag duality).
-limits speaks of all r; at a stage where I contains fewer than two sites the lattice algebra consists of scalars.'''
+limits speaks of all r; at a stage where I contains fewer than two sites the lattice algebra consists of scalars.
+Titles only, 2026-12-23: the ring is called the critical Majorana ring. Its even part with this seam is one of the two spin-flip sectors of the periodic critical Ising chain, not the whole chain (audits/2026-12-23-library.md, A1).'''
 
 [[input]]
 kind = "module"
@@ -35,22 +37,6 @@ type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [Comple
     ∃ B : CircleNet H, (∀ I, B.algebras I = evenAlgebra c j (twoBranchSpace I)) ∧ j B.vacuum = Ω ∧
       B.IsHaagDual ∧ B.HasCyclicSeparatingVacuum ∧ B.IsInnerContinuous ∧
       ∀ I, ∃ a ∈ B.algebras I, ∃ b ∈ B.algebras I, ¬ Commute a b'''
-
-[[input]]
-kind = "module"
-name = "basis"
-ref = "fock-isometry.basis"
-type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {ι : Type*} [LinearOrder ι]
-    (e : HilbertBasis ι ℂ h) :
-    ∃ b : HilbertBasis (Finset ι) ℂ F,
-      (∀ S, b S = ((S.sort (· ≤ ·)).map fun i ↦ fieldCreation c (e i)).prod Ω) ∧
-      (∀ S i, fieldCreation c (e i) (fieldAnnihilation c (e i) (b S)) = if i ∈ S then b S else 0) ∧
-      ∀ {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
-          (Even S.card → b S ∈ Set.range j) ∧
-          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)'''
 
 [[input]]
 kind = "module"
@@ -122,15 +108,6 @@ type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f : h) :
     ‖c f‖ = ‖f‖'''
-
-[[input]]
-kind = "module"
-name = "anticommutator"
-ref = "fock-representation-rules.anticommutator"
-type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f g : h) :
-    c f * c g + c g * c f = ((2 * (inner ℂ f g).re : ℝ) : ℂ) • 1'''
 
 [[input]]
 kind = "module"

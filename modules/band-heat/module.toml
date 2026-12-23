@@ -1,0 +1,73 @@
+id = "band-heat"
+title = "Heat and real time of a band approximation"
+kind = "lemma"
+strand = "limits"
+status = "verified"
+accepted_sha256 = "46d0289a3f944df3615302a900fd7ffa9c7c4dd88e42e413feef4914fe435fc0"
+rows = ["A21"]
+source_files = ["research/static-tower.md", "research/reviews/static-tower.md"]
+source_commit = "ef53f4f"
+lean_module = "CftAnyons.Results.Limits.BandHeat"
+prover = "Claude Opus 5.6 (high)"
+review_waived = "briefs/goals-2026-12-23.md @ 9c61297c"
+reviewer = ""
+statements_checked = "Claude Opus 5.6, 2026-12-23, 659cc818"
+notes = '''A21 §1 step 1. The source takes the supremum over 1/T ≤ s ≤ T; here the bound is stated at every time t ≥ 0 with its own constants, which is stronger. The source has g > 0; the sign of g is not used, so it is no hypothesis.'''
+
+[[input]]
+kind = "definition"
+ref = "band-approximation"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "module"
+name = "band_heat"
+ref = "effective-heat.heat_bound"
+type = "traceNorm (exp (-t • T) - D ∘L exp (-t • K₀) ∘L D†) ≤ (finrank H - finrank K) * Real.exp (-t * lam) + (t * ε * Real.exp (t * (κ / 2 + ε)) + 2 * η * Real.exp (t * κ / 2)) * (Tr (exp (-(t / 2) • K₀))).re"
+
+[[input]]
+kind = "module"
+name = "band_evolution"
+ref = "effective-heat.evolution_bound"
+type = "‖exp ((-t * I) • T) ∘L D - D ∘L exp ((-t * I) • K₀)‖ ≤ 2 * η + |t| * ε"
+
+[[input]]
+kind = "module"
+name = "xtnorm_norm"
+ref = "extended-trace-norm.norm"
+type = "extendedTraceNorm (S + T) ≤ extendedTraceNorm S + extendedTraceNorm T"
+
+[[input]]
+kind = "module"
+name = "xtnorm_finite_rank"
+ref = "extended-trace-norm.finite_rank"
+type = "extendedTraceNorm T ≤ finrank (range T) * ‖T‖ₑ"
+
+[[input]]
+kind = "module"
+name = "xtnorm_finite_dim"
+ref = "extended-trace-norm.finite_dim"
+type = "extendedTraceNorm X = ENNReal.ofReal (traceNorm X)"
+
+[[output]]
+name = "main"
+type = '''{X E : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X] [FiniteDimensional ℂ X] [CompleteSpace X] [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [CompleteSpace E] {h : E →L[ℂ] E} {K : X →L[ℂ] X} {J : X →ₗᵢ[ℂ] E} {p q g : ℝ} (hB : IsBandApproximation h K J.toContinuousLinearMap p q g) (hh : 0 ≤ h) (hK : 0 ≤ K) : (∀ t : ℝ, 0 ≤ t → extendedTraceNorm (exp ((-t : ℂ) • h) - J.toContinuousLinearMap ∘L exp ((-t : ℂ) • K) ∘L adjoint J.toContinuousLinearMap) ≤ ENNReal.ofReal (Module.finrank ℂ X * (t * q + 2 * p) + Module.finrank ℂ E * Real.exp (-(t * g)))) ∧ ∀ t : ℝ, ‖exp (((t : ℂ) * Complex.I) • h) ∘L J.toContinuousLinearMap - J.toContinuousLinearMap ∘L exp (((t : ℂ) * Complex.I) • K)‖ ≤ |t| * q + 2 * p'''
+statement = '''Let $X$, $E$ be finite-dimensional complex Hilbert spaces of dimensions $d_X$, $d_E$, $J\colon X\to E$ an isometry, $0\le h\in\BH E$ and $0\le K\in\BH X$, and let $h$ have the energy $K$ as a band (\dref{band-approximation}) with comparison map $J$, errors $p$, $q$ and energies at least $g\in\RR$ off the band. For $t\ge0$
+\[ \xtnorm{\ee^{-th}-J\ee^{-tK}\adj J}\le d_X(tq+2p)+d_E\ee^{-tg}, \]
+and for every real $t$, $\norm{\ee^{\ii th}J-J\ee^{\ii tK}}\le|t|q+2p$.'''
+lean = "CftAnyons.IsBandApproximation.heat"

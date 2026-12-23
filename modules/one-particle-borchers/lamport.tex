@@ -1,0 +1,174 @@
+\modulehead{one-particle-borchers}{The one-particle theorem of Borchers}
+\begin{statement}
+\textbf{main.} Let $H$ be a complex Hilbert space. Let $(T(a))_{a\in\RR}$ in $\BH{H}$ have a contractive extension to the upper
+half-plane \dref{upper-extension} and satisfy $T(-a)=\adj{T(a)}$ for all $a\in\RR$. Let $K$ be a standard subspace of $H$
+\dref{standard-subspace} with $T(a)x\in K$ for all $a\ge0$ and $x\in K$. For all $t,a\in\RR$,
+$\ModUn{K}{t}T(a)\ModUn{K}{-t}=T(\ee^{-2\pi t}a)$ \dref{modular-unitary}.
+\end{statement}
+
+\begin{proof}
+Conventions. Let $H$, $T$ and $K$ be as in the statement. Let $S(z)\in\BH{H}$, $z\in\CC$, be as in \dref{upper-extension}: $S(a)=T(a)$
+for real $a$, $\norm{S(z)}\le1$ for $\ImPart z\ge0$, and for every $\xi\in H$ the function $z\mapsto S(z)\xi$ is continuous for
+$\ImPart z\ge0$ and holomorphic for $\ImPart z>0$. Let $D(t)=\ModUn{K}{t}$ for $t\in\RR$. Let $\Sigma$ be the closed strip
+$0\le\ImPart z\le\frac12$ and $\Sigma^\circ$ the open strip $0<\ImPart z<\frac12$. For a complex Hilbert space $V$ let $\Phi(V)$ be
+the set of bounded continuous functions $\Sigma\to V$ that are holomorphic on $\Sigma^\circ$. Let $E$ be the set of all $y\in K$ for
+which there is $g\in\Phi(H)$ with $g(t)=D(-t)y$ and $g(t+\ii/2)\in\symp{K}$ for all $t\in\RR$. Let $E'$ be the set of all
+$y'\in\symp{K}$ for which there is $h\in\Phi(H)$ with $h(t)=D(t)y'$ and $h(t+\ii/2)\in K$ for all $t\in\RR$. The numbers of the
+steps of level 2 run through the whole proof.
+
+\step{1}{1} $D(0)=\one$, and $\adj{D(t)}=D(-t)$ and $D(s)D(t)=D(s+t)$ for all $s,t\in\RR$.
+\pf The product formula is \mref{standard-subspace-modular.add}. So $D(0)D(0)=D(0)$. Since $D(0)$ is unitary by
+\mref{standard-subspace-modular.unitary}, multiplication by $\adj{D(0)}$ gives $D(0)=\one$. Hence $D(t)D(-t)=\one$. Multiply by
+$\adj{D(t)}$ from the left and use $\adj{D(t)}D(t)=\one$, again by \mref{standard-subspace-modular.unitary}.
+
+\step{1}{2} For $k\in K$ and $k'\in\symp{K}$ the numbers $\ip{k}{k'}$ and $\ip{k'}{k}$ are real. A vector $x$ with
+$\ImPart\ip{k'}{x}=0$ for all $k'\in\symp{K}$ lies in $K$.
+\pf $\ImPart\ip{k}{k'}=0$ by \dref{symplectic-complement}, and $\ip{k'}{k}$ is the complex conjugate of $\ip{k}{k'}$. The condition on $x$
+says $x\in\symp{(\symp{K})}$, which is $K$ by \dref{symplectic-complement}.
+
+\step{1}{3} $E$ is dense in $K$: every $x\in K$ is a limit of vectors of $E$. $E'$ is dense in $\symp{K}$ in the same sense.
+\pf The first claim is \mref{standard-subspace-modular.strip} for $K$. The space $\symp{K}$ is standard \dref{standard-subspace}. So
+\mref{standard-subspace-modular.strip} holds for $\symp{K}$. It says that the $y'\in\symp{K}$ are dense for which there is
+$h\in\Phi(H)$ with $h(t)=\ModUn{\symp{K}}{-t}y'$ and $h(t+\ii/2)\in\symp{(\symp{K})}$ for all $t\in\RR$. By
+\mref{standard-subspace-modular.complement} $\ModUn{\symp{K}}{-t}=D(t)$, and $\symp{(\symp{K})}=K$ by \dref{symplectic-complement}. So
+these $y'$ are the elements of $E'$.
+
+\step{1}{4} Let $h,u\in\Phi(H)$ and $s\in\RR$. Then $z\mapsto\ip{h(s-\conj{z})}{u(z)}$ is in $\Phi(\CC)$.
+\pf Let $r(z)=s-\conj{z}$ and $G(z)=\ip{h(r(z))}{u(z)}$. Since $\ImPart r(z)=\ImPart z$, $r$ maps $\Sigma$ to $\Sigma$ and
+$\Sigma^\circ$ to $\Sigma^\circ$, so $G$ is defined on $\Sigma$. It is bounded by the product of the bounds of $h$ and $u$, by the
+Cauchy--Schwarz inequality. It is continuous, since $r$, $h$, $u$ and the inner product are. It is holomorphic on $\Sigma^\circ$ by step
+2.1.
+
+\step{2}{1} In step 4, $G$ is complex differentiable at every $z_0\in\Sigma^\circ$, with
+$G'(z_0)=-\ip{h'(r(z_0))}{u(z_0)}+\ip{h(r(z_0))}{u'(z_0)}$.
+\pf Let $z\in\Sigma^\circ$, $z\ne z_0$. Then $r(z)-r(z_0)=-\conj{(z-z_0)}\ne0$. The inner product is conjugate linear in the first slot, so
+\[
+\frac{G(z)-G(z_0)}{z-z_0}=-\Bigl\langle\frac{h(r(z))-h(r(z_0))}{r(z)-r(z_0)},u(z)\Bigr\rangle
++\Bigl\langle h(r(z_0)),\frac{u(z)-u(z_0)}{z-z_0}\Bigr\rangle .
+\]
+Let $z\to z_0$. Then $r(z)\to r(z_0)$ and $u(z)\to u(z_0)$. The two difference quotients tend to $h'(r(z_0))$ and $u'(z_0)$, since $h$
+and $u$ are holomorphic on $\Sigma^\circ$. The inner product is continuous.
+
+\step{1}{5} Let $G\in\Phi(\CC)$ and $c\in\CC$ with $G(t)=c$ for all $t\in\RR$. Then $G(z)=c$ for all $z\in\Sigma$.
+\pf Let $M\ge0$ be a bound of $\abs{G-c}$ on $\Sigma$. Let $\lambda>0$ and $f(z)=\ee^{\ii\lambda z}(G(z)-c)$. Then $f\in\Phi(\CC)$,
+because $\abs{\ee^{\ii\lambda z}}=\ee^{-\lambda\ImPart z}\le1$ on $\Sigma$. For $\ImPart z=0$, $f(z)=0$. For $\ImPart z=\frac12$,
+$\abs{f(z)}\le M\ee^{-\lambda/2}$. By \tref{mathlib-phragmen-lindelof-strip} $\abs{f(z)}\le M\ee^{-\lambda/2}$ on $\Sigma$, that is
+$\abs{G(z)-c}\le M\ee^{-\lambda(1/2-\ImPart z)}$. For $\ImPart z<\frac12$ let $\lambda\to\infty$: $G(z)=c$. A point with
+$\ImPart z=\frac12$ is a limit of points of $\Sigma^\circ$, and $G$ is continuous, so $G(z)=c$ there too.
+
+\step{1}{6} $D(s)x'\in\symp{K}$ for all $s\in\RR$ and $x'\in\symp{K}$.
+\pf Fix $s$. By step 2.3 the claim holds for $x'\in E'$. The operator $D(s)$ is continuous and $\symp{K}$ is closed
+\dref{symplectic-complement}, so it holds for limits of vectors of $E'$, that is for all $x'\in\symp{K}$ by step 3.
+
+\step{2}{2} $\ip{D(s)y'}{y}$ is real for all $s\in\RR$, $y'\in E'$ and $y\in E$.
+\pf Let $g$ and $h$ belong to $y$ and $y'$ as in the definitions of $E$ and $E'$. By step 4, $G(z)=\ip{h(s-\conj{z})}{g(z)}$ is in
+$\Phi(\CC)$. For $t\in\RR$, step 1 gives
+$G(t)=\ip{D(s-t)y'}{D(-t)y}=\ip{D(-t)D(s)y'}{D(-t)y}=\ip{D(s)y'}{D(t)D(-t)y}=\ip{D(s)y'}{y}$. So $G$ is constant on the real line, and by
+step 5 $\ip{D(s)y'}{y}=G(\ii/2)$. For $z=\ii/2$ we have $s-\conj{z}=s+\ii/2$, so $G(\ii/2)=\ip{h(s+\ii/2)}{g(\ii/2)}$ with
+$h(s+\ii/2)\in K$ and $g(\ii/2)\in\symp{K}$. This is real by step 2.
+
+\step{2}{3} $D(s)y'\in\symp{K}$ for all $s\in\RR$ and $y'\in E'$.
+\pf By step 2.2 $\ImPart\ip{y}{D(s)y'}=0$ for all $y\in E$. The left side is continuous in $y$ and $E$ is dense in $K$ by step 3, so it is
+$0$ for all $y\in K$. This is the condition of \dref{symplectic-complement}.
+
+\step{1}{7} $D(s)x\in K$ for all $s\in\RR$ and $x\in K$.
+\pf Let $x'\in\symp{K}$. By step 1 $\ip{x'}{D(s)x}=\ip{D(-s)x'}{x}$. By step 6 $D(-s)x'\in\symp{K}$, so this number is real by step 2. Since
+$x'\in\symp{K}$ is arbitrary, step 2 gives $D(s)x\in K$.
+
+\step{1}{8} Let $a\ge0$, $w(z)=\ee^{2\pi z}a$ for $z\in\CC$, and $g\in\Phi(H)$. Then $\ImPart w(z)\ge0$ for $z\in\Sigma$, and
+$u(z)=S(w(z))g(z)$ defines a function $u\in\Phi(H)$.
+\pf By steps 2.4 to 2.7.
+
+\step{2}{4} $\ImPart w(z)\ge0$ for $z\in\Sigma$. If $a>0$, then $\ImPart w(z)>0$ for $z\in\Sigma^\circ$.
+\pf $\ImPart w(z)=a\,\ee^{2\pi\RePart z}\sin(2\pi\ImPart z)$. For $z\in\Sigma$ the angle $2\pi\ImPart z$ is in $[0,\pi]$, where the sine is
+$\ge0$. For $z\in\Sigma^\circ$ it is in $(0,\pi)$, where the sine is $>0$.
+
+\step{2}{5} For every $v\in H$ the function $z\mapsto S(w(z))v$ is continuous on $\Sigma$ and holomorphic on $\Sigma^\circ$, and
+$\norm{S(w(z))}\le1$ for $z\in\Sigma$.
+\pf The bound follows from step 2.4 and \dref{upper-extension}. The function $w$ is entire. If $a>0$, then by step 2.4 $w$ maps $\Sigma$ to
+the closed and $\Sigma^\circ$ to the open upper half-plane. Compose it with $\zeta\mapsto S(\zeta)v$, which is continuous on the closed and
+holomorphic on the open upper half-plane \dref{upper-extension}. If $a=0$, then $w=0$ and the function is constant, with value $T(0)v$.
+
+\step{2}{6} $u$ is continuous and bounded on $\Sigma$.
+\pf By step 2.5 $\norm{u(z)}\le\norm{g(z)}$, and $g$ is bounded. For $z,z_0\in\Sigma$,
+$u(z)-u(z_0)=S(w(z))(g(z)-g(z_0))+(S(w(z))-S(w(z_0)))g(z_0)$. The norm of the first term is at most $\norm{g(z)-g(z_0)}$ by step 2.5, which
+tends to $0$ for $z\to z_0$. The second term tends to $0$ by step 2.5 with $v=g(z_0)$.
+
+\step{2}{7} $u$ is holomorphic on $\Sigma^\circ$.
+\pf Let $z,z_0\in\Sigma^\circ$, $z\ne z_0$, and $q(z)=(g(z)-g(z_0))/(z-z_0)$. Then
+\[
+\frac{u(z)-u(z_0)}{z-z_0}=S(w(z))\bigl(q(z)-g'(z_0)\bigr)+S(w(z))g'(z_0)+\frac{S(w(z))g(z_0)-S(w(z_0))g(z_0)}{z-z_0}.
+\]
+Let $z\to z_0$. The norm of the first term is at most $\norm{q(z)-g'(z_0)}$ by step 2.5, which tends to $0$. The second term tends to
+$S(w(z_0))g'(z_0)$ by step 2.5 with $v=g'(z_0)$. The third term has a limit by step 2.5 with $v=g(z_0)$.
+
+\step{1}{9} Let $a\ge0$, $y\in E$ and $y'\in E'$, and let $g$ and $h$ belong to $y$ and $y'$ as in the definitions of $E$ and $E'$. Then
+$F(z)=\ip{h(-\conj{z})}{S(\ee^{2\pi z}a)g(z)}$ defines a function $F\in\Phi(\CC)$. Steps 10 to 13 keep these $a$, $y$, $y'$, $g$, $h$
+and $F$.
+\pf By step 8, $u(z)=S(\ee^{2\pi z}a)g(z)$ is in $\Phi(H)$. Apply step 4 to $h$, $u$ and $s=0$.
+
+\step{1}{10} For $t\in\RR$, $F(t)=\ip{y'}{D(t)T(\ee^{2\pi t}a)D(-t)y}$, and this number is real.
+\pf $-\conj{t}=-t$, $h(-t)=D(-t)y'$, $g(t)=D(-t)y$, and $\ee^{2\pi t}a$ is real, so $S(\ee^{2\pi t}a)=T(\ee^{2\pi t}a)$
+\dref{upper-extension}. Hence $F(t)=\ip{D(-t)y'}{T(\ee^{2\pi t}a)D(-t)y}$, and step 1 gives the formula. By step 6
+$D(-t)y'\in\symp{K}$. By step 7 $D(-t)y\in K$, and since $\ee^{2\pi t}a\ge0$, the hypothesis on $T$ gives
+$T(\ee^{2\pi t}a)D(-t)y\in K$. So $F(t)$ is real by step 2.
+
+\step{1}{11} For $t\in\RR$, $F(t+\ii/2)$ is real.
+\pf Let $z=t+\ii/2$ and $b=\ee^{2\pi t}a\ge0$. Then $-\conj{z}=-t+\ii/2$ and $\ee^{2\pi z}a=\ee^{\ii\pi}b=-b$. Let $k=h(-t+\ii/2)$, which is in $K$, and
+$k'=g(t+\ii/2)$, which is in $\symp{K}$. Since $-b$ is real, $S(-b)=T(-b)=\adj{T(b)}$ by \dref{upper-extension} and the hypothesis on $T$. So
+$F(z)=\ip{k}{\adj{T(b)}k'}=\ip{T(b)k}{k'}$. By the hypothesis on $T$, $T(b)k\in K$. So $F(z)$ is real by step 2.
+
+\step{1}{12} $\ImPart F(z)=0$ for all $z\in\Sigma$.
+\pf Let $C$ be a bound of $\abs{F}$ on $\Sigma$, and let $\sigma\in\{1,-1\}$. The function $f(z)=\exp(\ii\sigma F(z))$ is continuous on
+$\Sigma$ and holomorphic on $\Sigma^\circ$ by step 9, and $\abs{f(z)}=\ee^{-\sigma\ImPart F(z)}\le\ee^{C}$. By steps 10 and 11
+$\abs{f(z)}=1$ if $\ImPart z=0$ or $\ImPart z=\frac12$. By \tref{mathlib-phragmen-lindelof-strip} $\abs{f(z)}\le1$ on $\Sigma$, that is
+$-\sigma\ImPart F(z)\le0$. Take $\sigma=1$ and $\sigma=-1$.
+
+\step{1}{13} $F(t)=F(0)$ for all $t\in\RR$.
+\pf The strip $\Sigma^\circ$ is open, and it is connected since it is convex and not empty. By step 12 the imaginary part of $F$ is $0$ on
+it. So by \tref{mathlib-holomorphic-real-constant} there is $c\in\CC$ with $F=c$ on $\Sigma^\circ$. For $t\in\RR$ the points $t+\ii\varepsilon$ with
+$0<\varepsilon<\frac12$ are in $\Sigma^\circ$ and tend to $t$ for $\varepsilon\to0$. Since $F$ is continuous on $\Sigma$, $F(t)=c$. This holds for $t=0$ too.
+
+\step{1}{14} $D(t)T(\ee^{2\pi t}a)D(-t)=T(a)$ for all $a\ge0$ and $t\in\RR$.
+\pf Let $A=D(t)T(\ee^{2\pi t}a)D(-t)-T(a)$. By step 2.9 $Ax=0$ for $x\in K$. Since $A$ is complex linear, $A$ vanishes on $K+\ii K$, which is
+dense in $H$ \dref{standard-subspace}. Since $A$ is continuous, $A=0$.
+
+\step{2}{8} In step 14, $\ip{x'}{Ax}=0$ for all $x'\in\symp{K}$ and $x\in K$.
+\pf For $y'\in E'$ and $y\in E$, steps 10 and 13 and $D(0)=\one$ from step 1 give
+$\ip{y'}{D(t)T(\ee^{2\pi t}a)D(-t)y}=F(t)=F(0)=\ip{y'}{T(a)y}$, so $\ip{y'}{Ay}=0$. The map $(x',x)\mapsto\ip{x'}{Ax}$ is continuous. By step
+3 every $x'\in\symp{K}$ is a limit of vectors of $E'$ and every $x\in K$ is a limit of vectors of $E$.
+
+\step{2}{9} In step 14, $Ax=0$ for all $x\in K$.
+\pf By step 2.8 $\ip{x'}{Ax}=0$ for $x'\in\symp{K}$, and then $\ip{x_1'+\ii x_2'}{Ax}=\ip{x_1'}{Ax}-\ii\ip{x_2'}{Ax}=0$ for
+$x_1',x_2'\in\symp{K}$. Since $\symp{K}$ is standard, $\symp{K}+\ii\symp{K}$ is dense in $H$ \dref{standard-subspace}. By continuity
+$\ip{v}{Ax}=0$ for all $v\in H$. Take $v=Ax$.
+
+\step{1}{15} $D(t)T(a)D(-t)=T(\ee^{-2\pi t}a)$ for all $a\ge0$ and $t\in\RR$.
+\pf Apply step 14 to the number $\ee^{-2\pi t}a\ge0$ in place of $a$, and use $\ee^{2\pi t}\ee^{-2\pi t}a=a$.
+
+\step{1}{16} $D(t)T(a)D(-t)=T(\ee^{-2\pi t}a)$ for all $a<0$ and $t\in\RR$.
+\pf Let $b=-a>0$. By step 15 $D(t)T(b)D(-t)=T(\ee^{-2\pi t}b)$. Take adjoints. By step 1 $\adj{D(t)}=D(-t)$ and $\adj{D(-t)}=D(t)$, so the
+left side becomes $D(t)\adj{T(b)}D(-t)$. The hypothesis on $T$ gives $\adj{T(b)}=T(-b)=T(a)$ and
+$\adj{T(\ee^{-2\pi t}b)}=T(-\ee^{-2\pi t}b)=T(\ee^{-2\pi t}a)$.
+
+\qedstep{1}
+\pf Steps 15 and 16 cover all real $a$, and $D(t)=\ModUn{K}{t}$.
+\end{proof}
+
+\begin{remark}
+\emph{The case $a=0$.} It is part of step 15 and says that $\ModUn{K}{t}$ commutes with $T(0)$. $T(0)$ need not be $\one$. It is a self-adjoint
+contraction that maps $K$ into $K$.
+
+\emph{Hypotheses that are not used.} Neither $T(a+b)=T(a)T(b)$ nor the unitarity of $T(a)$ is assumed or used.
+
+\emph{The invariance of $K$.} Steps 6 and 7 are also a direct consequence of \mref{standard-subspace-modular.invariant}: for $K$ it is step 7, and
+for $\symp{K}$ with \mref{standard-subspace-modular.complement} it is step 6. A formal proof should use this. Steps 5, 2.2 and 2.3 are then
+not needed.
+
+\emph{Comparison with the source.} Longo, Lectures on Conformal Nets I, Theorem 2.2.1, pp. 30--31, states
+$\Delta^{\ii t}U(s)\Delta^{-\ii t}=U(\ee^{-2\pi t}s)$ for a one-parameter unitary group with positive generator that maps a standard subspace
+into itself for $s\ge0$. With $\ModUn{K}{t}$ for $\Delta^{\ii t}$ the sign is the same. The function in the printed proof has
+$\Delta^{\ii\conj{z}}$ in the first slot. The formulas for its boundary values that follow there need $\Delta^{-\ii\conj{z}}$, which is $h(-\conj{z})$ here.
+The source gets reality on the upper line from the modular conjugation, which does not occur here: step 11 uses instead that the
+boundary values lie in $K$ and $\symp{K}$. The relation of $T$ with the modular conjugation is not claimed.
+\end{remark}

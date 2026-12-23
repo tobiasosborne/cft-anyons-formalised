@@ -1,0 +1,40 @@
+id = "vector-state-transport"
+title = "Vector states in two representations of a monoid with involution"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.VectorStateTransport"
+prover = ""
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G15, the split property from trace-class heat, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-split-from-trace-class-plan.md. Steps 5 and 6(c) of the plan. vector replaces, in the use made here, the theorem that a normal state of a von Neumann algebra with a separating vector is a vector state. Proof: χ = Σ Cₙη with fast convergence, the closed span of the vectors (ρ(s)η, (2ⁿCₙρ(s)η)ₙ) embeds isometrically into K by a polar decomposition, and χ is the image of one of its vectors under a bounded intertwiner. equivalence is the argument of Schröder and Bernstein. ρ and σ are homomorphisms of monoids with involution, so no linear structure of S is needed.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "vector"
+type = '''{S K L : Type*} [Monoid S] [StarMul S]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup L] [InnerProductSpace ℂ L] [CompleteSpace L]
+    (ρ : S →⋆* (K →L[ℂ] K)) (σ : S →⋆* (L →L[ℂ] L))
+    {η : K} {χ : L}
+    (h : χ ∈ closure {y | ∃ C : K →L[ℂ] L, (∀ s, C ∘L ρ s = σ s ∘L C) ∧ C η = y}) :
+    ∃ ξ : K, ∀ s, inner ℂ ξ (ρ s ξ) = inner ℂ χ (σ s χ)'''
+statement = '''Let $S$ be a monoid with involution, and let $\rho$ and $\sigma$ be unital multiplicative maps from $S$ to $\BH{K}$ and $\BH{L}$, for complex Hilbert spaces $K$ and $L$, that carry the involution to the adjoint. Let $\eta\in K$ and $\chi\in L$, and let $\chi$ be in the closure of the set of all $C\eta$, where $C\colon K\to L$ is linear and bounded with $C\rho(s)=\sigma(s)C$ for every $s\in S$. Then there is $\xi\in K$ with $\ip{\xi}{\rho(s)\xi}=\ip{\chi}{\sigma(s)\chi}$ for every $s\in S$.'''
+lean = "CftAnyons.exists_inner_apply_eq_of_mem_closure"
+
+[[output]]
+name = "equivalence"
+type = '''{S K L : Type*} [Monoid S] [StarMul S]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup L] [InnerProductSpace ℂ L] [CompleteSpace L]
+    (ρ : S →⋆* (K →L[ℂ] K)) (σ : S →⋆* (L →L[ℂ] L))
+    (V : K →ₗᵢ[ℂ] L) (hV : ∀ s x, V (ρ s x) = σ s (V x))
+    (V' : L →ₗᵢ[ℂ] K) (hV' : ∀ s y, V' (σ s y) = ρ s (V' y)) :
+    ∃ W : K ≃ₗᵢ[ℂ] L, ∀ s x, W (ρ s x) = σ s (W x)'''
+statement = '''Let $S$, $\rho$ and $\sigma$ be as in the output vector. If there are linear isometries $V\colon K\to L$ and $V'\colon L\to K$ with $V\rho(s)=\sigma(s)V$ and $V'\sigma(s)=\rho(s)V'$ for every $s\in S$, then there is a unitary $W\colon K\to L$ \dref{unitary} with $W\rho(s)=\sigma(s)W$ for every $s\in S$.'''
+lean = "CftAnyons.exists_equiv_of_isometries"
