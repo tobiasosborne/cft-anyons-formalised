@@ -1,0 +1,53 @@
+id = "lattice-limit-duality"
+title = "Duality of the limit net at almost every level"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L83"]
+source_files = ["research/local-time-limit.md", "research/reviews/local-time-limit.md"]
+source_commit = "472349c"
+lean_module = "CftAnyons.Results.Limits.LatticeLimitDuality"
+prover = ""
+reviewer = ""
+notes = '''L83.4. The hypothesis on the heat limit is that it captures the weak limits, which `main` of lattice-limit-net provides; no interaction is needed. The duality of the stage algebras is a hypothesis, also in the source. The equation at every level outside a countable set gives both forms of duality, by taking commutants. The source also states the two inclusions at every level; they are steps of the proof.
+Countably many jumps: if F(t) is an increasing family of closed sets in a second countable space, then for every t with F(t) ≠ ⋂_{u>t}F(u) some basic open set misses F(t) and meets every F(u), u > t, and different t need different basic sets. The unit ball of B(𝓗) with the weak operator topology is second countable since 𝓗 is separable. No metric is needed. Countably many functions h at once: a countable union, not stated.'''
+
+[[input]]
+kind = "definition"
+ref = "limit-net"
+
+[[input]]
+kind = "definition"
+ref = "local-limits"
+
+[[input]]
+kind = "definition"
+ref = "captures-weak-limits"
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "module"
+name = "recover"
+ref = "recoverable-commutant.main"
+type = '''recoverable operators are the commutant of the weak limit points of the commutant'''
+
+[[input]]
+kind = "module"
+name = "isotone"
+ref = "lattice-limit-net.isotone"
+type = '''the limit algebras are isotone'''
+
+[[input]]
+kind = "module"
+name = "local"
+ref = "lattice-limit-net.local"
+type = '''the limit algebras of disjoint sets commute'''
+
+[[output]]
+name = "levels"
+type = '''{X : Type*} [TopologicalSpace X] [CompactSpace X] [l.NeBot] (P : HeatLimit l K G 𝓗) (𝓐 : ∀ i, Set X → StarSubalgebra ℂ (K i →L[ℂ] K i)) (hmono : ∀ i, Monotone (𝓐 i)) (hcomm : ∀ i, ∀ S S' : Set X, Disjoint S S' → ∀ a ∈ 𝓐 i S, ∀ b ∈ 𝓐 i S', Commute a b) (hP : P.CapturesWeakLimits 𝓐) {h : X → ℝ} (hh : Continuous h) {D : Set ℝ} (hD : Dense D) (hdual : ∀ s ∈ D, ∀ᶠ i in l, Set.centralizer (𝓐 i {x | h x < s} : Set (K i →L[ℂ] K i)) = 𝓐 i {x | s < h x}) : {t : ℝ | P.limitNet 𝓐 {x | h x < t} ≠ (P.limitNet 𝓐 {x | t < h x}).commutant}.Countable'''
+statement = '''Let $X$ be a compact space, and let a heat limit along a proper filter $l$ capture the weak limits (\dref{captures-weak-limits}) of stage algebras $M_i(S)$, $S\subseteq X$, that are isotone and commute on disjoint sets. Let $h\colon X\to\RR$ be continuous and $D\subseteq\RR$ dense, such that for every $s\in D$, eventually along $l$, $M_i(\{h<s\})'=M_i(\{h>s\})$. Then $\mathcal A(\{h<t\})=\mathcal A(\{h>t\})'$ for all but countably many $t\in\RR$ (\dref{limit-net}).'''
+lean = "CftAnyons.HeatLimit.countable_setOf_limitNet_ne_commutant"

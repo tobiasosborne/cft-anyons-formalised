@@ -1,0 +1,206 @@
+id = "half-parity"
+title = "The parity of one summand on the even part, and conjugation by two fields"
+kind = "lemma"
+strand = "fermion"
+status = "accepted"
+accepted_sha256 = "4b30ec2093cfc12d3b1994052842794c0c2d28548626da7eaaaf11f0391094ba"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.HalfParity"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G6 (audits/2026-12-23-next-goals.md §6, ruling 1 of briefs/goals-2026-12-23.md). Two facts from the proof of even-expectations (steps 5, 6 and 10 there), which its outputs do not state. In parity the hypotheses are on single vectors: R f in one summand, so that the lemma applies to every pair of sets that R separates. The operator v is not unique: also -v works. The Lean proofs exist as private lemmas of Results/Fermion/EvenExpectations.lean (exists_half_parity, conj_mem). They may be made public there, without a private definition in their statements; no output of even-expectations changes. The input even-expectations.gap is not cited in the Lamport proof: it is declared because the Lean file imports that module for these two lemmas.'''
+
+[[input]]
+kind = "module"
+name = "gap"
+ref = "even-expectations.gap"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {V W : Set h}
+    (hVW : ∀ f ∈ V, ∀ g ∈ W, (inner ℂ f g).re = 0) {f₀ g₀ : h} (hf₀ : f₀ ∈ V) (hg₀ : g₀ ∈ W)
+    (hf : ‖f₀‖ = 1) (hg : ‖g₀‖ = 1) {M : VonNeumannAlgebra H}
+    (hM : (M : Set (H →L[ℂ] H)) = Set.centralizer
+      (evenAlgebra c j V ∪ evenAlgebra c j W : Set (H →L[ℂ] H))) :
+    ∃ E : (H →L[ℂ] H) → (H →L[ℂ] H),
+      IsNormalExpectation (evenAlgebra c j (V ∪ W)).commutant M E ∧
+        ∀ x ∈ M, 0 ≤ x → (2⁻¹ : ℝ) • x ≤ E x'''
+
+[[input]]
+kind = "module"
+name = "tensor"
+ref = "graded-tensor-fock.tensor"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {P : F →L[ℂ] F} (hPs : IsSelfAdjoint P) (hP₂ : P * P = 1) (hP : P Ω = Ω)
+    (hPc : ∀ f, P * c f = -(c f * P)) :
+    ∃ c' : WithLp 2 (h × h₂) →ₗ[ℝ] (F ⊗̂ F₂ →L[ℂ] F ⊗̂ F₂),
+      IsFockRep c' (HilbertTensor.tmul Ω Ω₂) ∧
+      ∀ f g, c' (WithLp.toLp 2 (f, g)) = HilbertTensor.map (c f) 1 + HilbertTensor.map P (c₂ g)'''
+
+[[input]]
+kind = "module"
+name = "shale_stinespring_exists"
+ref = "shale-stinespring.exists"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    (R : h ≃ₗᵢ[ℝ] h₂) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2) :
+    ∃ U : F ≃ₗᵢ[ℂ] F₂, ∀ f x, U (c f x) = c₂ (R f) (U x)'''
+
+[[input]]
+kind = "module"
+name = "irreducible"
+ref = "fock-representation-rules.irreducible"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {T : F →L[ℂ] F}
+    (hT : ∀ f, Commute T (c f)) : ∃ z : ℂ, T = z • 1'''
+
+[[input]]
+kind = "module"
+name = "exists_parity"
+ref = "fock-representation-rules.exists_parity"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ P : F →L[ℂ] F, IsSelfAdjoint P ∧ P * P = 1 ∧ P Ω = Ω ∧ ∀ f, P * c f = -(c f * P)'''
+
+[[input]]
+kind = "module"
+name = "parity"
+ref = "fock-representation-rules.parity"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) (x : F) :
+    (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
+
+[[input]]
+kind = "module"
+name = "anticommutator"
+ref = "fock-representation-rules.anticommutator"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f g : h) :
+    c f * c g + c g * c f = ((2 * (inner ℂ f g).re : ℝ) : ℂ) • 1'''
+
+[[input]]
+kind = "module"
+name = "generator"
+ref = "even-algebra-rules.generator"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {j : H →ₗᵢ[ℂ] F} (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (f g : h) (x : H) :
+    j (adjoint j.toContinuousLinearMap (c f (c g (j x)))) = c f (c g (j x))'''
+
+[[input]]
+kind = "module"
+name = "invariant"
+ref = "even-algebra-rules.invariant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (f g : h) (x : H) :
+    c f (c g (j x)) ∈ Set.range j'''
+
+[[input]]
+kind = "module"
+name = "commutant"
+ref = "even-algebra-rules.commutant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (V : Set h) (T : H →L[ℂ] H) :
+    T ∈ (evenAlgebra c j V).commutant ↔
+      ∀ f ∈ V, ∀ g ∈ V, ∀ x, c f (c g (j (T x))) = j (T (adjoint j.toContinuousLinearMap (c f (c g (j x)))))'''
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "even-algebra-rules.mono"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (j : H →ₗᵢ[ℂ] F) {V W : Set h}
+    (hVW : V ⊆ closure (Submodule.span ℝ W : Set h)) : evenAlgebra c j V ≤ evenAlgebra c j W'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "parity"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h)) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2) :
+    ∃ v : H →L[ℂ] H, star v = v ∧ v * v = 1 ∧
+      (∀ f g, (R f).fst = 0 → (R g).fst = 0 → Commute v
+        (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap)) ∧
+      (∀ f g, (R f).snd = 0 → (R g).snd = 0 → Commute v
+        (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap)) ∧
+      ∀ f g, (R f).fst = 0 → (R g).snd = 0 →
+        v * (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) =
+          -((adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) * v)'''
+statement = '''Let $h$ be a complex inner product space, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $R$ be a real-linear isometry of $h$ onto the Hilbert sum $h\oplus h$ and $(e_i)$ a Hilbert basis of $h$ with $\sum_i\norm{Re_i+\ii R(\ii e_i)}^2<\infty$. There is $v\in\BH{H}$ with $\adj{v}=v$ and $v^2=\one$ such that for $f,g\in h$: $v$ commutes with $\adj{j}c(f)c(g)j$ if $Rf$ and $Rg$ both lie in $0\oplus h$ or both in $h\oplus0$, and $v\adj{j}c(f)c(g)j=-\adj{j}c(f)c(g)jv$ if $Rf\in0\oplus h$ and $Rg\in h\oplus0$.'''
+lean = "CftAnyons.IsFockRep.exists_halfParity"
+
+[[output]]
+name = "conjugation"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    {V W : Set h} (hVW : ∀ f ∈ V, ∀ g ∈ W, (inner ℂ f g).re = 0) {f₀ g₀ : h} (hf₀ : f₀ ∈ V)
+    (hg₀ : g₀ ∈ W) (hf : ‖f₀‖ = 1) (hg : ‖g₀‖ = 1) {w : H →L[ℂ] H}
+    (hw : w = adjoint j.toContinuousLinearMap ∘L (c f₀ * c g₀) ∘L j.toContinuousLinearMap) :
+    w ∈ unitary (H →L[ℂ] H) ∧
+      (∀ x ∈ (evenAlgebra c j V).commutant, w * x * star w ∈ (evenAlgebra c j V).commutant) ∧
+      ∀ x ∈ (evenAlgebra c j W).commutant, w * x * star w ∈ (evenAlgebra c j W).commutant'''
+statement = '''Let $h$, $(c,\Omega)$ and $j$ be as in \textbf{parity}. Let $V,W\subseteq h$ be sets with $\RePart\ip{f}{g}=0$ for $f\in V$, $g\in W$, let $f_0\in V$, $g_0\in W$ be unit vectors and $w=\adj{j}c(f_0)c(g_0)j$. Then $w$ is unitary \dref{unitary}, and $wx\adj{w}\in\cmt{\EvenAlg{c}{V}}$ for $x\in\cmt{\EvenAlg{c}{V}}$ and $wx\adj{w}\in\cmt{\EvenAlg{c}{W}}$ for $x\in\cmt{\EvenAlg{c}{W}}$ \dref{even-algebra}, \dref{commutant}.'''
+lean = "CftAnyons.IsFockRep.conj_mem_evenAlgebra_commutant"

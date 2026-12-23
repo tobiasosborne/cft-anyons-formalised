@@ -2,13 +2,14 @@ id = "rotation-invariant-vector"
 title = "A rotation-invariant vector is Möbius invariant"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "fc45889779ccffa8f53dcefa70e0921159587508c7241e2594458f4d86c6c640"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.RotationInvariantVector"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''No upstream row states this module: it belongs to goal G1, the reading of L94 §1 for conformal nets in the usual definition (audits/2026-12-23-next-goals.md §1, ruling 1 of briefs/goals-2026-12-23.md). Known in the literature for the conformal Hamiltonian; the proof here is our own and uses no Lie algebra and no unbounded operator. Let φ(m) = ⟨ξ, U(m)ξ⟩. It is invariant under rotations on both sides, and a real matrix m of determinant 1 and its transpose differ by one rotation k on both sides, mᵀ = k⁻¹mk⁻¹ with k proportional to m + (mᵀ)⁻¹, so φ(m) = φ(mᵀ). For a matrix g the function f(θ) = φ(g R(θ) gᵀ) has only frequencies ≥ 0 by positive energy, and it is even because the transpose of g R(θ) gᵀ is g R(−θ) gᵀ. So it is constant. At θ = π it is φ(R(π)) = ‖ξ‖², because g J gᵀ = J for the matrix J of R(π) and det g = 1. At θ = 0 it is φ(g gᵀ). Every m is a product of a symmetric positive definite matrix and a rotation, and every such matrix of determinant 1 is g gᵀ with g triangular. So φ(m) = ‖ξ‖² for all m, and U(m)ξ = ξ by the equality case of Cauchy–Schwarz. The version of the study, with dilations, was read by the advisor (ruling 13); this one avoids the generation of the group.'''
 
 [[input]]
@@ -21,6 +22,11 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
     {n : ℤ} (hn : n < 0) (ξ η : H) :
     ∫ θ in (0 : ℝ)..2 * Real.pi, Complex.exp (-((n : ℂ) * (θ : ℂ) * Complex.I)) *
       inner ℂ η ((U (mobiusRot θ) : H →L[ℂ] H) ξ) = 0'''
+
+[[input]]
+kind = "truth"
+name = "fourier_dense"
+ref = "mathlib-fourier-dense"
 
 [[input]]
 kind = "definition"
