@@ -118,6 +118,7 @@ import CftAnyons.Defs.LatticeClauses
 import CftAnyons.Defs.LatticeVacuumModel
 import CftAnyons.Defs.LiftData
 import CftAnyons.Defs.LiftedMobius
+import CftAnyons.Defs.LimitNet
 import CftAnyons.Defs.LineKernel
 import CftAnyons.Defs.LineReindex
 import CftAnyons.Defs.LocalImplementers
@@ -246,9 +247,11 @@ import CftAnyons.Defs.WordSum
 import CftAnyons.ForMathlib.AddCircleGridProduct
 import CftAnyons.ForMathlib.AddCircleInvariantAverage
 import CftAnyons.ForMathlib.AddCircleLift
+import CftAnyons.ForMathlib.AddCircleRiemannSum
 import CftAnyons.ForMathlib.AddCircleTentSum
 import CftAnyons.ForMathlib.AlgHomNormBound
 import CftAnyons.ForMathlib.AnticommutingKernels
+import CftAnyons.ForMathlib.AntiperiodicRoots
 import CftAnyons.ForMathlib.BoundedListBlocks
 import CftAnyons.ForMathlib.CategoryTheory.AdjunctionOfExistsUnique
 import CftAnyons.ForMathlib.CategoryTheory.CenterCarry
@@ -271,6 +274,8 @@ import CftAnyons.ForMathlib.ClosedRealSubspace
 import CftAnyons.ForMathlib.ClosedSubmodulePiLp
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CommutingUnitaryConjugation
+import CftAnyons.ForMathlib.CompactOpenBetween
+import CftAnyons.ForMathlib.CompactErrorSelection
 import CftAnyons.ForMathlib.CompletionOperator
 import CftAnyons.ForMathlib.ComplexLinearOfReal
 import CftAnyons.ForMathlib.CompressedProgram
@@ -338,7 +343,9 @@ import CftAnyons.ForMathlib.HeatTrace
 import CftAnyons.ForMathlib.HeatTraceEigenbasis
 import CftAnyons.ForMathlib.HilbertBasisDiagonal
 import CftAnyons.ForMathlib.HilbertBasisDiagonalConj
+import CftAnyons.ForMathlib.HilbertBasisDiagonalUnitary
 import CftAnyons.ForMathlib.HilbertBasisEigenspace
+import CftAnyons.ForMathlib.HilbertBasisRange
 import CftAnyons.ForMathlib.HilbertBasisWeightedShift
 import CftAnyons.ForMathlib.IndicatorCfc
 import CftAnyons.ForMathlib.InnerMapIsometry
@@ -375,6 +382,7 @@ import CftAnyons.ForMathlib.MonotoneEigenbasis
 import CftAnyons.ForMathlib.LpAdjoint
 import CftAnyons.ForMathlib.LpAeEqZero
 import CftAnyons.ForMathlib.LpBlochTransform
+import CftAnyons.ForMathlib.LpContinuousVanishing
 import CftAnyons.ForMathlib.LpFiniteCoordinates
 import CftAnyons.ForMathlib.LpIndicatorCLM
 import CftAnyons.ForMathlib.LpIndicatorLimit
@@ -428,6 +436,7 @@ import CftAnyons.ForMathlib.RpowSubadditive
 import CftAnyons.ForMathlib.RunWord
 import CftAnyons.ForMathlib.ScalarOfCommute
 import CftAnyons.ForMathlib.SelfAdjointParts
+import CftAnyons.ForMathlib.SeqMemTendsto
 import CftAnyons.ForMathlib.SequenceFromIndex
 import CftAnyons.ForMathlib.ShiftedHeatConvergence
 import CftAnyons.ForMathlib.SimpleFuncUniformApprox
@@ -443,6 +452,8 @@ import CftAnyons.ForMathlib.StrongFunctionalCalculus
 import CftAnyons.ForMathlib.StrongOperatorIntegral
 import CftAnyons.ForMathlib.StrongSeparability
 import CftAnyons.ForMathlib.StronglyMeasurableOperator
+import CftAnyons.ForMathlib.SubseqClusterPoint
+import CftAnyons.ForMathlib.TendstoOfNormOfDenseSpan
 import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.TensorProductDensity
 import CftAnyons.ForMathlib.TensorOperator
@@ -599,6 +610,7 @@ import CftAnyons.Results.Fermion.AlternatingStandardSubspace
 import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.EvenDuality
 import CftAnyons.Results.Fermion.EvenExpectations
+import CftAnyons.Results.Fermion.EvenIndexFour
 import CftAnyons.Results.Fermion.EvenSplit
 import CftAnyons.Results.Fermion.FockIsometry
 import CftAnyons.Results.Fermion.FockRepresentationExists
@@ -606,6 +618,9 @@ import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.GradedTensorFock
 import CftAnyons.Results.Fermion.HalfParity
 import CftAnyons.Results.Fermion.ImplementerContinuity
+import CftAnyons.Results.Fermion.MajoranaIndexFour
+import CftAnyons.Results.Fermion.MajoranaRing
+import CftAnyons.Results.Fermion.MajoranaRingEnergy
 import CftAnyons.Results.Fermion.MajoranaSplit
 import CftAnyons.Results.Fermion.MajoranaTwoInterval
 import CftAnyons.Results.Fermion.OddPartRules
@@ -718,6 +733,7 @@ import CftAnyons.Results.Limits.BoundedRankProjections.WeakLimit
 import CftAnyons.Results.Limits.BracketDifferences
 import CftAnyons.Results.Limits.CentralChargeDiagnostic
 import CftAnyons.Results.Limits.CentralTermScalar
+import CftAnyons.Results.Limits.CollarRepresentatives
 import CftAnyons.Results.Limits.ConcreteTimeResolution
 import CftAnyons.Results.Limits.EventualSupportAlgebra
 import CftAnyons.Results.Limits.FilterCurrent
@@ -753,6 +769,9 @@ import CftAnyons.Results.Limits.HeatSelection
 import CftAnyons.Results.Limits.HeatTrace
 import CftAnyons.Results.Limits.HilbertDirectLimit
 import CftAnyons.Results.Limits.JointCompressionRules
+import CftAnyons.Results.Limits.LatticeLimitNet
+import CftAnyons.Results.Limits.LatticeLimitNet.Comparison
+import CftAnyons.Results.Limits.LatticeLimitNet.Dynamics
 import CftAnyons.Results.Limits.LiebRobinson
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
@@ -803,6 +822,7 @@ import CftAnyons.Results.Limits.VectorHeatLimit
 import CftAnyons.Results.Limits.VectorLimit
 import CftAnyons.Results.Limits.VirasoroLimit
 import CftAnyons.Results.Limits.WardCubic
+import CftAnyons.Results.Limits.WeakLimitSelection
 import CftAnyons.Results.Modes.AnchoredCompletion
 import CftAnyons.Results.Modes.BandTransfer
 import CftAnyons.Results.Modes.BandedFactorisation
@@ -932,6 +952,7 @@ import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.FixedArcImplementers
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.CommonCodeLifts
+import CftAnyons.Results.Nets.DisjointEndomorphismBound
 import CftAnyons.Results.Nets.FourPointDiffeo
 import CftAnyons.Results.Nets.HeatWeightSpaces
 import CftAnyons.Results.Nets.IndexFromOnePair
@@ -942,6 +963,11 @@ import CftAnyons.Results.Nets.LocalisedEvenIndex
 import CftAnyons.Results.Nets.MajoranaCompletelyRational
 import CftAnyons.Results.Nets.MajoranaDiffeoCovariance
 import CftAnyons.Results.Nets.MajoranaDuality
+import CftAnyons.Results.Nets.MajoranaDuality.Contraction
+import CftAnyons.Results.Nets.MajoranaDuality.WeakLimit
+import CftAnyons.Results.Nets.MajoranaRingHeat
+import CftAnyons.Results.Nets.MajoranaRingHeat.DiagonalLimit
+import CftAnyons.Results.Nets.MajoranaRingHeat.Modes
 import CftAnyons.Results.Nets.MajoranaSpaceRigidity
 import CftAnyons.Results.Nets.MovingSector
 import CftAnyons.Results.Nets.MultipletDiffeos
@@ -963,6 +989,7 @@ import CftAnyons.Results.Nets.RigidityFromFiniteIndex
 import CftAnyons.Results.Nets.RotationHeat
 import CftAnyons.Results.Nets.RotationInvariantVector
 import CftAnyons.Results.Nets.RotationWeights
+import CftAnyons.Results.Nets.SampledFields
 import CftAnyons.Results.Nets.SectorCellCopy
 import CftAnyons.Results.Nets.SectorCodesExist
 import CftAnyons.Results.Nets.SectorDataExist
