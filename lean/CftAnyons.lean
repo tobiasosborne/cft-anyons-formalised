@@ -317,6 +317,7 @@ import CftAnyons.ForMathlib.GridInterval
 import CftAnyons.ForMathlib.GridRouting
 import CftAnyons.ForMathlib.HalfDensityUnitary
 import CftAnyons.ForMathlib.HarmonicBounds
+import CftAnyons.ForMathlib.HeatContraction
 import CftAnyons.ForMathlib.HeatTrace
 import CftAnyons.ForMathlib.HeatTraceEigenbasis
 import CftAnyons.ForMathlib.HilbertBasisDiagonal
@@ -510,6 +511,7 @@ import CftAnyons.Results.Carrier.SectorClockLocal.Terms
 import CftAnyons.Results.Carrier.SectorClockMoves
 import CftAnyons.Results.Carrier.SectorClockMoves.Core
 import CftAnyons.Results.Carrier.SectorSiteForm
+import CftAnyons.Results.Carrier.SectorSpinHeat
 import CftAnyons.Results.Carrier.SectorWordCoordinates
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage
@@ -630,6 +632,8 @@ import CftAnyons.Results.Fusion.RingLocality
 import CftAnyons.Results.Fusion.RingOfBlocks
 import CftAnyons.Results.Fusion.RingRotation
 import CftAnyons.Results.Fusion.SectorIntervalAlgebras
+import CftAnyons.Results.Fusion.SectorSchedule
+import CftAnyons.Results.Fusion.SectorSiteCode
 import CftAnyons.Results.Fusion.SectorStageTower
 import CftAnyons.Results.Fusion.SiteClockHamiltonian
 import CftAnyons.Results.Fusion.SiteSpinLift

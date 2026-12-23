@@ -45,6 +45,20 @@ theorem comp_eq_self_of_adjoint_comp_self (hP : IsStarProjection P) (hT : T.adjo
   rw [comp_apply, ← map_sub, norm_apply_eq_of_adjoint_comp_self hP hT, map_sub, hPP, sub_self,
     norm_zero]
 
+/-- An operator with `T† T = P` for a projection `P` is a contraction. -/
+theorem norm_le_one_of_adjoint_comp_self_eq (hP : IsStarProjection P) (hT : T.adjoint ∘L T = P) :
+    ‖T‖ ≤ 1 := by
+  refine opNorm_le_bound _ zero_le_one fun ξ ↦ ?_
+  rw [norm_apply_eq_of_adjoint_comp_self hP hT, one_mul]
+  exact (P.le_opNorm ξ).trans (mul_le_of_le_one_left (norm_nonneg _) hP.norm_le)
+
+/-- An operator with `T† T = P` for a projection `P` has the projection `T T†` onto its range. -/
+theorem isStarProjection_comp_adjoint (hP : IsStarProjection P) (hT : T.adjoint ∘L T = P) :
+    IsStarProjection (T ∘L T.adjoint) := by
+  refine ⟨?_, by rw [isSelfAdjoint_iff, star_eq_adjoint, adjoint_comp, adjoint_adjoint]⟩
+  calc (T ∘L T.adjoint) ∘L (T ∘L T.adjoint) = (T ∘L (T.adjoint ∘L T)) ∘L T.adjoint := rfl
+    _ = T ∘L T.adjoint := by rw [hT, comp_eq_self_of_adjoint_comp_self hP hT]
+
 /-- An isometry after `T` does not change `T† T`. -/
 theorem adjoint_comp_self_isometry_comp (hc : c.adjoint ∘L c = 1) :
     (c ∘L T).adjoint ∘L (c ∘L T) = T.adjoint ∘L T := by
@@ -58,10 +72,8 @@ theorem norm_isometry_comp_apply (hP : IsStarProjection P) (hT : T.adjoint ∘L 
 
 /-- An isometry after an operator with `T† T = P` is a contraction. -/
 theorem norm_isometry_comp_le_one (hP : IsStarProjection P) (hT : T.adjoint ∘L T = P)
-    (hc : c.adjoint ∘L c = 1) : ‖c ∘L T‖ ≤ 1 := by
-  refine opNorm_le_bound _ zero_le_one fun ξ ↦ ?_
-  rw [norm_isometry_comp_apply hP hT hc, one_mul]
-  exact (P.le_opNorm ξ).trans (mul_le_of_le_one_left (norm_nonneg _) hP.norm_le)
+    (hc : c.adjoint ∘L c = 1) : ‖c ∘L T‖ ≤ 1 :=
+  norm_le_one_of_adjoint_comp_self_eq hP ((adjoint_comp_self_isometry_comp hc).trans hT)
 
 omit [CompleteSpace H] in
 /-- An isometry `c` that intertwines `y` with `O` carries an approximation on the code space to one
