@@ -114,6 +114,7 @@ import CftAnyons.Defs.HilbertTensor
 import CftAnyons.Defs.HilbertTensorPow
 import CftAnyons.Defs.InverseTwist
 import CftAnyons.Defs.IsingChain
+import CftAnyons.Defs.IsingChainEmbedding
 import CftAnyons.Defs.LatticeArc
 import CftAnyons.Defs.LatticeLaplacian
 import CftAnyons.Defs.LatticeMode

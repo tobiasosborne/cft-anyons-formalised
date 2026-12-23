@@ -3,10 +3,14 @@ import CftAnyons.Defs.EvenAlgebra
 import CftAnyons.Defs.FieldAnnihilation
 import CftAnyons.Defs.HeatLimit
 import CftAnyons.Defs.IsingChain
+import CftAnyons.Defs.IsingChainEmbedding
 import CftAnyons.Defs.LocallyNormalFamily
 import CftAnyons.Defs.PeriodicMajoranaRing
 import CftAnyons.Results.Fermion.MajoranaRing
+import CftAnyons.Results.Fermion.FockRepresentationExists
+import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.MajoranaRingEnergy
+import CftAnyons.Results.Nets.TwoBranchNet
 import Mathlib.Analysis.InnerProductSpace.StarOrder
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 
@@ -19,11 +23,14 @@ namespace CftAnyons
 
 /-! ## 1. periodic-majorana-ring -/
 
-theorem majoranaPeriodicSite_add {r : ℕ} (hr : 0 < r) (x : ℕ) :
+theorem majoranaPeriodicSite_add (r x : ℕ) :
     majoranaPeriodicSite r (x + 4 * r) = majoranaPeriodicSite r x := by sorry
 
 theorem re_inner_majoranaPeriodicSite {r x y : ℕ} (hx : x < 4 * r) (hy : y < 4 * r) :
     (⟪majoranaPeriodicSite r x, majoranaPeriodicSite r y⟫_ℂ).re = if x = y then 1 else 0 := by sorry
+
+theorem span_majoranaPeriodicSite (r : ℕ) :
+    Submodule.span ℝ (majoranaPeriodicSite r '' Set.Iio (4 * r)) = ⊤ := by sorry
 
 theorem exists_isFockRep_majoranaPeriodicSite {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] [CompleteSpace F] [Nontrivial F] {r : ℕ} {γ : ℕ → F →L[ℂ] F}
@@ -37,7 +44,7 @@ theorem exists_isFockRep_majoranaPeriodicSite {F : Type*} [NormedAddCommGroup F]
 
 theorem majoranaRingHamiltonian_periodic_eq {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] [CompleteSpace F] {r : ℕ}
-    {c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hr : 0 < r) (hc : IsFockRep c Ω) :
+    {c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
     majoranaRingHamiltonian (4 * r) (fun x ↦ c (majoranaPeriodicSite r x)) =
       ((majoranaRingGroundEnergy (4 * r) + Real.tan (Real.pi / (8 * r)) : ℝ) : ℂ) • 1 +
         ∑ p : Fin 2 × Fin r, (2 * Real.sin (2 * Real.pi * (p.2 + p.1) / (4 * r)) : ℂ) •
@@ -47,6 +54,13 @@ theorem majoranaRingHamiltonian_periodic_eq {F : Type*} [NormedAddCommGroup F]
 theorem periodicGroundEnergy_bounds :
     (∀ r : ℕ, 0 < r → 1 / 8 ≤ r / Real.pi * Real.tan (Real.pi / (8 * r))) ∧
       Tendsto (fun r : ℕ ↦ r / Real.pi * Real.tan (Real.pi / (8 * r))) atTop (𝓝 (1 / 8)) := by sorry
+
+theorem periodicRingEnergy_bounds :
+    (∀ r m : ℕ, m ≤ r → 2 / Real.pi * m ≤
+        r / Real.pi * (2 * Real.sin (2 * Real.pi * m / (4 * r))) ∧
+      r / Real.pi * (2 * Real.sin (2 * Real.pi * m / (4 * r))) ≤ m) ∧
+    ∀ m : ℕ, Tendsto (fun r : ℕ ↦ r / Real.pi * (2 * Real.sin (2 * Real.pi * m / (4 * r)))) atTop
+      (𝓝 (m : ℝ)) := by sorry
 
 /-! ## 3. ising-chain-majoranas -/
 
@@ -59,6 +73,15 @@ theorem chainMajorana_relations (n : ℕ) [NeZero n] :
     IsSelfAdjoint (spinString n n) ∧ spinString n n * spinString n n = 1 ∧
     ∀ x < 2 * n, spinString n n * chainMajorana n x = -(chainMajorana n x * spinString n n) := by
   sorry
+
+/-- The terms of the chain are products of two neighbouring Jordan–Wigner operators. -/
+theorem chainMajorana_pairs (n : ℕ) [NeZero n] :
+    (∀ i < n, Complex.I • (chainMajorana n (2 * i) * chainMajorana n (2 * i + 1)) =
+      pauliZ n (i : ℕ)) ∧
+    (∀ i, i + 1 < n → Complex.I • (chainMajorana n (2 * i + 1) * chainMajorana n (2 * i + 2)) =
+      pauliX n (i : ℕ) * pauliX n (i + 1 : ℕ)) ∧
+    Complex.I • (chainMajorana n (2 * n - 1) * chainMajorana n 0) =
+      -(spinString n n * (pauliX n (n - 1 : ℕ) * pauliX n 0)) := by sorry
 
 /-- The chain is the ring with the seam where the spin flip is `1` and the ring without a seam where
 it is `-1`. The scalar `n` is the difference of the two conventions for the energy. -/
@@ -89,23 +112,16 @@ variable {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [Complet
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
 
-/-- The comparison isometry of one chain: the spin flip becomes the sign of the summand, and the
-products of two Jordan–Wigner operators become products of two fields. -/
+/-- The comparison isometry of one chain. -/
 theorem exists_isingChainEmbedding (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     (r : ℕ) [NeZero (2 * r)] :
-    ∃ V : SpinWords (2 * r) 2 →ₗᵢ[ℂ] WithLp 2 (H × H),
-      (∀ ξ, V (spinString (2 * r) (2 * r) ξ) = WithLp.toLp 2 ((V ξ).fst, -(V ξ).snd)) ∧
-      ∀ x < 4 * r, ∀ y < 4 * r, ∀ ξ,
-        j (V (chainMajorana (2 * r) x (chainMajorana (2 * r) y ξ))).fst =
-          c (majoranaRingEmbedding r (majoranaSite r x))
-            (c (majoranaRingEmbedding r (majoranaSite r y)) (j (V ξ).fst)) ∧
-        j (V (chainMajorana (2 * r) x (chainMajorana (2 * r) y ξ))).snd =
-          c (majoranaRingEmbedding r (majoranaPeriodicSite r x))
-            (c (majoranaRingEmbedding r (majoranaPeriodicSite r y)) (j (V ξ).snd)) := by sorry
+    ∃ V : SpinWords (2 * r) 2 →ₗᵢ[ℂ] WithLp 2 (H × H), IsIsingChainEmbedding c Ω j r V := by sorry
 
 /-! ## 6. critical-ising-chain -/
 
-/-- **The heat of the critical Ising spin chain converges**, both spin-flip sectors together. -/
+/-- **The heat of the critical Ising spin chain converges.** The number of spins is even,
+`2 (k + 1)`. Both values of the spin flip symmetry are treated together, with one scalar subtracted
+from the Hamiltonian. -/
 theorem exists_criticalIsingChain_limit (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
     ∃ (b : HilbertBasis {S : Finset (Fin 2 ×ₗ ℕ) // Even S.card} ℂ H) (X X' : H →L[ℂ] H)
       (Y : WithLp 2 (H × H) →L[ℂ] WithLp 2 (H × H))
@@ -119,14 +135,7 @@ theorem exists_criticalIsingChain_limit (hc : IsFockRep c Ω) (hj : IsEvenPart c
       (∀ ξ, Y ξ = WithLp.toLp 2 (X ξ.fst, X' ξ.snd)) ∧
       0 ≤ Y ∧ Y ≤ 1 ∧ Function.Injective Y ∧
       -- the comparison isometries
-      (∀ k ξ, V k (spinString _ (2 * (k + 1)) ξ) = WithLp.toLp 2 ((V k ξ).fst, -(V k ξ).snd)) ∧
-      (∀ k, ∀ x < 4 * (k + 1), ∀ y < 4 * (k + 1), ∀ ξ,
-        j (V k (chainMajorana _ x (chainMajorana _ y ξ))).fst =
-          c (majoranaRingEmbedding _ (majoranaSite (k + 1) x))
-            (c (majoranaRingEmbedding _ (majoranaSite (k + 1) y)) (j (V k ξ).fst)) ∧
-        j (V k (chainMajorana _ x (chainMajorana _ y ξ))).snd =
-          c (majoranaRingEmbedding _ (majoranaPeriodicSite (k + 1) x))
-            (c (majoranaRingEmbedding _ (majoranaPeriodicSite (k + 1) y)) (j (V k ξ).snd))) ∧
+      (∀ k, IsIsingChainEmbedding c Ω j (k + 1) (V k)) ∧
       -- the heats and the partition functions
       ∀ t : ℝ, 0 < t →
         (∃ P : HeatLimit atTop (fun k : ℕ ↦ SpinWords (2 * (k + 1)) 2)
@@ -168,13 +177,15 @@ theorem IsFockRep.exists_twoBranch_periodic_localisation (hc : IsFockRep c Ω)
 /-! ## 9. periodic-sampled-fields -/
 
 /-- One family of real coefficients on the sites in the arc approximates a vector with the seam and
-its cut without the seam. The sites are counted in the turn that begins at `a`. -/
+its cut without the seam. The sites are counted in the turn that begins at `a`. The points of the
+sites and of their spins lie in the arc. -/
 theorem exists_tendsto_periodic_sample (I : ProperArc) {a : ℝ} (ha₀ : 0 ≤ a)
     (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ))) {p q : TwoBranchL2}
     (hp : p ∈ twoBranchSpace (I : Set (OnePoint ℝ))) (hpq : IsTwoBranchPeriodicCut a p q) :
     ∃ s : ∀ _ : ℕ, ℕ →₀ ℝ,
       (∀ r, ∀ x ∈ (s r).support, 4 * r * a < x ∧ (x : ℝ) < 4 * r * (a + 1) ∧
-        circleTurnPoint (x / (4 * r)) ∈ (I : Set (OnePoint ℝ))) ∧
+        circleTurnPoint (x / (4 * r)) ∈ (I : Set (OnePoint ℝ)) ∧
+        circleTurnPoint (((x / 2 : ℕ) : ℝ) / (2 * r)) ∈ (I : Set (OnePoint ℝ))) ∧
       Tendsto (fun r ↦ majoranaRingEmbedding r ((s r).sum fun x t ↦ t • majoranaSite r x))
         atTop (𝓝 p) ∧
       Tendsto (fun r ↦ majoranaRingEmbedding r ((s r).sum fun x t ↦ t • majoranaPeriodicSite r x))
@@ -182,19 +193,13 @@ theorem exists_tendsto_periodic_sample (I : ProperArc) {a : ℝ} (ha₀ : 0 ≤ 
 
 /-! ## 10. ising-chain-local-limit -/
 
-/-- **The local algebras of the chain in both sectors.** `V` is the family of comparison isometries
-of module 6. -/
+/-- **Every local operator of the net is a limit from the chain, in both summands.** The second
+summand carries an irreducible representation `π` of the net. One direction only: nothing is said
+on the limits of arbitrary bounded families of local operators of the chain. -/
 theorem exists_isingChain_localLimit (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     {B : CircleNet H} (hB : ∀ I : ProperArc, B.algebras I = evenAlgebra c j (twoBranchSpace I))
     {V : ∀ k : ℕ, SpinWords (2 * (k + 1)) 2 →ₗᵢ[ℂ] WithLp 2 (H × H)}
-    (hV : ∀ k ξ, V k (spinString _ (2 * (k + 1)) ξ) = WithLp.toLp 2 ((V k ξ).fst, -(V k ξ).snd))
-    (hVγ : ∀ k, ∀ x < 4 * (k + 1), ∀ y < 4 * (k + 1), ∀ ξ,
-      j (V k (chainMajorana _ x (chainMajorana _ y ξ))).fst =
-        c (majoranaRingEmbedding _ (majoranaSite (k + 1) x))
-          (c (majoranaRingEmbedding _ (majoranaSite (k + 1) y)) (j (V k ξ).fst)) ∧
-      j (V k (chainMajorana _ x (chainMajorana _ y ξ))).snd =
-        c (majoranaRingEmbedding _ (majoranaPeriodicSite (k + 1) x))
-          (c (majoranaRingEmbedding _ (majoranaPeriodicSite (k + 1) y)) (j (V k ξ).snd))) :
+    (hV : ∀ k, IsIsingChainEmbedding c Ω j (k + 1) (V k)) :
     ∃ π : ProperArc → (H →L[ℂ] H) → (H →L[ℂ] H),
       B.IsLocallyNormalFamily Set.univ π ∧
       -- the representation on the products of two fields of an arc
@@ -215,5 +220,55 @@ theorem exists_isingChain_localLimit (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω
           (𝓝 (WithLp.toLp 2 (adjoint T ξ.fst, adjoint (π I T) ξ.snd))) := by sorry
 
 end limit
+
+/-! ## 11. ising-chain-and-net: 6 and 10 together, no hypotheses. Proved from 6 and 10. -/
+
+/-- **The critical Ising spin chain and its limit.** The chains with `2 (k + 1)` spins and periodic
+boundary condition, with one scalar subtracted from the Hamiltonian, converge along the whole
+sequence to `H ⊕ H`, where `H` is the even part of the Fock space of two Majorana branches. The
+first summand is the value `1` of the spin flip symmetry, the second the value `-1`.
+The heats converge in trace norm. The energies of the limit are sums of `m + 1/2` in the first
+summand, and `1/8` plus sums of `m` and `m + 1` in the second. The net `B` of the first summand has an
+irreducible representation `π` on the second one, and every operator of `B` of an arc is in both
+summands the limit of local operators of the chain in the same arc.
+Not said: anything on the operators of a single `X j`, which exchange the summands, on the limits of
+arbitrary bounded families of local operators, and on covariance. -/
+theorem exists_criticalIsingChain_net :
+    ∃ (F H : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℂ F) (_ : CompleteSpace F)
+      (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F) (j : H →ₗᵢ[ℂ] F) (B : CircleNet H)
+      (b : HilbertBasis {S : Finset (Fin 2 ×ₗ ℕ) // Even S.card} ℂ H) (X X' : H →L[ℂ] H)
+      (Y : WithLp 2 (H × H) →L[ℂ] WithLp 2 (H × H))
+      (V : ∀ k : ℕ, SpinWords (2 * (k + 1)) 2 →ₗᵢ[ℂ] WithLp 2 (H × H))
+      (π : ProperArc → (H →L[ℂ] H) → (H →L[ℂ] H)),
+      IsFockRep c Ω ∧ IsEvenPart c Ω j ∧ (∀ k, IsIsingChainEmbedding c Ω j (k + 1) (V k)) ∧
+      -- the heats
+      (∀ S, X (b S) = (Real.exp (-∑ p ∈ S.1, (((ofLex p).2 : ℝ) + 1 / 2)) : ℂ) • b S) ∧
+      (∀ S, X' (b S) =
+        (Real.exp (-(1 / 8 + ∑ p ∈ S.1, (((ofLex p).2 : ℝ) + (ofLex p).1))) : ℂ) • b S) ∧
+      (∀ ξ, Y ξ = WithLp.toLp 2 (X ξ.fst, X' ξ.snd)) ∧
+      (∀ t : ℝ, 0 < t → ∃ P : HeatLimit atTop (fun k : ℕ ↦ SpinWords (2 * (k + 1)) 2)
+            (WithLp 2 (H × H)) (WithLp 2 (H × H)),
+          (∀ k, P.heat k = NormedSpace.exp ((-t : ℂ) • isingChainGenerator (2 * (k + 1)))) ∧
+          P.limitHeat = Y ^ t ∧ P.emb = V ∧ P.limitEmb = LinearIsometry.id) ∧
+      -- the net and its representation
+      (∀ I, B.algebras I = evenAlgebra c j (twoBranchSpace I)) ∧ j B.vacuum = Ω ∧ B.IsHaagDual ∧
+      B.IsLocallyNormalFamily Set.univ π ∧
+      (∀ T : H →L[ℂ] H, (∀ I, ∀ A ∈ B.algebras I, Commute T (π I A)) → ∃ z : ℂ, T = z • 1) ∧
+      ∀ I, ∀ T ∈ B.algebras I, ∃ A : ∀ k : ℕ, SpinWords (2 * (k + 1)) 2 →L[ℂ] SpinWords (2 * (k + 1)) 2,
+        (∀ k, A k ∈ isingEvenAlgebra (2 * (k + 1)) (I : Set (OnePoint ℝ))) ∧
+        (∀ k, ‖A k‖ ≤ 2 * ‖T‖) ∧
+        (∀ ξ, Tendsto (fun k ↦ V k (A k (adjoint (V k).toContinuousLinearMap ξ))) atTop
+          (𝓝 (WithLp.toLp 2 (T ξ.fst, π I T ξ.snd)))) ∧
+        ∀ ξ, Tendsto (fun k ↦ V k (adjoint (A k) (adjoint (V k).toContinuousLinearMap ξ))) atTop
+          (𝓝 (WithLp.toLp 2 (adjoint T ξ.fst, adjoint (π I T) ξ.snd))) := by
+  obtain ⟨F, _, _, _, c, Ω, hc⟩ := exists_isFockRep TwoBranchL2
+  obtain ⟨H, _, _, _, j, hj⟩ := hc.exists_isEvenPart
+  obtain ⟨B, hB, hΩ, hD, -⟩ := exists_twoBranchNet hc hj
+  obtain ⟨b, X, X', Y, V, -, hX, hX', hY, -, -, -, hV, hheat⟩ :=
+    exists_criticalIsingChain_limit hc hj
+  obtain ⟨π, hπ, -, hirr, hlim⟩ := exists_isingChain_localLimit hc hj hB hV
+  exact ⟨F, H, _, _, _, _, _, _, c, Ω, j, B, b, X, X', Y, V, π, hc, hj, hV, hX, hX', hY,
+    fun t ht ↦ (hheat t ht).1, hB, hΩ, hD, hπ, hirr, hlim⟩
 
 end CftAnyons

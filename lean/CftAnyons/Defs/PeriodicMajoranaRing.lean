@@ -24,7 +24,7 @@ namespace CftAnyons
 /-- The one-particle vector of the site `x` of the ring with `4 r` sites and no seam. The mode
 `(0, m)` has the momentum `2 π m / (4 r)`, and the mode `(1, m)` the momentum
 `π - 2 π (m + 1) / (4 r)`. The mode `(0, 0)` holds the momentum `0` as its real part and the
-momentum `π` as its imaginary part. `db: majorana-periodic-site` -/
+momentum `π` as minus its imaginary part. `db: majorana-periodic-site` -/
 noncomputable def majoranaPeriodicSite (r x : ℕ) : MajoranaRingModes r :=
   WithLp.toLp 2 fun p ↦
     if p.1 = 0 then
