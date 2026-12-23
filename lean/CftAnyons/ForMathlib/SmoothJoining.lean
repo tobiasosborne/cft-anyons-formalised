@@ -31,7 +31,8 @@ private theorem norm_iteratedFDeriv_linearForm_le {g : ℝ → E} (hg : ContDiff
     (i : ℕ) (x : V) :
     ‖iteratedFDeriv ℝ i (fun y ↦ g (L y)) x‖ ≤ ‖iteratedDeriv i g (L x)‖ * ‖L‖ ^ i := by
   change ‖iteratedFDeriv ℝ i (g ∘ L) x‖ ≤ _
-  rw [L.iteratedFDeriv_comp_right hg x (mod_cast le_top), ← norm_iteratedFDeriv_eq_norm_iteratedDeriv]
+  rw [L.iteratedFDeriv_comp_right hg x (mod_cast le_top),
+    ← norm_iteratedFDeriv_eq_norm_iteratedDeriv]
   simpa using (iteratedFDeriv ℝ i g (L x)).norm_compContinuousLinearMap_le fun _ ↦ L
 
 /-- The bound of the `i`-th derivative of the summand number `k > i`. -/
@@ -131,7 +132,8 @@ theorem exists_contDiff_joining [CompleteSpace E] {f : ℕ → ℝ → E} {f₀ 
     dsimp only
     rw [tsum_eq_single j fun k hk ↦ ?_]
     · have h₁ : (2 : ℝ) ^ j * (1 / 2) ^ j = 1 := by rw [← mul_pow]; norm_num
-      rw [h₁, χ.one_of_mem_closedBall (Metric.mem_closedBall_self χ.rIn_pos.le), one_smul, Pi.sub_apply, add_sub_cancel]
+      rw [h₁, χ.one_of_mem_closedBall (Metric.mem_closedBall_self χ.rIn_pos.le), one_smul,
+        Pi.sub_apply, add_sub_cancel]
     · rw [hχ₀, zero_smul]
       rcases hk.lt_or_gt with hk | hk
       · left

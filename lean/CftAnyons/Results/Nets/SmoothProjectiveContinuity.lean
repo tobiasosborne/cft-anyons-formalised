@@ -29,7 +29,7 @@ uniform convergence.
 
 @[expose] public section
 
-open Filter Set Topology UnitAddCircle
+open Filter Set Topology
 open scoped ContDiff
 
 namespace CftAnyons
