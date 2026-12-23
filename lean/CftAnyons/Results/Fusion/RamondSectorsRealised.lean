@@ -29,7 +29,6 @@ import CftAnyons.Results.Fusion.CyclicPunctures
 import CftAnyons.Results.Nets.CircleNetConsequences
 import CftAnyons.Results.Nets.ConformalNetSectors
 import CftAnyons.Results.Nets.ConformalWeight
-import CftAnyons.Results.Nets.HeatSeparability
 import CftAnyons.Results.Nets.HeatWeightSpaces
 import CftAnyons.Results.Nets.MajoranaDiffeoCovariance
 import CftAnyons.Results.Nets.MajoranaDuality
@@ -165,7 +164,10 @@ private theorem exists_conformalNet_majorana {F H : Type w}
   have hhaag : A.toCircleNet.IsHaagDual := isHaagDual_of_algebras_eq hc hj hA
   have hsplit : A.toCircleNet.HasSplitProperty :=
     hasSplitProperty_of_evenAlgebra_majoranaSpace hc hj hA
-  have := hZ.separableSpace
+  have : TopologicalSpace.SeparableSpace H := by
+    have h := (Set.countable_range b).isSeparable.span (R := ℂ) |>.closure
+    rw [← Submodule.topologicalClosure_coe, b.dense_span, Submodule.top_coe] at h
+    exact TopologicalSpace.isSeparable_univ_iff.mp h
   exact ⟨A, hA, hΩ, ⟨LocalMobiusNet.hasUniqueVacuum_of_netDynamics hZ hZU,
     isDiffeomorphismCovariant_of_algebras_eq hc hj hA hU,
     ⟨hadd, hsplit,
