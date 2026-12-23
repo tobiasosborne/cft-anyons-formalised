@@ -1075,6 +1075,8 @@ import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.PositiveTranslations
 import CftAnyons.Results.Nets.ProductCorrelations
 import CftAnyons.Results.Nets.RamondIrreducible
+import CftAnyons.Results.Nets.RamondMobiusRepresentation
+import CftAnyons.Results.Nets.RamondMobiusRepresentation.Action
 import CftAnyons.Results.Nets.RamondOneParticle
 import CftAnyons.Results.Nets.RamondVacuumOrbit
 import CftAnyons.Results.Nets.RamondVacuumOrbit.CircleAction

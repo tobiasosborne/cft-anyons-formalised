@@ -2,17 +2,19 @@ id = "ramond-mobius-representation"
 title = "The covering group of the Möbius group acts on the periodic fermion with lowest weight one sixteenth"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "da289820f20f95171c8622bd4ec51bde6e3410232466b4baf22c5e793a54f4a5"
 rows = []
 source_files = ["briefs/g12-ramond.md"]
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.RamondMobiusRepresentation"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''Goal G12, part 2, briefs/g12-ramond.md, §7. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. Statement approved by the advisor on 2026-12-23.
 V(g) is the unitary with V(g)c₂(y) = c₂(r(g)y)V(g) and V(g)Ω₂ = exp(−λ(g,0)/8)Φ(g·0), restricted to the even part. Two implementers of the same map differ by a phase, so V(g)V(h) = χ(g,h)V(gh). The expectation in the vacuum, computed with the invariance of the Gram function, shows χ = 1. No Lie algebra is integrated.
 The full turn is exp(2πi/16) on every vector: exp(−λ(rot x, 0)/8) = exp(2πi x/16), and the sums of the occupied modes are integers. The mode 0 has energy 0 and only makes the number of modes even, so the occupied sets with modes n ≥ 1 are arbitrary finite sets.
-action gives for every g the action r(g), which exists and is unique.'''
+action gives for every g the action r(g), which exists and is unique.
+whole is the representation on all of F₂, before the restriction to the even part. It was added on 2026-12-23 for goal G17 (several fermions, orchestrator multiplet). The operator P in it is the parity; it is unique, since Ω₂ is cyclic.'''
 
 [[input]]
 kind = "module"
@@ -73,6 +75,16 @@ type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ 
 
 [[input]]
 kind = "module"
+name = "fock_representation_rules_even_part"
+ref = "fock-representation-rules.even_part"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] {F : Type u}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] {c : h →ₗ[ℝ] (F →L[ℂ] F)}
+    {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j'''
+
+[[input]]
+kind = "module"
 name = "fock_representation_rules_irreducible"
 ref = "fock-representation-rules.irreducible"
 type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
@@ -127,6 +139,10 @@ ref = "fock-even-part"
 
 [[input]]
 kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
 ref = "ramond-vector"
 
 [[input]]
@@ -143,7 +159,23 @@ ref = "mobius-cover-rotation"
 
 [[input]]
 kind = "definition"
+ref = "cayley-alpha"
+
+[[input]]
+kind = "definition"
+ref = "cayley-beta"
+
+[[input]]
+kind = "definition"
 ref = "disc-action"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-change-of-variables-real-line"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-addcircle-ioc"
 
 [[output]]
 name = "action"
@@ -175,3 +207,22 @@ statement = '''Let $(c_2,\Omega_2)$ be a Fock representation of $\ell^2(\NN)$ on
 (b) if $r$ is the action of $\gamma$ on the periodic vectors \dref{ramond-action}, $y,y'\in\ell^2(\NN)$ and $j_2\eta=c_2(y)c_2(y')j_2\xi$, then $j_2V(\gamma)\eta=c_2(ry)c_2(ry')j_2V(\gamma)\xi$,
 (c) $V(\rho)b_S=\ee^{2\pi\ii x(\sum_{n\in S}n+1/16)}b_S$ for the rotation $\rho$ by $x$ turns \dref{mobius-cover-rotation}.'''
 lean = "CftAnyons.IsFockRep.exists_ramond_representation"
+
+[[output]]
+name = "whole"
+type = '''{F₂ : Type*} [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c₂ : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂) :
+    ∃ (V : mobiusCover →* unitary (F₂ →L[ℂ] F₂)) (b : HilbertBasis (Finset ℕ) ℂ F₂),
+      (∀ ξ : F₂, Continuous fun g ↦ (V g : F₂ →L[ℂ] F₂) ξ) ∧
+      (∀ (g : mobiusCover) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+        IsRamondAction g r → ∀ y, (V g : F₂ →L[ℂ] F₂) * c₂ y = c₂ (r y) * (V g : F₂ →L[ℂ] F₂)) ∧
+      (∀ P : F₂ →L[ℂ] F₂, P Ω₂ = Ω₂ → (∀ y, P * c₂ y = -(c₂ y * P)) →
+        ∀ g, Commute P (V g : F₂ →L[ℂ] F₂)) ∧
+      ∀ (x : ℝ) (S : Finset ℕ), (V (rot x) : F₂ →L[ℂ] F₂) (b S) =
+        Complex.exp (2 * Real.pi * ((∑ n ∈ S, n : ℕ) + 1 / 16) * x * Complex.I) • b S'''
+statement = '''Let $(c_2,\Omega_2)$ be a Fock representation of $\ell^2(\NN)$ on $F_2$ \dref{fock-representation}. There are a homomorphism $V$ from the covering group \dref{mobius-cover} to the unitaries of $F_2$ and a Hilbert basis $(b_S)$ of $F_2$, indexed by the finite sets $S\subseteq\NN$, such that
+(a) $\gamma\mapsto V(\gamma)\xi$ is continuous for every $\xi\in F_2$,
+(b) if $r$ is the action of $\gamma$ on the periodic vectors \dref{ramond-action}, then $V(\gamma)c_2(y)=c_2(ry)V(\gamma)$ for all $y\in\ell^2(\NN)$,
+(c) $V(\gamma)$ commutes with every $P\in\BH{F_2}$ with $P\Omega_2=\Omega_2$ and $Pc_2(y)=-c_2(y)P$ for all $y\in\ell^2(\NN)$,
+(d) $V(\rho)b_S=\ee^{2\pi\ii x(\sum_{n\in S}n+1/16)}b_S$ for the rotation $\rho$ by $x$ turns \dref{mobius-cover-rotation}.'''
+lean = "CftAnyons.IsFockRep.exists_ramond_representation_whole"
