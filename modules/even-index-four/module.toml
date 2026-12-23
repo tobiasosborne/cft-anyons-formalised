@@ -1,5 +1,5 @@
 id = "even-index-four"
-title = "The constant 1/4 is optimal for two pairs of subspaces"
+title = "No constant larger than 1/4 for two pairs of subspaces"
 kind = "proposition"
 strand = "fermion"
 status = "draft"
@@ -8,7 +8,7 @@ source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Fermion.EvenIndexFour"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''No upstream row states this module: it belongs to goal G6 (audits/2026-12-23-next-goals.md §6, ruling 1 of briefs/goals-2026-12-23.md). The counterpart of even-expectations.finite_index, for a general one-particle space, so that it also serves n fermions. V₁, …, V₄ are sets, and no duality is used. Argument: take t > 0. q = j†c(f₁)c(f₂)j and w = j†c(f₃)c(f₄)j; z is the half parity for (V₃, V₄), v the one for (V₁, V₂). The four unitaries of M are 1, q, z, zq.
 (a) E(q) = 0: q normalises N' and so N, hence T = E(q) satisfies Tx = (qxq*)T for x ∈ N and q*T ∈ N' ∩ M is a scalar; so T is a multiple of q in N, but v ∈ N' anticommutes with q.
 (b) E is the only normal expectation of M onto N, by expectation-basis.unique with a basis from expectation-basis.exists. w ∈ N' normalises M, so E(wxw*) = E(x) for x ∈ M. z anticommutes and q commutes with w, so E vanishes on z, zq, q*z, q*zq.
@@ -31,7 +31,11 @@ type = '''{H : Type*} [NormedAddCommGroup H]
 kind = "module"
 name = "parity"
 ref = "half-parity.parity"
-type = '''(hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     (R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h)) {ι : Type*} (e : HilbertBasis ι ℂ h)
     (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2) :
     ∃ v : H →L[ℂ] H, star v = v ∧ v * v = 1 ∧
@@ -47,7 +51,11 @@ type = '''(hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
 kind = "module"
 name = "conjugation"
 ref = "half-parity.conjugation"
-type = '''(hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     {V W : Set h} (hVW : ∀ f ∈ V, ∀ g ∈ W, (inner ℂ f g).re = 0) {f₀ g₀ : h} (hf₀ : f₀ ∈ V)
     (hg₀ : g₀ ∈ W) (hf : ‖f₀‖ = 1) (hg : ‖g₀‖ = 1) {w : H →L[ℂ] H}
     (hw : w = adjoint j.toContinuousLinearMap ∘L (c f₀ * c g₀) ∘L j.toContinuousLinearMap) :
