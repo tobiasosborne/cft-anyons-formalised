@@ -27,11 +27,9 @@ The modes of the real fermions indexed by a finite set `ι` are the pairs `(n, i
 
 namespace CftAnyons
 
-set_option linter.unusedFintypeInType false in
--- The interface states the result for a `Fintype`, as all statements on the multiplet.
 /-- The partition function of finitely many real fermions is finite: the energies are the sums of
 `n + 1 / 2` over the finite sets of modes `(n, i)`. `module: multiplet-completely-rational.sum` -/
-theorem summable_exp_neg_sum_half_integer_multiplet (ι : Type*) [Fintype ι] {t : ℝ} (ht : 0 < t) :
+theorem summable_exp_neg_sum_half_integer_multiplet (ι : Type*) [Finite ι] {t : ℝ} (ht : 0 < t) :
     Summable fun S : Finset (ℕ × ι) ↦ Real.exp (-(t * ∑ k ∈ S, ((k.1 : ℝ) + 1 / 2))) := by
   have hq : Summable fun n : ℕ ↦ Real.exp (-(t * ((n : ℝ) + 1 / 2))) := by
     refine ((Real.summable_exp_nat_mul_iff.mpr (neg_lt_zero.mpr ht)).mul_left
