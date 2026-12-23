@@ -992,6 +992,7 @@ import CftAnyons.Results.Nets.CommutantFromRealVectors
 import CftAnyons.Results.Nets.ConformalNetExample
 import CftAnyons.Results.Nets.ConformalNetSectors
 import CftAnyons.Results.Nets.CovariantPolarCode
+import CftAnyons.Results.Nets.CoverWeightBasis
 import CftAnyons.Results.Nets.CreationLayers
 import CftAnyons.Results.Nets.CutChange
 import CftAnyons.Results.Nets.CutCircuit
