@@ -48,11 +48,10 @@ Weak points: the tensor power over a finite set in Lean, and that V commutes wit
 
 ### State on 2026-12-23, evening, and next steps
 
-- **Paper.** All ten modules have a prose and a Lamport proof, one review each by a fresh Opus (all ACCEPT, the repairs are made), and are `accepted` on main.
-- **Lean.** Nothing is proved yet. The branch `t3/ramond-multiplet` has the definition `ramond-frame` in Lean (`Defs/RamondFrame.lean`) and one file per module with the final statements and `sorry`. On main the
+- **Paper.** All ten modules have a prose and a Lamport proof, one review each by a fresh Opus (all ACCEPT, the repairs are made).
+- **Lean.** `cover-weight-basis` is `verified`. The other nine are `accepted`, and nothing of them is proved in Lean yet. The branch `t3/ramond-multiplet` has the definition `ramond-frame` in Lean (`Defs/RamondFrame.lean`) and one file for each of the nine with the final statements and `sorry`. On main the
   definition is `todo`; the branch sets it to `project`. `briefs/g17-stage2-statements.lean` has all statements in one file, generated from the interfaces; it elaborates on that branch.
 - **Order of the Lean work, three provers in parallel.** (1) `fock-rotation-basis`, `ramond-tensor-power`, `ramond-multiplet-representation`. (2) `ramond-frame-rules`, `ramond-multiplet-localisation`.
-  (3) `ramond-multiplet-irreducible`, `ramond-multiplet-inequivalent`, `ramond-multiplet-sector`, `multiplet-sectors-realised`. Each works from the statements of the others. `cover-weight-basis` follows from the shared
-  file `Defs/CoverWeightBasis.lean`, once *sectors* has it on main.
+  (3) `ramond-multiplet-irreducible`, `ramond-multiplet-inequivalent`, `ramond-multiplet-sector`, `multiplet-sectors-realised`. Each works from the statements of the others.
 - **What waits for it.** `multiplet-sector-list` and `centre-matched-sectors` of G20 (*sectors*).
 - The notes of each module say what is missing there.

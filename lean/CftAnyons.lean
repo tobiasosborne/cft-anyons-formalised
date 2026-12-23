@@ -32,6 +32,7 @@ import CftAnyons.Defs.RunOperator
 import CftAnyons.Defs.SpinArc
 import CftAnyons.Defs.SpinGate
 import CftAnyons.ForMathlib.Ell2Basis
+import CftAnyons.ForMathlib.Ell2Shift
 import CftAnyons.ForMathlib.EuclideanSpaceOperators
 import CftAnyons.ForMathlib.SumRangeTwoMul
 import CftAnyons.ForMathlib.FamilyBlock
@@ -823,6 +824,7 @@ import CftAnyons.Results.Fusion.TubeAction.MirrorTrace
 import CftAnyons.Results.Fusion.UltralocalLatticeRealised
 import CftAnyons.Results.Fusion.UniformInverse
 import CftAnyons.Results.Fusion.UniformInverseCompletelyRational
+import CftAnyons.Results.Fusion.UniformInverseFiniteIndex
 import CftAnyons.Results.Fusion.MobiusNetCorollaries
 import CftAnyons.Results.Fusion.UniformInverseMobiusNet
 import CftAnyons.Results.Fusion.UniformInverseOfCode
@@ -1001,6 +1003,7 @@ import CftAnyons.Results.Nets.CommutantFromRealVectors
 import CftAnyons.Results.Nets.ConformalNetExample
 import CftAnyons.Results.Nets.ConformalNetSectors
 import CftAnyons.Results.Nets.CovariantPolarCode
+import CftAnyons.Results.Nets.CoverWeightBasis
 import CftAnyons.Results.Nets.CreationLayers
 import CftAnyons.Results.Nets.CutChange
 import CftAnyons.Results.Nets.CutCircuit
@@ -1243,7 +1246,9 @@ import CftAnyons.Results.Nets.VacuumPairing.Arcs
 import CftAnyons.Results.Nets.VectorStateTransport
 import CftAnyons.Results.Nets.WindowLifts
 import CftAnyons.Results.Nets.WordFibres
+import CftAnyons.Results.Nets.TwoBranchLocalEquivalence
 import CftAnyons.Results.Nets.TwoBranchNet
+import CftAnyons.Results.Nets.TwoBranchPeriodicCut
 import CftAnyons.Results.Nets.TwoBranchSpace
 import CftAnyons.Results.Reconstruction.DefectIdentities
 import CftAnyons.Results.Reconstruction.DetailNumberOperator
