@@ -33,10 +33,11 @@ points of `G` in `A` has all these properties too. So it satisfies the hypothese
 vacuum theorem, and it has the lattice clauses on every unit site of every unitary fusion category.
 
 That fixed points of a finite group in a completely rational net are completely rational is a
-theorem of F. Xu. The proof here is elementary and uses no result from the literature. The
-hypothesis on the implementers is visible in the statement; for a given net and group it has to be
-checked. Nothing is said about the value of the index or about the sectors of the net of fixed
-points.
+theorem of F. Xu (`db: orbifold-net-completely-rational`), which also gives the value of the index.
+The proof here is elementary and does not use that theorem. Trace-class heat, Haag duality and
+diffeomorphism covariance compatible with `G` are hypotheses here and not there. The condition on
+the phases has to be checked for a given net and group. Nothing is said about the value of the
+index or about the sectors of the net of fixed points.
 
 ## Main results
 
