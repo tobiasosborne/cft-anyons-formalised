@@ -961,6 +961,7 @@ import CftAnyons.Results.Nets.MajoranaDuality
 import CftAnyons.Results.Nets.MajoranaSpaceRigidity
 import CftAnyons.Results.Nets.MovingSector
 import CftAnyons.Results.Nets.MultipletDiffeos
+import CftAnyons.Results.Nets.MultipletSymmetries
 import CftAnyons.Results.Nets.SectorMoveDefect
 import CftAnyons.Results.Nets.SectorCutCode
 import CftAnyons.Results.Nets.MovingVacuum
