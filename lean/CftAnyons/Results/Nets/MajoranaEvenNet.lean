@@ -18,6 +18,7 @@ import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Nets.MajoranaEvenNet.EvenRepresentation
 import CftAnyons.Results.Nets.MajoranaOneParticle
+import CftAnyons.Results.Nets.MajoranaSpaceRigidity
 import CftAnyons.Results.Nets.SpinorMobius
 
 /-!
@@ -37,6 +38,11 @@ local Möbius-covariant net on `H`. We do not claim that it is a Virasoro net.
 
 The representation of `SL(2, ℝ)` on `ℓ²(ℕ)` maps `-1` to `-1`. So its second quantisation is a
 representation on `H` that is trivial on the centre, and it descends to the Möbius group.
+
+A one-particle operator that moves the localised subspaces like a Möbius map `m` and has a second
+quantisation is, by rigidity of these subspaces, the operator of one of the two representatives of
+`m` in `SL(2, ℝ)`. So the localisation on the Fock space determines the representation of the net.
+Such an operator exists for every `m`, namely that of the representation of `SL(2, ℝ)`.
 -/
 
 @[expose] public section
@@ -55,8 +61,9 @@ variable {h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
 
 /-- For vectors `v 0, v 1, v 2` that are orthonormal for the real part of the inner product the
 commutator of the restrictions of `c (v 0) * c (v 1)` and `c (v 1) * c (v 2)` to the even part is
-the restriction of `2 * c (v 0) * c (v 2)`, which is not zero. -/
-private theorem exists_not_commute_evenAlgebra (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+the restriction of `2 * c (v 0) * c (v 2)`, which is not zero.
+`module: majorana-even-net.noncommutative` -/
+theorem exists_not_commute_evenAlgebra (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     {V : Set h} {v : Fin 3 → h} (hv : ∀ i, v i ∈ V)
     (hvv : ∀ i k, (inner ℂ (v i) (v k)).re = if i = k then 1 else 0) :
     ∃ a ∈ evenAlgebra c j V, ∃ b ∈ evenAlgebra c j V, ¬ Commute a b := by
@@ -171,13 +178,75 @@ private theorem re_inner_majoranaSpace_eq_zero {I J : ProperArc}
     exact majoranaSpace_mono (by rw [Set.sdiff_eq_empty.mpr hJI]; exact Set.finite_empty) hy
   exact (ClosedSubmodule.mem_orthogonal _ _).mp hy' x hx
 
+/-- A one-particle operator `r` that moves the localised subspaces like the Möbius map `m` and is
+implemented on the Fock space by an operator that fixes the vacuum is the operator `u g` of a
+representative `g` of `m`. -/
+private theorem exists_eq_spinor_mobius (hc : IsFockRep c Ω)
+    {u : Matrix.SpecialLinearGroup (Fin 2) ℝ →*
+      unitary (lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2)}
+    (hneg : (u (-1) : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) = -1)
+    (hsupp : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ))
+      (x : lp (fun _ : ℕ ↦ ℂ) 2), (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x ∈
+        majoranaSpace ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔
+          x ∈ majoranaSpace S)
+    {m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ}
+    {r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2} {W : F →L[ℂ] F}
+    (hr : ∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+      r x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S)
+    (hW : W Ω = Ω) (hWc : ∀ f, W * c f = c (r f) * W) :
+    ∃ g : Matrix.SpecialLinearGroup (Fin 2) ℝ,
+      (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) = m ∧ r = u g := by
+  obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective m
+  have hinv (x : lp (fun _ : ℕ ↦ ℂ) 2) : (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] _)
+      ((star (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2)) (r x)) = r x :=
+    DFunLike.congr_fun (Unitary.coe_mul_star_self (u g)) (r x)
+  -- `u g⁻¹ * r` keeps all localised subspaces, so it is a real scalar.
+  obtain ⟨a, ha⟩ := exists_eq_smul_one_of_majoranaSpace
+    (T := star (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) * r) fun S x hx ↦
+      (hsupp g S _).mp ((hinv x).symm ▸ (hr S x).mpr hx)
+  have hra : r = (a : ℂ) • (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) := by
+    ext1 x
+    have h := DFunLike.congr_fun ha x
+    rw [← hinv x]
+    exact (congrArg _ h).trans
+      ((u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2).map_smul (a : ℂ) x)
+  -- The square of a field operator shows that the scalar is a sign.
+  have ha1 : a * a = 1 := by
+    let e : lp (fun _ : ℕ ↦ ℂ) 2 := lp.single 2 0 1
+    have he : ‖e‖ = 1 := by simp [e]
+    have hre : ‖r e‖ ^ 2 = a * a := by
+      rw [hra, smul_apply, norm_smul, Unitary.norm_map, he, mul_one, Complex.norm_real,
+        Real.norm_eq_abs, sq_abs, sq]
+    have h₁ : c e (c e Ω) = Ω := by
+      have h := hc.mul_self e
+      rw [he, one_pow, Complex.ofReal_one, one_smul] at h
+      exact DFunLike.congr_fun h Ω
+    have h₂ : c (r e) (c (r e) Ω) = ((a * a : ℝ) : ℂ) • Ω := by
+      rw [← hre]
+      exact DFunLike.congr_fun (hc.mul_self (r e)) Ω
+    have hWc' (x : F) : W (c e x) = c (r e) (W x) := DFunLike.congr_fun (hWc e) x
+    have h : Ω = ((a * a : ℝ) : ℂ) • Ω := by rw [← h₂, ← hW, ← hWc', ← hWc', h₁]
+    have hΩ : Ω ≠ 0 := norm_ne_zero_iff.mp (hc.norm_vacuum ▸ one_ne_zero)
+    exact_mod_cast (smul_left_injective ℂ hΩ ((one_smul ℂ Ω).trans h)).symm
+  obtain rfl | rfl := mul_self_eq_one_iff.mp ha1
+  · exact ⟨g, rfl, by rw [hra, Complex.ofReal_one, one_smul]⟩
+  · refine ⟨-1 * g, ?_, ?_⟩
+    · rw [QuotientGroup.mk_mul, (QuotientGroup.eq_one_iff _).mpr
+        (Subgroup.mem_center_iff.mpr fun k ↦ (Commute.neg_one_right k).eq), one_mul]
+    · rw [map_mul, Submonoid.coe_mul, hneg, hra, Complex.ofReal_neg, Complex.ofReal_one]
+      exact ContinuousLinearMap.ext fun x ↦ neg_one_smul ℂ _
+
 /-- The even part of the real free fermion on the circle is a local Möbius-covariant net. Its
 algebra of an arc is the even algebra of the one-particle space of the arc. The even part has a
 Hilbert basis, indexed by the finite sets `S` of natural numbers with an even number of elements, in
 which the rotations are diagonal with the energies `∑ n ∈ S, (n + 1/2)`. The rotation by `θ` is the
 restriction to the even part of every operator `W` on `F` that fixes the vacuum and intertwines the
 field with the one-particle rotation `r`. There is exactly one such `W`, the second quantisation of
-`r`; see `CftAnyons.IsFockRep.exists_unitary` for its existence.
+`r`; see `CftAnyons.IsFockRep.exists_unitary` for its existence. In the same way the operator of a
+Möbius map `m` is the restriction of every `W` that fixes the vacuum and intertwines the field with
+a one-particle operator `r` that maps exactly the vectors localised in `S` to vectors localised in
+`m S`, for all `S`. Such `r` and `W` exist for every `m`: the operator of a representative of `m` in
+the representation of `CftAnyons.exists_spinor_mobius`, and its second quantisation.
 `module: majorana-even-net.net` -/
 theorem exists_majoranaEvenNet (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
     ∃ (A : LocalMobiusNet H) (b : HilbertBasis {S : Finset ℕ // Even S.card} ℂ H),
@@ -185,11 +254,17 @@ theorem exists_majoranaEvenNet (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
       j A.vacuum = Ω ∧ b ⟨∅, by simp⟩ = A.vacuum ∧
       (∀ (θ : ℝ) (S : {S : Finset ℕ // Even S.card}), (A.U (mobiusRot θ) : H →L[ℂ] H) (b S) =
         Complex.exp (θ * (∑ n ∈ S.1, ((n : ℝ) + 1 / 2) : ℝ) * Complex.I) • b S) ∧
-      ∀ (θ : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+      (∀ (θ : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
         (∀ n : ℕ, r (lp.single 2 n 1) =
           Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1) →
         W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
-          ∀ x, j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) = W (j x) := by
+          ∀ x, j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) = W (j x)) ∧
+      ∀ (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ)
+        (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+        (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+          r x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
+        W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
+          ∀ x, j ((A.U m : H →L[ℂ] H) x) = W (j x) := by
   obtain ⟨u, hneg, hcont, hsupp, hrot⟩ := exists_spinor_mobius
   obtain ⟨W, b, hW, hWc, hbΩ, hWb, hWcov, hWdiag, hWj⟩ := hj.exists_representation hc
     (ell2Basis ℕ) u hcont hneg fun g ↦ Commute.neg_one_left g
@@ -218,7 +293,8 @@ theorem exists_majoranaEvenNet (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
     vacuum := b ⟨∅, by simp⟩
     vacuum_norm := b.orthonormal.1 _
     vacuum_invariant := fun p ↦ ?_
-    vacuum_cyclic := ?_ }, b, fun I ↦ rfl, hbΩ, rfl, hUb, fun θ r T hr hT hTc x ↦ ?_⟩
+    vacuum_cyclic := ?_ }, b, fun I ↦ rfl, hbΩ, rfl, hUb, fun θ r T hr hT hTc x ↦ ?_,
+      fun m r T hr hT hTc x ↦ ?_⟩
   · obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective p
     have himage : (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) ''
         majoranaSpace (I : Set (OnePoint ℝ)) = majoranaSpace
@@ -242,5 +318,8 @@ theorem exists_majoranaEvenNet (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
       rw [ell2Basis_apply, hr, hrot θ g hgθ n]
     exact (congrArg (fun V : unitary (H →L[ℂ] H) ↦ j ((V : H →L[ℂ] H) x)) (hg ▸ hU g)).trans
       (hWj g T hT (hrg ▸ hTc) x)
+  · obtain ⟨g, rfl, rfl⟩ := exists_eq_spinor_mobius hc hneg hsupp hr hT hTc
+    exact (congrArg (fun V : unitary (H →L[ℂ] H) ↦ j ((V : H →L[ℂ] H) x)) (hU g)).trans
+      (hWj g T hT hTc x)
 
 end CftAnyons
