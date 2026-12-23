@@ -69,7 +69,8 @@ theorem majoranaRingHamiltonian_eq_of_modes (hsq : ∀ f, c f * c f = ((‖f‖ 
     have h := congrArg conj (h₂ p q)
     rw [apply_ite conj] at h
     simpa using h
-  have h₄ (p q : ι) (hpq : p ≠ q) : ∑ x ∈ range n, conj (v x p : ℂ) * conj (v (x + 1) q : ℂ) = 0 := by
+  have h₄ (p q : ι) (hpq : p ≠ q) :
+      ∑ x ∈ range n, conj (v x p : ℂ) * conj (v (x + 1) q : ℂ) = 0 := by
     simpa using congrArg conj (h₁ p q hpq)
   have hzero {P : ι → F →L[ℂ] F} {s : ι → ι → ℂ} (hP : ∀ p, P p * P p = 0)
       (hs : ∀ p q, p ≠ q → s p q = 0) : ∑ p, ∑ q, s p q • (P p * P q) = 0 :=
