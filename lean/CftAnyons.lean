@@ -738,7 +738,6 @@ import CftAnyons.Results.Limits.HeatBands.Convergence
 import CftAnyons.Results.Limits.HeatBands.LimitTail
 import CftAnyons.Results.Limits.HeatBands.Spectrum
 import CftAnyons.Results.Limits.HeatBands.TraceTail
-import CftAnyons.Results.Limits.HeatSelection
 import CftAnyons.Results.Limits.HeatTrace
 import CftAnyons.Results.Limits.HilbertDirectLimit
 import CftAnyons.Results.Limits.JointCompressionRules
