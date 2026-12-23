@@ -1,0 +1,44 @@
+\modulehead{standard-subspace-modular}{The modular unitaries of a standard subspace}
+
+Let $H$ be a complex Hilbert space, $K$ a standard subspace \dref{standard-subspace}, and $P$ the orthogonal projection onto $K$ for the real inner product $\RePart\ip{x}{y}$. Let $X=\RealLin{K}$ \dref{real-projection-linear-part}, $Y=\one-X$ and $B=P-X$. The modular unitary is $D(t)=\ModUn{K}{t}=\Ug{Y}{-t}\Ug{X}{t}$ \dref{modular-unitary}, formally $(Y/X)^{\ii t}$. The proof uses only the bounded operators $X$ and $B$.
+
+\paragraph{The algebra of the projection.} By definition $Xx=\frac12(Px-\ii P(\ii x))$ and $Bx=\frac12(Px+\ii P(\ii x))$. Hence $X(\ii x)=\ii Xx$ and $B(\ii x)=-\ii Bx$. So $X$ is complex linear and $B$ is antilinear, and both are bounded. $P$ is symmetric for the real inner product, so $\RePart\ip{Xx}{y}=\RePart\ip{x}{Xy}$. With $\ii y$ in place of $y$ we also get equal imaginary parts, so $X$ is self-adjoint \dref{self-adjoint}. A short computation gives
+\[\ip{x}{Xx}=\tfrac12\bigl(\norm{Px}^2+\norm{P(\ii x)}^2\bigr),\qquad \ip{x}{Yx}=\tfrac12\bigl(\norm{x-Px}^2+\norm{\ii x-P(\ii x)}^2\bigr),\]
+so $0\le X\le\one$. If $Xx=0$, then $x$ and $\ii x$ are orthogonal to $K$ for the real inner product, so $\ip{k}{x}=0$ for all $k\in K$. As $K+\ii K$ is dense, $x=0$. If $Yx=0$, then $x$ and $\ii x$ are in $K$, so $\ii x\in K\cap\ii K=\{0\}$. So $X$ and $Y$ are injective.
+
+A map that is both complex linear and antilinear is $0$. So in $P^2=P$, that is $(X^2+B^2)+(XB+BX)=X+B$, the linear and the antilinear parts agree separately:
+\begin{equation*}B^2=X-X^2=XY,\qquad BX=B-XB=YB,\qquad BY=XB.\tag{1}\end{equation*}
+For $x\in H$ let $u=x+\ii P(\ii x)=-\ii(\ii x-P(\ii x))$. For $k\in K$, $\ImPart\ip{k}{u}=-\RePart\ip{k}{\ii x-P(\ii x)}=0$, so $u\in\symp{K}$ \dref{symplectic-complement}. For $v\in\symp{K}$, $\RePart\ip{x-u}{v}=-\ImPart\ip{P(\ii x)}{v}=0$. So $u$ is the projection of $x$ onto $\symp{K}$. Since $\ii P(\ii x)=Bx-Xx$, this projection is $Y+B$, with the linear part $\RealLin{\symp{K}}=Y$ and the antilinear part $B$. This proves \textbf{linear\_part}.
+
+\paragraph{Intertwining.} Let $T$ be a bounded operator with $0\le T\le\one$. If $\zeta\in\CC$ has the distance $d>0$ from $[0,1]$, then $\abs{\ip{v}{(T-\zeta\one)v}}\ge d$ for unit vectors $v$, and the same holds for $\conj\zeta$. So $T-\zeta\one$ and its adjoint are bounded below, and $T-\zeta\one$ is invertible. The spectrum of $T$ is thus in $[0,1]$, and $f(T)$ is defined for every $f\in\Cont{[0,1]}$ with the usual rules and $\norm{f(T)}\le\norm{f}_\infty$, the maximum of $\abs{f}$ \tref{mathlib-cfc-calculus}. Moreover $f(\one-T)$ is the value at $T$ of $x\mapsto f(1-x)$.
+
+Let also $0\le S\le\one$, let $A\colon H\to H$ be bounded with $AS=TA$, and $f\in\Cont{[0,1]}$. Then
+\begin{equation*}Af(S)=f(T)A\ \text{ if $A$ is linear},\qquad Af(S)=\conj{f}(T)A\ \text{ if $A$ is antilinear}.\tag{2}\end{equation*}
+Indeed $AS^j=T^jA$ for $j\ge0$. This gives (2) for polynomials, where an antilinear $A$ conjugates the coefficients. The Bernstein polynomials $q_n$ of $f$ converge to $f$ uniformly on $[0,1]$, so $q_n(S)\to f(S)$ and $q_n(T)\to f(T)$ in norm, and the same holds for the conjugates. So (2) holds for $f$.
+
+An injective self-adjoint operator has dense range, because a vector orthogonal to the range is in the kernel. The product of two commuting injective self-adjoint operators is again injective and self-adjoint. So $X$, $Y$, $XY$ and $(XY)^2$ have dense ranges.
+
+\paragraph{The unitary group.} Let $g_t(x)=x\,\ee^{-\ii t\log x}$ for $0<x\le1$ and $g_t(0)=0$. Then $\conj{g_t}=g_{-t}$. By \mref{strip-generator-calculus.basic} the operators $U_t=\Ug{X}{t}$ and $V_t=\Ug{Y}{t}$ \dref{strip-unitary} are unitary one-parameter groups with $U_tX=g_t(X)$ and $V_tY=g_t(Y)$. If a bounded operator $A$ commutes with $X$, then by (2) $AU_tX=Ag_t(X)=g_t(X)A=U_tAX$, and since $X$ has dense range, $AU_t=U_tA$. In the same way $A$ commutes with $V_t$. For $A=X$ this shows that $U_s$ and $V_t$ commute with $X$ and $Y$, and then for $A=V_t$ that they commute with each other. So $D(t)=V_{-t}U_t$ is unitary \dref{unitary} and $D(s+t)=D(s)D(t)$, and $D(t)$ commutes with $X$ and with every $f(X)$. This proves \textbf{unitary} and \textbf{add}.
+
+$B$ is antilinear with $BX=YB$, so (2) gives $BU_tX=Bg_t(X)=g_{-t}(Y)B=V_{-t}YB=V_{-t}BX$. Hence $BU_t=V_{-t}B$, and in the same way $BV_t=U_{-t}B$. The conjugation in (2) is what makes $B$ commute with $D(t)$:
+\[BD(t)=BV_{-t}U_t=U_tBU_t=U_tV_{-t}B=D(t)B.\]
+So $D(t)$ commutes with $P=X+B$. If $x\in K$, then $PD(t)x=D(t)Px=D(t)x$, that is $D(t)x\in K$. This is \textbf{invariant}. The symplectic complement is standard with the linear part $Y$, so $\ModUn{\symp{K}}{t}=\Ug{X}{-t}\Ug{Y}{t}=U_{-t}V_t=V_tU_{-t}=D(-t)$, which is \textbf{complement}.
+
+Let $L$ and $W$ be as in \textbf{conj}. For $x\in H$, $WPx\in L$, and for $l\in L$ we have $\adj{W}l\in K$ and $\RePart\ip{l}{Wx-WPx}=\RePart\ip{\adj{W}l}{x-Px}=0$. So $W$ intertwines the projections onto $K$ and $L$, and since $W$ is complex linear, $WX=\RealLin{L}W$. With (2) for $A=W$ and the dense range of $X$ we get $WU_t=\Ug{\RealLin{L}}{t}W$, and the same for $V_t$. So $WD(t)=\ModUn{L}{t}W$.
+
+\paragraph{A holomorphic family.} Let $p(x)=x(1-x)$ and, for $0<x<1$, $\ell(x)=\log x-\log(1-x)$. For $\abs{\ImPart z}<2$ let
+\[k_z(x)=p(x)^2\ee^{\ii z\ell(x)}=(1-x)^{2-\ii z}x^{2+\ii z}\quad(0<x<1),\qquad k_z(0)=k_z(1)=0.\]
+We have $\ee^{\ell(x)}=x^2/p(x)$ and $\ee^{-\ell(x)}=(1-x)^2/p(x)$, so $\ee^{\abs{\ell(x)}}\le1/p(x)$ and
+\begin{equation*}p(x)^2\ee^{c\abs{\ell(x)}}\le p(x)^{2-c}\le1\qquad(0\le c\le2).\tag{3}\end{equation*}
+Let $a=\abs{\ImPart z}$ and $\varepsilon=(2-a)/2>0$. Then $\abs{k_z}\le p^{2-a}\le1$. With $\abs{\ell}\le\varepsilon^{-1}\ee^{\varepsilon\abs{\ell}}$ we get $\abs{\ell k_z}\le\varepsilon^{-1}p^\varepsilon$. So $k_z$ and $k'_z=\ii\ell k_z$, with the value $0$ at the end points, are continuous on $[0,1]$. For $w\in\CC$, $\abs{\ee^w-1-w}\le\frac12\abs{w}^2\ee^{\abs{w}}$. We take $w=\ii h\ell(x)$ with $\abs{h}\le\varepsilon$ and use $\ell^2\le2\varepsilon^{-2}\ee^{\varepsilon\abs{\ell}}$ and (3) with $c=a+\abs{h}+\varepsilon\le2$. This gives the uniform estimate
+\[\abs{k_{z+h}(x)-k_z(x)-h\,k'_z(x)}\le\varepsilon^{-2}\abs{h}^2\qquad(0\le x\le1).\]
+By the norm bound of the calculus, $N(z)=k_z(X)$ satisfies $\norm{N(z+h)-N(z)-hk'_z(X)}\le\varepsilon^{-2}\abs{h}^2$. So $N$ is holomorphic for $\abs{\ImPart z}<2$ in the operator norm, and $\norm{N(z)}\le1$.
+
+For real $t$, $D(-t)XY=V_tY\,U_{-t}X=g_t(Y)g_{-t}(X)$ is the value at $X$ of $g_t(1-x)g_{-t}(x)=p(x)\ee^{\ii t\ell(x)}$, understood as $0$ at the end points. Multiply by $XY=p(X)$ to get $N(t)=D(-t)(XY)^2$. More generally $k_{t+w}\,p^2=k_tk_w$ gives $N(t+w)(XY)^2=N(t)N(w)=D(-t)N(w)(XY)^2$. As $(XY)^2$ has dense range,
+\begin{equation*}N(t+w)=D(-t)N(w)\qquad(t\in\RR,\ \abs{\ImPart w}<2).\tag{4}\end{equation*}
+
+\paragraph{The strip.} By (1), $BXY=YBY=YXB$, so $P=X+B$ commutes with $XY$. Let $x\in K$ and $y=(XY)^2x$. Then $Py=(XY)^2Px=y$, so $y\in K$. Let $g(z)=N(z)x$. It is holomorphic for $\abs{\ImPart z}<2$, an open set that contains the closed strip $0\le\ImPart z\le\frac12$, and $\norm{g(z)}\le\norm{x}$. On the lower line $g(t)=D(-t)y$.
+
+On the upper line $g(t+\ii/2)=D(-t)v$ with $v=N(\ii/2)x=q(X)x$, where $q=k_{\ii/2}$ is the real function $p(x)^2(1-x)^{1/2}x^{-1/2}$. It satisfies $(1-x)q(1-x)=p(x)^2x^{1/2}(1-x)^{1/2}=x\,q(x)$, so $q(Y)Y=Xq(X)$. From $x=Px=Xx+Bx$ we have $Bx=Yx$. By (2), $Bv=q(Y)Bx=q(Y)Yx=Xv$. The projection onto $\symp{K}$ is $Y+B$, and $(Y+B)v=Yv+Xv=v$. So $v\in\symp{K}$. By \textbf{complement}, $D(-t)=\ModUn{\symp{K}}{t}$, and by \textbf{invariant} for $\symp{K}$ this operator preserves $\symp{K}$. So $g(t+\ii/2)\in\symp{K}$, and $y$ is one of the vectors of \textbf{strip}.
+
+These vectors $y$ are dense in $K$. Let $x\in K$. As $(XY)^2$ has dense range, there are $u_n\in H$ with $(XY)^2u_n\to x$. Then $Pu_n\in K$ and $(XY)^2Pu_n=P(XY)^2u_n\to Px=x$.

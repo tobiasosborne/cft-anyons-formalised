@@ -1,0 +1,116 @@
+\modulehead{invariant-standard-subspace}{A standard subspace that the modular unitaries preserve}
+\begin{statement}
+\textbf{main.} Let $H$ be a complex Hilbert space. Let $L\subseteq K$ be standard subspaces of $H$ (\dref{standard-subspace}) with $\ModUn{K}{t}x\in L$ (\dref{modular-unitary}) for all $t\in\RR$ and $x\in L$. Then $L=K$.
+\end{statement}
+\begin{proof}
+Let $P$ and $Q$ be the orthogonal projections onto $K$ and onto $L$ for the real inner product $\RePart\ip{x}{y}$. Let $X=\RealLin{K}$, $X_1=\RealLin{L}$ (\dref{real-projection-linear-part}), $Y=\one-X$, $Y_1=\one-X_1$, $B=P-X$ and $B_1=Q-X_1$. For $t\in\RR$ let $D(t)=\ModUn{K}{t}$. A product of maps is their composition. For $T\in\BH{H}$ the relation $0\le T\le\one$ (\dref{loewner-order}) means that $T$ is self-adjoint (\dref{self-adjoint}) and $0\le\ip{v}{Tv}\le\ip{v}{v}$ for every $v\in H$.
+
+\step{1}{1} (Calculus) The complex spectrum of $X$ is contained in $[0,1]$. So every $f\in\Cont{[0,1]}$ has a value $f(X)\in\BH{H}$ in the complex continuous functional calculus, with $(f+g)(X)=f(X)+g(X)$, $(fg)(X)=f(X)g(X)$, $q(X)=\sum_jc_jX^j$ for a polynomial $q=\sum_jc_jx^j$, and $\norm{f(X)}\le\sup_{x\in[0,1]}\abs{f(x)}$. In particular all values $f(X)$ commute with each other. The same holds for $Y$, and $f(Y)=\check f(X)$ for $\check f(x)=f(1-x)$.
+\pf
+\step{2}{1} Let $T\in\BH{H}$ with $0\le T\le\one$, and let $\zeta\in\CC$ be not in $[0,1]$. Then $T-\zeta\one$ has a bounded inverse.
+\pf Let $d>0$ be the distance from $\zeta$ to $[0,1]$. For a unit vector $v$, $\ip{v}{Tv}\in[0,1]$ and $\abs{\ip{v}{(T-\zeta\one)v}}=\abs{\ip{v}{Tv}-\zeta}\ge d$. So $\norm{(T-\zeta\one)v}\ge d\norm{v}$ for every $v\in H$. Hence $T-\zeta\one$ is injective and its range is closed, because $H$ is complete. The number $\conj\zeta$ has the same distance from $[0,1]$, so $T-\conj\zeta\one=\adj{(T-\zeta\one)}$ is injective too, and the orthogonal complement of the range of $T-\zeta\one$ is $0$. So the range is $H$, and the inverse has norm at most $1/d$.
+\qedstep{2}
+\pf By \mref{standard-subspace-modular.linear_part}, $0\le X\le\one$, and hence $0\le Y\le\one$. Both operators are self-adjoint, so they are normal, and by $\langle2\rangle1$ their complex spectra are in $[0,1]$. Extend $f$ to $\CC$ by $0$. The value depends only on $f$ on the spectrum, and the rules are those of \tref{mathlib-cfc-calculus}. For the last claim let $r(x)=1-x$, a polynomial with $r(X)=Y$ that maps the spectrum of $X$ into $[0,1]$, and use the composition rule $f(r(X))=(f\circ r)(X)$ of \tref{mathlib-cfc-calculus}.
+
+\step{1}{2} (Dense ranges) A self-adjoint injective $T\in\BH{H}$ has dense range. A product of commuting self-adjoint injective operators in $\BH{H}$ is self-adjoint and injective.
+\pf Let $v$ be orthogonal to the range of $T$. Then $\ip{Tv}{w}=\ip{v}{Tw}=0$ for every $w\in H$, so $Tv=0$ and $v=0$. A closed subspace of a Hilbert space with orthogonal complement $0$ is the whole space. The second claim follows from $\adj{(TT')}=T'T=TT'$, the composition of injective maps, and induction on the number of factors.
+
+\step{1}{3} $X$, $Y$, $X_1$ and $Y_1$ are self-adjoint and injective. $B$ and $B_1$ are bounded and antilinear. $BX=YB$, $BY=XB$, $B^2=XY$, $B_1X_1=Y_1B_1$, $B_1Y_1=X_1B_1$ and $B_1^2=X_1Y_1$.
+\pf \mref{standard-subspace-modular.linear_part} for $K$ and for $L$, with $BY=B-BX=B-YB=XB$ and the same for $L$.
+
+\step{1}{4} $PQ=QP=Q$.
+\pf $Qx\in L\subseteq K$ for every $x\in H$, so $PQ=Q$. Both projections are symmetric for the real inner product. So $\RePart\ip{QPx}{y}=\RePart\ip{x}{PQy}=\RePart\ip{x}{Qy}=\RePart\ip{Qx}{y}$ for all $x,y\in H$, and $QP=Q$.
+
+\step{1}{5} If a map $A\colon H\to H$ is complex linear and antilinear, then $A=0$. So if $A_1+A_2=A_3+A_4$ with $A_1,A_3$ linear and $A_2,A_4$ antilinear, then $A_1=A_3$ and $A_2=A_4$.
+\pf $\ii Ax=A(\ii x)=-\ii Ax$ gives $Ax=0$. Apply this to $A_1-A_3=A_4-A_2$.
+
+\step{1}{6} $B_1B=X_1Y$ and $BB_1=YX_1$.
+\pf By $\langle1\rangle4$, $(X_1X+B_1B)+(X_1B+B_1X)=QP=X_1+B_1$ and $(XX_1+BB_1)+(XB_1+BX_1)=PQ=X_1+B_1$. In each formula the first bracket is linear and the second is antilinear. By $\langle1\rangle5$, $X_1X+B_1B=X_1$ and $XX_1+BB_1=X_1$.
+
+\step{1}{7} $D(0)=\one$, $D(-t)=\adj{D(t)}$ and $D(-t)D(t)=\one$ for $t\in\RR$.
+\pf By \mref{standard-subspace-modular.unitary} and \mref{standard-subspace-modular.add}, $D(0)$ is invertible with $D(0)=D(0)^2$, so $D(0)=\one$, and $D(-t)D(t)=D(0)=\one$. So $D(-t)$ is the inverse of the unitary $D(t)$, which is $\adj{D(t)}$.
+
+\step{1}{8} $D(t)$ commutes with $X_1$ and with $B_1$ for every $t\in\RR$.
+\pf
+\step{2}{1} $D(t)Q=QD(t)$.
+\pf Let $x\in H$. By hypothesis $D(t)Qx\in L$. Let $w=x-Qx$. For $l\in L$, $\RePart\ip{l}{D(t)w}=\RePart\ip{D(-t)l}{w}=0$ by $\langle1\rangle7$, because $D(-t)l\in L$ by hypothesis. So $D(t)x=D(t)Qx+D(t)w$ with $D(t)Qx\in L$ and $D(t)w$ orthogonal to $L$ for the real inner product. Hence $QD(t)x=D(t)Qx$.
+\qedstep{2}
+\pf $D(t)$ is complex linear, and $X_1x=\frac12(Qx-\ii Q(\ii x))$ (\dref{real-projection-linear-part}). So $D(t)$ commutes with $X_1$ by $\langle2\rangle1$, and with $B_1=Q-X_1$.
+
+Let $p(x)=x(1-x)$ on $[0,1]$ and $\ell(x)=\log x-\log(1-x)$ for $0<x<1$. Let $\Sigma=\{z\in\CC : \abs{\ImPart z}<2\}$. For $z\in\Sigma$ let $k_z(0)=k_z(1)=0$ and $k_z(x)=p(x)^2\ee^{\ii z\ell(x)}$ for $0<x<1$, and let $k'_z(0)=k'_z(1)=0$ and $k'_z(x)=\ii\ell(x)k_z(x)$ for $0<x<1$.
+
+\step{1}{9} Let $0<x<1$. Then $p(x)^2\ee^{c\abs{\ell(x)}}\le p(x)^{2-c}$ for $c\ge0$, and this is at most $1$ for $0\le c\le2$. For $\varepsilon>0$, $\abs{\ell(x)}\le\varepsilon^{-1}\ee^{\varepsilon\abs{\ell(x)}}$ and $\ell(x)^2\le2\varepsilon^{-2}\ee^{\varepsilon\abs{\ell(x)}}$.
+\pf $\ee^{\ell(x)}=x/(1-x)=x^2/p(x)\le1/p(x)$ and $\ee^{-\ell(x)}=(1-x)/x=(1-x)^2/p(x)\le1/p(x)$, so $\ee^{\abs{\ell(x)}}\le1/p(x)$. Take the power $c\ge0$ and multiply by $p(x)^2$. As $0<p(x)\le1$, $p(x)^{2-c}\le1$ for $c\le2$. The last two inequalities are $s\le\ee^s$ and $s^2/2\le\ee^s$ for $s=\varepsilon\abs{\ell(x)}\ge0$.
+
+\step{1}{10} $k_z$ and $k'_z$ are in $\Cont{[0,1]}$ for $z\in\Sigma$.
+\pf Let $a=\abs{\ImPart z}<2$ and $\varepsilon=(2-a)/2>0$. For $0<x<1$, $\abs{\ee^{\ii z\ell(x)}}=\ee^{-\ImPart(z)\ell(x)}\le\ee^{a\abs{\ell(x)}}$. By $\langle1\rangle9$, $\abs{k_z(x)}\le p(x)^{2-a}$ and $\abs{k'_z(x)}\le\varepsilon^{-1}p(x)^2\ee^{(a+\varepsilon)\abs{\ell(x)}}\le\varepsilon^{-1}p(x)^{\varepsilon}$, because $2-a-\varepsilon=\varepsilon$. Both exponents of $p(x)$ are positive and $p(x)\to0$ as $x\to0$ and as $x\to1$, so both functions are continuous at $0$ and $1$. On the open interval they are compositions of continuous functions.
+
+\step{1}{11} Let $z\in\Sigma$, $\varepsilon=(2-\abs{\ImPart z})/2$ and $h\in\CC$ with $\abs{h}\le\varepsilon$. Then $z+h\in\Sigma$ and $\abs{k_{z+h}(x)-k_z(x)-h\,k'_z(x)}\le\varepsilon^{-2}\abs{h}^2$ for $x\in[0,1]$.
+\pf $\abs{\ImPart(z+h)}\le\abs{\ImPart z}+\varepsilon<2$. For $w\in\CC$ the exponential series and $n!\ge2\,(n-2)!$ for $n\ge2$ give $\abs{\ee^w-1-w}\le\sum_{n\ge2}\abs{w}^n/n!\le\frac12\abs{w}^2\ee^{\abs{w}}$. Let $0<x<1$, $a=\abs{\ImPart z}$ and $w=\ii h\ell(x)$. Then $k_{z+h}(x)-k_z(x)-hk'_z(x)=k_z(x)(\ee^w-1-w)$, and by $\langle1\rangle9$ its absolute value is at most
+\[p(x)^2\ee^{a\abs{\ell(x)}}\cdot\tfrac12\abs{h}^2\ell(x)^2\ee^{\abs{h}\abs{\ell(x)}}\le\varepsilon^{-2}\abs{h}^2p(x)^2\ee^{(a+\abs{h}+\varepsilon)\abs{\ell(x)}}\le\varepsilon^{-2}\abs{h}^2,\]
+because $a+\abs{h}+\varepsilon\le a+2\varepsilon=2$. At $x=0$ and $x=1$ all three functions vanish.
+
+For $z\in\Sigma$ let $N(z)=k_z(X)\in\BH{H}$, which is defined by $\langle1\rangle1$ and $\langle1\rangle10$. So $N(z)=Y^{2-\ii z}X^{2+\ii z}$.
+
+\step{1}{12} $N\colon\Sigma\to\BH{H}$ is holomorphic for the operator norm.
+\pf By $\langle1\rangle11$ and $\langle1\rangle1$, $\norm{N(z+h)-N(z)-h\,k'_z(X)}\le\varepsilon^{-2}\abs{h}^2$ for $z\in\Sigma$ and $\abs{h}\le\varepsilon$, with $\varepsilon>0$ depending only on $z$. So $N$ has the complex derivative $k'_z(X)$ at $z$.
+
+\step{1}{13} $N(t)=D(-t)(XY)^2=(XY)^2D(-t)$ for $t\in\RR$.
+\pf For $t\in\RR$ let $g_t(0)=0$ and $g_t(x)=x\,\ee^{-\ii t\log x}$ for $0<x\le1$, a function in $\Cont{[0,1]}$ because $\abs{g_t(x)}=x$.
+\step{2}{1} $D(-t)XY=m_t(X)$, where $m_t(x)=g_t(1-x)g_{-t}(x)$ for $x\in[0,1]$.
+\pf By $\langle1\rangle3$ and \mref{standard-subspace-modular.linear_part}, \mref{strip-generator-calculus.basic} applies to $X$ and to $Y$ and gives $\Ug{X}{-t}X=g_{-t}(X)$ and $\Ug{Y}{t}Y=g_t(Y)$. By \dref{modular-unitary}, $D(-t)=\Ug{Y}{t}\Ug{X}{-t}$ (\dref{strip-unitary}). The operators $g_{-t}(X)$ and $Y$ are values at $X$, so they commute by $\langle1\rangle1$, and $D(-t)XY=\Ug{Y}{t}g_{-t}(X)Y=\Ug{Y}{t}Y\,g_{-t}(X)=g_t(Y)g_{-t}(X)$. By $\langle1\rangle1$ this is $m_t(X)$.
+\step{2}{2} $m_t\,p=k_t$ on $[0,1]$. So $N(t)=D(-t)(XY)^2$.
+\pf For $0<x<1$, $m_t(x)=(1-x)\ee^{-\ii t\log(1-x)}\,x\,\ee^{\ii t\log x}=p(x)\ee^{\ii t\ell(x)}$. At $x=0$ and $x=1$ both sides are $0$. By $\langle1\rangle1$, $p(X)=XY$ and $k_t(X)=m_t(X)p(X)$. Use $\langle2\rangle1$.
+\step{2}{3} $D(-t)$ commutes with $XY$.
+\pf By $\langle2\rangle1$, $D(-t)XY$ is a value at $X$, so it commutes with $XY=p(X)$ by $\langle1\rangle1$. Hence $XYD(-t)XY=D(-t)XY\,XY$. The range of $XY$ is dense by $\langle1\rangle2$ and $\langle1\rangle3$, and $XYD(-t)$ and $D(-t)XY$ are continuous, so they are equal.
+\qedstep{2}
+\pf $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\step{1}{14} $N(\ii)=XY^3$ and $N(-\ii)=X^3Y$.
+\pf For $0<x<1$, $k_{\ii}(x)=p(x)^2\ee^{-\ell(x)}=x^2(1-x)^2(1-x)/x=x(1-x)^3$ and $k_{-\ii}(x)=p(x)^2\ee^{\ell(x)}=x^2(1-x)^2x/(1-x)=x^3(1-x)$. Both formulas hold at $x=0$ and $x=1$, where both sides are $0$. Use the rule for polynomials in $\langle1\rangle1$.
+
+\step{1}{15} Let $A\in\BH{H}$ commute with $D(t)$ for every $t\in\RR$. Then $AX=XA$.
+\pf
+\step{2}{1} Let $v\in H$ and $\Phi(z)=N(z)AN(-z)v$ for $z\in\Sigma$. Then $\Phi$ is holomorphic on $\Sigma$ and $\Phi(t)=(XY)^2A(XY)^2v$ for $t\in\RR$.
+\pf If $z\in\Sigma$, then $-z\in\Sigma$. By $\langle1\rangle12$, $z\mapsto N(z)$ and $z\mapsto AN(-z)v$ are holomorphic, and so is $\Phi$ by the product rule. By $\langle1\rangle13$ and $\langle1\rangle7$, $\Phi(t)=(XY)^2D(-t)AD(t)(XY)^2v=(XY)^2D(-t)D(t)A(XY)^2v=(XY)^2A(XY)^2v$.
+\step{2}{2} $XY^3AX^3Y=X^2Y^2AX^2Y^2$.
+\pf $\Sigma$ is open and convex, so it is connected. The function $\Phi$ and the constant function with the value $(XY)^2A(XY)^2v$ are holomorphic on $\Sigma$ and agree on $\RR$, whose points accumulate at $0$. By \tref{mathlib-identity-theorem} they agree at $\ii\in\Sigma$. Use $\langle1\rangle14$, and that $X$ and $Y$ commute. This holds for every $v\in H$.
+\step{2}{3} $YAX=XAY$.
+\pf $X$ and $Y$ commute, so $\langle2\rangle2$ reads $XY^2(YAX)X^2Y=XY^2(XAY)X^2Y$. By $\langle1\rangle2$ and $\langle1\rangle3$, $XY^2$ is injective and $X^2Y$ has dense range. So $YAX$ and $XAY$ agree on a dense set, and they are continuous.
+\qedstep{2}
+\pf With $Y=\one-X$, $\langle2\rangle3$ reads $AX-XAX=XA-XAX$.
+
+\step{1}{16} Let $A\colon H\to H$ be bounded and antilinear, and let $A$ commute with $D(t)$ for every $t\in\RR$. Then $AX=YA$.
+\pf
+\step{2}{1} Let $v\in H$ and $\Phi(z)=N(z)AN(-\conj{z})v$ for $z\in\Sigma$. Then $\Phi$ is holomorphic on $\Sigma$ and $\Phi(t)=(XY)^2A(XY)^2v$ for $t\in\RR$.
+\pf If $z\in\Sigma$, then $-\conj{z}\in\Sigma$, because $\ImPart(-\conj{z})=\ImPart z$. Let $u(z)=AN(-\conj{z})v$ and let $N'$ be the derivative of $N$ from $\langle1\rangle12$. For small $h\in\CC$, $N(-\conj{z}-\conj{h})v=N(-\conj{z})v-\conj{h}N'(-\conj{z})v+r_h$ with $\norm{r_h}/\abs{h}\to0$ as $h\to0$. $A$ is antilinear and bounded, so $u(z+h)=u(z)-hAN'(-\conj{z})v+Ar_h$. So $u$ is holomorphic, and so is $\Phi$ by the product rule. The formula for $\Phi(t)$ is the computation of $\langle1\rangle15$ $\langle2\rangle1$, because $-\conj{t}=-t$ and $A$ commutes with $D(t)$.
+\step{2}{2} $XY^3AXY^3=X^2Y^2AX^2Y^2$.
+\pf By \tref{mathlib-identity-theorem}, as in $\langle1\rangle15$ $\langle2\rangle2$, $\Phi(\ii)=(XY)^2A(XY)^2v$ for every $v\in H$. Since $-\conj{\ii}=\ii$, $\Phi(\ii)=N(\ii)AN(\ii)v=XY^3AXY^3v$ by $\langle1\rangle14$.
+\step{2}{3} $YAY=XAX$.
+\pf $\langle2\rangle2$ reads $XY^2(YAY)XY^2=XY^2(XAX)XY^2$. By $\langle1\rangle2$ and $\langle1\rangle3$, $XY^2$ is injective and has dense range. So $YAY$ and $XAX$ agree on a dense set, and they are continuous.
+\qedstep{2}
+\pf $A$ is additive, so $YAY=(\one-X)(A-AX)=A-AX-XA+XAX$. By $\langle2\rangle3$, $A-AX-XA=0$, that is $AX=A-XA=YA$.
+
+\step{1}{17} $X_1X=XX_1$, $B_1X=YB_1$ and $B_1Y=XB_1$. So $X$, $Y$, $X_1$ and $Y_1$ commute with each other.
+\pf By $\langle1\rangle8$, $\langle1\rangle15$ applies to $X_1$ and $\langle1\rangle16$ to $B_1$, which is bounded and antilinear by $\langle1\rangle3$. Then $B_1Y=B_1-B_1X=B_1-YB_1=XB_1$.
+
+\step{1}{18} $X_1=X$.
+\pf
+\step{2}{1} $B_1B\,BB_1=X_1^2Y^2$.
+\pf By $\langle1\rangle6$ it is $X_1Y\,YX_1$. Use $\langle1\rangle17$.
+\step{2}{2} $B_1B\,BB_1=XYX_1Y_1$.
+\pf By $\langle1\rangle3$ and $\langle1\rangle17$ it is $B_1XYB_1=YB_1YB_1=YXB_1^2=YXX_1Y_1$.
+\step{2}{3} $X_1Y=XY_1$.
+\pf By $\langle2\rangle1$, $\langle2\rangle2$ and $\langle1\rangle17$, $X_1Y(X_1Y-XY_1)=X_1^2Y^2-XYX_1Y_1=0$. $X_1$ and $Y$ are injective ($\langle1\rangle3$), so $X_1Y$ is.
+\qedstep{2}
+\pf $\langle2\rangle3$ reads $X_1-X_1X=X-XX_1$. By $\langle1\rangle17$, $X_1X=XX_1$.
+
+\step{1}{19} $P=Q$.
+\pf Let $E=P-Q$. By $\langle1\rangle18$, $E=B-B_1$, so $E$ is antilinear, and $E^2$ is complex linear. By $\langle1\rangle4$, $E^2=P-PQ-QP+Q=P-Q=E$. So $E$ is linear and antilinear, and $E=0$ by $\langle1\rangle5$.
+
+\qedstep{1}
+\pf $K$ and $L$ are the ranges of $P$ and $Q$. So $\langle1\rangle19$ gives $L=K$.
+\end{proof}
+\begin{remark}
+The steps $\langle1\rangle9$ to $\langle1\rangle12$ are the same as in the module \texttt{standard-subspace-modular}, whose outputs do not state them. In Lean they are one general lemma on the operators $k_z(X)$ for $0\le X\le\one$.
+\end{remark}
