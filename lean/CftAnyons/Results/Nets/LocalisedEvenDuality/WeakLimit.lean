@@ -42,7 +42,7 @@ variable {h F H ι : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
 
 /-- A bounded family of operators that commutes with the field in the limit and whose vacuum
 expectations tend to zero tends weakly to zero. Auxiliary to
-`module: majorana-duality.additive`. -/
+`module: localised-even-duality.additive`. -/
 theorem IsFockRep.tendsto_inner_apply_zero (hc : IsFockRep c Ω) {Y : ι → F →L[ℂ] F} {C : ℝ}
     (hY : ∀ i, ‖Y i‖ ≤ C) (hcomm : ∀ f x, Tendsto (fun i ↦ Y i (c f x) - c f (Y i x)) l (𝓝 0))
     (hΩ : Tendsto (fun i ↦ inner ℂ Ω (Y i Ω)) l (𝓝 0)) (x y : F) :
@@ -103,7 +103,7 @@ theorem IsFockRep.tendsto_inner_apply_zero (hc : IsFockRep c Ω) {Y : ι → F �
 
 /-- If the bounded families `x i` and `y i` tend weakly to zero for the real part of the inner
 product and `⟪x i, y i⟫` tends to `z`, then the operators `c (x i) * c (y i)` tend weakly to `z`.
-Auxiliary to `module: majorana-duality.additive`. -/
+Auxiliary to `module: localised-even-duality.additive`. -/
 theorem IsFockRep.tendsto_inner_field_mul (hc : IsFockRep c Ω) {x y : ι → h} {r s : ℝ}
     (hxr : ∀ i, ‖x i‖ ≤ r) (hys : ∀ i, ‖y i‖ ≤ s) {z : ℂ}
     (hz : Tendsto (fun i ↦ inner ℂ (x i) (y i)) l (𝓝 z))
@@ -148,7 +148,7 @@ theorem IsFockRep.tendsto_inner_field_mul (hc : IsFockRep c Ω) {x y : ι → h}
 /-- Let `x i ∈ V` and `y i ∈ W` be bounded families that tend weakly to zero for the real part of
 the inner product, while `⟪x i, y i⟫` tends to `z ≠ 0`. An operator that commutes with the even
 algebras of `V` and of `W` commutes with the even algebra of `V ∪ W`. Auxiliary to
-`module: majorana-duality.additive`. -/
+`module: localised-even-duality.additive`. -/
 theorem mem_evenAlgebra_union_commutant_of_tendsto [l.NeBot] (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
     (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) {V W : Set h} {f₀ g₀ : h}
     (hf₀ : f₀ ∈ V) (hg₀ : g₀ ∈ W) (hf : ‖f₀‖ = 1) (hg : ‖g₀‖ = 1) {x y : ι → h} {r s : ℝ}
@@ -176,7 +176,7 @@ theorem mem_evenAlgebra_union_commutant_of_tendsto [l.NeBot] (hc : IsFockRep c �
 open scoped ClosedSubmodule in
 /-- A bounded family in a closed real subspace `K` tends weakly to zero for the real part of the
 inner product if it is eventually orthogonal to vectors that are dense in `K`. Auxiliary to
-`module: majorana-duality.additive`. -/
+`module: localised-even-duality.additive`. -/
 theorem tendsto_re_inner_zero [CompleteSpace h] {K : ClosedSubmodule ℝ h} {v : ι → h} {r : ℝ}
     (hvK : ∀ i, v i ∈ K) (hvr : ∀ i, ‖v i‖ ≤ r)
     (hK : ∀ k ∈ K, ∀ ε > 0, ∃ y, ‖k - y‖ < ε ∧ ∀ᶠ i in l, (inner ℂ y (v i)).re = 0) (k : h) :

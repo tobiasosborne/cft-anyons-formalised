@@ -486,7 +486,7 @@ rows = ["L94"]
 planned = ["uniform-inverse-of-code", "uniform-inverse", "circle-net-consequences", "reducing-products", "lattice-realisation-clauses", "ultralocal-example", "ultralocal-lattice-realised", "ultralocal-two-interval"]
 needs = ["bridge-split", "bridge-rigid", "vector-code", "L40", "lattice-half", "L48", "double-cones"]
 coverage = "all"
-note = "Verified: uniform-inverse-completely-rational, for completely rational nets with trace-class heat, chiral and full, with all clauses of L94 §1 and no theorem of the literature as a hypothesis. uniform-inverse is the more general form with charge cancellation in place of finite index. How to read the headline (audits/2026-12-22-star-statement.md): each term of the Hamiltonian acts on two neighbouring blocks of O(log M) sites, but its coefficients are computed from the energy of the supplied net, and only copies of the unit are used. So every such net is realised on every category; the theorem selects no interaction from the category and says nothing on the locality of the dynamics. The identification of the sectors with the centre is not part of the statement, and L94 §1 does not use it. Examples in Lean: the even part of the real free fermion satisfies all hypotheses of the chiral case (majorana-completely-rational); for the full case only the trivial net is known."
+note = "Verified: uniform-inverse-completely-rational, for completely rational nets with trace-class heat, chiral and full, with all clauses of L94 §1 and no theorem of the literature as a hypothesis. uniform-inverse is the more general form with charge cancellation in place of finite index. How to read the headline (audits/2026-12-22-star-statement.md): each term of the Hamiltonian acts on two neighbouring blocks of O(log M) sites, but its coefficients are computed from the energy of the supplied net, and only copies of the unit are used. So every such net is realised on every category; the theorem selects no interaction from the category and says nothing on the locality of the dynamics. The identification of the sectors with the centre is not part of the statement, and L94 §1 does not use it. Examples in Lean: the even part of the real free fermion satisfies all hypotheses of the chiral case (majorana-completely-rational); the tensor product of two copies of it, one of them reflected, satisfies all hypotheses of the full case (product-cylinder-example)."
 
 [[item]]
 id = "ex-fock"
@@ -724,10 +724,9 @@ star = "usual-nets"
 group = "The theorem"
 kind = "result"
 title = "G1. The hypotheses of the theorem follow from those of the literature"
-modules = ["conformal-net-hypotheses", "heat-weight-spaces", "two-arc-dual-circle", "rotation-invariant-vector", "rotation-weights", "four-point-diffeo", "index-from-one-pair"]
-planned = ["conformal-net-sectors"]
-coverage = "part"
-note = "For the vacuum it is verified since 2026-12-23 (cb65558f; module conformal-net-hypotheses, two forms). Haag duality, split, strong additivity and trace-class heat stay visible hypotheses. The version for sectors (conformal-net-sectors) is accepted on paper, its Lean proof comes next. Which known models satisfy them is literature: audits/2026-12-23-known-rational-nets.md."
+modules = ["conformal-net-hypotheses", "heat-weight-spaces", "two-arc-dual-circle", "rotation-invariant-vector", "rotation-weights", "four-point-diffeo", "index-from-one-pair", "conformal-net-sectors", "conformal-net-example"]
+coverage = "all"
+note = "For the vacuum it is verified since 2026-12-23 (cb65558f; module conformal-net-hypotheses, two forms). Haag duality, split, strong additivity and trace-class heat stay visible hypotheses. The version for sectors is verified as well (3c83a6ec; conformal-net-sectors, with the even part of the real free fermion as example in conformal-net-example): the punctures are matched with the sectors by their twists alone, it is not claimed that the sectors realise the centre, and nothing is said on fusion or braiding. Which known models satisfy them is literature: audits/2026-12-23-known-rational-nets.md."
 
 [[item]]
 id = "g6-index-bound"
@@ -745,9 +744,27 @@ star = "usual-nets"
 group = "The index"
 kind = "result"
 title = "G14. Haag duality on the circle for every local Möbius covariant net"
-planned = ["commutant-from-real-vectors", "positive-translations", "standard-subspace-modular", "one-particle-borchers", "reeh-schlieder", "standard-net-duality", "mobius-net-haag-duality", "uniform-inverse-mobius-net"]
+planned = ["commutant-from-real-vectors", "positive-translations", "standard-subspace-modular", "invariant-standard-subspace", "one-particle-borchers", "reeh-schlieder", "mobius-generators", "standard-net-duality", "mobius-net-haag-duality", "uniform-inverse-mobius-net"]
 coverage = "none"
 note = "The statements are approved and proved on paper (audits/2026-12-23-haag-duality-plan.md); interfaces and Lean are starting. It would remove Haag duality from the hypotheses of the chiral theorem on conformal nets. The split property and strong additivity stay hypotheses."
+
+[[item]]
+id = "g15-split"
+star = "usual-nets"
+group = "The index"
+kind = "result"
+title = "G15. The split property from trace-class heat"
+coverage = "none"
+note = "A study, no statement yet (2026-12-23). Literature: trace-class-implies-split. With G14 it would leave as hypotheses of the chiral theorem on a net: unique vacuum, diffeomorphism covariance, strong additivity, finite two-interval index and trace-class heat."
+
+[[item]]
+id = "g16-ising-chain"
+star = "lattice-to-net"
+group = "An example"
+kind = "result"
+title = "G16. The critical Ising spin chain with both seams"
+coverage = "none"
+note = "A plan is being written (2026-12-23), no statement yet. The heat of the spin chain itself, on N spins, against that of two antiperiodic and two periodic Majorana branches. Not a statement on the Ising conformal field theory."
 
 [[item]]
 id = "g2-lattice-limit"
@@ -757,7 +774,7 @@ kind = "result"
 title = "G2. A subsequence of lattice models has a limit net"
 modules = ["lieb-robinson", "heat-selection", "collar-representatives", "weak-limit-selection", "lattice-limit-net", "recoverable-commutant", "lattice-limit-duality"]
 coverage = "all"
-note = "The main theorem lattice-limit-net is verified since 2026-12-23 (f974f1e4). The two modules on duality are proved on their branch and wait for the merge. The limit may be scalar and is not unique. The heat bound is a hypothesis."
+note = "The main theorem lattice-limit-net is verified since 2026-12-23 (f974f1e4). The two modules on duality are verified as well (f0b7b38b): duality of the limit net at all but countably many levels, if the stage algebras are dual. The limit may be scalar and is not unique. The heat bound is a hypothesis."
 
 [[item]]
 id = "g3-ising-ring"
@@ -765,10 +782,9 @@ star = "lattice-to-net"
 group = "An example"
 kind = "result"
 title = "G3. The critical Ising ring and its two Majorana branches"
-modules = ["majorana-ring", "majorana-ring-energy", "majorana-ring-heat", "majorana-ring-net", "sampled-fields", "fock-isometry", "two-branch-space", "two-branch-net"]
-planned = ["majorana-ring-limit-net"]
-coverage = "part"
-note = "All statements are approved, Lean is running. The limit is the even part of the vacuum sector of two Majorana branches, not the Ising conformal field theory."
+modules = ["majorana-ring", "majorana-ring-energy", "majorana-ring-heat", "majorana-ring-net", "sampled-fields", "fock-isometry", "two-branch-space", "two-branch-net", "critical-ising-ring", "majorana-ring-limit-net"]
+coverage = "all"
+note = "Verified (e06da522), along the whole sequence of rings with 4r sites. The limit is the even part of the vacuum sector of two Majorana branches, not the Ising conformal field theory."
 
 [[item]]
 id = "g5-criticality"
@@ -776,9 +792,9 @@ star = "lattice-to-net"
 group = "The converse"
 kind = "result"
 title = "G5. A conformal vacuum on rings has no fixed correlation length and no shallow circuit from a product state (V2)"
-planned = ["product-correlations", "correlation-length-bound", "circuit-depth-bound", "reeh-schlieder", "chiral-ground-states"]
-coverage = "part"
-note = "The statements are approved. All five modules are proved on their branch and wait for the merge. This is not criticality: a cat state on a ring of spins, with all operators on the arcs as local observables, obeys both bounds too. The decay is for operators on whole arcs, the circuits are exact and symmetric, and nothing is said on a gap."
+modules = ["product-correlations", "correlation-length-bound", "circuit-depth-bound", "reeh-schlieder", "chiral-ground-states"]
+coverage = "all"
+note = "Verified (9613153f). This is not criticality: a cat state on a ring of spins, with all operators on the arcs as local observables, obeys both bounds too. The decay is for operators on whole arcs, the circuits are exact and symmetric, and nothing is said on a gap."
 
 [[item]]
 id = "g4-n-fermions"
@@ -786,9 +802,9 @@ star = "more-examples"
 group = "Nets"
 kind = "result"
 title = "G4. The even part of n real fermions"
-planned = ["multiplet"]
-coverage = "none"
-note = "The statement is approved. It holds for every fermionic localisation of a one-particle space; the n fermions are the example. Nothing is claimed on so(n) at level 1."
+modules = ["majorana-multiplet", "localised-even-net", "localised-even-duality", "localised-even-index", "localised-even-covariance", "multiplet-diffeos", "multiplet-completely-rational"]
+coverage = "all"
+note = "Verified (06ef5713): a completely rational conformal net with trace-class heat for every n, to which the lattice theorem applies. It holds for every fermionic localisation of a one-particle space; the n fermions are the example. Nothing is claimed on so(n) at level 1."
 
 [[item]]
 id = "g10-finite-fixed-points"
@@ -806,9 +822,9 @@ star = "usual-nets"
 group = "Sectors"
 kind = "result"
 title = "G11. For Möbius covariant sectors the twist of the puncture is the full turn of the conformal weight"
-planned = ["mobius-cover", "mobius-sector-unique", "conformal-weight", "mobius-sector-vacuum", "majorana-odd-weight", "mobius-sectors-realised"]
-coverage = "none"
-note = "Definitions and statements are approved (2026-12-23), nothing is proved yet. The representation of the universal cover is a hypothesis on the sector; it is then unique. The weights enter with the supplied sectors and are not derived from the category, and the twist fixes them only modulo one."
+modules = ["mobius-cover", "mobius-sector-unique", "conformal-weight", "mobius-sector-vacuum", "majorana-odd-weight", "mobius-sectors-realised"]
+coverage = "all"
+note = "Verified (7230d375), with the odd part of the real free fermion, of weight 1/2, as example. The representation of the universal cover is a hypothesis on the sector; it is then unique. The weights enter with the supplied sectors and are not derived from the category, and the twist fixes them only modulo one."
 
 [[item]]
 id = "g12-ramond-sector"
@@ -827,7 +843,8 @@ group = "Nets"
 kind = "result"
 title = "G13. The Virasoro algebra on the Fock space of one real free fermion"
 coverage = "none"
-note = "Planned on 2026-12-23, no statement yet. One construction for half-integer and integer modes; G12 uses the latter. It would give a representation with c = 1/2 on finite-energy vectors. That alone is not a statement on the central charge of the net."
+planned = ["fermion-virasoro", "fock-modes", "fock-virasoro", "fock-generators", "spinor-generators", "majorana-virasoro"]
+note = "The statements are approved; provers are starting. One construction for half-integer and integer modes; G12 uses the latter. It would give a representation with the central element 1/2 on the finite-energy vectors, in which L_{-1}, L_0, L_1 are the generators of the Möbius representation of the net. That alone is not a statement on the central charge of the net."
 
 [[item]]
 id = "g8-static"
@@ -846,9 +863,9 @@ star = "more-examples"
 group = "Nets"
 kind = "result"
 title = "G9. The tensor product of two chiral halves satisfies the full case"
-planned = ["tensor-net", "reflected-net", "tensor-heat", "tensor-implementers", "tensor-split", "tensor-expectation", "product-cylinder-net"]
-coverage = "none"
-note = "All statements are approved, for any two nets that satisfy the chiral case; Lean is running. It is the product theory, not the diagonal one."
+modules = ["tensor-net", "reflected-net", "tensor-heat", "tensor-implementers", "tensor-split", "tensor-expectation", "tensor-two-interval", "product-cylinder-net", "product-cylinder-example"]
+coverage = "all"
+note = "Verified (32a4dde0), for any two nets that satisfy the chiral case, with two copies of the even part of the real free fermion as example. It is the product theory of the two halves, not the diagonal one."
 
 [[item]]
 id = "g7-centre"
@@ -856,7 +873,6 @@ star = "more-examples"
 group = "The centre"
 kind = "result"
 title = "G7. The ring with a seam is the sum of the punctured rings over the simple objects of the centre (L3)"
-modules = ["centre-semisimple"]
-planned = ["centre-multiplicity-count", "seam-path-unitary", "seam-move", "tube-action"]
-coverage = "part"
-note = "All statements are approved, Lean is running. It is not claimed that the summands are irreducible or inequivalent, nor that the unitary centre is the Drinfeld centre."
+modules = ["centre-semisimple", "centre-multiplicity-count", "seam-path-unitary", "seam-move", "tube-action"]
+coverage = "all"
+note = "Verified (3c83a6ec). The dimension count is proved without literature; upstream takes it from the dimension of the centre. It is not claimed that the summands are irreducible or inequivalent, nor that the unitary centre is the Drinfeld centre."

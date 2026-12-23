@@ -1,0 +1,123 @@
+id = "reeh-schlieder"
+title = "The vacuum of a Möbius covariant net is cyclic and separating for every arc"
+kind = "theorem"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "6bfd80272a3ac1ffaab9f99d50ec1f30f0d0e3004e89230e7284d28691601492"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.ReehSchlieder"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, d4842ec3"
+notes = '''Goal G5, approved by the advisor on 2026-12-23 in a message to the orchestrator, on the terms of ruling 1 of briefs/goals-2026-12-23.md, which itself names G1, G4 and G6: no upstream row, a Lamport proof and one review by a fresh Opus. It is the theorem of Reeh and Schlieder for Möbius covariant nets on the circle, well known in the literature. No source is named, because nobody has read one for this module; the proof is written out here and uses no literature truth.
+It discharges the two hypotheses on the net of correlation-length-bound and circuit-depth-bound for every Möbius covariant net with dim H ≠ 1. The dimension is needed: the trivial net on ℂ is Möbius covariant.
+Idea: the orthogonal complement N of A(I)Ω does not depend on I. Only functions of one real variable θ ↦ ⟨ξ, U(gR(θ)g⁻¹)bΩ⟩ with one fixed vector bΩ are continued. A product of operators with several rotation parameters does not occur, and strong additivity is not used.
+continuation is false without positive energy: on L²(circle) with the rotations of functions, two functions with small supports at different places are orthogonal for small θ and not for all θ. (That representation of the rotations has all integer weights. It extends to the Möbius group by the half-density unitaries (u(g)f)(x) = |(g⁻¹)′(x)|^{1/2} f(g⁻¹x).)
+cyclic_separating needs positive energy: the vacuum of the ultralocal net is not cyclic for the arcs. By second quantisation of the half-density unitaries that net is covariant under the Möbius group with a fixed vacuum, but not with positive energy (argument of the reviewer, not in Lean).
+finrank is 0 in infinite dimension, so finrank ≠ 1 covers it; H is not 0 because the vacuum has norm 1.
+Review by Claude Opus 5.6 (high): ACCEPT with one minor finding and three nits, all entered.
+Helper for Lean: the uniqueness statement for the half-plane in step 1.2 is general analysis and belongs in ForMathlib.'''
+
+[[input]]
+kind = "module"
+name = "dense"
+ref = "rotation-weights.dense"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {U : PSL →* unitary (H →L[ℂ] H)}
+    (hc : ∀ ξ : H, Continuous fun g ↦ (U g : H →L[ℂ] H) ξ) (hU : HasPositiveRotationEnergy U) :
+    (⨆ n : ℕ, rotationWeightSpace U n).topologicalClosure = ⊤'''
+
+[[input]]
+kind = "module"
+name = "exists_turn_arc"
+ref = "arc-lifts.exists_turn_arc"
+type = '''(I : ProperArc) :
+    ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), I = ProperArc.ofTurnIoo a b hab hb'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-cyclic-separating"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-arc-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-translation"
+
+[[input]]
+kind = "definition"
+ref = "net-positive-energy"
+
+[[input]]
+kind = "definition"
+ref = "rotation-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-positive-half-line"
+
+[[output]]
+name = "continuation"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {U : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ →* unitary (H →L[ℂ] H)}
+    (hc : ∀ ξ : H, Continuous fun g ↦ (U g : H →L[ℂ] H) ξ) (hU : HasPositiveRotationEnergy U)
+    {ξ η : H} {ε : ℝ} (hε : 0 < ε)
+    (h : ∀ θ : ℝ, |θ| < ε → inner ℂ ξ ((U (mobiusRot θ) : H →L[ℂ] H) η) = 0) (θ : ℝ) :
+    inner ℂ ξ ((U (mobiusRot θ) : H →L[ℂ] H) η) = 0'''
+statement = '''Let $U$ be a unitary representation of $\NetMobius$ (\dref{net-mobius-action}) on a complex Hilbert space $H$ for which every orbit $g\mapsto U(g)\xi$ is continuous, with positive rotation energy (\dref{net-positive-energy}). Let $\xi,\eta\in H$ and $\varepsilon>0$ with $\ip{\xi}{U(\NetRot\theta)\eta}=0$ for every real $\theta$ with $\abs\theta<\varepsilon$ (\dref{net-mobius-rotation}). Then $\ip{\xi}{U(\NetRot\theta)\eta}=0$ for every real $\theta$.'''
+lean = "CftAnyons.inner_mobiusRot_eq_zero_of_forall_abs_lt"
+
+[[output]]
+name = "cyclic_separating"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) : A.toCircleNet.HasCyclicSeparatingVacuum'''
+statement = '''Let $A$ be a M\"obius covariant net on $H$ (\dref{local-mobius-net}) with vacuum $\Omega$. The vacuum of its underlying net on the circle (\dref{local-mobius-net-to-circle-net}) is cyclic and separating (\dref{circle-net-cyclic-separating}): for every proper arc $I$ (\dref{proper-circle-arc}) the set $\{a\Omega:a\in A(I)\}$ is dense in $H$, and $a\in A(I)$ with $a\Omega=0$ is $0$. Neither additivity of any kind nor uniqueness of the vacuum is assumed.'''
+lean = "CftAnyons.LocalMobiusNet.hasCyclicSeparatingVacuum"
+
+[[output]]
+name = "nonscalar"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) (hH : Module.finrank ℂ H ≠ 1) (I : ProperArc) :
+    ∃ b ∈ A.algebras I, ∀ z : ℂ, b ≠ z • 1'''
+statement = '''Let $A$ be a M\"obius covariant net on $H$ (\dref{local-mobius-net}) with vacuum $\Omega$, and let the dimension of $H$ not be $1$. For every proper arc $I$ the algebra $A(I)$ has an element that is not a multiple of $\one$.'''
+lean = "CftAnyons.LocalMobiusNet.exists_forall_ne_smul_one"
