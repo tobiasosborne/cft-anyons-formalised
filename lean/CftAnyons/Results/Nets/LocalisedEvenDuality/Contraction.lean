@@ -84,7 +84,7 @@ private theorem dilateAt_smul_coe (q : ℝ) (n : ℕ) (x : ℝ) :
 
 /-- If the arc `I` without its point `p` is the union of the arcs `I₁` and `I₂`, there are Möbius
 maps that take each of these two arcs into itself and shrink `I` to `p`. Auxiliary to
-`module: majorana-duality.additive`. -/
+`module: localised-even-duality.additive`. -/
 theorem exists_mobius_contraction {I I₁ I₂ : ProperArc} {p : OnePoint ℝ} (hp : p ∈ I)
     (hI : (I : Set (OnePoint ℝ)) \ {p} = (I₁ : Set (OnePoint ℝ)) ∪ I₂) :
     ∃ g : ℕ → SL, (∀ n, (g n : PSL) • I₁ ≤ I₁ ∧ (g n : PSL) • I₂ ≤ I₂) ∧
