@@ -261,6 +261,7 @@ import CftAnyons.ForMathlib.ClosedRealSubspace
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompletionOperator
+import CftAnyons.ForMathlib.ComplexLinearOfReal
 import CftAnyons.ForMathlib.CompressionClosed
 import CftAnyons.ForMathlib.CompressionCommute
 import CftAnyons.ForMathlib.CompressionReducing
@@ -905,6 +906,7 @@ import CftAnyons.Results.Nets.SectorTowerVacuum
 import CftAnyons.Results.Nets.SpatialSplit
 import CftAnyons.Results.Nets.SpinorDiffeos
 import CftAnyons.Results.Nets.SpinorDiffeos.HalfDensity
+import CftAnyons.Results.Nets.SpinorDiffeos.MobiusLinear
 import CftAnyons.Results.Nets.SpinorMobius
 import CftAnyons.Results.Nets.SpinorMobius.TurnRepresentation
 import CftAnyons.Results.Nets.SplitArcAlgebras

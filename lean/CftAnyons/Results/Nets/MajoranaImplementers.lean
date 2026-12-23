@@ -11,6 +11,7 @@ public import CftAnyons.Defs.FockRepresentation
 public import CftAnyons.Defs.LocalImplementers
 public import CftAnyons.Defs.MajoranaSpace
 import CftAnyons.Defs.CircleDiffeoLift
+import CftAnyons.ForMathlib.ComplexLinearOfReal
 import CftAnyons.ForMathlib.Ell2Basis
 import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.FockRepresentationRules
@@ -34,6 +35,9 @@ space.
   do not matter for `U g`: it is multiplicative up to a phase, continuous up to phases along smooth
   families, and it commutes with the algebra of the complementary arc if `g` is localised in an arc.
   By Haag duality it then lies in the algebra of the arc.
+* If `g` is a Möbius map, `R g` is complex linear. So it has a second quantisation, which fixes the
+  vacuum, and `W g` is a phase times this second quantisation. This ties `U g` to the Möbius
+  representation of the net, if that is known to come from second quantisations.
 
 `module: majorana-implementers`
 -/
@@ -155,12 +159,30 @@ private theorem continuous_norm_inner_of_sign (hc : IsFockRep c Ω) (hj : IsEven
     obtain h | h := Int.units_eq_one_or (σ s₀) <;> obtain h' | h' := Int.units_eq_one_or (σ s) <;>
       simp [h, h', ← neg_add, -neg_add_rev]
 
+/-- An implementer of a complex-linear isometry is a phase times its second quantisation. -/
+private theorem exists_secondQuantisation [CompleteSpace h] (hc : IsFockRep c Ω) {R : h ≃ₗᵢ[ℝ] h}
+    (hR : ∀ x, R (Complex.I • x) = Complex.I • R x) {W : F ≃ₗᵢ[ℂ] F}
+    (hW : ∀ f x, W (c f x) = c (R f) (W x)) :
+    ∃ (r : h →L[ℂ] h) (Γ : F →L[ℂ] F) (z : ℂ), (∀ x, r x = R x) ∧ Γ Ω = Ω ∧
+      (∀ f, Γ * c f = c (r f) * Γ) ∧ ‖z‖ = 1 ∧ ∀ x, W x = z • Γ x := by
+  let T : h ≃ₗᵢ[ℂ] h :=
+    { R with
+      map_smul' := fun a x ↦ R.toLinearEquiv.toLinearMap.map_complex_smul_of_map_I_smul (hR x) a }
+  obtain ⟨Γ, hΓ, -⟩ := IsFockRep.exists_unitary.{_, _, 0} hc
+  let u := Unitary.linearIsometryEquiv.symm T
+  obtain ⟨z, hz, h⟩ := hc.exists_eq_smul_of_implements (U := Unitary.linearIsometryEquiv (Γ u))
+    (fun f x ↦ DFunLike.congr_fun ((hΓ u).2 f) x) hW
+  exact ⟨u, Γ u, z, fun _ ↦ rfl, (hΓ u).1, (hΓ u).2, hz, h⟩
+
 end
 
 /-- **The even part of the real free fermion is covariant under the diffeomorphisms of the circle**:
 if the algebras of a net are the even algebras of the arcs, the diffeomorphisms have projective
-local implementers, which are projectively continuous. They are not said to agree with the Möbius
-representation of the net on Möbius maps. `module: majorana-implementers.exists` -/
+local implementers `U g`, which are projectively continuous. If `g` is a Möbius map `m`, then `U g`
+is a phase times the restriction of an operator `W` on the Fock space that fixes the vacuum and is
+the second quantisation of a complex-linear map `r` which moves the localisation as `m` does. Such
+`r` and `W` exist for every Möbius map. That the Möbius representation of the net has the same form
+is not part of the statement. `module: majorana-implementers.exists` -/
 theorem exists_implementers_of_algebras_eq {F H : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -168,8 +190,15 @@ theorem exists_implementers_of_algebras_eq {F H : Type*} [NormedAddCommGroup F]
     {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
     ∃ U : circleDiffeoGroup → unitary (H →L[ℂ] H),
-      LocalImplementers A circleDiffeoGroup U ∧ IsProjectivelyContinuous U := by
-  obtain ⟨R, hRmem, hRmul, hRloc, hRsum, hRfam⟩ := exists_spinor_circleDiffeo
+      LocalImplementers A circleDiffeoGroup U ∧ IsProjectivelyContinuous U ∧
+      ∀ (g : circleDiffeoGroup) (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ),
+        (∀ p, g.val p = m • p) →
+          ∃ (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F) (z : ℂ),
+            (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+              r x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) ∧
+            W Ω = Ω ∧ (∀ f, W * c f = c (r f) * W) ∧ ‖z‖ = 1 ∧
+            ∀ x, j ((U g : H →L[ℂ] H) x) = z • W (j x) := by
+  obtain ⟨R, hRmem, hRmul, hRloc, hRsum, hRfam, hRmob⟩ := exists_spinor_circleDiffeo
   let e := ell2Basis ℕ
   -- the isometry of the identity is a sign, so its antilinear part vanishes
   have hR₁ : ∑' i, ‖R 1 (e i) + Complex.I • R 1 (Complex.I • e i)‖ₑ ^ 2 < 4 := by
@@ -190,7 +219,7 @@ theorem exists_implementers_of_algebras_eq {F H : Type*} [NormedAddCommGroup F]
       ((hRfam 1 _ Φ h hΦ hh).2 ℕ e) (s₁ := s₀) (by rw [hs₀]; exact hR₁) s₁ _ (hW _)
   choose V hV using hV
   refine ⟨fun g ↦ Unitary.linearIsometryEquiv.symm (V g), ⟨fun g I ↦ ?_, fun g I hI ↦ ?_,
-    fun g g' ↦ ?_⟩, fun n S Φ h hΦ hh ξ η ↦ ?_⟩
+    fun g g' ↦ ?_⟩, fun n S Φ h hΦ hh ξ η ↦ ?_, fun g m hm ↦ ?_⟩
   · -- (D1) covariance
     have himage : R g '' (majoranaSpace (I : Set (OnePoint ℝ)) : Set (lp (fun _ : ℕ ↦ ℂ) 2)) =
         majoranaSpace (I.map g.val : Set (OnePoint ℝ)) := by
@@ -220,5 +249,10 @@ theorem exists_implementers_of_algebras_eq {F H : Type*} [NormedAddCommGroup F]
     obtain ⟨⟨σ, hσ⟩, hd⟩ := hRfam n S Φ h hΦ hh
     exact continuous_norm_inner_of_sign hc hj (fun s ↦ hW (h s)) (fun s ↦ hV (h s)) hσ e
       (hd ℕ e) ξ η
+  · -- Möbius maps
+    obtain ⟨r, Γ, z, hr, hΓ, hΓc, hz, h⟩ := exists_secondQuantisation hc (hRmob g m hm) (hW g)
+    refine ⟨r, Γ, z, fun S x ↦ ?_, hΓ, hΓc, hz, fun x ↦ (hV g x).trans (h _)⟩
+    rw [hr, ← funext hm]
+    exact hRmem g S x
 
 end CftAnyons
