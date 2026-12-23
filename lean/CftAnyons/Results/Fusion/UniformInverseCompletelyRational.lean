@@ -30,8 +30,10 @@ has finite two-interval index is not proved here.
 
 In the chiral case the even part of the real free fermion satisfies all hypotheses, a local
 Möbius-covariant net whose arc algebras are not commutative (`CftAnyons.exists_chiral_example` in
-`CftAnyons.Results.Nets.MajoranaCompletelyRational`). In the full case only the trivial net on `ℂ`
-is known in Lean to satisfy all hypotheses.
+`CftAnyons.Results.Nets.MajoranaCompletelyRational`). In the full case the net of
+`CftAnyons.exists_full_example` in `CftAnyons.Results.Nets.ProductCylinderExample` satisfies all
+hypotheses, with both light rays acting. A chiral net on one light ray also satisfies them, with the
+other light ray acting trivially.
 
 The limits of `CategoryTheory.Center.uniformInverse` stay.
 
