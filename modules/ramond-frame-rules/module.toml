@@ -1,0 +1,134 @@
+id = "ramond-frame-rules"
+title = "Frames of several real periodic fermions exist, and two frames give the same pair of parts"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "cd1899a4e328b7e1d91d5eeca6cb3efb64f4e813a66af251b0a8343b7cf39ca6"
+rows = []
+source_files = ["briefs/g17-multiplet-sectors.md"]
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.RamondFrameRules"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''Goal G17, stage 2, briefs/g17-multiplet-sectors.md, section 2. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. Statement approved by the advisor on 2026-12-23.
+A frame is the choice of a pairing of the mean values. For an even number of fermions it is onto, for an odd one it leaves out one direction, as i δ₀ for one fermion.
+independent: the real isometry B′B⁻¹ (with the missing direction carried to the missing direction) is complex linear up to finite rank, so it has an implementer. For an odd number the operator P c₂(e) of the missing direction e commutes with the fields of the frame and changes the parity, so the sign can be chosen 1.
+State of the Lean, 2026-12-23: the statements stand with `sorry` in the file of this module on the branch t3/ramond-multiplet; nothing is proved yet, all five outputs are missing. The remark after the Lamport proof names the Mathlib lemmas to use.'''
+
+[[input]]
+kind = "definition"
+ref = "ramond-frame"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "module"
+name = "majorana_multiplet_basis"
+ref = "majorana-multiplet.basis"
+type = '''(ι : Type*) [Fintype ι] [DecidableEq ι] :
+    ∃ e : HilbertBasis (ℕ × ι) ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2),
+      ∀ n i, e (n, i) = PiLp.single 2 i (lp.single 2 n 1 : lp (fun _ : ℕ ↦ ℂ) 2)'''
+
+[[input]]
+kind = "module"
+name = "shale_stinespring_exists"
+ref = "shale-stinespring.exists"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    (R : h ≃ₗᵢ[ℝ] h₂) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2) :
+    ∃ U : F ≃ₗᵢ[ℂ] F₂, ∀ f x, U (c f x) = c₂ (R f) (U x)'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_irreducible"
+ref = "fock-representation-rules.irreducible"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {T : F →L[ℂ] F}
+    (hT : ∀ f, Commute T (c f)) : ∃ z : ℂ, T = z • 1'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_exists_parity"
+ref = "fock-representation-rules.exists_parity"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ P : F →L[ℂ] F, IsSelfAdjoint P ∧ P * P = 1 ∧ P Ω = Ω ∧ ∀ f, P * c f = -(c f * P)'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_anticommutator"
+ref = "fock-representation-rules.anticommutator"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f g : h) :
+    c f * c g + c g * c f = ((2 * (inner ℂ f g).re : ℝ) : ℂ) • 1'''
+
+[[output]]
+name = "exists"
+lean = "CftAnyons.exists_isRamondFrame"
+type = '''(ι : Type) [Fintype ι] [Nonempty ι] :
+    ∃ (κ : Type) (B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] lp (fun _ : κ ↦ ℂ) 2), IsRamondFrame B'''
+statement = '''Let $\iota$ be a finite nonempty set. There are a set $\kappa$ and a frame $B$ of the periodic vectors of the fermions indexed by $\iota$ in the Hilbert space $\ell^2(\kappa)$ \dref{ramond-frame}.'''
+
+[[output]]
+name = "parity"
+lean = "CftAnyons.IsRamondFrame.even_card_iff"
+type = '''{ι : Type} [Fintype ι]
+    {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B) :
+    Even (Fintype.card ι) ↔ ∀ v, ∃ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) ∧ B y = v'''
+statement = '''Let $\iota$ be a finite set and $B$ a frame of the periodic vectors of the fermions indexed by $\iota$ in $h_2$ \dref{ramond-frame}. The number of elements of $\iota$ is even if and only if every vector of $h_2$ is $By$ for some $y\in\ell^2(\NN)^{\iota}$ with real mean values $(y_i)_0$.'''
+
+[[output]]
+name = "missing"
+lean = "CftAnyons.IsRamondFrame.exists_missing"
+type = '''{ι : Type} [Fintype ι]
+    {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B) (hι : ¬ Even (Fintype.card ι)) :
+    ∃ d : h, ‖d‖ = 1 ∧ (∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → (inner ℂ (B y) d).re = 0) ∧
+      ∀ v : h, ∃ (y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) (t : ℝ), (∀ i, (y i 0).im = 0) ∧ v = B y + t • d'''
+statement = '''Let $\iota$ be a finite set with an odd number of elements and $B$ a frame of the periodic vectors of the fermions indexed by $\iota$ in $h_2$ \dref{ramond-frame}. There is a unit vector $d\in h_2$ with $\RePart\ip{By}{d}=0$ for all $y\in\ell^2(\NN)^{\iota}$ with real mean values $(y_i)_0$, and every vector of $h_2$ is $By+td$ for some $y$ with real mean values and some $t\in\RR$.'''
+
+[[output]]
+name = "independent"
+lean = "CftAnyons.IsRamondFrame.exists_equiv"
+type = '''{ι : Type} [Fintype ι]
+    {h h' F F' : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup h'] [InnerProductSpace ℂ h'] [CompleteSpace h']
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F'] [InnerProductSpace ℂ F'] [CompleteSpace F']
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B) {B' : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h'} (hB' : IsRamondFrame B')
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c' : h' →ₗ[ℝ] (F' →L[ℂ] F')} {Ω' : F'} (hc' : IsFockRep c' Ω')
+    {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P))
+    {P' : F' →L[ℂ] F'} (hP' : P' Ω' = Ω') (hPc' : ∀ f, P' * c' f = -(c' f * P')) :
+    ∃ (U : F ≃ₗᵢ[ℂ] F') (σ : ℤˣ), (¬ Even (Fintype.card ι) → σ = 1) ∧ (∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → ∀ ξ, U (c (B y) ξ) = c' (B' y) (U ξ)) ∧
+      ∀ ξ, U (P ξ) = σ • P' (U ξ)'''
+statement = '''Let $\iota$ be a finite set, and let $B$ and $B'$ be frames of the periodic vectors of the fermions indexed by $\iota$ in $h$ and $h'$ \dref{ramond-frame}. Let $(c,\Omega)$ and $(c',\Omega')$ be Fock representations of $h$ on $F$ and of $h'$ on $F'$ \dref{fock-representation}, and let $P\in\BH{F}$ and $P'\in\BH{F'}$ fix the vacuum vectors and anticommute with all fields. There are a unitary $U\colon F\to F'$ and a sign $\sigma\in\{1,-1\}$ with $Uc(By)=c'(B'y)U$ for all $y\in\ell^2(\NN)^{\iota}$ with real mean values $(y_i)_0$, and $UP=\sigma P'U$. If the number of elements of $\iota$ is odd, $\sigma=1$.'''
+
+[[output]]
+name = "extension"
+lean = "CftAnyons.IsRamondFrame.exists_isometry"
+type = '''{ι : Type} [Fintype ι]
+    {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B) :
+    ∃ R : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) ≃ₗᵢ[ℝ] WithLp 2 (EuclideanSpace ℂ (Fin (Fintype.card ι / 2)) × h),
+      (∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → R y = WithLp.toLp 2 (0, B y)) ∧
+      (∀ (κ : Type) (e : HilbertBasis κ ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)),
+        Summable fun k ↦ ‖R (e k) + Complex.I • R (Complex.I • e k)‖ ^ 2) ∧
+      ∀ (w : EuclideanSpace ℂ (Fin (Fintype.card ι / 2))) (v : h),
+        (∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → (inner ℂ (B y) v).re = 0) →
+          ∀ i, ∃ t : ℝ, (R.symm (WithLp.toLp 2 (w, v))) i = lp.single 2 0 (t * Complex.I)'''
+statement = '''Let $\iota$ be a finite set with $n$ elements, $m=\lfloor n/2\rfloor$ and $B$ a frame of the periodic vectors of the fermions indexed by $\iota$ in $h_2$ \dref{ramond-frame}. There is a real-linear isometry $R$ of $\ell^2(\NN)^{\iota}$ onto the Hilbert sum $\Cn m\oplus h_2$ such that
+(a) $Ry=(0,By)$ for all $y$ with real mean values $(y_i)_0$;
+(b) $\sum_k\norm{Re_k+\ii R(\ii e_k)}^2<\infty$ for every Hilbert basis $(e_k)$ of $\ell^2(\NN)^{\iota}$;
+(c) if $w\in\Cn m$ and $v\in h_2$ with $\RePart\ip{By}{v}=0$ for all $y$ with real mean values, then there are $t_i\in\RR$ with $R^{-1}(w,v)=(t_i\ii\delta_0)_{i\in\iota}$, where $\delta_0$ has the coordinate $1$ at $0$ and $0$ elsewhere.'''

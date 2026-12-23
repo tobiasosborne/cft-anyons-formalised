@@ -74,3 +74,26 @@ lean_form = '''def IsRamondAction (g : mobiusCover)
   r (Complex.I • lp.single 2 0 1) = Complex.I • lp.single 2 0 1 ∧
     ∀ (k k' : TurnL2) (y y' : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondVector k y → IsRamondVector k' y' →
       (∀ᵐ t : ℝ, k t = Real.sqrt (deriv (fun s ↦ g.1.2 s) t) * k' (g.1.2 t : ℝ)) → r y = y' '''
+
+[[definition]]
+id = "ramond-frame"
+term = "frame of several real periodic fermions"
+statement = '''Let $\iota$ be a finite set and $h_2$ a complex Hilbert space. The mean values of $y\in\ell^2(\NN)^{\iota}$ \dref{majorana-multiplet-space} are the numbers $(y_i)_0$, $i\in\iota$. A bounded real-linear map $B\colon\ell^2(\NN)^{\iota}\to h_2$ is a frame of the periodic vectors of the fermions indexed by $\iota$ if
+(a) $\norm{By}=\norm{y}$ for every $y$ with real mean values;
+(b) $B(\ii y)=\ii By$ for every $y$ with mean values $0$;
+(c) any two vectors $u,v\in h_2$ with $\RePart\ip{By}{u}=\RePart\ip{By}{v}=0$ for all $y$ with real mean values are linearly dependent over $\RR$.
+Only the restriction of $B$ to the vectors with real mean values has a meaning: nothing is said about the values of $B$ on the imaginary parts of the mean values.'''
+notes = '''The vectors of n real periodic functions (ramond-vector) are the y with real mean values. They are a real Hilbert space. A frame makes it a complex one: the modes n ≥ 1 keep their complex structure, and the n mean values are paired in any way to complex numbers. If n is even the frame is onto, if n is odd it leaves out exactly one real direction (ramond-frame-rules.parity). For one fermion the identity of ℓ²(ℕ) is a frame, and the missing direction is i δ₀.
+No particular pairing is chosen in a definition, and the results on several periodic fermions hold for every frame. Two frames give the same pair of parts of the Fock space (ramond-frame-rules.independent).
+Goal G17, stage 2. Approved by the advisor on 2026-12-23.'''
+lean = "CftAnyons.IsRamondFrame"
+lean_status = "todo"
+uses = ["majorana-multiplet-space", "imaginary-unit"]
+lean_form = '''structure IsRamondFrame {ι : Type*} [Fintype ι] {h : Type*} [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] (B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h) : Prop where
+  norm_map : ∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → ‖B y‖ = ‖y‖
+  map_I_smul : ∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, y i 0 = 0) →
+    B (Complex.I • y) = Complex.I • B y
+  defect : ∀ u v : h, (∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) →
+    (inner ℂ (B y) u).re = 0 ∧ (inner ℂ (B y) v).re = 0) →
+      ∃ s t : ℝ, (s ≠ 0 ∨ t ≠ 0) ∧ s • u + t • v = 0'''

@@ -2,14 +2,14 @@ id = "sector-subobject"
 title = "Subobjects of localised endomorphisms"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "draft"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.SectorSubobject"
-prover = ""
-reviewer = ""
-notes = '''No upstream row states this module. Goal G19, plan audits/2026-12-23-sector-category-plan.md §2, step 3, second way. The core, that two representations of a type I factor with infinitely many orthogonal isometries in both commutants are equivalent, is the output factor of module locally-vacuum-representation of goal G20 (CftAnyons.IsTypeIFactor.exists_equiv) and is not proved again. No type III property is used. A net with scalar arc algebras is excluded: there p in main can be any projection and no isometry with range p need exist.'''
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module. Goal G19, plan audits/2026-12-23-sector-category-plan.md §2, step 3, second way. The core, that two representations of a type I factor with infinitely many orthogonal isometries in both commutants are equivalent, is the output factor of module locally-vacuum-representation of goal G20 (CftAnyons.IsTypeIFactor.exists_equiv) and is not proved again. No type III property is used. The output isometry excludes nets with scalar arc algebras; main does not need that, because there p = 1 (minor 1 of review-1). The review accepts the proof. The status stays draft because the input locally-vacuum-representation.factor is not accepted yet; accept the module when it is.'''
 
 [[input]]
 kind = "module"
@@ -39,6 +39,33 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
     {ρ σ : (H →L[ℂ] H) → (H →L[ℂ] H)} {T : H →L[ℂ] H} (hT : A.IsIntertwiner ρ σ T) {I K J : ProperArc}
     (hρ : A.IsLocalisedIn ρ I) (hσ : A.IsLocalisedIn σ K) (hJ : J.IsBounded) (hI : I ≤ J)
     (hK : K ≤ J) : T ∈ A.algebras J'''
+
+[[input]]
+kind = "module"
+name = "factor"
+ref = "locally-vacuum-representation.factor"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] [NormedAddCommGroup K]
+    [InnerProductSpace ℂ K] [CompleteSpace K] [TopologicalSpace.SeparableSpace K] [Nontrivial K]
+    {F : VonNeumannAlgebra H} (hF : IsTypeIFactor F) {π : (H →L[ℂ] H) → (K →L[ℂ] K)} (h₁ : π 1 = 1)
+    (hadd : ∀ a ∈ F, ∀ b ∈ F, π (a + b) = π a + π b) (hsmul : ∀ z : ℂ, ∀ a ∈ F, π (z • a) = z • π a)
+    (hmul : ∀ a ∈ F, ∀ b ∈ F, π (a * b) = π a * π b) (hstar : ∀ a ∈ F, π (star a) = star (π a))
+    (hn : IsNormalOn F π) {s : ℕ → H →L[ℂ] H} (hs : ∀ m n, star (s m) * s n = if m = n then 1 else 0)
+    (hsF : ∀ n, ∀ a ∈ F, Commute (s n) a) {t : ℕ → K →L[ℂ] K}
+    (ht : ∀ m n, star (t m) * t n = if m = n then 1 else 0) (htF : ∀ n, ∀ a ∈ F, Commute (t n) (π a)) :
+    ∃ V : K ≃ₗᵢ[ℂ] H, ∀ a ∈ F, ∀ ξ, V (π a ξ) = a (V ξ)'''
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-affine-interval"
 
 [[input]]
 kind = "definition"
@@ -128,12 +155,12 @@ name = "main"
 type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     [TopologicalSpace.SeparableSpace H]
     {A : CircleNet H} (hs : A.HasSplitProperty) (hH : A.IsHaagDual) (hadd : A.IsStronglyAdditive)
-    (hin : A.IsInnerContinuous) (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1)
+    (hin : A.IsInnerContinuous)
     {η : (H →L[ℂ] H) → (H →L[ℂ] H)} (ht : A.IsTransportable η) {I₀ I : ProperArc}
     (hη : A.IsLocalisedIn η I₀) (hI : I.IsBounded) (h : I₀.CompactlyInside I)
     {p : H →L[ℂ] H} (hp : IsStarProjection p) (hp₀ : p ≠ 0) (hpη : A.IsIntertwiner η η p) :
     ∃ w ∈ A.algebras I, star w * w = 1 ∧ w * star w = p ∧
       A.IsLocalisedIn (fun a ↦ star w * η a * w) I ∧
       A.IsTransportable (fun a ↦ star w * η a * w)'''
-statement = '''Let $H$ be separable and $A$ a net on the circle \dref{circle-net} on $H$ with the split property \dref{split-property} that is Haag dual \dref{circle-net-haag-dual}, strongly additive \dref{circle-net-strongly-additive} and inner continuous \dref{circle-net-inner-continuous}, and suppose that no arc algebra of $A$ consists of multiples of $\one$ only. Let $\eta$ be a transportable endomorphism \dref{transportable-endomorphism} localised in $I_0$ \dref{localised-endomorphism}, let $I$ be a bounded arc \dref{bounded-arc} that contains the closure of $I_0$, and let $p\ne0$ be a projection \dref{projection} that is an intertwiner from $\eta$ to $\eta$ on the line \dref{line-intertwiner}. Then there is an isometry $w\in A(I)$ with $w\adj{w}=p$ such that $a\mapsto\adj{w}\eta(a)w$ is localised in $I$ and transportable.'''
+statement = '''Let $H$ be separable and $A$ a net on the circle \dref{circle-net} on $H$ with the split property \dref{split-property} that is Haag dual \dref{circle-net-haag-dual}, strongly additive \dref{circle-net-strongly-additive} and inner continuous \dref{circle-net-inner-continuous}. Let $\eta$ be a transportable endomorphism \dref{transportable-endomorphism} localised in $I_0$ \dref{localised-endomorphism}, let $I$ be a bounded arc \dref{bounded-arc} that contains the closure of $I_0$, and let $p\ne0$ be a projection \dref{projection} that is an intertwiner from $\eta$ to $\eta$ on the line \dref{line-intertwiner}. Then there is an isometry $w\in A(I)$ with $w\adj{w}=p$ such that $a\mapsto\adj{w}\eta(a)w$ is localised in $I$ and transportable.'''
 lean = "CftAnyons.CircleNet.IsTransportable.exists_subobject"
