@@ -7,6 +7,7 @@ module
 
 public import CftAnyons.Results.Fusion.InverseTwistScalar
 public import CftAnyons.Results.Fusion.SeamMove
+public import CftAnyons.Results.Fusion.TubeAction.MirrorTrace
 
 /-!
 # Tubes act on the multiplicities of the punctures
@@ -38,7 +39,69 @@ open scoped DaggerCategory TensorProduct
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
-  {n : ℕ} (S S' : Fin n → C) [∀ i, ExactPairing (S i) (S' i)] [∀ i, IsStandard (S i) (S' i)]
+
+section Linearity
+
+variable {a b c d d₂ X : C} (t : d₂ ⊗ c ⟶ c ⊗ d) (f : d ⊗ b ⟶ b ⊗ X) (r : ℂ) (x x' y y' : a ⟶ c ⊗ b)
+
+private theorem tubeForm_add_left : d₂ ◁ y ⊗≫ t ▷ b ⊗≫ c ◁ f ⊗≫ (x + x')† ▷ X =
+    d₂ ◁ y ⊗≫ t ▷ b ⊗≫ c ◁ f ⊗≫ x† ▷ X + d₂ ◁ y ⊗≫ t ▷ b ⊗≫ c ◁ f ⊗≫ x'† ▷ X := by
+  simp [monoidalComp]
+
+private theorem tubeForm_smul_left : d₂ ◁ y ⊗≫ t ▷ b ⊗≫ c ◁ f ⊗≫ (r • x)† ▷ X =
+    starRingEnd ℂ r • (d₂ ◁ y ⊗≫ t ▷ b ⊗≫ c ◁ f ⊗≫ x† ▷ X) := by
+  simp [monoidalComp]
+
+private theorem tubeForm_add_right : d₂ ◁ (y + y') ⊗≫ t ▷ b ⊗≫ c ◁ f ⊗≫ x† ▷ X =
+    d₂ ◁ y ⊗≫ t ▷ b ⊗≫ c ◁ f ⊗≫ x† ▷ X + d₂ ◁ y' ⊗≫ t ▷ b ⊗≫ c ◁ f ⊗≫ x† ▷ X := by
+  simp [monoidalComp]
+
+private theorem tubeForm_smul_right : d₂ ◁ (r • y) ⊗≫ t ▷ b ⊗≫ c ◁ f ⊗≫ x† ▷ X =
+    r • (d₂ ◁ y ⊗≫ t ▷ b ⊗≫ c ◁ f ⊗≫ x† ▷ X) := by
+  simp [monoidalComp]
+
+private theorem tube_smul (γ : a ⟶ c ⊗ b) : d₂ ◁ γ ⊗≫ t ▷ b ⊗≫ c ◁ (r • f) ⊗≫ γ† ▷ X =
+    r • (d₂ ◁ γ ⊗≫ t ▷ b ⊗≫ c ◁ f ⊗≫ γ† ▷ X) := by
+  simp [monoidalComp]
+
+end Linearity
+
+/-- The tube with two fusion vertices, as a sesquilinear map in the vertices. -/
+private noncomputable def tubeForm {a b c X : C} (a' : C) [ExactPairing a a'] {d₂ d : C}
+    (t : d₂ ⊗ c ⟶ c ⊗ d) (f : d ⊗ b ⟶ b ⊗ X) :
+    HomSpace a a' (c ⊗ b) →ₗ⋆[ℂ] HomSpace a a' (c ⊗ b) →ₗ[ℂ] (d₂ ⊗ a ⟶ a ⊗ X) :=
+  LinearMap.mk₂'ₛₗ (starRingEnd ℂ) (RingHom.id ℂ)
+    (fun x y : a ⟶ c ⊗ b ↦ d₂ ◁ y ⊗≫ t ▷ b ⊗≫ c ◁ f ⊗≫ x† ▷ X)
+    (fun x x' y ↦ tubeForm_add_left t f x x' y) (fun r x y ↦ tubeForm_smul_left t f r x y)
+    (fun x y y' ↦ tubeForm_add_right t f x y y') (fun r x y ↦ tubeForm_smul_right t f r x y)
+
+omit [Preadditive C] [Linear ℂ C] [IsUnitaryFusionCategory C] in
+/-- A tube followed by the insertion of a puncture between two fusion vertices: the half-braiding
+passes the upper vertex, and the tube closes on the puncture. -/
+private theorem tube_insert_eq (z : Center C) {a b c d₂ d X : C} (t : d₂ ⊗ c ⟶ c ⊗ d) (k : z.1 ⟶ X)
+    (ψ : d ⟶ z.1) (γ : a ⟶ c ⊗ b) :
+    d₂ ◁ γ ⊗≫ t ▷ b ⊗≫ c ◁ (ψ ▷ b ≫ (z.2.β b).hom ≫ b ◁ k) ⊗≫ γ† ▷ X =
+      (d₂ ◁ γ ⊗≫ (t ≫ c ◁ ψ ≫ (z.2.β c).inv) ▷ b ⊗≫ z.1 ◁ γ†) ≫ (z.2.β a).hom ≫ a ◁ k := by
+  symm
+  calc
+    _ = d₂ ◁ γ ⊗≫ (t ≫ c ◁ ψ ≫ (z.2.β c).inv) ▷ b ⊗≫
+          (z.1 ◁ γ† ≫ (z.2.β a).hom) ≫ a ◁ k := by monoidal
+    _ = d₂ ◁ γ ⊗≫ (t ≫ c ◁ ψ ≫ (z.2.β c).inv ≫ (z.2.β c).hom) ▷ b ⊗≫ c ◁ (z.2.β b).hom ⊗≫
+          (γ† ▷ z.1 ≫ a ◁ k) := by
+      rw [HalfBraiding.naturality, HalfBraiding.monoidal]; monoidal
+    _ = _ := by rw [Iso.inv_hom_id, ← whisker_exchange]; monoidal
+
+/-- The weight of the insertion at `i` with the weight of the tube is the weight at `j` times
+`dᵢ / dⱼ`. -/
+private theorem sqrt_weight_eq {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (e D : ℝ) :
+    √(a / b) * (√(a * e) / D) = √(b * e) / D * (a / b) := by
+  obtain ⟨p, hp, rfl⟩ : ∃ p, 0 < p ∧ p ^ 2 = a := ⟨√a, Real.sqrt_pos.2 ha, Real.sq_sqrt ha.le⟩
+  obtain ⟨q, hq, rfl⟩ : ∃ q, 0 < q ∧ q ^ 2 = b := ⟨√b, Real.sqrt_pos.2 hb, Real.sq_sqrt hb.le⟩
+  rw [Real.sqrt_div' _ hb.le, Real.sqrt_mul ha.le, Real.sqrt_mul hb.le, Real.sqrt_sq hp.le,
+    Real.sqrt_sq hq.le]
+  field_simp
+
+variable {n : ℕ} (S S' : Fin n → C) [∀ i, ExactPairing (S i) (S' i)] [∀ i, IsStandard (S i) (S' i)]
   (hS : ∀ i, Simple (S i)) (hinj : ∀ i j, Nonempty (S i ≅ S j) → i = j)
   (hall : ∀ s : C, Simple s → ∃ i, Nonempty (s ≅ S i))
   (d d' : C) [ExactPairing d d'] (d₂ d₂' : C) [ExactPairing d₂ d₂']
@@ -55,7 +118,20 @@ theorem seamTube_apply_eq_sum {c : C} (t : d₂ ⊗ c ⟶ c ⊗ d) (X : C) (j : 
     (seamTube S S' d' d₂' t X f j : d₂ ⊗ S j ⟶ S j ⊗ X) =
       ∑ i, ∑ k, ((√(objDim (S i) (S' i) / objDim (S j) (S' j)) : ℝ) : ℂ) •
         (d₂ ◁ γ i k ⊗≫ t ▷ S i ⊗≫ c ◁ (f i : d ⊗ S i ⟶ S i ⊗ X) ⊗≫ (γ i k)† ▷ X) := by
-  sorry
+  have := hS j
+  have hd := objDim_pos_of_simple (X := S j) (S' j)
+  change (∑ i, ∑ k, ((√(objDim (S i) (S' i) * objDim (S j) (S' j)) : ℝ) : ℂ) •
+    tubeForm (S' j) t (f i) (stdOrthonormalBasis ℂ (HomSpace (S j) (S' j) (c ⊗ S i)) k)
+      (stdOrthonormalBasis ℂ (HomSpace (S j) (S' j) (c ⊗ S i)) k)) = _
+  refine Finset.sum_congr rfl fun i _ ↦ ?_
+  rw [← Finset.smul_sum, sum_stdOrthonormalBasis_eq_smul_sum (S' j) (γ i) (hγ i) (hγ' i), smul_smul,
+    Finset.smul_sum]
+  have h : √(objDim (S i) (S' i) * objDim (S j) (S' j)) * (objDim (S j) (S' j))⁻¹ =
+      √(objDim (S i) (S' i) / objDim (S j) (S' j)) := by
+    rw [Real.sqrt_mul' _ hd.le, Real.sqrt_div' _ hd.le, mul_assoc, ← div_eq_mul_inv,
+      Real.sqrt_div_self', mul_one_div]
+  rw [← Complex.ofReal_inv, ← Complex.ofReal_mul, h]
+  rfl
 
 include hS hinj hall in
 /-- A tube acts on the block of a puncture through the multiplicity space.
@@ -67,7 +143,27 @@ theorem Center.seamTube_seamInsert (z : Center C) (z' : C)
         ((k : HomSpace z.1 z' X) ⊗ₜ[ℂ] (ψ : HomSpace d d' z.1))) =
       seamInsert S S' d₂ d₂' z z' X
         ((k : HomSpace z.1 z' X) ⊗ₜ[ℂ] (tubeCharge z c' t ψ : HomSpace d₂ d₂' z.1)) := by
-  sorry
+  ext j
+  have := hS j
+  have hd (i) : 0 < objDim (S i) (S' i) := have := hS i; objDim_pos_of_simple (S' i)
+  choose m γ hγ hγ' using fun i ↦ exists_isometric_fusion_basis (X := S j) (c ⊗ S i) (S' j)
+  refine (seamTube_apply_eq_sum S S' hS d d' d₂ d₂' t X j γ hγ hγ' _).trans ?_
+  refine Eq.trans ?_ (seamInsert_apply S S' d₂ d₂' z z' k (tubeCharge z c' t ψ) j).symm
+  set D := √(∑ j, objDim (S j) (S' j) ^ 2)
+  calc
+    _ = ∑ i, ∑ l, ((√(objDim (S j) (S' j) * objDim z.1 z') / D : ℝ) : ℂ) •
+          (((objDim (S i) (S' i) / objDim (S j) (S' j) : ℝ) : ℂ) •
+            (d₂ ◁ γ i l ⊗≫ (t ≫ c ◁ ψ ≫ (z.2.β c).inv) ▷ S i ⊗≫ z.1 ◁ (γ i l)†)) ≫
+              (z.2.β (S j)).hom ≫ S j ◁ k := by
+      refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun l _ ↦ ?_
+      rw [seamInsert_apply S S' d d' z z' k ψ i, tube_smul, tube_insert_eq, smul_smul,
+        ← Complex.ofReal_mul, sqrt_weight_eq (hd i) (hd j), Complex.ofReal_mul, mul_smul, Linear.smul_comp]
+    _ = _ := by
+      refine Eq.trans ?_ (congrArg (fun q : d₂ ⊗ S j ⟶ z.1 ⊗ S j ↦
+        ((√(objDim (S j) (S' j) * objDim z.1 z') / D : ℝ) : ℂ) • (q ≫ (z.2.β (S j)).hom ≫ S j ◁ k))
+        (sum_mirror_fusion_trace (S' := S') (c' := c') hS hinj hall j γ hγ'
+          (t ≫ c ◁ ψ ≫ (z.2.β c).inv)))
+      simp only [Preadditive.sum_comp, Finset.smul_sum]
 
 include hS hinj hall in
 /-- Tubes commute with the morphisms of words, the seam move, the turn and the Hamiltonian.
