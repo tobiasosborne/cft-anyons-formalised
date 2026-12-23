@@ -50,8 +50,8 @@ theorem exists_threshold (n : ℕ) (hn : 2 ≤ n) {ε T : ℝ} (hε : 0 < ε) (h
 
 set_option maxHeartbeats 1600000 in
 -- Draft only: one long skeleton. The real proof is split into lemmas.
-example (D D' : (Center.isUnitary C).FullSubcategory)
-    [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1]
+example (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y']
     {n d : ℕ} [NeZero n] [NeZero d] (hn : 2 ≤ n) (K : SpinWords n d →L[ℂ] SpinWords n d)
     (hK : 0 ≤ K) (hK0 : ∃ ψ, ψ ≠ 0 ∧ K ψ = 0) {sh : SpinWords n d →L[ℂ] SpinWords n d}
     (hsh : IsBinShift (spinWordBasis n d) sh) (hKsh : sh ∘L K = K ∘L sh) {ε : ℝ} (hε : 0 < ε)
@@ -60,30 +60,30 @@ example (D D' : (Center.isUnitary C).FullSubcategory)
       (_ : (m : ℝ) ≤ a * (1 + Real.log (n * R : ℕ))) (h : 2 ≤ n * R)
       (_ : NeZero (n * (R * m)))
       (b : ChainLetter (LinkLetter n d) (LinkLetter n d × LinkLetter n d) →
-        (𝟙_ C ⟶ tensorPow D.obj.1 m)), IsUnitCopies b →
-      ∃ S : StageAlgebra C D.obj.1 (n * (R * m)),
-        IsStaticHamiltonian D.obj.1 D'.obj.1 h (Nat.mul_assoc _ _ _) b K τ S ∧
-        0 ≤ ((stageEquiv D.obj.1 _ S : naturalFamilyAlgebra C D.obj.1 (n * (R * m))) :
-          PunctureSum C D.obj.1 (n * (R * m)) →L[ℂ] PunctureSum C D.obj.1 (n * (R * m))) ∧
-        (∃ ω : NeutralRing C D.obj.1 (n * (R * m)), ‖ω‖ = 1 ∧ stageProjection D.obj.1 _ S ω = 0) ∧
+        (𝟙_ C ⟶ tensorPow Y m)), IsUnitCopies b →
+      ∃ S : StageAlgebra C Y (n * (R * m)),
+        IsStaticHamiltonian Y Y' h (Nat.mul_assoc _ _ _) b K τ S ∧
+        0 ≤ ((stageEquiv Y _ S : naturalFamilyAlgebra C Y (n * (R * m))) :
+          PunctureSum C Y (n * (R * m)) →L[ℂ] PunctureSum C Y (n * (R * m))) ∧
+        (∃ ω : NeutralRing C Y (n * (R * m)), ‖ω‖ = 1 ∧ stageProjection Y _ S ω = 0) ∧
         (∃ (h2 : 2 * m + (n * (R * m) - 2 * m) = n * (R * m))
-          (x : Fin (n * R) → StageAlgebra C D.obj.1 (n * (R * m))), S = ∑ i, x i ∧
+          (x : Fin (n * R) → StageAlgebra C Y (n * (R * m))), S = ∑ i, x i ∧
           ∀ i, IsSelfAdjoint (x i) ∧ ‖x i‖ ≤ 2 * (R : ℝ) ^ 36 ∧
-            x i ∈ stageArc D.obj.1 D'.obj.1 h2 ((i.val * m : ℕ) : ZMod (n * (R * m)))) ∧
+            x i ∈ stageArc Y Y' h2 ((i.val * m : ℕ) : ZMod (n * (R * m)))) ∧
         (∀ p : Puncture C, Commute
-          (ringOp p.dual (ringRotation p.obj.obj D.obj.1 D'.obj.1 (n * (R * m))).toLinearMap ^
+          (ringOp p.dual (ringRotation p.obj.obj Y Y' (n * (R * m))).toLinearMap ^
             (R * m))
-          (block ((stageEquiv D.obj.1 _ S : naturalFamilyAlgebra C D.obj.1 (n * (R * m))) :
-            PunctureSum C D.obj.1 _ →L[ℂ] _) p p)) ∧
-        IsBandApproximation (stageProjection D.obj.1 _ S) K (staticCode b) ε ε G ∧
+          (block ((stageEquiv Y _ S : naturalFamilyAlgebra C Y (n * (R * m))) :
+            PunctureSum C Y _ →L[ℂ] _) p p)) ∧
+        IsBandApproximation (stageProjection Y _ S) K (staticCode b) ε ε G ∧
         ∀ t : ℝ, T⁻¹ ≤ t → t ≤ T → extendedTraceNorm
-          (exp ((-t : ℂ) • stageProjection D.obj.1 _ S) -
+          (exp ((-t : ℂ) • stageProjection Y _ S) -
             staticCode b ∘L exp ((-t : ℂ) • K) ∘L adjoint (staticCode b)) ≤
               ENNReal.ofReal ε := by
   obtain ⟨τ, P, Q, R₁, hτ, hPQ, hring, hR₁⟩ :=
     exists_spinBand_chainHamiltonian.{v} hn K hK hK0 hsh hKsh hε G T hT
   obtain ⟨κ, hκ0, hκ⟩ := exists_norm_chainMatrix_le P Q
-  obtain ⟨c', hc'⟩ := exists_finrank_hom_tensorPow_le (𝟙_ C) D.obj.1
+  obtain ⟨c', hc'⟩ := exists_finrank_hom_tensorPow_le (𝟙_ C) Y
   obtain ⟨R₀, hR₀1, hR₀3, hR₀⟩ := exists_threshold n hn hε hT a hκ0 c' R₁
   refine ⟨τ, R₀, hτ, fun R m hm hR hma h hM b hb ↦ ?_⟩
   have : NeZero (n * R) := ⟨by omega⟩
@@ -99,24 +99,24 @@ example (D D' : (Center.isUnitary C).FullSubcategory)
   have hxn : (R : ℝ) ^ 36 + 2 * κ * (R : ℝ) ^ 32 + |c| ≤ 2 * (R : ℝ) ^ 36 := by sorry
   have h3 : 3 ≤ n * R := by sorry
   have h2 : 2 * m + (n * (R * m) - 2 * m) = n * (R * m) := by sorry
-  let _ := tensorPowExactPairing D.obj.1 D'.obj.1 m
-  have _ : IsStandard (tensorPow D.obj.1 m) (dualPow D'.obj.1 m) :=
-    isStandard_tensorPowExactPairing D.obj.1 D'.obj.1 m
-  obtain ⟨x, hx, hS⟩ := exists_staticTerms D.obj.1 D'.obj.1 h h3 hm (Nat.mul_assoc _ _ _) h2 hb
+  let _ := tensorPowExactPairing Y Y' m
+  have _ : IsStandard (tensorPow Y m) (dualPow Y' m) :=
+    isStandard_tensorPowExactPairing Y Y' m
+  obtain ⟨x, hx, hS⟩ := exists_staticTerms Y Y' h h3 hm (Nat.mul_assoc _ _ _) h2 hb
     hPQ c hκR
   have hL' : 0 ≤ chainHamiltonian n R P Q - (((n * R : ℕ) * c : ℝ) : ℂ) • 1 := by rwa [hce]
   let _ : ExactPairing (𝟙_ (Center C)).1 (𝟙_ C) := exactPairingUnit
   have _ : IsStandard (𝟙_ (Center C)).1 (𝟙_ C) := isStandard_tensorUnit
-  obtain ⟨W, hW, hWH, hWx⟩ := exists_wordIsometry_chain (n := n) (R := R) (tensorPow D.obj.1 m)
-    (dualPow D'.obj.1 m) hb h
-  let Ω := siteRegroup (𝟙_ (Center C)) (𝟙_ C) D.obj.1 m (n * R) (Nat.mul_assoc n R m)
+  obtain ⟨W, hW, hWH, hWx⟩ := exists_wordIsometry_chain (n := n) (R := R) (tensorPow Y m)
+    (dualPow Y' m) hb h
+  let Ω := siteRegroup (𝟙_ (Center C)) (𝟙_ C) Y m (n * R) (Nat.mul_assoc n R m)
   have hΩ : ∀ y, ‖Ω y‖ = ‖y‖ := by sorry
   let W' : ChainWords (n * R) (LinkLetter n d) (LinkLetter n d × LinkLetter n d) →ₗᵢ[ℂ]
-      NeutralRing C D.obj.1 (n * (R * m)) :=
+      NeutralRing C Y (n * (R * m)) :=
     ⟨(Ω ∘L W.toContinuousLinearMap).toLinearMap, fun y ↦ (hΩ _).trans (W.norm_map y)⟩
   have hcode : W'.toContinuousLinearMap ∘L chainInsert n R _ _ ∘L linkRingInsert n d =
       staticCode b := siteRegroup_comp_chainInsert b W.toContinuousLinearMap hW
-  have hH : stageProjection D.obj.1 _ (∑ i, x i) ∘L W'.toContinuousLinearMap =
+  have hH : stageProjection Y _ (∑ i, x i) ∘L W'.toContinuousLinearMap =
       W'.toContinuousLinearMap ∘L (chainHamiltonian n R P Q - (e : ℂ) • 1) := by
     have h1 := hS Puncture.unit
     have h2 := hWH P Q c
@@ -124,11 +124,11 @@ example (D D' : (Center.isUnitary C).FullSubcategory)
     rw [stageProjection_apply]
     refine ContinuousLinearMap.ext fun φ ↦ ?_
     exact (DFunLike.congr_fun h1 (W φ)).trans (congrArg Ω (DFunLike.congr_fun h2 φ))
-  have hpos : 0 ≤ stageProjection D.obj.1 _ (∑ i, x i) := by sorry
+  have hpos : 0 ≤ stageProjection Y _ (∑ i, x i) := by sorry
   have hoff : ∀ y ∈ (LinearMap.range W'.toLinearMap)ᗮ, 3 / 4 * (R : ℝ) ^ 30 * ‖y‖ ^ 2 ≤
-      (⟪y, stageProjection D.obj.1 _ (∑ i, x i) y⟫_ℂ).re := by
+      (⟪y, stageProjection Y _ (∑ i, x i) y⟫_ℂ).re := by
     have := fun y hy ↦ staticHamiltonian_ge_of_orthogonal (𝟙_ (Center C))
-      (isUnitary C).prop_unit (𝟙_ C) (tensorPow D.obj.1 m) (dualPow D'.obj.1 m) hb h P Q c hκR hcb y
+      (isUnitary C).prop_unit (𝟙_ C) (tensorPow Y m) (dualPow Y' m) hb h P Q c hκR hcb y
       (hWx y hy)
     sorry
   obtain ⟨hB, hheat⟩ := hband _ W' hpos hH hoff
@@ -136,10 +136,10 @@ example (D D' : (Center.isUnitary C).FullSubcategory)
   simp only [hcode] at hheat
   refine ⟨∑ i, x i, ⟨P, Q, c, hPQ, hring, hS⟩, nonneg_of_blocks _ fun p ↦ ?_, ?_,
     ⟨h2, x, rfl, fun i ↦ ⟨(hx i).1, (hx i).2.1.trans hxn, (hx i).2.2⟩⟩,
-    fun p ↦ commute_rotation_of_static D.obj.1 D'.obj.1 h (Nat.mul_assoc _ _ _) p (hS p), hB,
+    fun p ↦ commute_rotation_of_static Y Y' h (Nat.mul_assoc _ _ _) p (hS p), hB,
     fun t ht ht' ↦ (hheat t ht ht').trans (ENNReal.ofReal_le_ofReal ?_)⟩
-  · have := staticHamiltonian_nonneg p.obj.obj p.obj.property p.dual (tensorPow D.obj.1 m)
-      (dualPow D'.obj.1 m) hb h hPQ hκR hcb hL'
+  · have := staticHamiltonian_nonneg p.obj.obj p.obj.property p.dual (tensorPow Y m)
+      (dualPow Y' m) hb h hPQ hκR hcb hL'
     sorry
   · obtain ⟨φ, hφ, hLφ⟩ := hLφ
     have := DFunLike.congr_fun hH φ
