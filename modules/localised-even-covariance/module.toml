@@ -2,18 +2,19 @@ id = "localised-even-covariance"
 title = "Diffeomorphism covariance of the even net of a fermionic standard localisation"
 kind = "theorem"
 strand = "nets"
-status = "verified"
-accepted_sha256 = "ad480421e616a8f013e2ca24244794a74e8a3fd82e5281e096c93297e37d318d"
+status = "accepted"
+accepted_sha256 = "e2a7359f867e35b7b31a8f7d3ed49583ca412e41f7a2940cfd7ecc997e0cf9d0"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.LocalisedEvenCovariance"
 prover = "Claude Opus 5.6 (high)"
 reviewer = "Claude Opus 5.6 (high)"
-statements_checked = "Claude Opus 5.6, 2026-12-23, 9531c6b9"
 notes = '''Exception granted by the advisor, briefs/goals-2026-12-23.md, ruling 1, goal G4: no upstream row.
 The arguments of majorana-implementers and majorana-diffeo-covariance for an abstract family of one-particle spaces. The isometries R_g are a hypothesis with the properties that spinor-diffeos.exists gives for one fermion. The last one, R_g = ±u(s) if g is the Möbius map of s, replaces the clause on complex linearity and the rigidity of the localised spaces, which does not hold for several fermions.
-Condition (iii) of the definition is fixed-arc-implementers.commutant.'''
+Condition (iii) of the definition is fixed-arc-implementers.commutant.
+implementers says more than covariant: the unitaries Y(g) of the definition are restrictions of implementers of R_g on the Fock space. covariant is its corollary.
+The strengthening of 2026-12-23 (output implementers) was approved by the advisor and is reviewed in modules/multiplet-symmetries/review-1.md.'''
 
 [[input]]
 kind = "definition"
@@ -322,3 +323,50 @@ statement = '''Let $h$ be a complex Hilbert space, $V$ a fermionic standard loca
 
 Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net}, with representation $U$, such that $A(I)=\EvenAlg{c}{V(I)}$ for every proper arc $I$ \dref{even-algebra}. Suppose that $jU(g)=Wj$ whenever $g\in SL(2,\RR)$ and $W\in\BH{F}$ satisfy $W\Omega=\Omega$ and $Wc(f)=c(u(g)f)W$ for all $f\in h$, where $U(g)$ is the value of $U$ at the class of $g$. Then $A$ is diffeomorphism covariant \dref{diffeomorphism-covariant-net}.'''
 lean = "CftAnyons.IsFermionicLocalisation.isDiffeomorphismCovariant"
+
+[[output]]
+name = "implementers"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hV : IsFermionicLocalisation V)
+    (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
+    {κ : Type*} (e : HilbertBasis κ ℂ h)
+    (R : circleDiffeoGroup → (h ≃ₗᵢ[ℝ] h))
+    (hRV : ∀ (g : circleDiffeoGroup) (S : Set (OnePoint ℝ)) (x : h),
+      R g x ∈ V (g.val '' S) ↔ x ∈ V S)
+    (hRmul : ∀ g g' : circleDiffeoGroup, ∃ σ : ℤˣ, ∀ x, R g (R g' x) = σ • R (g * g') x)
+    (hRloc : ∀ (g : circleDiffeoGroup) (I : ProperArc),
+      closure {p | g.val p ≠ p} ⊆ (I : Set (OnePoint ℝ)) →
+        ∃ σ : ℤˣ, ∀ x ∈ V I.compl, R g x = σ • x)
+    (hRsum : ∀ g : circleDiffeoGroup,
+      Summable fun k ↦ ‖R g (e k) + Complex.I • R g (Complex.I • e k)‖ ^ 2)
+    (hRfam : ∀ (n : ℕ) (S : Set (Fin n → ℝ)) (Φ : (Fin n → ℝ) → ℝ → ℝ)
+      (d : S → circleDiffeoGroup),
+      (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ Φ p.1 p.2) (s, t)) →
+      (∀ (s : S) (t : ℝ), (d s).val (circleTurnPoint t) = circleTurnPoint (Φ s t)) →
+      (∃ σ : S → ℤˣ, ∀ x, Continuous fun s : S ↦ σ s • R (d s) x) ∧
+      ∀ s₀ : S, Tendsto (fun s : S ↦ ∑' k, ‖(R (d s₀)).symm (R (d s) (e k)) +
+          Complex.I • (R (d s₀)).symm (R (d s) (Complex.I • e k))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0))
+    (hRu : ∀ (g : circleDiffeoGroup) (s : Matrix.SpecialLinearGroup (Fin 2) ℝ),
+      (∀ p, g.val p = (s : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) →
+        ∃ σ : ℤˣ, ∀ x, R g x = σ • (u s : h →L[ℂ] h) x)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : LocalMobiusNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I))
+    (hU : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (W : F →L[ℂ] F),
+        W Ω = Ω → (∀ f, W * c f = c ((u g : h →L[ℂ] h) f) * W) →
+          ∀ x, j ((A.U (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) : H →L[ℂ] H) x) =
+            W (j x)) :
+    ∃ U : circleDiffeoGroup → unitary (H →L[ℂ] H),
+      (LocalImplementers A.toCircleNet circleDiffeoGroup U ∧ IsProjectivelyContinuous U ∧
+        (∀ (g : circleDiffeoGroup) (I : ProperArc), (∀ p ∈ (I : Set (OnePoint ℝ)), g.val p = p) →
+          (U g : H →L[ℂ] H) ∈ (A.algebras I).commutant) ∧
+        ∀ m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ, ∃ g : circleDiffeoGroup,
+          (∀ p, g.val p = m • p) ∧
+            ∃ z : ℂ, ‖z‖ = 1 ∧ (U g : H →L[ℂ] H) = z • (A.U m : H →L[ℂ] H)) ∧
+      ∀ g, ∃ W : F ≃ₗᵢ[ℂ] F, (∀ f x, W (c f x) = c (R g f) (W x)) ∧
+        ∀ x, j ((U g : H →L[ℂ] H) x) = W (j x)'''
+statement = '''Let $h$, $V$, $(c,\Omega)$, $j$, $u$, $(e_k)$, $R_g$ and $A$ with its representation $U$ satisfy all hypotheses of \textbf{covariant}. There are unitaries $Y(g)$ of $H$ \dref{unitary}, $g\in\CircDiff$, with the following properties. They are projective local implementers of $\CircDiff$ for the net on the circle of $A$ \dref{circle-net-local-implementers} \dref{local-mobius-net-to-circle-net} and are projectively continuous \dref{circle-net-projective-continuity}. If $g\in\CircDiff$ fixes every point of a proper arc $I$, then $Y(g)$ lies in the commutant of $A(I)$ \dref{commutant}. For every $m\in\NetMobius$ there are $g\in\CircDiff$ with $gp=mp$ for all points $p$ of the circle and $z\in\CC$ with $\abs z=1$ and $Y(g)=zU(m)$. For every $g\in\CircDiff$ there is a unitary $W$ of $F$ onto $F$ with $Wc(f)=c(R_gf)W$ for all $f\in h$ and $jY(g)=Wj$.'''
+lean = "CftAnyons.IsFermionicLocalisation.exists_diffeomorphism_implementers"

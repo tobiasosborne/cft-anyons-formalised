@@ -91,6 +91,7 @@ import CftAnyons.Defs.FineChain
 import CftAnyons.Defs.FineChainExcitation
 import CftAnyons.Defs.FineChainFourier
 import CftAnyons.Defs.FineChainMoment
+import CftAnyons.Defs.FixedPointNet
 import CftAnyons.Defs.FockRepresentation
 import CftAnyons.Defs.FourierInjection
 import CftAnyons.Defs.FullOutput
@@ -1033,6 +1034,7 @@ import CftAnyons.Results.Nets.MovingVacuumDataFine
 import CftAnyons.Results.Nets.MultipletCompletelyRational
 import CftAnyons.Results.Nets.MultipletCompletelyRational.Energies
 import CftAnyons.Results.Nets.MultipletDiffeos
+import CftAnyons.Results.Nets.MultipletSymmetries
 import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.ProductCorrelations
