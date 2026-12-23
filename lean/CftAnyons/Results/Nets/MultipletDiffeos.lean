@@ -125,7 +125,8 @@ private theorem exists_sign_of_majoranaSpace
 `R g`, up to signs. Both move the localised spaces with the points of the circle, the rotations have
 the energies `n + 1 / 2`, a diffeomorphism that fixes the points outside an arc acts there as a
 sign, the antilinear parts of the `R g` are Hilbert–Schmidt and depend continuously on smooth
-parameters, and `R g` is `u s` up to a sign if `g` is the Möbius transformation of `s`.
+parameters, `R g` is `u s` up to a sign if `g` is the Möbius transformation of `s`, and `R g`
+applies one isometry of the one-particle space of a single fermion in every component.
 `module: multiplet-diffeos.exists` -/
 theorem exists_multiplet_symmetries (ι : Type) [Fintype ι] [DecidableEq ι] :
     ∃ (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary
@@ -165,10 +166,12 @@ theorem exists_multiplet_symmetries (ι : Type) [Fintype ι] [DecidableEq ι] :
         ∀ (κ : Type) (e : HilbertBasis κ ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)) (s₀ : S),
           Tendsto (fun s : S ↦ ∑' k, ‖(R (d s₀)).symm (R (d s) (e k)) +
             Complex.I • (R (d s₀)).symm (R (d s) (Complex.I • e k))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0)) ∧
-      ∀ (g : circleDiffeoGroup) (s : Matrix.SpecialLinearGroup (Fin 2) ℝ),
+      (∀ (g : circleDiffeoGroup) (s : Matrix.SpecialLinearGroup (Fin 2) ℝ),
         (∀ p, g.val p = (s : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) →
           ∃ σ : ℤˣ, ∀ x, R g x = σ • (u s : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ]
-              PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) x := by
+              PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
+      ∀ g : circleDiffeoGroup, ∃ Q : lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2,
+        ∀ x i, R g x i = Q (x i) := by
   obtain ⟨v, hv₁, hvc, hvS, hvθ⟩ := exists_spinor_mobius
   obtain ⟨Q, hQS, hQm, hQI, hQs, hQc, hQi⟩ := exists_spinor_circleDiffeo
   obtain ⟨d, hd⟩ := exists_hilbertBasis_multiplet ι
@@ -176,7 +179,7 @@ theorem exists_multiplet_symmetries (ι : Type) [Fintype ι] [DecidableEq ι] :
     rw [hd, ell2Basis_apply]
   refine ⟨v.unitaryPiLp ι, fun g ↦ copies ι (Q g), ?_, fun x ↦ ?_, fun g S x ↦ ?_,
     fun θ g hg n i ↦ ?_, fun g S x ↦ ?_, fun g g' ↦ ?_, fun g I hI ↦ ?_, fun g κ e ↦ ?_,
-    fun n S Φ D hΦ hD ↦ ⟨?_, fun κ e s₀ ↦ ?_⟩, fun g s hs ↦ ?_⟩
+    fun n S Φ D hΦ hD ↦ ⟨?_, fun κ e s₀ ↦ ?_⟩, fun g s hs ↦ ?_, fun g ↦ ⟨Q g, fun _ _ ↦ rfl⟩⟩
   · refine ContinuousLinearMap.ext fun x ↦ PiLp.ext fun i ↦ ?_
     exact congr($hv₁ (x i))
   · exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦ hvc (x i))
