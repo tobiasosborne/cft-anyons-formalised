@@ -50,18 +50,6 @@ open CftAnyons.UnitChart
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
 
-/-- The adjoint of an arc operator. -/
-private theorem adjoint_ringOp_arcOp' (z : Center C) (hz : z.2.IsUnitary) (a' : C)
-    [ExactPairing z.1 a'] [IsStandard z.1 a'] (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
-    {m n M : ℕ} (h : m + n = M) (j : ℤ) (T : tensorPow Y m ⟶ tensorPow Y m) :
-    adjoint (ringOp a' (arcOp z Y Y' h j T)) = ringOp a' (arcOp z Y Y' h j (T†)) := by
-  symm
-  rw [ContinuousLinearMap.eq_adjoint_iff]
-  intro f g
-  rw [ringSpace_inner, ringSpace_inner]
-  have := traceForm_arcOp z hz a' Y Y' h j (T†) f g
-  rwa [DaggerCategory.dagger_dagger] at this
-
 /-- A block gate is a natural family on the ring of `M` sites. `module: site-spin-lift.gate` -/
 theorem exists_siteGate (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m N M a l a₁ l₁ : ℕ}
     [NeZero M]
@@ -167,7 +155,7 @@ theorem exists_siteLift (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {n R m 
   have hG (A) : G A ∘L D = D ∘L spinArc j A :=
     spinGate_comp_idleComparison _ (dualPow Y' m) hR hr hrR hb j A
   have hGs : adjoint (G A) = G (adjoint A) := by
-    refine (adjoint_ringOp_arcOp' _ hz (𝟙_ C) (tensorPow Y m) (dualPow Y' m) hrR (j * R)
+    refine (adjoint_ringOp_arcOp _ hz (𝟙_ C) (tensorPow Y m) (dualPow Y' m) hrR (j * R)
       (spinGate b A)).trans ?_
     rw [hdag]
   have hSs : adjoint S ∘L W = W ∘L G (adjoint A) := by

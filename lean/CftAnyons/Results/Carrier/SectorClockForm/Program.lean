@@ -308,7 +308,7 @@ theorem isSelfAdjoint_sectorProgram (hK : ∀ q, IsSelfAdjoint (K q))
   have hs : adjoint B = B := by
     rw [hB, map_sum]
     refine Finset.sum_congr rfl fun t _ ↦ ?_
-    rw [adjoint_ringOp_arcOp z a' X X' _ _ hz, dagger_sectorProgramGate v h hK]
+    rw [adjoint_ringOp_arcOp z hz a' X X', dagger_sectorProgramGate v h hK]
   rw [isSelfAdjoint_iff_isSymmetric]
   intro φ ψ
   change ⟪(sectorProgram z a' X X' v h K w φ : RingSpace z a' X (n * R)), ψ⟫_ℂ =

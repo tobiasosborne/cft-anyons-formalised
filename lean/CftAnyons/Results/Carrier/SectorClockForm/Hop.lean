@@ -303,7 +303,7 @@ theorem sum_arcOp_sectorHoppingGate_comp_wordSectorMap [DecidableEq Q] (p : Q �
       (show 2 + (n * R - 2) = n * R by omega) (j : ℕ) (hopGate v q)†) := by
     rw [hA', map_sum]
     refine Finset.sum_congr rfl fun j _ ↦ (map_sum _ _ _).trans (Finset.sum_congr rfl fun q _ ↦ ?_)
-    rw [map_smulₛₗ, adjoint_ringOp_arcOp z a' X X' _ _ hz]
+    rw [map_smulₛₗ, adjoint_ringOp_arcOp z hz a' X X']
     rfl
   have hgate : ∑ j : Fin (n * R), ringOp a' (arcOp z X X'
       (show 2 + (n * R - 2) = n * R by omega) (j : ℕ) (sectorHoppingGate v p)) =

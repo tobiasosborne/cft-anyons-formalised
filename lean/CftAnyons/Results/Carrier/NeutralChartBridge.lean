@@ -26,32 +26,6 @@ open scoped DaggerCategory
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
 
-@[reassoc]
-private theorem unitWord_comp_dagger {X : C} {ι : Type*} [DecidableEq ι]
-    {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) (M : ℕ) (w w' : Fin M → ι) :
-    unitWord v M w ≫ (unitWord v M w')† = if w = w' then 𝟙 _ else 0 := by
-  induction M with
-  | zero =>
-    rw [unitWord_zero, unitWord_zero, ite_eq_left (Subsingleton.elim w w')]
-    change (𝟙 (𝟙_ C)) ≫ (𝟙 (𝟙_ C))† = _
-    simp
-  | succ M ih =>
-    rw [unitWord_succ, unitWord_succ]
-    change ((λ_ (𝟙_ C)).inv ≫ (v (w 0) ⊗ₘ unitWord v M (Fin.tail w))) ≫
-      ((λ_ (𝟙_ C)).inv ≫ (v (w' 0) ⊗ₘ unitWord v M (Fin.tail w')))† = _
-    simp only [DaggerCategory.dagger_comp, DaggerCategory.dagger_leftUnitor_inv,
-      DaggerCategory.dagger_tensorHom, Category.assoc, tensorHom_comp_tensorHom_assoc, ih]
-    by_cases h : w 0 = w' 0
-    · rw [h, hv.1]
-      by_cases ht : Fin.tail w = Fin.tail w'
-      · have hw : w = w' := by
-          rw [← Fin.cons_self_tail w, ← Fin.cons_self_tail w', h, ht]
-        simp [hw]
-      · have hw : w ≠ w' := fun e ↦ ht (congrArg Fin.tail e)
-        simp [ht, hw]
-    · have hw : w ≠ w' := fun e ↦ h (congrFun e 0)
-      simp [hv.2 _ _ h, hw]
-
 set_option backward.isDefEq.respectTransparency false in
 open Classical in
 /-- The neutral word fibres identify with the ring code, with its rotation and arc actions.

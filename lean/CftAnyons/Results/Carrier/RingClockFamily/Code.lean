@@ -30,128 +30,10 @@ namespace CategoryTheory.Center
 
 open MonoidalCategory ExactPairing
 
-/-! ### Replacing the letters on a window -/
-
-section Window
-
-variable {k l N : ℕ} {ι : Type*}
-
-/-- The sites of the arc of `k` sites from `j`. -/
-private def window (h : k + l = N) (j : ℤ) (i : Fin k) : Fin N :=
-  (finRotate N ^ j) (Fin.cast h (Fin.castAdd l i))
-
-private theorem window_injective (h : k + l = N) (j : ℤ) : Function.Injective (window h j) :=
-  (finRotate N ^ j).injective.comp
-    ((Fin.cast_injective h).comp (Fin.castAdd_injective k l))
-
-private theorem eq_append (h : k + l = N) (j : ℤ) (u w : Fin N → ι)
-    (hw : ∀ i ∉ Set.range (window h j), u i = w i) :
-    w = Fin.append (w ∘ window h j)
-      (fun i ↦ u ((finRotate N ^ j) (Fin.cast h (Fin.natAdd k i)))) ∘ Fin.cast h.symm ∘
-        ⇑(finRotate N ^ (-j)) := by
-  funext i
-  obtain ⟨t, rfl⟩ := (finRotate N ^ j).surjective i
-  rw [Function.comp_apply, Function.comp_apply, zpow_neg, Equiv.Perm.inv_def,
-    Equiv.symm_apply_apply]
-  obtain ⟨t, rfl⟩ := (finCongr h).surjective t
-  change _ = Fin.append _ _ t
-  induction t using Fin.addCases with
-  | left t =>
-    rw [Fin.append_left]
-    rfl
-  | right t =>
-    rw [Fin.append_right]
-    refine (hw _ ?_).symm
-    rintro ⟨i, hi⟩
-    have h₁ := congrArg Fin.val ((finRotate N ^ j).injective hi)
-    have h₂ := i.isLt
-    simp at h₁
-    omega
-
-open Classical in
-private theorem sum_window [Fintype ι] {M : Type*} [AddCommMonoid M] [Module ℂ M]
-    {win : Fin k → Fin N} (hwin : Function.Injective win) (t : (Fin k → ι) → ℂ)
-    (F : (Fin N → ι) → M) (u : Fin N → ι) :
-    ∑ a, t a • F (Function.extend win a u) =
-      ∑ w, (if ∀ i ∉ Set.range win, u i = w i then t (w ∘ win) else 0) • F w := by
-  refine Fintype.sum_of_injective (fun a ↦ Function.extend win a u)
-    (Function.LeftInverse.injective (g := (· ∘ win)) fun a ↦ Function.extend_comp hwin a u) _ _
-    (fun w hw ↦ ?_) fun a ↦ ?_
-  · rw [ite_eq_right, zero_smul]
-    intro ho
-    refine hw ⟨w ∘ win, funext fun i ↦ ?_⟩
-    by_cases hi : ∃ k, win k = i
-    · obtain ⟨k, rfl⟩ := hi
-      exact hwin.extend_apply _ _ k
-    · exact (Function.extend_apply' _ _ _ hi).trans (ho i hi)
-  · have ho : ∀ i ∉ Set.range win, u i = Function.extend win a u i :=
-      fun i hi ↦ (Function.extend_apply' _ _ _ hi).symm
-    rw [ite_eq_left ho, Function.extend_comp hwin a u]
-
-end Window
-
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
   [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
 
-open Classical in
-/-- An arc operator replaces the letters on its arc. -/
-private theorem arcOp_unitWord (z : Center C) (hz : z.2.IsUnitary) (X X' : C) [ExactPairing X X']
-    [IsStandard X X'] {ι : Type*} [Fintype ι] (v : ι → (𝟙_ C ⟶ X)) {k l N : ℕ} (h : k + l = N)
-    (T : tensorPow X k ⟶ tensorPow X k) (t : (Fin k → ι) → (Fin k → ι) → ℂ)
-    (hT : ∀ a, unitWord v k a ≫ T = ∑ a', t a a' • unitWord v k a') (j : ℤ)
-    (f : z.1 ⟶ 𝟙_ C) (u : Fin N → ι) :
-    arcOp z X X' h j T (f ≫ unitWord v N u) =
-      ∑ w, (if ∀ i ∉ Set.range (window h j), u i = w i then
-        t (u ∘ window h j) (w ∘ window h j) else 0) • (f ≫ unitWord v N w) := by
-  have hwin := window_injective h j
-  have key := arcOp_comp_unitWord z hz X X' v h T t hT j f (u ∘ window h j)
-    (fun i ↦ u ((finRotate N ^ j) (Fin.cast h (Fin.natAdd k i))))
-  rw [← eq_append h j u u fun _ _ ↦ rfl] at key
-  rw [key, ← sum_window hwin (t (u ∘ window h j)) (fun w ↦ f ≫ unitWord v N w) u]
-  refine Finset.sum_congr rfl fun a _ ↦ ?_
-  have ha := eq_append h j u (Function.extend (window h j) a u)
-    fun i hi ↦ (Function.extend_apply' _ _ _ hi).symm
-  rw [Function.extend_comp hwin a u] at ha
-  rw [← ha]
-
 /-! ### The local terms on words -/
-
-/-- Words of unit copies are unit copies. -/
-private theorem isUnitCopies_unitWord {B : C} {ι : Type*} {b : ι → (𝟙_ C ⟶ B)}
-    (hb : IsUnitCopies b) (M : ℕ) : IsUnitCopies (unitWord b M) := by
-  induction M with
-  | zero => exact ⟨fun _ ↦ by simp [tensorPow_zero], fun w x h ↦ (h (Subsingleton.elim w x)).elim⟩
-  | succ M ih =>
-    have key (w x : Fin (M + 1) → ι) : unitWord b (M + 1) w ≫ (unitWord b (M + 1) x)† =
-        (λ_ (𝟙_ C)).inv ≫ ((b (w 0) ≫ (b (x 0))†) ⊗ₘ
-          (unitWord b M (Fin.tail w) ≫ (unitWord b M (Fin.tail x))†)) ≫ (λ_ (𝟙_ C)).hom := by
-      rw [unitWord_succ, unitWord_succ]
-      change ((λ_ (𝟙_ C)).inv ≫ (b (w 0) ⊗ₘ unitWord b M (Fin.tail w))) ≫
-        ((λ_ (𝟙_ C)).inv ≫ (b (x 0) ⊗ₘ unitWord b M (Fin.tail x)))† = _
-      simp only [DaggerCategory.dagger_comp, DaggerCategory.dagger_leftUnitor_inv,
-        DaggerCategory.dagger_tensorHom, Category.assoc, tensorHom_comp_tensorHom_assoc]
-    refine ⟨fun w ↦ by simp [key, hb.1, ih.1], fun w x h ↦ ?_⟩
-    rw [key]
-    by_cases h0 : w 0 = x 0
-    · have ht : Fin.tail w ≠ Fin.tail x := fun ht ↦ h (by
-        rw [← Fin.cons_self_tail w, ← Fin.cons_self_tail x, h0, ht])
-      simp [ih.2 _ _ ht]
-    · simp [hb.2 _ _ h0]
-
-private theorem unitWord_comp_wordGate {B : C} {ι : Type*} [Fintype ι] {b : ι → (𝟙_ C ⟶ B)}
-    (hb : IsUnitCopies b) (k : ℕ) (t : Matrix (Fin k → ι) (Fin k → ι) ℂ) (u : Fin k → ι) :
-    unitWord b k u ≫ wordGate b k t = ∑ w, t u w • unitWord b k w := by
-  classical
-  have hu := isUnitCopies_unitWord hb k
-  rw [wordGate, Preadditive.comp_sum, Finset.sum_eq_single u]
-  · rw [Preadditive.comp_sum]
-    refine Finset.sum_congr rfl fun u' _ ↦ ?_
-    rw [Linear.comp_smul, ← Category.assoc, hu.1, Category.id_comp]
-  · intro u₁ _ h₁
-    rw [Preadditive.comp_sum]
-    refine Finset.sum_eq_zero fun u' _ ↦ ?_
-    rw [Linear.comp_smul, ← Category.assoc, hu.2 _ _ h₁.symm, Limits.zero_comp, smul_zero]
-  · simp
 
 section Terms
 
@@ -207,23 +89,6 @@ private theorem unitWord_comp_clockBondTerm (hb : IsUnitCopies b) (u : Fin 2 →
 end Terms
 
 /-! ### The matrix on words -/
-
-private theorem window_one {N : ℕ} (h : 1 + (N - 1) = N) (j : Fin N) :
-    window h (j : ℤ) = ![j] := by
-  funext i
-  obtain rfl : i = 0 := Subsingleton.elim _ _
-  refine Fin.ext ?_
-  rw [window, zpow_natCast, val_finRotate_pow]
-  simp [Nat.mod_eq_of_lt j.isLt]
-
-private theorem window_two {N : ℕ} (h : 2 + (N - 2) = N) (j : Fin N) :
-    window h (j : ℤ) = ![j, finRotate N j] := by
-  funext i
-  refine Fin.ext ?_
-  rw [window, zpow_natCast, val_finRotate_pow]
-  fin_cases i
-  · simp [Nat.mod_eq_of_lt j.isLt]
-  · simp [-finRotate_apply, val_finRotate, Nat.add_comm]
 
 section Matrix
 
@@ -371,8 +236,8 @@ theorem clockHamiltonian_comp_unitWord {C : Type u} [Category.{v} C] [Preadditiv
           (f ≫ unitWord b (n * R) u)) := by
     exact sum_apply _ _ (_ : RingSpace z a' B (n * R))
   rw [h₁]
-  simp only [arcOp_unitWord z hz B B' b _ _ _ (unitWord_comp_clockSiteTerm K hb _),
-    arcOp_unitWord z hz B B' b _ _ _ (unitWord_comp_clockBondTerm hb), window_one, window_two,
+  simp only [arcOp_comp_unitWord_eq_sum z hz B B' b _ _ _ (unitWord_comp_clockSiteTerm K hb _),
+    arcOp_comp_unitWord_eq_sum z hz B B' b _ _ _ (unitWord_comp_clockBondTerm hb), finWindow_one, finWindow_two,
     ← Finset.sum_add_distrib, ← add_smul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun w _ ↦ ?_

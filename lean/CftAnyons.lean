@@ -353,6 +353,7 @@ import CftAnyons.ForMathlib.FinCyclic
 import CftAnyons.ForMathlib.FinRotate
 import CftAnyons.ForMathlib.FinRotatePow
 import CftAnyons.ForMathlib.FinSquareSum
+import CftAnyons.ForMathlib.FinWindow
 import CftAnyons.ForMathlib.FiniteBicommutant
 import CftAnyons.ForMathlib.FiniteDimensionalStarSubalgebra
 import CftAnyons.ForMathlib.FiniteMinimizers

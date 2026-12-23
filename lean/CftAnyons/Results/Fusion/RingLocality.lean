@@ -7,6 +7,7 @@ module
 
 public import CftAnyons.Defs.ArcOperator
 public import CftAnyons.Defs.CyclicArc
+public import CftAnyons.Defs.RingSpace
 public import CftAnyons.Results.Fusion.InverseTwistScalar
 public import CftAnyons.Results.Fusion.RingRotation
 
@@ -216,6 +217,13 @@ private theorem commute_arcOp_zero (z : Center C) (Y Y' : C) [ExactPairing Y Y']
   change (f ≫ tailEnd Y h _) ≫ headEnd Y h S = (f ≫ headEnd Y h S) ≫ tailEnd Y h _
   rw [Category.assoc, Category.assoc, headEnd_comp_tailEnd]
 
+/-- For fixed `j` the map `T ↦ T_[j]` respects differences.
+Auxiliary to `module: ring-locality.adjoint`. -/
+theorem arcOp_sub (z : Center C) (Y Y' : C) [ExactPairing Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+    (S T : tensorPow Y m ⟶ tensorPow Y m) :
+    arcOp z Y Y' h j (S - T) = arcOp z Y Y' h j S - arcOp z Y Y' h j T := by
+  rw [eq_sub_iff_add_eq, ← arcOp_add, sub_add_cancel]
+
 section Periodic
 
 variable (z : Center C) (hz : z.2.IsUnitary) (a' Y Y' : C) [ExactPairing z.1 a']
@@ -333,6 +341,15 @@ theorem traceForm_arcOp (h : m + n = M) (j : ℤ) (T : tensorPow Y m ⟶ tensorP
   rw [arcOp_apply, arcOp_apply, traceForm_ringRotation_zpow z hz, key,
     ← neg_neg j, traceForm_ringRotation_zpow z hz, neg_neg, neg_neg]
   simp [hr.dagger_hom, hr.dagger_inv]
+
+/-- The adjoint of the bounded operator of `T_[j]` is the operator of `(T†)_[j]`.
+Auxiliary to `module: ring-locality.adjoint`. -/
+theorem adjoint_ringOp_arcOp (h : m + n = M) (j : ℤ) (T : tensorPow Y m ⟶ tensorPow Y m) :
+    ContinuousLinearMap.adjoint (ringOp a' (arcOp z Y Y' h j T)) =
+      ringOp a' (arcOp z Y Y' h j T†) := by
+  refine ContinuousLinearMap.ext fun g ↦ ext_inner_left ℂ fun f ↦ ?_
+  rw [ContinuousLinearMap.adjoint_inner_right]
+  exact traceForm_arcOp z hz a' Y Y' h j T f g
 
 end Periodic
 
