@@ -17,9 +17,7 @@ statement of `static-uniform-inverse`. The Lean docstring of the headline takes 
 
 | Module | Rests on | Branch of the Lean proof |
 |---|---|---|
-| `bottom-band`, `band-heat`, `band-composition`, `static-schedule`, `static-stage-tower`, `static-clauses` | | on main |
-| `static-chain` | bottom-band | `t3/static-chain-lean` |
-| `link-interaction` | bottom-band | `t3/link-interaction-lean` |
+| `bottom-band`, `band-heat`, `band-composition`, `static-schedule`, `static-stage-tower`, `static-clauses`, `static-chain`, `link-interaction` | | verified on main |
 | `static-ring-code` | | `t3/static-site-hamiltonian` |
 | `static-ring-local` | static-ring-code | not started |
 | `static-spin-band` | link-interaction, static-chain, band-composition, band-heat | not started |
@@ -32,8 +30,8 @@ All paper proofs have one review by a fresh Opus, or a waiver, and no finding wa
 ## Next steps
 
 1. Finish `static-ring-code`. Its notes name what is missing. Then `static-ring-local`.
-2. `static-spin-band`: 14 steps, no categories. It can run beside 1 as soon as `link-interaction` and `static-chain` are on
-   main. The provers of these two know the inputs best.
+2. `static-spin-band`: 14 steps, no categories. It can run beside 1, all its inputs are on
+   main. The provers of `link-interaction` and `static-chain` know them best.
 3. `static-site-hamiltonian`: an assembly. The skeleton lists the open places: the thresholds, the numerical bounds, the
    transport by the regrouping and the ground vector.
 4. `static-vacuum-limit`: delete `StaticSiteHamiltonianDraft.lean`, import the real module, run the gate.
@@ -42,6 +40,9 @@ All paper proofs have one review by a fresh Opus, or a waiver, and no finding wa
 
 Do not count G8 as done before `static-vacuum-limit` is verified. Until then no net is known in Lean to satisfy
 `IsStaticallyRealised`.
+
+**Before a merge** compare the names of new public lemmas with main. Two provers working side by side wrote the same helper lemma
+under the same name, each branch passed its own check, and only the gate found the clash.
 
 ## Not claimed
 
