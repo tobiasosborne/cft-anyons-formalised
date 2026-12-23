@@ -1,0 +1,79 @@
+\modulehead{half-parity}{The parity of one summand on the even part, and conjugation by two fields}
+\begin{statement}
+Let $h$ be a complex inner product space, $F$ and $H$ complex Hilbert spaces, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}.
+
+\textbf{parity.} Let $R$ be a real-linear isometry of $h$ onto the Hilbert sum $h\oplus h$ and $(e_i)_{i\in\iota}$ a Hilbert basis of $h$ with $\sum_i\norm{Re_i+\ii R(\ii e_i)}^2<\infty$. There is $v\in\BH{H}$ with $\adj{v}=v$ and
+$v^2=\one$ such that for $f,g\in h$: $v$ commutes with $\adj{j}c(f)c(g)j$ if $Rf$ and $Rg$ both lie in $0\oplus h$ or both in $h\oplus0$, and $v\adj{j}c(f)c(g)j=-\adj{j}c(f)c(g)jv$ if $Rf\in0\oplus h$ and $Rg\in h\oplus0$.
+
+\textbf{conjugation.} Let $V,W\subseteq h$ be sets with $\RePart\ip{f}{g}=0$ for $f\in V$, $g\in W$, let $f_0\in V$, $g_0\in W$ be unit vectors and $w=\adj{j}c(f_0)c(g_0)j$. Then $w$ is unitary \dref{unitary}, and
+$wx\adj{w}\in\cmt{\EvenAlg{c}{V}}$ for $x\in\cmt{\EvenAlg{c}{V}}$ and $wx\adj{w}\in\cmt{\EvenAlg{c}{W}}$ for $x\in\cmt{\EvenAlg{c}{W}}$ \dref{even-algebra}, \dref{commutant}.
+\end{statement}
+
+\begin{proof}
+For $f,g\in h$ let $B_{f,g}=c(f)c(g)\in\BH{F}$ and $B'_{f,g}=\adj{j}B_{f,g}j\in\BH{H}$.
+
+\step{1}{1} $B_{f,g}j=jB'_{f,g}$ for $f,g\in h$.
+\pf $B_{f,g}jx\in j(H)$ for $x\in H$ by \mref{even-algebra-rules.invariant}. Apply \mref{even-algebra-rules.generator}.
+
+In $\langle1\rangle2$ to $\langle1\rangle4$ let $R$ and $(e_i)$ be as in \textbf{parity}.
+
+\step{1}{2} There are $P\in\BH{F}$ with $\adj{P}=P$, $P^2=\one$, $P\Omega=\Omega$ and $Pc(f)=-c(f)P$ for $f\in h$, a Fock representation $c'$ of $h\oplus h$ on $\HTensor{F}{F}$ with $c'(a,b)=c(a)\otimes\one+P\otimes c(b)$ for $a,b\in h$, and
+a complex-linear isometry $U$ of $F$ onto $\HTensor{F}{F}$ with $Uc(f)=c'(Rf)U$ for $f\in h$.
+\pf \mref{fock-representation-rules.exists_parity}, \mref{graded-tensor-fock.tensor} with $(c_2,\Omega_2)=(c,\Omega)$, and \mref{shale-stinespring.exists} for $(c,\Omega)$, $(c',\Omega\otimes\Omega)$, $R$ and $(e_i)$.
+
+\step{1}{3} There is $v_0\in\BH{F}$ with $\adj{v_0}=v_0$ and $v_0^2=\one$, with $v_0c(f)=-c(f)v_0$ for every $f\in h$ with $Rf\in0\oplus h$ and $v_0c(f)=c(f)v_0$ for every $f\in h$ with $Rf\in h\oplus0$, and with $v_0jx\in j(H)$ for all $x\in H$.
+\pf Let $P$, $c'$, $U$ be as in $\langle1\rangle2$, and $v_0=\adj{U}(\one\otimes P)U$. Tensor products of operators multiply factorwise, and $\adj{(a\otimes b)}=\adj{a}\otimes\adj{b}$ \dref{operator-tensor}.
+\step{2}{1} $\adj{v_0}=v_0$ and $v_0^2=\one$.
+\pf $\adj{P}=P$, $P^2=\one$, $U\adj{U}=\one$ and $\adj{U}U=\one$.
+\step{2}{2} Let $f\in h$ with $Rf=(0,b)$. Then $v_0c(f)=-c(f)v_0$.
+\pf $c(0)=0$, so $c'(Rf)=P\otimes c(b)$, and $(\one\otimes P)(P\otimes c(b))=P\otimes Pc(b)=-(P\otimes c(b))(\one\otimes P)$. By $\langle1\rangle2$, $Uc(f)=c'(Rf)U$ and hence $\adj{U}c'(Rf)=c(f)\adj{U}$. So
+$v_0c(f)=\adj{U}(\one\otimes P)c'(Rf)U=-\adj{U}c'(Rf)(\one\otimes P)U=-c(f)v_0$.
+\step{2}{3} Let $f\in h$ with $Rf=(a,0)$. Then $v_0c(f)=c(f)v_0$.
+\pf $c'(Rf)=c(a)\otimes\one$ commutes with $\one\otimes P$. So $v_0c(f)=\adj{U}(\one\otimes P)c'(Rf)U=\adj{U}c'(Rf)(\one\otimes P)U=c(f)v_0$.
+\step{2}{4} There is $z\in\CC$ with $z\ne0$ and $\adj{U}(P\otimes P)U=zP$.
+\pf Let $Y=\adj{U}(P\otimes P)U$. $P\otimes P$ anticommutes with $c(a)\otimes\one$ and with $P\otimes c(b)$ for $a,b\in h$, hence with $c'(Rf)$ for every $f\in h$. So $Yc(f)=-c(f)Y$, and $YP$ commutes with $c(f)$, for every $f\in h$. By
+\mref{fock-representation-rules.irreducible}, $YP=z\one$ with $z\in\CC$. As $P^2=\one$, $Y=zP$. As $Y^2=\one$ and $F\ne0$, because $\norm{\Omega}=1$, $z\ne0$.
+\step{2}{5} $v_0P=Pv_0$.
+\pf $\one\otimes P$ commutes with $P\otimes P$. So $v_0$ commutes with $zP$, where $z\ne0$ is as in $\langle2\rangle4$.
+\qedstep{2} \pf It remains to show $v_0jx\in j(H)$ for $x\in H$. By \mref{fock-representation-rules.parity}, $Pjx=jx$. So $Pv_0jx=v_0Pjx=v_0jx$ by $\langle2\rangle5$, and $v_0jx\in j(H)$ by \mref{fock-representation-rules.parity}. The other claims are
+$\langle2\rangle1$, $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\step{1}{4} \textbf{parity} holds.
+\pf Let $v_0$ be as in $\langle1\rangle3$ and $v=\adj{j}v_0j\in\BH{H}$.
+\step{2}{1} $v_0j=jv$, $\adj{v}=v$ and $v^2=\one$.
+\pf Let $x\in H$. By $\langle1\rangle3$, $v_0jx=jy$ with $y\in H$, and $y=\adj{j}jy=vx$. $\adj{v}=v$ since $\adj{v_0}=v_0$. Finally $jv^2=v_0jv=v_0^2j=j$, and $j$ is injective.
+\step{2}{2} Let $f,g\in h$ and $\sigma\in\{1,-1\}$ with $v_0B_{f,g}=\sigma B_{f,g}v_0$. Then $vB'_{f,g}=\sigma B'_{f,g}v$.
+\pf By $\langle1\rangle1$ and $\langle2\rangle1$, $jvB'_{f,g}=v_0jB'_{f,g}=v_0B_{f,g}j=\sigma B_{f,g}v_0j=\sigma B_{f,g}jv=\sigma jB'_{f,g}v$, and $j$ is injective.
+\qedstep{2} \pf By $\langle1\rangle3$, $v_0B_{f,g}=\sigma B_{f,g}v_0$ holds with $\sigma=(-1)^2=1$ if $Rf,Rg\in0\oplus h$, with $\sigma=1$ if $Rf,Rg\in h\oplus0$, and with $\sigma=-1$ if $Rf\in0\oplus h$ and $Rg\in h\oplus0$. Apply $\langle2\rangle2$. The rest is
+$\langle2\rangle1$.
+
+In $\langle1\rangle5$ to $\langle1\rangle7$ let $V$, $W$, $f_0$, $g_0$, $w$ be as in \textbf{conjugation} and $D=B_{f_0,g_0}$, so that $w=B'_{f_0,g_0}$.
+
+\step{1}{5} $\adj{D}=-D$, $D\adj{D}=\one$, $Dj=jw$, $\adj{D}j=j\adj{w}$, and $w\adj{w}=\adj{w}w=\one$.
+\pf $c(f_0)$ and $c(g_0)$ are self-adjoint with square $\one$ \dref{fock-representation}, and $c(f_0)c(g_0)=-c(g_0)c(f_0)$ by \mref{fock-representation-rules.anticommutator}. So $\adj{D}=c(g_0)c(f_0)=-D$ and
+$D\adj{D}=c(f_0)c(g_0)^2c(f_0)=\one$. $Dj=jw$ is $\langle1\rangle1$. $\adj{w}=\adj{j}\adj{D}j=-w$, so $\adj{D}j=-Dj=-jw=j\adj{w}$. Hence $jw\adj{w}=Dj\adj{w}=D\adj{D}j=j$, so $w\adj{w}=\one$, and $\adj{w}w=-w^2=w\adj{w}=\one$.
+
+\step{1}{6} Let $Z$ be $V$ or $W$ and $f\in Z$. There is $f'$ in the real span of $Z$ with $\adj{D}c(f)D=c(f')$.
+\pf By \mref{fock-representation-rules.anticommutator} and $c(p)^2=\one$, for $p,f\in h$ with $\norm{p}=1$,
+$$c(p)c(f)c(p)=2\RePart\ip{p}{f}c(p)-c(f)c(p)^2=-c\bigl(f-2\RePart\ip{p}{f}p\bigr).\eqno(1)$$
+Here $\adj{D}c(f)D=c(g_0)c(f_0)c(f)c(f_0)c(g_0)$.
+\step{2}{1} The claim for $Z=V$, with $f'=f-2\RePart\ip{f_0}{f}f_0$.
+\pf By (1) for $p=f_0$, $\adj{D}c(f)D=-c(g_0)c(f')c(g_0)$. $\RePart\ip{g_0}{f'}=0$, since $f,f_0\in V$ and $g_0\in W$. So (1) for $p=g_0$ gives $-c(g_0)c(f')c(g_0)=c(f')$.
+\step{2}{2} The claim for $Z=W$, with $f'=f-2\RePart\ip{g_0}{f}g_0$.
+\pf Since $\RePart\ip{f_0}{f}=0$, (1) for $p=f_0$ gives $c(f_0)c(f)c(f_0)=-c(f)$. By (1) for $p=g_0$, $-c(g_0)c(f)c(g_0)=c(f')$.
+\qedstep{2} \pf $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\step{1}{7} \textbf{conjugation} holds.
+\pf $w$ is unitary by $\langle1\rangle5$. Let $Z$ be $V$ or $W$ and $x\in\cmt{\EvenAlg{c}{Z}}$.
+\step{2}{1} $\adj{w}B'_{f,g}w\in\EvenAlg{c}{Z}$ for $f,g\in Z$.
+\pf Take $f',g'$ from $\langle1\rangle6$. As $D\adj{D}=\one$, $\adj{D}B_{f,g}D=\adj{D}c(f)D\,\adj{D}c(g)D=B_{f',g'}$. By $\langle1\rangle1$ and $\langle1\rangle5$, $j\adj{w}B'_{f,g}w=\adj{D}jB'_{f,g}w=\adj{D}B_{f,g}jw=\adj{D}B_{f,g}Dj=B_{f',g'}j=jB'_{f',g'}$.
+So $\adj{w}B'_{f,g}w=B'_{f',g'}$. Let $Z'$ be the real span of $Z$. Then $B'_{f',g'}\in\EvenAlg{c}{Z'}$, since a set lies in its bicommutant \dref{even-algebra}, and $\EvenAlg{c}{Z'}\subseteq\EvenAlg{c}{Z}$ by \mref{even-algebra-rules.mono}.
+\step{2}{2} $wx\adj{w}$ commutes with $B'_{f,g}$ for $f,g\in Z$.
+\pf Let $b=\adj{w}B'_{f,g}w$. By $\langle2\rangle1$ and \dref{commutant}, $xb=bx$. By $w\adj{w}=\one$, $B'_{f,g}w=wb$ and $\adj{w}B'_{f,g}=b\adj{w}$. So $wx\adj{w}B'_{f,g}=wxb\adj{w}=wbx\adj{w}=B'_{f,g}wx\adj{w}$.
+\qedstep{2} \pf $\langle2\rangle2$ and \mref{even-algebra-rules.commutant}, whose hypothesis is \mref{even-algebra-rules.invariant}.
+
+\qedstep{1} \pf $\langle1\rangle4$ and $\langle1\rangle7$.
+\end{proof}
+\begin{remark}
+The steps are those of \texttt{even-expectations}, $\langle1\rangle4$ to $\langle1\rangle6$, $\langle1\rangle10$ and $\langle1\rangle11$, with hypotheses on single vectors in \textbf{parity}. The operator $v$ is not unique: $-v$ has the same properties.
+\end{remark}
