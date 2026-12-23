@@ -1,0 +1,89 @@
+id = "fixed-point-diffeos"
+title = "Diffeomorphism covariance of the net of fixed points"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.FixedPointDiffeos"
+notes = '''No upstream row states this module: it belongs to goal G10 (modules/fixed-point-net/plan.md; ruling 1 of briefs/goals-2026-12-23.md covers it, approved by the advisor on 2026-12-23).
+phase, step (2) of the plan. uU(g) = χ(g)U(g)u, and χ(g)^n = 1 for n the order of u. Let F be a lift of g and F_s = (1−s)·id + s·F for s ∈ [0,1], a jointly smooth family of lifts of diffeomorphisms g_s. If uξ = ξ ≠ 0 (the vacuum), then U(g_s)ξ is an eigenvector of u with eigenvalue χ(g_s). For a vector η in the eigenspace of λ the function s ↦ |⟨η, U(g_s)ξ⟩| is continuous and vanishes unless χ(g_s) = λ. So {s : χ(g_s) = λ} is open for each of the finitely many λ, and [0,1] is connected. At s = 0 the implementer is a multiple of 1 by (D3), so χ = 1.
+Only a unit vector fixed by u is used of the net, the vacuum.
+covariant: restrict the U(g) to K, which they preserve by phase. (D1) and (D2) because U(g) commutes with G. Clause (iii) by fixed-arc-implementers.commutant or by restriction.'''
+
+[[input]]
+kind = "module"
+name = "commutant"
+ref = "fixed-arc-implementers.commutant"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) {G : Subgroup (OnePoint ℝ ≃ₜ OnePoint ℝ)} {U : G → unitary (H →L[ℂ] H)}
+    (hU : LocalImplementers A.toCircleNet G U) (g : G) (I : ProperArc)
+    (hg : ∀ p ∈ (I : Set (OnePoint ℝ)), g.val p = p) :
+    (U g : H →L[ℂ] H) ∈ (A.algebras I).commutant'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "net-symmetry-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-projective-continuity"
+
+[[input]]
+kind = "definition"
+ref = "fixed-point-net"
+
+[[input]]
+kind = "definition"
+ref = "equivariant-diffeomorphism-covariance"
+
+[[input]]
+kind = "definition"
+ref = "diffeomorphism-covariant-net"
+
+[[output]]
+name = "phase"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))}
+    [Finite G] (hG : A.IsSymmetryGroup G)
+    {U : circleDiffeoGroup → unitary (H →L[ℂ] H)}
+    (hU : LocalImplementers A.toCircleNet circleDiffeoGroup U) (hc : IsProjectivelyContinuous U)
+    (hz : ∀ u ∈ G, ∀ g, ∃ z : ℂ, ‖z‖ = 1 ∧
+      (u : H →L[ℂ] H) * (U g : H →L[ℂ] H) = z • ((U g : H →L[ℂ] H) * (u : H →L[ℂ] H)))
+    {u : unitary (H →L[ℂ] H)} (hu : u ∈ G) (g : circleDiffeoGroup) :
+    Commute (u : H →L[ℂ] H) (U g : H →L[ℂ] H)'''
+statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net} and $G$ a finite symmetry group of $A$ \dref{net-symmetry-group}. Let $U$ be a map from $\CircDiff$ \dref{circle-diffeo-group} to the unitaries of $H$ \dref{unitary} that gives projective local implementers for the net on the circle of $A$ \dref{circle-net-local-implementers} \dref{local-mobius-net-to-circle-net} and is projectively continuous \dref{circle-net-projective-continuity}. Suppose that for all $u\in G$ and $g\in\CircDiff$ there is $z\in\CC$ with $\abs{z}=1$ and $uU(g)=z\,U(g)u$. Then $uU(g)=U(g)u$ for all $u\in G$ and $g\in\CircDiff$.'''
+lean = "CftAnyons.LocalMobiusNet.IsSymmetryGroup.commute_implementer"
+
+[[output]]
+name = "covariant"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    {B : LocalMobiusNet K}
+    [Finite G] (hG : A.IsSymmetryGroup G)
+    (h : IsFixedPointNet A G j B) (hA : A.IsDiffeomorphismCovariantWith G) :
+    B.IsDiffeomorphismCovariant'''
+statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net} and $G$ a finite symmetry group of $A$ \dref{net-symmetry-group}. Let $B$ be the net of fixed points of $G$ in $A$ \dref{fixed-point-net}. If $A$ is diffeomorphism covariant compatibly with $G$ \dref{equivariant-diffeomorphism-covariance}, then $B$ is diffeomorphism covariant \dref{diffeomorphism-covariant-net}.'''
+lean = "CftAnyons.IsFixedPointNet.isDiffeomorphismCovariant"

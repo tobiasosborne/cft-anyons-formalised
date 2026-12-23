@@ -1,0 +1,44 @@
+id = "fixed-point-commutant"
+title = "The commutant of the fixed points of a finite group on the invariant vectors"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.FixedPointCommutant"
+notes = '''No upstream row states this module: it belongs to goal G10 (modules/fixed-point-net/plan.md; ruling 1 of briefs/goals-2026-12-23.md covers it, approved by the advisor on 2026-12-23).
+Suggested proof, step (1) of the plan. With E(x) = |G|⁻¹ Σ uxu*. Right to left is clear. Left to right: define T̃ on MΩ by T̃xΩ = xjTω, where jω = Ω. ‖xjTω‖² = ⟨jTω, E(x*x)jTω⟩ because jTω is invariant, the restriction e ≥ 0 of E(x*x) commutes with T and T*, so this is ⟨ω, T*T e ω⟩ ≤ ‖T‖²⟨ω, eω⟩ = ‖T‖²‖xΩ‖². So T̃ extends to H. It commutes with M and with G, and T̃jξ = jTξ first for ξ = E(x)Ω and then by density.
+The set of the S on the left is a self-adjoint algebra. Nothing says that M is a factor or that Ω is separating.'''
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {M : VonNeumannAlgebra H} {Ω : H}
+    (hΩ : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (M : Set (H →L[ℂ] H))))
+    (G : Subgroup (unitary (H →L[ℂ] H))) [Finite G]
+    (hG : ∀ u ∈ G, ∀ a ∈ M, (u : H →L[ℂ] H) * a * star (u : H →L[ℂ] H) ∈ M)
+    (hGΩ : ∀ u ∈ G, (u : H →L[ℂ] H) Ω = Ω)
+    (j : K →ₗᵢ[ℂ] H) (hj : range j = {ξ | ∀ u ∈ G, (u : H →L[ℂ] H) ξ = ξ}) (T : K →L[ℂ] K) :
+    (∀ (S : K →L[ℂ] K), ∀ a ∈ M, (∀ u ∈ G, Commute a (u : H →L[ℂ] H)) →
+      (∀ ξ, j (S ξ) = a (j ξ)) → Commute S T) ↔
+    ∃ b ∈ M.commutant, (∀ u ∈ G, Commute b (u : H →L[ℂ] H)) ∧ ∀ ξ, j (T ξ) = b (j ξ)'''
+statement = '''Let $M$ be a von Neumann algebra on $H$ \dref{von-neumann-algebra} and $\Omega\in H$ a vector with $\{T\Omega : T\in M\}$ dense in $H$. Let $G$ be a finite group of unitaries of $H$ \dref{unitary} with $ua\adj{u}\in M$ and $u\Omega=\Omega$ for all $u\in G$ and $a\in M$, and let $j\colon K\to H$ be a linear isometry \dref{isometry} whose range is $\{\xi : u\xi=\xi\text{ for all }u\in G\}$. For $T\in\BH{K}$ the following are equivalent. (i) $T$ commutes with every $S\in\BH{K}$ for which there is $a\in M$ with $au=ua$ for all $u\in G$ and $jS=aj$. (ii) There is $b$ in the commutant of $M$ \dref{commutant} with $bu=ub$ for all $u\in G$ and $jT=bj$.'''
+lean = "CftAnyons.commute_fixedPoints_iff"

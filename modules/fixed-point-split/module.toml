@@ -1,0 +1,100 @@
+id = "fixed-point-split"
+title = "The split property of the net of fixed points"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.FixedPointSplit"
+notes = '''No upstream row states this module: it belongs to goal G10 (modules/fixed-point-net/plan.md; ruling 1 of briefs/goals-2026-12-23.md covers it, approved by the advisor on 2026-12-23).
+Step (4) of the plan. J compactly inside I; I₁ = J and I₂ the complementary arc of I have disjoint closures. W₀ : H → H ⊗ H the spatial splitting of A for I₁, I₂. For T₁ ∈ B(I₁), T₂ ∈ B(I₂), restrictions of a₁, a₂:
+V : K → K ⊗ K, V = (S₁ ⊗ S₂)W₀j with S₁ from absorb for an arc in the complement of I₁ and S₂ for one in the complement of I₂, and W : K ⊗ K → K, W = SW₀*(j ⊗ j) with S from absorb for an arc that misses I₁ and I₂. Both intertwine T₁T₂ and T₁ ⊗ T₂, and the adjoints, because absorb applies to a₁, a₂ and their adjoints. It is enough to do it for T₁ and T₂ separately (T₂ = 1 or T₁ = 1).
+intertwiner-bernstein.main gives a unitary R : K → K ⊗ K with RT₁ = (T₁ ⊗ 1)R and RT₂ = (1 ⊗ T₂)R. F = R*(B(K) ⊗ 1)R is a type I factor that contains B(I₁) and commutes with B(I₂), so F ⊆ B(I₂)′ = B(I) by Haag duality of B.
+H and K lie in one universe because of the definition of a type I factor.'''
+
+[[input]]
+kind = "module"
+name = "absorb"
+ref = "charged-isometries.absorb"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    [TopologicalSpace.SeparableSpace H] [Finite G] (hG : A.IsSymmetryGroup G)
+    (hs : A.toCircleNet.HasSplitProperty)
+    (hj : range j = {ξ | ∀ u ∈ G, (u : H →L[ℂ] H) ξ = ξ}) (I : ProperArc) :
+    ∃ S : H →ₗᵢ[ℂ] K, ∀ b ∈ (A.algebras I).commutant, (∀ u ∈ G, Commute b (u : H →L[ℂ] H)) →
+      ∀ ξ, j (S (b ξ)) = b (j (S ξ))'''
+
+[[input]]
+kind = "module"
+name = "main"
+ref = "intertwiner-bernstein.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    (V : H →ₗᵢ[ℂ] K) (W : K →ₗᵢ[ℂ] H) :
+    ∃ T : H ≃ₗᵢ[ℂ] K, ∀ (a : H →L[ℂ] H) (b : K →L[ℂ] K),
+      (∀ ξ, V (a ξ) = b (V ξ)) → (∀ ξ, V (star a ξ) = star b (V ξ)) →
+      (∀ η, W (b η) = a (W η)) → (∀ η, W (star b η) = star a (W η)) →
+      ∀ ξ, T (a ξ) = b (T ξ)'''
+
+[[input]]
+kind = "module"
+name = "haag"
+ref = "fixed-point-net-exists.haag"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    {B : LocalMobiusNet K}
+    [Finite G] (hG : A.IsSymmetryGroup G)
+    (h : IsFixedPointNet A G j B) (hA : A.toCircleNet.IsHaagDual) : B.toCircleNet.IsHaagDual'''
+
+[[input]]
+kind = "module"
+name = "spatial_split"
+ref = "spatial-split-from-split-property.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    (hadd : A.IsStronglyAdditive) (hHD : A.IsHaagDual) (hs : A.HasSplitProperty) :
+    A.HasSpatialSplit'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "net-symmetry-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "fixed-point-net"
+
+[[output]]
+name = "main"
+type = '''{H K : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    {B : LocalMobiusNet K}
+    [TopologicalSpace.SeparableSpace H] [Finite G]
+    (hG : A.IsSymmetryGroup G) (h : IsFixedPointNet A G j B) (hhaag : A.toCircleNet.IsHaagDual)
+    (hadd : A.toCircleNet.IsStronglyAdditive) (hs : A.toCircleNet.HasSplitProperty) :
+    B.toCircleNet.HasSplitProperty'''
+statement = '''Let $A$ be a local Möbius-covariant net on a separable complex Hilbert space $H$ \dref{local-mobius-net} and $G$ a finite symmetry group of $A$ \dref{net-symmetry-group}. Suppose that $A$ is Haag dual \dref{circle-net-haag-dual}, strongly additive \dref{circle-net-strongly-additive} and has the split property \dref{split-property} (as a net on the circle \dref{local-mobius-net-to-circle-net}). Then the net of fixed points of $G$ in $A$ \dref{fixed-point-net} has the split property.'''
+lean = "CftAnyons.IsFixedPointNet.hasSplitProperty"

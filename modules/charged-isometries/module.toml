@@ -1,0 +1,124 @@
+id = "charged-isometries"
+title = "Isometries with orthogonal translates in every arc algebra"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.ChargedIsometries"
+notes = '''No upstream row states this module: it belongs to goal G10 (modules/fixed-point-net/plan.md; ruling 1 of briefs/goals-2026-12-23.md covers it, approved by the advisor on 2026-12-23).
+The key step (3) of the plan. Xu, arXiv:math/0004150v1, Lemma 2.3 and the end of §2.3, gets such isometries from the outerness of the action, with sector theory and type III factors. Here they come from the split property.
+exists. For u ≠ 1 in G there is a ∈ A(J) with uau* ≠ a, because the vacuum is cyclic. orthogonal-translates.projection gives f_u ∈ A(J) with ‖f_u uf_uu*‖ = c_u < 1. Move f_u by Möbius maps, which commute with G, into n arcs for each u, all these arcs with disjoint closures in one arc I₂ compactly inside I. Let f be the product of all these commuting projections. ‖f uf u*‖ ≤ c_u^n, because the factors of different arcs commute.
+f ≠ 0: by induction over the arcs. If a ∈ A(J₁) and b ∈ A(J₂) are not zero and the closures of J₁ and J₂ are disjoint, then ab ≠ 0: there is a type I factor F with A(J₁) ⊆ F ⊆ A(J₂)′ (split for J₁ and an arc that misses J₂), and in B(E) ⊗ 1 and its commutant products of nonzero operators are not zero.
+orthogonal-translates.correct gives ψ₁ ∈ A(I₂) with ψ₁*ψ₁ = f. f has infinite rank in a type I factor F with A(I₃) ⊆ F ⊆ A(I), where the arc I₃ contains I₂ and another arc J with disjoint closures: fs_ns_n* are infinitely many nonzero orthogonal projections of F below f, for isometries s_n ∈ A(J) with orthogonal ranges (split-arc-algebras.isometries, which needs that no arc algebra is scalar). So there is an isometry t ∈ F with tt* ≤ f, and ψ = ψ₁t.
+If H is a line, or if G = {1}, then ψ = 1. If G ≠ {1} then no arc algebra is scalar, since the vacuum is cyclic for it.
+absorb: jS = |G|^{−1/2} Σ_u uψ. It is an isometry by exists, its range is invariant, and it commutes with b.
+independent: ψ*uψ = ψ*(uψu*)u is 1 for u = 1 and 0 otherwise.
+The hypothesis on the additivity and duality of the net is not needed here.'''
+
+[[input]]
+kind = "module"
+name = "projection"
+ref = "orthogonal-translates.projection"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (M : VonNeumannAlgebra H)
+    (u : unitary (H →L[ℂ] H))
+    (hu : ∀ a ∈ M, (u : H →L[ℂ] H) * a * star (u : H →L[ℂ] H) ∈ M)
+    (hne : ∃ a ∈ M, (u : H →L[ℂ] H) * a * star (u : H →L[ℂ] H) ≠ a) :
+    ∃ f ∈ M, IsStarProjection f ∧ f ≠ 0 ∧
+      ‖f * ((u : H →L[ℂ] H) * f * star (u : H →L[ℂ] H))‖ < 1'''
+
+[[input]]
+kind = "module"
+name = "correct"
+ref = "orthogonal-translates.correct"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (M : VonNeumannAlgebra H)
+    (G : Subgroup (unitary (H →L[ℂ] H))) [Finite G]
+    (hG : ∀ u ∈ G, ∀ a ∈ M, (u : H →L[ℂ] H) * a * star (u : H →L[ℂ] H) ∈ M)
+    {f : H →L[ℂ] H} (hf : f ∈ M) (hf' : IsStarProjection f)
+    (hsmall : ∀ u ∈ G, u ≠ 1 →
+      Nat.card G * ‖f * ((u : H →L[ℂ] H) * f * star (u : H →L[ℂ] H))‖ < 1) :
+    ∃ ψ ∈ M, star ψ * ψ = f ∧ ∀ u ∈ G, u ≠ 1 →
+      star ψ * ((u : H →L[ℂ] H) * ψ * star (u : H →L[ℂ] H)) = 0'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "reeh-schlieder.cyclic_separating"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) : A.toCircleNet.HasCyclicSeparatingVacuum'''
+
+[[input]]
+kind = "module"
+name = "isometries"
+ref = "split-arc-algebras.isometries"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) (J : ProperArc) :
+    ∃ s : ℕ → H →L[ℂ] H, (∀ n, s n ∈ A.algebras J) ∧
+      (∀ m n, star (s m) * s n = if m = n then 1 else 0) ∧
+      ∀ ξ, HasSum (fun n ↦ s n (star (s n) ξ)) ξ'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "net-symmetry-group"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[output]]
+name = "exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))}
+    [TopologicalSpace.SeparableSpace H]
+    [Finite G] (hG : A.IsSymmetryGroup G) (hs : A.toCircleNet.HasSplitProperty) (I : ProperArc) :
+    ∃ ψ ∈ A.algebras I, star ψ * ψ = 1 ∧ ∀ u ∈ G, u ≠ 1 →
+      star ψ * ((u : H →L[ℂ] H) * ψ * star (u : H →L[ℂ] H)) = 0'''
+statement = '''Let $A$ be a local Möbius-covariant net on a separable complex Hilbert space $H$ \dref{local-mobius-net} and $G$ a finite symmetry group of $A$ \dref{net-symmetry-group}. Suppose that $A$ has the split property \dref{split-property} (as a net on the circle \dref{local-mobius-net-to-circle-net}), and let $I$ be a proper arc \dref{proper-circle-arc}. There is $\psi\in A(I)$ with $\adj{\psi}\psi=1$ and $\adj{\psi}\,u\psi\adj{u}=0$ for all $u\in G$, $u\ne1$.'''
+lean = "CftAnyons.LocalMobiusNet.IsSymmetryGroup.exists_charged_isometry"
+
+[[output]]
+name = "absorb"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    [TopologicalSpace.SeparableSpace H] [Finite G] (hG : A.IsSymmetryGroup G)
+    (hs : A.toCircleNet.HasSplitProperty)
+    (hj : range j = {ξ | ∀ u ∈ G, (u : H →L[ℂ] H) ξ = ξ}) (I : ProperArc) :
+    ∃ S : H →ₗᵢ[ℂ] K, ∀ b ∈ (A.algebras I).commutant, (∀ u ∈ G, Commute b (u : H →L[ℂ] H)) →
+      ∀ ξ, j (S (b ξ)) = b (j (S ξ))'''
+statement = '''Let $A$ be a local Möbius-covariant net on a separable complex Hilbert space $H$ \dref{local-mobius-net} and $G$ a finite symmetry group of $A$ \dref{net-symmetry-group}. Suppose that $A$ has the split property \dref{split-property} (as a net on the circle \dref{local-mobius-net-to-circle-net}), let $j\colon K\to H$ be a linear isometry \dref{isometry} with range $\{\xi : u\xi=\xi\text{ for all }u\in G\}$ and $I$ a proper arc \dref{proper-circle-arc}. There is a linear isometry $S\colon H\to K$ with $jSb=bjS$ for every $b$ in the commutant of $A(I)$ \dref{commutant} that commutes with all $u\in G$.'''
+lean = "CftAnyons.LocalMobiusNet.IsSymmetryGroup.exists_isometry_to_fixed"
+
+[[output]]
+name = "independent"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))}
+    [TopologicalSpace.SeparableSpace H]
+    [Finite G] (hG : A.IsSymmetryGroup G) (hs : A.toCircleNet.HasSplitProperty) :
+    LinearIndependent ℂ fun u : G ↦ ((u : unitary (H →L[ℂ] H)) : H →L[ℂ] H)'''
+statement = '''Let $A$ be a local Möbius-covariant net on a separable complex Hilbert space $H$ \dref{local-mobius-net} and $G$ a finite symmetry group of $A$ \dref{net-symmetry-group}. Suppose that $A$ has the split property \dref{split-property} (as a net on the circle \dref{local-mobius-net-to-circle-net}). Then the members of $G$ are linearly independent in $\BH{H}$ over $\CC$.'''
+lean = "CftAnyons.LocalMobiusNet.IsSymmetryGroup.linearIndependent"
