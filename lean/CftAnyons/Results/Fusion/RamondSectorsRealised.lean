@@ -40,14 +40,16 @@ import CftAnyons.Results.Nets.MobiusSectorVacuum
 import CftAnyons.Results.Nets.SpatialSplit
 
 /-!
-# The vacuum and two sectors of the real free fermion on one sequence of lattice models
+# The vacuum and two sectors of the even part of the real free fermion on lattice models
 
-The even part of the real free fermion is a completely rational conformal net. It has the odd part
-as a sector of conformal weight `1 / 2`, and a sector of conformal weight `1 / 16` on the even part
-of the periodic fermion. We apply the theorem on finite lists of sectors to this net and these two
-sectors. The category is that of the graded Hilbert spaces of the cyclic group of order `16`, which
-only supplies punctures with the right twists. An operator that intertwines two sectors with
-different conformal weights is zero, so the vacuum and the two sectors are pairwise inequivalent.
+The even part of the real free fermion is a completely rational conformal net. The odd part is a
+sector of it with conformal weight `1 / 2`, and the even part of the periodic fermion is a sector of
+it with conformal weight `1 / 16`. We apply the theorem on finite lists of sectors to this net and
+these two sectors: for every `ℓ < 1` there is one sequence of lattice models, which depends on `ℓ`,
+for the vacuum and both sectors together. The category is that of the graded Hilbert spaces of the
+cyclic group of order `16`, which only supplies punctures with the right twists. An operator that
+intertwines two sectors with different conformal weights is zero, so the vacuum and the two sectors
+are pairwise inequivalent.
 -/
 
 @[expose] public section
@@ -181,9 +183,10 @@ namespace CategoryTheory.Center
 
 open MonoidalCategory ExactPairing CftAnyons mobiusCover
 
-/-- The site, the punctures, the net and the odd part, and the lattice models for the list of the
-odd part and any given sector of conformal weight `1 / 16`. The last clause on the net is the one
-that the construction of this sector asks for. -/
+/-- The site, the punctures, the net of the even part with the odd part as a sector, and for every
+bound `ℓ < 1` on the arcs the lattice models for the list of the odd part and any given sector of
+conformal weight `1 / 16`. The last clause on the net is the one that the construction of this
+sector asks for. -/
 private theorem exists_sectorsRealised_majorana_pair :
     ∃ (u : UnitSite (GradedHilb (Multiplicative (ZMod 16))))
       (D' : (Center.isUnitary (GradedHilb (Multiplicative (ZMod 16)))).FullSubcategory)
