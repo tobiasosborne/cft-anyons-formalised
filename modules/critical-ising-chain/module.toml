@@ -3,7 +3,7 @@ title = "The heat of the critical Ising spin chain converges"
 kind = "theorem"
 strand = "nets"
 status = "accepted"
-accepted_sha256 = "baea46af5afc83bc5e82815e48cb4f4da0580d9d1bab105dc6d39a205bc60e69"
+accepted_sha256 = "a66ea02665d4f04e4437cc56776b21a4e8800ae846d393a0ff6a462b2d328047"
 rows = []
 source_files = []
 source_commit = ""
@@ -12,7 +12,7 @@ prover = "Claude Opus 5.6 (high)"
 reviewer = "Claude Opus 5.6 (high)"
 notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. Stage 1, the final theorem. The number of spins is even, 2(k+1), because the rings have 4r sites. Both values of the spin flip symmetry are treated together, with one scalar subtracted from the Hamiltonian, so the number 1/8 is a statement on the chain and not a choice.
 Words: for even numbers of spins, the heat of the critical Ising spin chain converges to that of the even part of two antiperiodic and the even part of two periodic Majorana branches.
-Proof idea: V maps the eigenvectors of the chain, the words of occupied modes, to words of the limit (fock-isometry.basis), and exists_heatLimit_of_diagonal (Results/Nets/MajoranaRingHeat/DiagonalLimit.lean, the reason for the input majorana-ring-heat.heat) is used once, for the disjoint union of the two index sets.
+Proof idea: V maps the eigenvectors of the chain, the words of occupied modes, to words of the limit (fock-isometry.basis), and exists_heatLimit_of_diagonal (lean/CftAnyons/Defs/HeatLimitOfDiagonal.lean) is used once, for the disjoint union of the two index sets.
 Numbers: at t = 1 the limits of the two halves are 2.520359 and 2.484621; the errors at 256 spins are 7e-4.'''
 
 [[input]]
@@ -152,37 +152,6 @@ type = '''{r m : ℕ} (hm : m < r) :
       r / Real.pi * (2 * Real.sin (2 * Real.pi * (m + 1 / 2) / (4 * r))) ≤ m + 1 / 2 ∧
       (m + 1 / 2 : ℝ) - r / Real.pi * (2 * Real.sin (2 * Real.pi * (m + 1 / 2) / (4 * r))) ≤
         Real.pi ^ 2 * (m + 1 / 2) ^ 3 / (24 * r ^ 2)'''
-
-[[input]]
-kind = "module"
-name = "heat"
-ref = "majorana-ring-heat.heat"
-type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
-    ∃ X : H →L[ℂ] H, 0 ≤ X ∧ X ≤ 1 ∧ Function.Injective X ∧
-      (∀ t : ℝ, 0 < t → extendedTraceNorm (X ^ t) ≠ ⊤) ∧
-      (∀ ξ, X ξ = ξ ↔ ∃ z : ℂ, j ξ = z • Ω) ∧
-      (∀ s : ℝ, ∃ (u : unitary (TwoBranchL2 →L[ℂ] TwoBranchL2)) (V : unitary (F →L[ℂ] F)),
-        (∀ p, (u : TwoBranchL2 →L[ℂ] TwoBranchL2) (twoBranchBasisVector p) =
-          Complex.exp (s * (p.2 + 1 / 2) * Complex.I) • twoBranchBasisVector p) ∧
-        (V : F →L[ℂ] F) Ω = Ω ∧ (∀ f, (V : F →L[ℂ] F) * c f = c ((u : _ →L[ℂ] _) f) * V) ∧
-        ∀ ξ, j (stripUnitary X s ξ) = (V : F →L[ℂ] F) (j ξ)) ∧
-      ∀ {F' : ℕ → Type u} {K : ℕ → Type v} [∀ r, NormedAddCommGroup (F' r)]
-        [∀ r, InnerProductSpace ℂ (F' r)] [∀ r, CompleteSpace (F' r)]
-        [∀ r, NormedAddCommGroup (K r)] [∀ r, InnerProductSpace ℂ (K r)]
-        [∀ r, FiniteDimensional ℂ (K r)] [∀ r, CompleteSpace (K r)]
-        {c' : ∀ r, MajoranaRingModes r →ₗ[ℝ] (F' r →L[ℂ] F' r)} {Ω' : ∀ r, F' r}
-        {j' : ∀ r, K r →ₗᵢ[ℂ] F' r}
-        (hc' : ∀ r, IsFockRep (c' r) (Ω' r)) (hj' : ∀ r, IsEvenPart (c' r) (Ω' r) (j' r))
-        (U : ∀ r, F' r →ₗᵢ[ℂ] F) (hU : ∀ r, U r (Ω' r) = Ω)
-        (hUc : ∀ r f x, U r (c' r f x) = c (majoranaRingEmbedding r f) (U r x))
-        (V : ∀ r, K r →ₗᵢ[ℂ] H) (hV : ∀ r x, j (V r x) = U r (j' r x)) (t : ℝ), 0 < t →
-        (∃ C : NNReal, ∀ r, extendedTraceNorm
-          (NormedSpace.exp ((-t : ℂ) • majoranaRingGenerator r (c' r) (j' r))) ≤ C) ∧
-        ∃ P : HeatLimit atTop K H H,
-          (∀ r, P.heat r = NormedSpace.exp ((-t : ℂ) • majoranaRingGenerator r (c' r) (j' r))) ∧
-          P.limitHeat = X ^ t ∧ P.emb = V ∧ P.limitEmb = LinearIsometry.id'''
 
 [[input]]
 kind = "module"

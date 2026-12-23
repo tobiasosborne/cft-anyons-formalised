@@ -1,0 +1,82 @@
+# Sectors of the line: intertwiners, Haag duality on the line and the category of localised transportable endomorphisms.
+# Goal G19, plan in audits/2026-12-23-sector-category-plan.md.
+
+[[definition]]
+id = "circle-net-line-duality"
+term = "Haag duality on the line"
+statement = '''A net on the circle $A$ on $H$ \dref{circle-net} has Haag duality on the line if for every bounded arc $J$ \dref{bounded-arc} every bounded operator on $H$ that commutes with $A(M)$ for every bounded arc $M$ disjoint from $J$ lies in $A(J)$.'''
+notes = '''The converse inclusion is locality. A Prop class, so that the tensor product of the sectors of the line is an instance. It follows from Haag duality on the circle, strong additivity and inner continuity (line-intertwiners.line_duality). It is a statement on bounded arcs only: nothing is said at the point at infinity. Examples: the trivial net and every completely rational local Möbius-covariant net.'''
+lean = "CftAnyons.CircleNet.HasLineDuality"
+lean_status = "project"
+uses = ["circle-net", "bounded-arc"]
+lean_form = '''class HasLineDuality (A : CircleNet H) : Prop where
+  mem_of_commute : ∀ J : ProperArc, J.IsBounded → ∀ c : H →L[ℂ] H,
+    (∀ M : ProperArc, M.IsBounded → Disjoint (M : Set (OnePoint ℝ)) J → ∀ b ∈ A.algebras M, Commute b c) →
+      c ∈ A.algebras J'''
+
+[[definition]]
+id = "line-intertwiner"
+term = "intertwiner of two maps on the line"
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net} and $\rho,\sigma\colon\BH{H}\to\BH{H}$ maps, in use endomorphisms localised in bounded arcs \dref{localised-endomorphism}. A bounded operator $T$ on $H$ is an intertwiner from $\rho$ to $\sigma$ on the line if $T\rho(a)=\sigma(a)T$ for every bounded arc $J$ \dref{bounded-arc} and every $a\in A(J)$.'''
+notes = '''The space that the literature calls $(\rho,\sigma)$. It differs from net-intertwiner, which is about families of maps indexed by all proper arcs; here one map represents all bounded arcs, and the arcs at infinity do not enter. The formula was written out so far (transportable-endomorphism, circle-net-charge-cancellation); those entries stay as they are.'''
+lean = "CftAnyons.CircleNet.IsIntertwiner"
+lean_status = "project"
+uses = ["circle-net", "bounded-arc", "localised-endomorphism"]
+lean_form = '''def IsIntertwiner (A : CircleNet H) (ρ σ : (H →L[ℂ] H) → (H →L[ℂ] H)) (T : H →L[ℂ] H) : Prop :=
+  ∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, T * ρ a = σ a * T'''
+
+[[definition]]
+id = "line-sector"
+term = "sector of the line"
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net}. A sector of the line is a pair $(\rho,p)$ of a transportable endomorphism $\rho$ \dref{transportable-endomorphism} that is localised in some bounded arc \dref{localised-endomorphism}, and a projection $p$ \dref{projection} that is an intertwiner from $\rho$ to $\rho$ \dref{line-intertwiner}. It stands for the restriction of $\rho$ to the range of $p$.'''
+notes = '''Pairs and not endomorphisms alone, because a unital endomorphism is never zero, so that the endomorphisms have no zero object, while fusion-category asks for kernels and finite biproducts. The zero object is p = 0. An endomorphism is the pair with p = 1. The localising arc is not part of the data. Sectors may be reducible. Two maps that agree on the bounded arc algebras and differ elsewhere give different but isomorphic objects. Decided by the advisor on 2026-12-23. The objects are not irreducible sectors as in covariant-sector, and no covariance or positive energy is asked for.'''
+lean = "CftAnyons.CircleNet.LineSector"
+lean_status = "todo"
+uses = ["circle-net", "localised-endomorphism", "transportable-endomorphism", "line-intertwiner", "projection"]
+lean_form = '''structure LineSector (A : CircleNet H) where
+  toFun : (H →L[ℂ] H) → (H →L[ℂ] H)
+  exists_arc : ∃ I, A.IsLocalisedIn toFun I
+  transportable : A.IsTransportable toFun
+  proj : H →L[ℂ] H
+  isStarProjection : IsStarProjection proj
+  intertwines : A.IsIntertwiner toFun toFun proj'''
+
+[[definition]]
+id = "line-sector-morphism"
+term = "morphism of sectors of the line"
+statement = '''Let $X=(\rho,p)$ and $Y=(\sigma,q)$ be sectors of the line of $A$ \dref{line-sector}. A morphism from $X$ to $Y$ is an intertwiner $T$ from $\rho$ to $\sigma$ on the line \dref{line-intertwiner} with $Tp=T$ and $qT=T$. The composite of $T\colon X\to Y$ and $S\colon Y\to Z$ is the product $ST$, the identity of $X$ is $p$, and sums, multiples and the adjoint are those of operators. With these the sectors of the line are a linear dagger category over $\CC$.'''
+notes = '''No hypothesis on the net is needed. The instances Category, Preadditive, Linear and DaggerCategory are part of this entry.'''
+lean = "CftAnyons.CircleNet.LineSector.Hom"
+lean_status = "todo"
+uses = ["line-sector", "line-intertwiner", "dagger-category"]
+lean_form = '''structure Hom (X Y : LineSector A) where
+  val : H →L[ℂ] H
+  intertwines : A.IsIntertwiner X.toFun Y.toFun val
+  comp_proj : val * X.proj = val
+  proj_comp : Y.proj * val = val'''
+
+[[definition]]
+id = "line-sector-tensor"
+term = "tensor product of sectors of the line"
+statement = '''Let $A$ have Haag duality on the line \dref{circle-net-line-duality}. The tensor product of the sectors of the line $(\rho,p)$ and $(\sigma,q)$ \dref{line-sector} is $(\rho\circ\sigma,\;p\,\rho(q))$. For morphisms \dref{line-sector-morphism} $T\colon(\rho,p)\to(\rho',p')$ and $S\colon(\sigma,q)\to(\sigma',q')$ the tensor product is $T\rho(S)$. The unit is line-sector-vacuum. The associators and unitors are the identities of the operators, that is, the projections of the objects.'''
+notes = '''Haag duality on the line puts q and S into the algebra of a bounded arc, where ρ is multiplicative; without it ρ(q) would be a junk value. The composition of maps is strictly associative and unital. In Lean the instance is MonoidalCategory; the whiskerings of T by (σ, q) and of S by (ρ, p) are Tρ(q) and pρ(S).'''
+lean = "CftAnyons.CircleNet.LineSector.tensor"
+lean_status = "todo"
+uses = ["line-sector", "line-sector-morphism", "circle-net-line-duality"]
+lean_form = '''def tensor [A.HasLineDuality] (X Y : LineSector A) : LineSector A where
+  toFun := X.toFun ∘ Y.toFun
+  proj := X.proj * X.toFun Y.proj
+  -- and the proofs of the other four fields'''
+
+[[definition]]
+id = "line-sector-vacuum"
+term = "vacuum sector of the line"
+statement = '''The sector of the line $(\mathrm{id},\one)$ of a net on the circle $A$ \dref{line-sector}.'''
+notes = '''The unit of line-sector-tensor. Not to be confused with vacuum-as-sector, which is data of a covariant sector with rotations.'''
+lean = "CftAnyons.CircleNet.LineSector.vacuum"
+lean_status = "todo"
+uses = ["line-sector"]
+lean_form = '''def vacuum (A : CircleNet H) : LineSector A where
+  toFun := id
+  proj := 1
+  -- and the proofs of the other four fields'''

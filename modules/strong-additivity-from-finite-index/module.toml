@@ -1,0 +1,230 @@
+id = "strong-additivity-from-finite-index"
+title = "Strong additivity from the split property and a finite two-interval index"
+kind = "theorem"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "5463c197fb969487d175e432d6392df71ed7afc42120b82ba27119a3401c927a"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.StrongAdditivityFromFiniteIndex"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (xhigh)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 259fb791325a8f4099a8484d2bad732a977ffb8c"
+notes = '''No upstream row states this module: it belongs to goal G18, strong additivity from finite two-interval index, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-strong-additivity-plan.md, section 2, steps 1 to 3 and the trivial case, with the repairs of the review.
+The theorem is known: Longo and Xu, arXiv:math/0309366v3, Theorem 5.3, p. 24, for irreducible diffeomorphism covariant nets. Their index is that of the net on the circle, which our hypothesis bounds from above. The proof here is a direct one with bounded operators; the argument of this module and of point-charge-trivial uses neither orbifold nets nor modular theory. Haag duality was a hypothesis until the review; the advisor dropped it on 2026-12-23, because mobius-net-haag-duality proves it for every local Möbius net. The spatial split property is a hypothesis; goal G15 derives it from trace-class heat.
+split-arc-algebras.scalars assumes strong additivity and is not used.'''
+
+[[input]]
+kind = "module"
+name = "charge"
+ref = "point-charge-trivial.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H}
+    (hA : A.IsDiffeomorphismCovariant) (hs : A.toCircleNet.HasSpatialSplit) (hi : A.toCircleNet.HasFiniteIndexPair)
+    {I J₁ J₂ : ProperArc} {p : OnePoint ℝ} (hp : p ∈ I.compl)
+    (hJ : (I.compl : Set (OnePoint ℝ)) \ {p} = (J₁ : Set (OnePoint ℝ)) ∪ J₂)
+    (T : Submodule ℂ (H →L[ℂ] H)) [FiniteDimensional ℂ T]
+    (hT : ∀ x ∈ T, x ∈ (A.algebras J₁).commutant ∧ x ∈ (A.algebras J₂).commutant)
+    (hinv : ∀ u : unitary (H →L[ℂ] H), (u : H →L[ℂ] H) ∈ (A.algebras I).commutant →
+      (∀ K ∈ ({J₁, J₂} : Set ProperArc),
+        (fun x : H →L[ℂ] H ↦ (u : H →L[ℂ] H) * x * star (u : H →L[ℂ] H)) ''
+          (A.algebras K : Set (H →L[ℂ] H)) = A.algebras K) →
+      ∀ x ∈ T, (u : H →L[ℂ] H) * x * star (u : H →L[ℂ] H) ∈ T)
+    {x : H →L[ℂ] H} (hx : x ∈ T) : x ∈ A.algebras I'''
+
+[[input]]
+kind = "module"
+name = "index"
+ref = "two-arc-gap-index.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H}
+    (hA : A.IsDiffeomorphismCovariant) (hi : A.toCircleNet.HasFiniteIndexPair)
+    {I₁ I₂ K₁ K₂ : ProperArc}
+    (hd : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    (hK : (K₁ ∪ K₂ : Set (OnePoint ℝ)) =
+      (closure (I₁ : Set (OnePoint ℝ)) ∪ closure (I₂ : Set (OnePoint ℝ)))ᶜ) :
+    HasFiniteIndex (A.toCircleNet.twoArcAlgebra I₁ I₂)
+      (A.toCircleNet.twoArcAlgebra K₁ K₂).commutant'''
+
+[[input]]
+kind = "module"
+name = "relative_commutant"
+ref = "finite-index-relative-commutant.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ M, 0 ≤ x → c • x ≤ E x) (hN : ∀ z ∈ N, z ∈ N.commutant → ∃ a : ℂ, z = a • 1)
+    (T : Submodule ℂ (H →L[ℂ] H)) (hT : ∀ x ∈ T, x ∈ M ∧ x ∈ N.commutant) :
+    FiniteDimensional ℂ T'''
+
+[[input]]
+kind = "module"
+name = "intertwiners"
+ref = "intertwiner-space-finite.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ M, 0 ≤ x → c • x ≤ E x) {m : H →L[ℂ] H} (hm : IsExpectationBasis M E m)
+    (hN : ∀ z ∈ M, z ∈ N.commutant → ∃ a : ℂ, z = a • 1) (T : Submodule ℂ (H →L[ℂ] H))
+    (hT : ∀ t ∈ T, t ∈ M ∧ ∀ n ∈ N, n * t = t * E (star m * n * m)) :
+    FiniteDimensional ℂ T'''
+
+[[input]]
+kind = "module"
+name = "factor"
+ref = "arc-algebra-factor.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H}
+    (hA : A.HasUniqueVacuum) (I : ProperArc) {z : H →L[ℂ] H} (hz : z ∈ A.algebras I)
+    (hz' : z ∈ (A.algebras I).commutant) : ∃ c : ℂ, z = c • 1'''
+
+[[input]]
+kind = "module"
+name = "nonscalar"
+ref = "reeh-schlieder.nonscalar"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) (hH : Module.finrank ℂ H ≠ 1) (I : ProperArc) :
+    ∃ b ∈ A.algebras I, ∀ z : ℂ, b ≠ z • 1'''
+
+[[input]]
+kind = "module"
+name = "isometries"
+ref = "split-arc-algebras.isometries"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) (J : ProperArc) :
+    ∃ s : ℕ → H →L[ℂ] H, (∀ n, s n ∈ A.algebras J) ∧
+      (∀ m n, star (s m) * s n = if m = n then 1 else 0) ∧
+      ∀ ξ, HasSum (fun n ↦ s n (star (s n) ξ)) ξ'''
+
+[[input]]
+kind = "module"
+name = "basis"
+ref = "expectation-basis.exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H] {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ M, 0 ≤ x → c • x ≤ E x) {s : ℕ → H →L[ℂ] H} (hs : ∀ n, s n ∈ N)
+    (hss : ∀ m n, star (s m) * s n = if m = n then 1 else 0) :
+    ∃ m, IsExpectationBasis M E m'''
+
+[[input]]
+kind = "module"
+name = "hom"
+ref = "expectation-basis.hom"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {m : H →L[ℂ] H}
+    (hm : IsExpectationBasis M E m) :
+    (∀ a ∈ M, E (star m * a * m) ∈ N) ∧ E (star m * 1 * m) = 1 ∧
+    (∀ a ∈ M, ∀ b ∈ M, E (star m * (a + b) * m) = E (star m * a * m) + E (star m * b * m)) ∧
+    (∀ z : ℂ, ∀ a ∈ M, E (star m * (z • a) * m) = z • E (star m * a * m)) ∧
+    (∀ a ∈ M, ∀ b ∈ M, E (star m * (a * b) * m) = E (star m * a * m) * E (star m * b * m)) ∧
+    (∀ a ∈ M, E (star m * star a * m) = star (E (star m * a * m))) ∧
+    IsNormalOn (M : Set (H →L[ℂ] H)) fun a ↦ E (star m * a * m)'''
+
+[[input]]
+kind = "module"
+name = "haag"
+ref = "mobius-net-haag-duality.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (A : LocalMobiusNet H) : A.toCircleNet.IsHaagDual'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "diffeomorphism-covariant-net"
+
+[[input]]
+kind = "definition"
+ref = "net-vacuum-uniqueness"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-one-pair-finite-index"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "type-i-factor"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-algebra"
+
+[[input]]
+kind = "definition"
+ref = "finite-index"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "one-element-basis"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H] {A : LocalMobiusNet H}
+    (hA : A.IsDiffeomorphismCovariant) (hv : A.HasUniqueVacuum)
+    (hs : A.toCircleNet.HasSpatialSplit)
+    (hi : A.toCircleNet.HasFiniteIndexPair) : A.toCircleNet.IsStronglyAdditive'''
+statement = '''Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} on a separable Hilbert space $H$ that is diffeomorphism covariant \dref{diffeomorphism-covariant-net} and whose vacuum is the only invariant vector up to scalars \dref{net-vacuum-uniqueness}. Let its net on the circle \dref{local-mobius-net-to-circle-net} be spatially split \dref{circle-net-spatial-split} and of finite index for one pair of arcs \dref{circle-net-one-pair-finite-index}. Then it is strongly additive \dref{circle-net-strongly-additive}.'''
+lean = "CftAnyons.LocalMobiusNet.IsDiffeomorphismCovariant.isStronglyAdditive"

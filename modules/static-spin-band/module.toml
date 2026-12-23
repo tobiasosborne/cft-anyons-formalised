@@ -1,0 +1,185 @@
+id = "static-spin-band"
+title = "From the chain to the spins: one band and one heat estimate for all long chains"
+kind = "theorem"
+strand = "limits"
+status = "draft"
+rows = ["A21"]
+source_files = ["research/static-tower.md", "research/reviews/static-tower.md"]
+source_commit = "ef53f4f"
+lean_module = "CftAnyons.Results.Limits.StaticSpinBand"
+prover = "Claude Opus 5.6"
+reviewer = "Claude Opus 5.6 (xhigh)"
+notes = '''A21 §1 for an abstract space F in place of the neutral ring: the numerical half of static-site-hamiltonian, without categories. Third of its four modules (2026-12-23).
+matrices and ground give the size of the constant e that is subtracted: |e| ≤ nR·2κR³², with κ independent of R, because the penalty R³⁶ is nonnegative and vanishes on one word. So the constant per site is at most 2κR³².
+The quantifiers are in the order n, d, K, ε, G, T, then τ, P, Q, then R₀, then R and e, then F, H, W. The first stage uses up ε/4 of the errors and of the heat, the second one as well, and the composition the last ε/4 of the errors.
+The heat bound keeps the term dim F · exp(-t·3/4·R³⁰), because the dimension of the ring is known only in static-site-hamiltonian. T ≥ 1 is taken from the approved statement; the proof uses T > 0.
+static-chain and link-interaction are not proved yet (link-interaction.pair is, on a branch).'''
+
+[[input]]
+kind = "definition"
+ref = "chain-site-matrix"
+
+[[input]]
+kind = "definition"
+ref = "chain-bond-matrix"
+
+[[input]]
+kind = "definition"
+ref = "chain-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "bin-shift"
+
+[[input]]
+kind = "definition"
+ref = "link-letter"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-pair-energy"
+
+[[input]]
+kind = "definition"
+ref = "link-ring"
+
+[[input]]
+kind = "definition"
+ref = "chain-word-space"
+
+[[input]]
+kind = "definition"
+ref = "link-ring-insertion"
+
+[[input]]
+kind = "definition"
+ref = "chain-insertion"
+
+[[input]]
+kind = "definition"
+ref = "band-approximation"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "chain-letter"
+
+[[input]]
+kind = "definition"
+ref = "chain-placement"
+
+[[input]]
+kind = "definition"
+ref = "allowed-chain-letter"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "module"
+name = "ring"
+ref = "link-interaction.ring"
+type = '''{n d : ℕ} [NeZero n] [NeZero d] (hn : 2 ≤ n) (K : SpinWords n d →L[ℂ] SpinWords n d) (hK : 0 ≤ K) (hK0 : ∃ ψ, ψ ≠ 0 ∧ K ψ = 0) {sh : SpinWords n d →L[ℂ] SpinWords n d} (hsh : IsBinShift (spinWordBasis n d) sh) (hKsh : sh ∘L K = K ∘L sh) : ∃ τ₀ c : ℝ, 0 < τ₀ ∧ ∀ τ : ℝ, 0 < τ → τ ≤ τ₀ → ∃ e : ℝ, 0 ≤ linkRing K τ - (e : ℂ) • 1 ∧ (∃ ψ, ψ ≠ 0 ∧ (linkRing K τ - (e : ℂ) • 1) ψ = 0) ∧ IsBandApproximation (linkRing K τ - (e : ℂ) • 1) K (linkRingInsert n d) (c * τ) (c * τ) (3 / 4 * τ⁻¹ ^ n)'''
+
+[[input]]
+kind = "module"
+name = "pair"
+ref = "link-interaction.pair"
+type = '''{n d : ℕ} [NeZero n] [NeZero d] (hn : 2 ≤ n) (K : SpinWords n d →L[ℂ] SpinWords n d) (τ : ℝ) : ∃ P Q : LinkLetter n d × LinkLetter n d → Matrix (LinkLetter n d) (LinkLetter n d) ℂ, (∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) ∧ pairEnergy n P Q = linkRing K τ'''
+
+[[input]]
+kind = "module"
+name = "static_chain_main"
+ref = "static-chain.main"
+type = '''{n : ℕ} [NeZero n] {X S : Type*} [Fintype X] [DecidableEq X] [Nonempty X] [Fintype S] [DecidableEq S] (hn : 2 ≤ n) (P Q : S → Matrix X X ℂ) (hPQ : ∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) {e₀ : ℝ} (hL : 0 ≤ pairEnergy n P Q - (e₀ : ℂ) • 1) (hL0 : ∃ ψ, ψ ≠ 0 ∧ (pairEnergy n P Q - (e₀ : ℂ) • 1) ψ = 0) : ∃ R₀ : ℕ, ∀ R, R₀ ≤ R → ∀ _ : NeZero (n * R), ∃ e : ℝ, let L := chainHamiltonian n R P Q - (e : ℂ) • 1 0 ≤ L ∧ (∃ ψ, ψ ≠ 0 ∧ L ψ = 0) ∧ IsBandApproximation L (pairEnergy n P Q - (e₀ : ℂ) • 1) (chainInsert n R X S) (32 / (R : ℝ) ^ 12) (16384 / (R : ℝ) ^ 6) (3 / 4 * (R : ℝ) ^ 30)'''
+
+[[input]]
+kind = "module"
+name = "band_composition_main"
+ref = "band-composition.main"
+type = '''{X E : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X] [FiniteDimensional ℂ X] [CompleteSpace X] [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [CompleteSpace E] {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℂ Y] [FiniteDimensional ℂ Y] [CompleteSpace Y] {h : E →L[ℂ] E} {Λ : Y →L[ℂ] Y} {K : X →L[ℂ] X} {J₁ : Y →L[ℂ] E} {J₂ : X →L[ℂ] Y} {p₁ q₁ g₁ p₂ q₂ g₂ v : ℝ} (hh : IsSelfAdjoint h) (hΛ : IsSelfAdjoint Λ) (h₁ : IsBandApproximation h Λ J₁ p₁ q₁ g₁) (h₂ : IsBandApproximation Λ K J₂ p₂ q₂ g₂) (hJ₂ : ‖J₂‖ ≤ 1) (hv : 0 < v) (hv' : ‖K‖ + q₁ + q₂ ≤ v) (hg₂ : 16 * v ≤ g₂) : IsBandApproximation h K (J₁ ∘L J₂) (p₁ + p₂ + 16 * v / g₂) (q₁ + q₂ + 128 * v ^ 2 / g₂) (min g₁ (7 * g₂ / 8))'''
+
+[[input]]
+kind = "module"
+name = "band_heat_main"
+ref = "band-heat.main"
+type = '''{X E : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X] [FiniteDimensional ℂ X] [CompleteSpace X] [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [CompleteSpace E] {h : E →L[ℂ] E} {K : X →L[ℂ] X} {J : X →ₗᵢ[ℂ] E} {p q g : ℝ} (hB : IsBandApproximation h K J.toContinuousLinearMap p q g) (hh : 0 ≤ h) (hK : 0 ≤ K) : (∀ t : ℝ, 0 ≤ t → extendedTraceNorm (exp ((-t : ℂ) • h) - J.toContinuousLinearMap ∘L exp ((-t : ℂ) • K) ∘L adjoint J.toContinuousLinearMap) ≤ ENNReal.ofReal (Module.finrank ℂ X * (t * q + 2 * p) + Module.finrank ℂ E * Real.exp (-(t * g)))) ∧ ∀ t : ℝ, ‖exp (((t : ℂ) * Complex.I) • h) ∘L J.toContinuousLinearMap - J.toContinuousLinearMap ∘L exp (((t : ℂ) * Complex.I) • K)‖ ≤ |t| * q + 2 * p'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "extended-trace-norm.isometry"
+type = '''(T : H →L[ℂ] K) (V : K →ₗᵢ[ℂ] K') (W : H →ₗᵢ[ℂ] H') : extendedTraceNorm (V.toContinuousLinearMap ∘L T ∘L (W.toContinuousLinearMap)†) = extendedTraceNorm T'''
+
+[[input]]
+kind = "module"
+name = "norm"
+ref = "extended-trace-norm.norm"
+type = '''{H K : Type*} (Hilbert spaces) (S T : H →L[ℂ] K) (c : ℂ) : ‖T‖ₑ ≤ extendedTraceNorm T ∧ extendedTraceNorm (S + T) ≤ extendedTraceNorm S + extendedTraceNorm T ∧
+  extendedTraceNorm (c • T) = ‖c‖ₑ * extendedTraceNorm T ∧ extendedTraceNorm (T†) = extendedTraceNorm T ∧ (extendedTraceNorm T = 0 ↔ T = 0)'''
+
+[[output]]
+name = "matrices"
+type = '''{X S : Type*} [Fintype X] [DecidableEq X] [Fintype S]
+    [DecidableEq S] (P Q : S → Matrix X X ℂ) :
+    ∃ κ : ℝ, 0 ≤ κ ∧ ∀ R i : ℕ, 1 ≤ R →
+      ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainSite R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ ∧
+      ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainBond R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ'''
+statement = '''For finite sets $X$ and $S$ and matrices $P_\alpha,Q_\alpha$, $\alpha\in S$, on $\ell^2(X)$ there is $\kappa\ge0$ such that for all $R\ge1$ and every site $i$ the matrices of the chain on one and on two letters (\dref{chain-site-matrix}, \dref{chain-bond-matrix}) for $P$, $Q$ and the coupling $R^{-16}$ have norm at most $\kappa$.'''
+lean = "CftAnyons.exists_norm_chainMatrix_le"
+
+[[output]]
+name = "ground"
+type = '''{n R : ℕ} [NeZero n] [NeZero (n * R)] (hR : 2 ≤ R)
+    {X S : Type*} [Fintype X] [DecidableEq X] [Nonempty X] [Fintype S] [DecidableEq S]
+    (P Q : S → Matrix X X ℂ) {κ : ℝ}
+    (hκ : ∀ i, ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainSite R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ ∧
+      ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainBond R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ) {e : ℝ}
+    (he : 0 ≤ chainHamiltonian n R P Q - (e : ℂ) • 1)
+    (he0 : ∃ φ, φ ≠ 0 ∧ (chainHamiltonian n R P Q - (e : ℂ) • 1) φ = 0) :
+    |e| ≤ (n * R : ℕ) * (2 * κ * (R : ℝ) ^ 32)'''
+statement = '''Let $n\ge1$, $R\ge2$, $X$ a finite nonempty set, $S$ a finite set, $P_\alpha,Q_\alpha$ matrices on $\ell^2(X)$, $\kappa$ a bound of the norms of the matrices \dref{chain-site-matrix} and \dref{chain-bond-matrix} for the coupling $R^{-16}$ at every site, and $e\in\RR$. If the chain Hamiltonian (\dref{chain-hamiltonian}) minus $e\one$ is nonnegative (\dref{loewner-order}) with nonzero kernel, then $\abs e\le nR\cdot2\kappa R^{32}$.'''
+lean = "CftAnyons.abs_le_of_ground_chainHamiltonian"
+
+[[output]]
+name = "main"
+type = '''{n d : ℕ} [NeZero n] [NeZero d] (hn : 2 ≤ n)
+    (K : SpinWords n d →L[ℂ] SpinWords n d) (hK : 0 ≤ K) (hK0 : ∃ ψ, ψ ≠ 0 ∧ K ψ = 0)
+    {sh : SpinWords n d →L[ℂ] SpinWords n d} (hsh : IsBinShift (spinWordBasis n d) sh)
+    (hKsh : sh ∘L K = K ∘L sh) {ε : ℝ} (hε : 0 < ε) (G T : ℝ) (hT : 1 ≤ T) :
+    ∃ (τ : ℝ) (P Q : LinkLetter n d × LinkLetter n d →
+        Matrix (LinkLetter n d) (LinkLetter n d) ℂ) (R₀ : ℕ), 0 < τ ∧
+      (∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) ∧ pairEnergy n P Q = linkRing K τ ∧
+      ∀ R, R₀ ≤ R → ∀ _ : NeZero (n * R), ∃ e : ℝ,
+        let L := chainHamiltonian n R P Q - (e : ℂ) • 1
+        0 ≤ L ∧ (∃ φ, φ ≠ 0 ∧ L φ = 0) ∧
+        ∀ {F : Type w} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+          [CompleteSpace F] (H : F →L[ℂ] F)
+          (W : ChainWords (n * R) (LinkLetter n d) (LinkLetter n d × LinkLetter n d) →ₗᵢ[ℂ] F),
+          0 ≤ H → H ∘L W.toContinuousLinearMap = W.toContinuousLinearMap ∘L L →
+          (∀ y ∈ (LinearMap.range W.toLinearMap)ᗮ,
+            3 / 4 * (R : ℝ) ^ 30 * ‖y‖ ^ 2 ≤ (⟪y, H y⟫_ℂ).re) →
+          let J := W.toContinuousLinearMap ∘L chainInsert n R _ _ ∘L linkRingInsert n d
+          IsBandApproximation H K J ε ε G ∧
+          ∀ t : ℝ, T⁻¹ ≤ t → t ≤ T →
+            extendedTraceNorm (exp ((-t : ℂ) • H) - J ∘L exp ((-t : ℂ) • K) ∘L adjoint J) ≤
+              ENNReal.ofReal (ε / 2 +
+                Module.finrank ℂ F * Real.exp (-(t * (3 / 4 * (R : ℝ) ^ 30))))'''
+statement = '''Let $n\ge2$, $d\ge1$, $K\ge0$ an operator on the spin words of $n$ letters (\dref{spin-word-space}) with nonzero kernel that commutes with the cyclic shift of the letters (\dref{bin-shift}), $\varepsilon>0$, $G\in\RR$ and $T\ge1$. There are $\tau>0$, Hermitian matrices $P_\alpha$, $Q_\alpha$ on the letters of the ring of links (\dref{link-letter}), indexed by the pairs of such letters, with cyclic pair energy (\dref{cyclic-pair-energy}) the ring of links of $K$ at $\tau$ (\dref{link-ring}), and $R_0$ such that for every $R\ge R_0$ with $nR\ne0$ there is $e\in\RR$ with the following properties. The chain Hamiltonian of $P$, $Q$ with $R$ sites per group (\dref{chain-hamiltonian}) minus $e\one$, called $L$, is nonnegative with nonzero kernel. Let $H\ge0$ be an operator on a finite-dimensional Hilbert space $F$ and $W$ an isometry from the word space of the chain (\dref{chain-word-space}) to $F$ with $HW=WL$ and $\RePart\ip y{Hy}\ge\frac34R^{30}\norm y^2$ for $y\perp\ran W$. With $J=W\iota I$, $I$ the insertion of empty links (\dref{link-ring-insertion}) and $\iota$ that of empty registers (\dref{chain-insertion}), $H$ has the energy $K$ as a band (\dref{band-approximation}) with comparison map $J$, errors $\varepsilon$ and $\varepsilon$ and energies at least $G$ off the band, and $\xtnorm{\ee^{-tH}-J\ee^{-tK}\adj J}\le\frac12\varepsilon+\dimn F\cdot\ee^{-t\cdot\frac34R^{30}}$ for $T^{-1}\le t\le T$ (\dref{extended-trace-norm}).'''
+lean = "CftAnyons.exists_spinBand_chainHamiltonian"

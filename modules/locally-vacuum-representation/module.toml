@@ -1,0 +1,129 @@
+id = "locally-vacuum-representation"
+title = "A locally normal representation of a split net is locally the vacuum"
+kind = "theorem"
+strand = "nets"
+status = "draft"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.LocallyVacuumRepresentation"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''Goal G20 (audits/2026-12-23-complete-sector-list-plan.md, approved by the advisor on 2026-12-23). No upstream row; the proof is new here, and no new theorem is claimed. In the literature local equivalence of locally normal representations comes from type III arc algebras. Here the split property alone gives it: a type I factor between two arc algebras is represented with infinite multiplicity on both sides, because the isometries of an arc outside commute with it.
+The scalar case has to be excluded: the trivial net on ℂ has the locally normal representation on ℂ². separable needs neither this nor the split property. factor is the common core, stated apart because the tensor category of sectors (G19) uses it too, for a subrepresentation on the line. Its isometries need not sum to one.
+The arcs of equivalent: J compactly inside I₀, an arc L disjoint from I₀, and I₀ and L in one proper arc I. They exist for every proper arc J, because the complement of J has interior points.'''
+
+[[input]]
+kind = "module"
+name = "exists_isometries"
+ref = "split-arc-algebras.isometries"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) (J : ProperArc) :
+    ∃ s : ℕ → H →L[ℂ] H, (∀ n, s n ∈ A.algebras J) ∧
+      (∀ m n, star (s m) * s n = if m = n then 1 else 0) ∧
+      ∀ ξ, HasSum (fun n ↦ s n (star (s n) ξ)) ξ'''
+
+[[input]]
+kind = "module"
+name = "exists_turn_arc"
+ref = "arc-lifts.exists_turn_arc"
+type = '''(I : ProperArc) :
+    ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), I = ProperArc.ofTurnIoo a b hab hb'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "type-i-factor"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "irreducible-net-representation"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[output]]
+name = "separable"
+type = '''{H K : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] {A : CircleNet H}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (hπ : A.IsIrreducibleRep π) :
+    TopologicalSpace.SeparableSpace K'''
+statement = '''Let $A$ be a net on the circle on a separable Hilbert space $H$ \dref{circle-net} and $\pi$ an irreducible representation of $A$ on a Hilbert space $K$ \dref{irreducible-net-representation}. Then $K$ is separable.'''
+lean = "CftAnyons.CircleNet.IsIrreducibleRep.separableSpace"
+
+[[output]]
+name = "factor"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] [NormedAddCommGroup K]
+    [InnerProductSpace ℂ K] [CompleteSpace K] [TopologicalSpace.SeparableSpace K] [Nontrivial K]
+    {F : VonNeumannAlgebra H} (hF : IsTypeIFactor F) {π : (H →L[ℂ] H) → (K →L[ℂ] K)} (h₁ : π 1 = 1)
+    (hadd : ∀ a ∈ F, ∀ b ∈ F, π (a + b) = π a + π b) (hsmul : ∀ z : ℂ, ∀ a ∈ F, π (z • a) = z • π a)
+    (hmul : ∀ a ∈ F, ∀ b ∈ F, π (a * b) = π a * π b) (hstar : ∀ a ∈ F, π (star a) = star (π a))
+    (hn : IsNormalOn F π) {s : ℕ → H →L[ℂ] H} (hs : ∀ m n, star (s m) * s n = if m = n then 1 else 0)
+    (hsF : ∀ n, ∀ a ∈ F, Commute (s n) a) {t : ℕ → K →L[ℂ] K}
+    (ht : ∀ m n, star (t m) * t n = if m = n then 1 else 0) (htF : ∀ n, ∀ a ∈ F, Commute (t n) (π a)) :
+    ∃ V : K ≃ₗᵢ[ℂ] H, ∀ a ∈ F, ∀ ξ, V (π a ξ) = a (V ξ)'''
+statement = '''Let $H$ and $K$ be separable Hilbert spaces, $K\ne0$, and $F\subseteq\BH{H}$ a type I factor \dref{type-i-factor}. Let $\pi\colon\BH{H}\to\BH{K}$ be a map with $\pi(\one)=\one$ whose restriction to $F$ is linear, multiplicative, preserves adjoints and is normal \dref{normal-map}. Let $s_n\in\BH{H}$ and $t_n\in\BH{K}$, $n\in\NN$, with $\adj{s_m}s_n=\one$ for $m=n$ and $0$ for $m\ne n$, and the same for $t$, such that every $s_n$ commutes with $F$ and every $t_n$ with $\pi(F)$. Then there is a unitary $V\colon K\to H$ \dref{unitary} with $V\pi(a)=aV$ for all $a\in F$.'''
+lean = "CftAnyons.IsTypeIFactor.exists_equiv"
+
+[[output]]
+name = "equivalent"
+type = '''{H K : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [TopologicalSpace.SeparableSpace K] [Nontrivial K] {A : CircleNet H} (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1)
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (hπ : A.IsLocallyNormalFamily univ π) (J : ProperArc) :
+    ∃ V : K ≃ₗᵢ[ℂ] H, ∀ a ∈ A.algebras J, ∀ ξ, V (π J a ξ) = a (V ξ)'''
+statement = '''Let $A$ be a net on the circle on a separable Hilbert space $H$ with the split property \dref{split-property} and $A(I)\ne\CC\one$ for every proper arc $I$ \dref{proper-circle-arc}. Let $K\ne0$ be a separable Hilbert space and $\pi$ a locally normal family for $A$ on all proper arcs, on $K$ \dref{locally-normal-family}. Then for every proper arc $J$ there is a unitary $V\colon K\to H$ with $V\pi_J(a)=aV$ for all $a\in A(J)$.'''
+lean = "CftAnyons.CircleNet.IsLocallyNormalFamily.exists_equiv_vacuum"

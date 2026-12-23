@@ -44,7 +44,8 @@ without it:
 
 The statements are on chiral nets and their vacuum. The sectors of the net are not compared with
 `Z(𝒞)`, and full nets are not covered. The limits of `Center.uniformInverse_completelyRational`
-stay. The trivial net satisfies all conditions on the net.
+stay. The trivial net and the even part of the real free fermion (module conformal-net-example)
+satisfy all conditions on the net.
 
 ## Main results
 
