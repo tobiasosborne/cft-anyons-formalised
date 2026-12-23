@@ -1,0 +1,76 @@
+# States of rings of sites, their correlations and circuits (goal G5, V2 and V2' of research/vacuum.md). Orchestrator: sectors.
+# A ring at an index k is given by its algebra, by the operators in every proper arc and by its number M of sites.
+
+[[definition]]
+id = "separated-arcs"
+term = "arcs separated by a number of turns"
+statement = '''Two proper arcs $I$ and $J$ of the circle (\dref{proper-circle-arc}) are separated by $r\in\RR$ if there are reals $a<b<a+1$ and $c<d<c+1$ with $I=\TurnArc{a}{b}$, $J=\TurnArc{c}{d}$ (\dref{turn-arc}), $b+r\le c$ and $d+r\le a+1$. For $r\ge0$ this says that the arcs are disjoint and that both gaps between them are at least $r$ turns long.'''
+notes = '''Symmetric in I and J (shift the coordinates of I by one turn). For negative r the arcs may overlap, and the definition is not used.'''
+lean = "CftAnyons.ProperArc.IsSeparatedBy"
+lean_status = "project"
+uses = ["proper-circle-arc", "turn-arc"]
+lean_form = '''def ProperArc.IsSeparatedBy (I J : ProperArc) (r : ℝ) : Prop :=
+  ∃ (a b c d : ℝ) (hab : a < b) (hb : b < a + 1) (hcd : c < d) (hd : d < c + 1),
+    b + r ≤ c ∧ d + r ≤ a + 1 ∧ I = ProperArc.ofTurnIoo a b hab hb ∧
+      J = ProperArc.ofTurnIoo c d hcd hd'''
+
+[[definition]]
+id = "correlation-decay"
+term = "decay of the correlations of a lattice state"
+statement = '''Let $\mathfrak A$ be an algebra with a norm, $\mathfrak A(I)\subseteq\mathfrak A$ a set for every proper arc $I$ (\dref{proper-circle-arc}), $\omega\colon\mathfrak A\to\CC$ a function, $M\in\NN$ and $C,p,\xi\in\RR$. The correlations of $\omega$ on the ring of $M$ sites decay with the length $\xi$ and the constants $C,p$ if for all $r\ge0$, all arcs $I,J$ separated by $r$ (\dref{separated-arcs}), all $x\in\mathfrak A(I)$ and all $y\in\mathfrak A(J)$, $$\abs{\omega(xy)-\omega(x)\omega(y)}\le C(1+M)^p\,\ee^{-Mr/\xi}\,\norm x\,\norm y.$$ The length $\xi$ counts sites.'''
+notes = '''A property to be refuted, so the weaker it is the better. The usual bound (H5) of V2, C(1+a+b)^p e^{-r/ξ} for operators on a and b sites at a distance of r sites with C, p ≥ 0, implies it, because two disjoint arcs contain at most M sites and arcs separated by r turns are at least Mr sites apart if a site is a point (if a site is a cell and only the sites in between are counted, Mr - 1, which changes C by the factor e^{1/ξ}). It covers operators on supports of the order of the ring. A bound for supports of bounded size does not imply it, and V2 is false with such a bound (the example after V2 in the source). In Lean ω is any function.'''
+lean = "CftAnyons.HasCorrelationDecay"
+lean_status = "project"
+uses = ["proper-circle-arc", "separated-arcs"]
+lean_form = '''def HasCorrelationDecay {𝔄 : Type*} [Norm 𝔄] [Mul 𝔄] (loc : ProperArc → Set 𝔄) (ω : 𝔄 → ℂ)
+    (M : ℕ) (C p ξ : ℝ) : Prop :=
+  ∀ ⦃I J : ProperArc⦄ ⦃r : ℝ⦄, 0 ≤ r → I.IsSeparatedBy J r → ∀ x ∈ loc I, ∀ y ∈ loc J,
+    ‖ω (x * y) - ω x * ω y‖ ≤
+      C * (1 + (M : ℝ)) ^ p * Real.exp (-(M * r / ξ)) * (‖x‖ * ‖y‖)'''
+
+[[definition]]
+id = "vacuum-representatives"
+term = "convergence of lattice states to a vacuum with bounded local representatives"
+statement = '''Let $l$ be a filter on a set of indices $k$. For every $k$ let $\mathfrak A_k$ be an algebra with a norm, $\mathfrak A_k(I)\subseteq\mathfrak A_k$ a set for every proper arc $I$ (\dref{proper-circle-arc}) and $\omega_k\colon\mathfrak A_k\to\CC$ a function. Let $A$ be a net on the circle with vacuum $\Omega$ (\dref{circle-net}). The $\omega_k$ converge along $l$ to the vacuum of $A$ with bounded local representatives if for all proper arcs $I$ \dref{compactly-inside} $I'$ and $J$ \dref{compactly-inside} $J'$, all $a\in A(I)$ and all $b\in A(J)$ there are $x_k,y_k\in\mathfrak A_k$ and $B\in\RR$ such that $x_k\in\mathfrak A_k(I')$, $y_k\in\mathfrak A_k(J')$, $\norm{x_k}\le B$ and $\norm{y_k}\le B$ for all large $k$, and $$\omega_k(x_k)\to\ip{\Omega}{a\Omega},\qquad \omega_k(y_k)\to\ip{\Omega}{b\Omega},\qquad \omega_k(x_ky_k)\to\ip{\Omega}{ab\Omega}.$$'''
+notes = '''The hypothesis on the lattice in V2 and V2'. The source has one local inductive system with states ω_m ∘ α_{m,n} → ω instead; here no connecting maps between the rings are needed, and the operators of the net itself are represented. Every vacuum scaling limit whose tower represents the net has it for its ground states (correlation-length-bound.ground_states), so the lattice models of L94 have it. It says nothing on time evolution, Hamiltonians or energies. l may be the trivial filter; then it holds always, and the theorems that use it say nothing.'''
+lean = "CftAnyons.HasVacuumRepresentatives"
+lean_status = "project"
+uses = ["proper-circle-arc", "circle-net", "compactly-inside"]
+lean_form = '''def HasVacuumRepresentatives {κ : Type*} (l : Filter κ) {𝔄 : κ → Type*} [∀ k, Norm (𝔄 k)]
+    [∀ k, Mul (𝔄 k)] (loc : ∀ k, ProperArc → Set (𝔄 k)) (ω : ∀ k, 𝔄 k → ℂ) {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (A : CircleNet H) : Prop :=
+  ∀ ⦃I I' J J' : ProperArc⦄, I.CompactlyInside I' → J.CompactlyInside J' →
+    ∀ a ∈ A.algebras I, ∀ b ∈ A.algebras J, ∃ (x y : ∀ k, 𝔄 k) (B : ℝ),
+      (∀ᶠ k in l, x k ∈ loc k I' ∧ y k ∈ loc k J' ∧ ‖x k‖ ≤ B ∧ ‖y k‖ ≤ B) ∧
+      Tendsto (fun k ↦ ω k (x k)) l (𝓝 ⟪A.vacuum, a A.vacuum⟫_ℂ) ∧
+      Tendsto (fun k ↦ ω k (y k)) l (𝓝 ⟪A.vacuum, b A.vacuum⟫_ℂ) ∧
+      Tendsto (fun k ↦ ω k (x k * y k)) l (𝓝 ⟪A.vacuum, a (b A.vacuum)⟫_ℂ)'''
+
+[[definition]]
+id = "arc-circuit"
+term = "circuit of unitaries on short arcs"
+statement = '''Let $\mathfrak A$ be a unital star algebra with a set $\mathfrak A(I)\subseteq\mathfrak A$ for every proper arc $I$ (\dref{proper-circle-arc}), $D\in\NN$ and $w\in\RR$. An element $W\in\mathfrak A$ is a circuit of depth $D$ with gates of length $w$ if $W=V_1\cdots V_m$ with $m\le D$, where every layer $V_i$ is a finite product of unitary elements $g_1\cdots g_n$ with $g_s\in\mathfrak A(K_s)$ for pairwise disjoint arcs $K_s=\TurnArc{a_s}{b_s}$ (\dref{turn-arc}) with $b_s-a_s\le w$.'''
+notes = '''On a ring of M sites gates on ρ neighbouring sites have w = ρ/M. The gates are arbitrary and may differ from place to place. An empty layer and m < D are allowed. A single phase factor counts as a gate on any arc whose algebra contains it.'''
+lean = "CftAnyons.IsArcCircuit"
+lean_status = "project"
+uses = ["proper-circle-arc", "turn-arc"]
+lean_form = '''def IsArcCircuit {𝔄 : Type*} [Ring 𝔄] [StarRing 𝔄] (loc : ProperArc → Set 𝔄) (D : ℕ) (w : ℝ)
+    (W : 𝔄) : Prop :=
+  ∃ layers : List (List (ProperArc × 𝔄)), layers.length ≤ D ∧
+    (∀ E ∈ layers, E.Pairwise fun g g' ↦ Disjoint (g.1 : Set (OnePoint ℝ)) g'.1) ∧
+    (∀ E ∈ layers, ∀ g ∈ E, g.2 ∈ unitary 𝔄 ∧ g.2 ∈ loc g.1 ∧
+      ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), b - a ≤ w ∧
+        g.1 = ProperArc.ofTurnIoo a b hab hb) ∧
+    W = (layers.map fun E ↦ (E.map Prod.snd).prod).prod'''
+
+[[definition]]
+id = "arc-product-state"
+term = "state without correlations between disjoint arcs"
+statement = '''Let $\mathfrak A$ be an algebra with a set $\mathfrak A(I)\subseteq\mathfrak A$ for every proper arc $I$ (\dref{proper-circle-arc}). A function $\omega\colon\mathfrak A\to\CC$ has no correlations between disjoint arcs if $\omega(xy)=\omega(x)\omega(y)$ for all disjoint arcs $I,J$, $x\in\mathfrak A(I)$ and $y\in\mathfrak A(J)$.'''
+notes = '''Product states of a spin chain and the states of the source that factorise on disjoint intervals have it. In Lean ω is any function.'''
+lean = "CftAnyons.IsArcProductState"
+lean_status = "project"
+uses = ["proper-circle-arc"]
+lean_form = '''def IsArcProductState {𝔄 : Type*} [Mul 𝔄] (loc : ProperArc → Set 𝔄) (ω : 𝔄 → ℂ) : Prop :=
+  ∀ ⦃I J : ProperArc⦄, Disjoint (I : Set (OnePoint ℝ)) (J : Set (OnePoint ℝ)) →
+    ∀ x ∈ loc I, ∀ y ∈ loc J, ω (x * y) = ω x * ω y'''

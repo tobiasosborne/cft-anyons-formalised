@@ -22,10 +22,8 @@ open scoped InnerProductSpace
 
 namespace CftAnyons
 
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-
 /-- The light cone of a circuit: every layer moves an operator by at most the length of a gate on
-each side. `db: circuit-depth-bound.light_cone` -/
+each side. `module: circuit-depth-bound.light_cone` -/
 theorem IsArcCircuit.star_mul_mul_mem {𝔄 : Type*} [NormedRing 𝔄] [StarRing 𝔄] [Algebra ℂ 𝔄]
     [StarModule ℂ 𝔄] {loc : ProperArc → StarSubalgebra ℂ 𝔄} (hmono : Monotone loc)
     (hcomm : ∀ ⦃I J : ProperArc⦄, Disjoint (I : Set (OnePoint ℝ)) (J : Set (OnePoint ℝ)) →
@@ -38,8 +36,10 @@ theorem IsArcCircuit.star_mul_mul_mem {𝔄 : Type*} [NormedRing 𝔄] [StarRing
 
 /-- States that converge to the vacuum of a net with bounded local representatives and are made from
 states without correlations by circuits need a depth of the order of the size of the ring.
-`db: circuit-depth-bound.depth` -/
-theorem HasVacuumRepresentatives.eventually_circuitDepth_ge {κ : Type*} {l : Filter κ}
+`module: circuit-depth-bound.depth` -/
+theorem HasVacuumRepresentatives.eventually_circuitDepth_ge
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {κ : Type*} {l : Filter κ}
     {𝔄 : κ → Type*} [∀ k, NormedRing (𝔄 k)] [∀ k, StarRing (𝔄 k)] [∀ k, Algebra ℂ (𝔄 k)]
     [∀ k, StarModule ℂ (𝔄 k)] {loc : ∀ k, ProperArc → StarSubalgebra ℂ (𝔄 k)}
     (hmono : ∀ k, Monotone (loc k))
@@ -58,8 +58,9 @@ theorem HasVacuumRepresentatives.eventually_circuitDepth_ge {κ : Type*} {l : Fi
 
 open CategoryTheory CategoryTheory.Center MonoidalCategory ExactPairing in
 /-- The rings of L94: the ground states of the lattice model of a net are not made by circuits of
-bounded depth. `db: circuit-depth-bound.rings` -/
+bounded depth. `module: circuit-depth-bound.rings` -/
 theorem _root_.CategoryTheory.Center.LatticeVacuumModel.eventually_circuitDepth_ge
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {C : Type*} [Category* C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C]
     [IsUnitaryFusionCategory C] {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {A : CircleNet H}
     {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} {T : FiniteSpinTower A Rot X}

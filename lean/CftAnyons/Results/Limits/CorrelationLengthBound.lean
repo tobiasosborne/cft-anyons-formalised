@@ -27,12 +27,12 @@ open scoped InnerProductSpace
 
 namespace CftAnyons
 
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-
 /-- States that converge to the vacuum of a net with bounded local representatives have no
 correlation length much shorter than the ring: at most by the logarithm of its size.
-`db: correlation-length-bound.length` -/
-theorem HasVacuumRepresentatives.exists_forall_correlationLength_ge {κ : Type*} {l : Filter κ}
+`module: correlation-length-bound.length` -/
+theorem HasVacuumRepresentatives.exists_forall_correlationLength_ge
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {κ : Type*} {l : Filter κ}
     {𝔄 : κ → Type*} [∀ k, NormedRing (𝔄 k)] {loc : ∀ k, ProperArc → Set (𝔄 k)}
     {ω : ∀ k, 𝔄 k → ℂ} {A : CircleNet H} (hω : HasVacuumRepresentatives l loc ω A)
     {I J : ProperArc} {δ δ' : ℝ} (hδ : 0 < δ) (hδ' : δ < δ') (hIJ : I.IsSeparatedBy J δ')
@@ -43,8 +43,10 @@ theorem HasVacuumRepresentatives.exists_forall_correlationLength_ge {κ : Type*}
   sorry
 
 /-- On rings of growing size no length is a correlation length of all states.
-`db: correlation-length-bound.unbounded` -/
-theorem HasVacuumRepresentatives.not_hasCorrelationDecay {κ : Type*} {l : Filter κ}
+`module: correlation-length-bound.unbounded` -/
+theorem HasVacuumRepresentatives.not_hasCorrelationDecay
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {κ : Type*} {l : Filter κ}
     {𝔄 : κ → Type*} [∀ k, NormedRing (𝔄 k)] {loc : ∀ k, ProperArc → Set (𝔄 k)}
     {ω : ∀ k, 𝔄 k → ℂ} {A : CircleNet H} (hω : HasVacuumRepresentatives l loc ω A)
     {I J : ProperArc} {δ : ℝ} (hδ : 0 < δ) (hIJ : I.IsSeparatedBy J δ)
@@ -55,8 +57,10 @@ theorem HasVacuumRepresentatives.not_hasCorrelationDecay {κ : Type*} {l : Filte
   sorry
 
 /-- In a vacuum scaling limit, vectors of the rings that converge to the vacuum, up to phases, have
-bounded local representatives. `db: correlation-length-bound.vectors` -/
-theorem IsVacuumScalingLimit.hasVacuumRepresentatives {K : ℕ → Type*}
+bounded local representatives. `module: correlation-length-bound.vectors` -/
+theorem IsVacuumScalingLimit.hasVacuumRepresentatives
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : ℕ → Type*}
     [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
     [∀ k, FiniteDimensional ℂ (K k)] {G : Type*} [NormedAddCommGroup G]
     [InnerProductSpace ℂ G] [CompleteSpace G]
@@ -71,8 +75,10 @@ theorem IsVacuumScalingLimit.hasVacuumRepresentatives {K : ℕ → Type*}
   sorry
 
 /-- In particular the ground states of the Hamiltonians.
-`db: correlation-length-bound.ground_states` -/
-theorem IsVacuumScalingLimit.hasVacuumRepresentatives_ground {K : ℕ → Type*}
+`module: correlation-length-bound.ground_states` -/
+theorem IsVacuumScalingLimit.hasVacuumRepresentatives_ground
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : ℕ → Type*}
     [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
     [∀ k, FiniteDimensional ℂ (K k)] {G : Type*} [NormedAddCommGroup G]
     [InnerProductSpace ℂ G] [CompleteSpace G]
@@ -89,8 +95,9 @@ theorem IsVacuumScalingLimit.hasVacuumRepresentatives_ground {K : ℕ → Type*}
 
 open CategoryTheory CategoryTheory.Center MonoidalCategory ExactPairing in
 /-- The rings of L94: the ground states of the lattice model of a net have no correlation length
-much shorter than the ring. `db: correlation-length-bound.rings` -/
+much shorter than the ring. `module: correlation-length-bound.rings` -/
 theorem _root_.CategoryTheory.Center.LatticeVacuumModel.exists_forall_correlationLength_ge
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {C : Type*} [Category* C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C]
     [IsUnitaryFusionCategory C] {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {A : CircleNet H}
     {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} {T : FiniteSpinTower A Rot X}

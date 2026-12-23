@@ -1,0 +1,97 @@
+id = "product-correlations"
+title = "Correlations between disjoint arcs in a vacuum"
+kind = "theorem"
+strand = "nets"
+status = "draft"
+rows = ["V2"]
+source_files = ["research/vacuum.md", "research/reviews/vacuum.md"]
+source_commit = "a4781da"
+lean_module = "CftAnyons.Results.Nets.ProductCorrelations"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''Goal G5 (briefs/goals-2026-12-23.md). Lemma R and the step "a fixed pair" of the proof of V2, for the algebras of a net instead of an inductive system: the density comes from cyclicity for the von Neumann algebra itself, so no bicommutant theorem is needed. The unit vector Ω and duality are not used. Which nets of the library satisfy the hypotheses on the net (Ω cyclic for A(I), A(J) not scalar): the net of the even part of the real free fermion, for any two disjoint arcs (product-correlations.fermion). A net with cyclic vacuum for every arc (circle-net-cyclic-separating) satisfies the first. The trivial net on ℂ does not satisfy the second. The ultralocal net is not checked. No general theorem of Reeh and Schlieder is in the library.'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "majorana-one-particle.standard"
+type = '''{S : Set (OnePoint ℝ)} (hS : (interior S).Nonempty)
+    (hS' : (interior Sᶜ).Nonempty) :
+    ∃ K : StandardSubspace (lp (fun _ : ℕ ↦ ℂ) 2), K.toClosedSubmodule = majoranaSpace S'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "even-algebra-rules.cyclic"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {V : Set h}
+    (hV : Dense (Submodule.span ℂ V : Set h)) {ω : H} (hω : j ω = Ω) :
+    Dense ((fun a : H →L[ℂ] H ↦ a ω) '' (evenAlgebra c j V : Set (H →L[ℂ] H)))'''
+
+[[input]]
+kind = "module"
+name = "noncommutative"
+ref = "majorana-even-net.noncommutative"
+type = '''{F H : Type*}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (I : ProperArc) :
+    ∃ a ∈ evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))),
+      ∃ b ∈ evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))), ¬ Commute a b'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[output]]
+name = "covariance"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {I J : ProperArc}
+    (hIJ : Disjoint (I : Set (OnePoint ℝ)) (J : Set (OnePoint ℝ)))
+    (hcyc : Dense ((fun a : H →L[ℂ] H ↦ a A.vacuum) '' (A.algebras I : Set (H →L[ℂ] H))))
+    (hJ : ∃ b ∈ A.algebras J, ∀ z : ℂ, b ≠ z • 1) :
+    ∃ a ∈ A.algebras I, ∃ b ∈ A.algebras J,
+      ⟪A.vacuum, a (b A.vacuum)⟫_ℂ ≠ ⟪A.vacuum, a A.vacuum⟫_ℂ * ⟪A.vacuum, b A.vacuum⟫_ℂ'''
+statement = '''Let $A$ be a net on the circle (\dref{circle-net}) with vacuum $\Omega$. Let $I$ and $J$ be disjoint proper arcs (\dref{proper-circle-arc}) such that the set $\{a\Omega:a\in A(I)\}$ is dense and that $A(J)$ has an element that is not a multiple of $\one$. Then there are $a\in A(I)$ and $b\in A(J)$ with $\ip{\Omega}{ab\Omega}\ne\ip{\Omega}{a\Omega}\ip{\Omega}{b\Omega}$.'''
+lean = "CftAnyons.CircleNet.exists_covariance_ne_zero"
+
+[[output]]
+name = "fermion"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+    [CompleteSpace F] {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    (hΩ : j A.vacuum = Ω) (I : ProperArc) :
+    Dense ((fun a : H →L[ℂ] H ↦ a A.vacuum) '' (A.algebras I : Set (H →L[ℂ] H))) ∧
+      ∃ b ∈ A.algebras I, ∀ z : ℂ, b ≠ z • 1'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ (\dref{fock-representation}), $j\colon H\to F$ an even part (\dref{fock-even-part}) and $A$ a net on the circle on $H$ (\dref{circle-net}) whose vacuum is mapped to $\Omega$ by $j$, with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ (\dref{even-algebra}, \dref{majorana-space}). For every proper arc $I$ the set of all $a\omega$, $a\in A(I)$, with $\omega$ the vacuum of $A$, is dense, and $A(I)$ has an element that is not a multiple of $\one$. So the even part of the real free fermion satisfies both hypotheses of \textbf{covariance} for any two disjoint arcs.'''
+lean = "CftAnyons.majorana_cyclic_and_nonscalar"

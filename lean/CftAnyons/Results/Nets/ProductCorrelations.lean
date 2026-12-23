@@ -25,12 +25,12 @@ open scoped InnerProductSpace
 
 namespace CftAnyons
 
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-
 /-- If the vacuum is cyclic for the algebra of an arc and the algebra of a disjoint arc is not
 scalar, some pair of operators in the two arcs is correlated in the vacuum.
-`db: product-correlations.covariance` -/
-theorem CircleNet.exists_covariance_ne_zero {A : CircleNet H} {I J : ProperArc}
+`module: product-correlations.covariance` -/
+theorem CircleNet.exists_covariance_ne_zero
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {I J : ProperArc}
     (hIJ : Disjoint (I : Set (OnePoint ℝ)) (J : Set (OnePoint ℝ)))
     (hcyc : Dense ((fun a : H →L[ℂ] H ↦ a A.vacuum) '' (A.algebras I : Set (H →L[ℂ] H))))
     (hJ : ∃ b ∈ A.algebras J, ∀ z : ℂ, b ≠ z • 1) :
@@ -39,8 +39,10 @@ theorem CircleNet.exists_covariance_ne_zero {A : CircleNet H} {I J : ProperArc}
   sorry
 
 /-- The even part of the real free fermion satisfies both hypotheses for every arc.
-`db: product-correlations.fermion` -/
-theorem majorana_cyclic_and_nonscalar {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+`module: product-correlations.fermion` -/
+theorem majorana_cyclic_and_nonscalar
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     [CompleteSpace F] {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
     {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
