@@ -31,7 +31,8 @@ import CftAnyons.Results.Fusion.RefinementStep
 The site codes carry the refinement circuits of a finite spin tower to isometries of the neutral
 rings. These make a stage tower whose comparison maps are the encodings of the net followed by the
 site codes. The stage algebras embed in each other along the tower, and the lattice arc algebras are
-its local observables.
+its local observables. The passage from the steps to the tower is stated for any isometric codes,
+and the module `static-stage-tower` uses it too.
 -/
 
 @[expose] public section
@@ -83,6 +84,51 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
   [DaggerCategory C] [IsUnitaryFusionCategory C]
   {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
+/-- The lattice vector tower for any isometric codes `c k` of the spin words in rings of `T.n k`
+groups of `t k` sites, from the steps between neighbouring stages. The modules
+`lattice-stage-tower` and `static-stage-tower` use it. -/
+theorem exists_stageTower_of_steps (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
+    (t : ℕ → ℕ) [∀ k, NeZero (t k)]
+    (c : ∀ k, SpinWords (T.n k) (T.d k) →L[ℂ] NeutralRing C Y (T.n k * t k))
+    (hc : ∀ k, adjoint (c k) ∘L c k = 1)
+    (step : ∀ k, ∃ (V : NeutralRing C Y (T.n k * t k) →ₗᵢ[ℂ]
+          NeutralRing C Y (T.n (k + 1) * t (k + 1)))
+        (α : StageAlgebra C Y (T.n k * t k) →⋆ₐ[ℂ] StageAlgebra C Y (T.n (k + 1) * t (k + 1))),
+      Function.Injective α ∧
+      (∀ a, stageProjection Y _ (α a) ∘L V.toContinuousLinearMap =
+        V.toContinuousLinearMap ∘L stageProjection Y _ a) ∧
+      V.toContinuousLinearMap ∘L c k = c (k + 1) ∘L (T.circuit k).op ∧
+      ∀ (r : ℕ) (j : ℤ), 0 < r →
+        ∀ (hL : t (k + 1) * (2 * r + 2 * (T.depth * (T.width - 1))) < T.n (k + 1) * t (k + 1))
+          (hold : t k * r + (T.n k * t k - t k * r) = T.n k * t k),
+        ∀ a ∈ stageArc Y Y' hold (((t k : ℤ) * j : ℤ) : ZMod (T.n k * t k)),
+          α a ∈ stageArc Y Y' (Nat.add_sub_of_le hL.le)
+            (((t (k + 1) : ℤ) * (2 * j - ((T.depth * (T.width - 1) : ℕ) : ℤ)) : ℤ) :
+              ZMod (T.n (k + 1) * t (k + 1)))) :
+    ∃ (S : StageTower (fun k ↦ NeutralRing C Y (T.n k * t k)) H)
+      (α : ∀ k, StageAlgebra C Y (T.n k * t k) →⋆ₐ[ℂ] StageAlgebra C Y (T.n (k + 1) * t (k + 1)))
+      (hα : ∀ k, Function.Injective (α k))
+      (hV : ∀ k a, stageProjection Y _ (α k a) ∘L (S.V k).toContinuousLinearMap =
+        (S.V k).toContinuousLinearMap ∘L stageProjection Y _ a),
+      (∀ k, S.Λ k = c k ∘L T.T k) ∧
+      (∀ k, (S.V k).toContinuousLinearMap ∘L c k = c (k + 1) ∘L (T.circuit k).op) ∧
+      ∃ L : (stageObservables S α hα hV).Local,
+        ∀ k I, L.arc k I = latticeArc Y Y' (T.n k * t k) I := by
+  choose V α hinj hπ hC hcollar using step
+  obtain ⟨S, hΛ, rfl⟩ := T.exists_stageTower c hc V hC
+  refine ⟨S, α, hinj, hπ, hΛ, hC, ⟨fun k I ↦ latticeArc Y Y' _ I,
+    fun k I J h ↦ latticeArc_mono _ _ _ h, fun k I J h x hx y hy ↦ latticeArc_commute _ _ _ h hx hy,
+    fun I J hIJ ↦ ?_⟩, fun _ _ ↦ rfl⟩
+  obtain ⟨k₀, h⟩ := exists_latticeCollar Y Y' (n := T.n) (s := t) T.n_succ T.depth T.width α hcollar
+    hIJ
+  refine eventually_atTop.2 ⟨k₀, fun k hk l hkl a ha ↦ ?_⟩
+  let O := stageObservables S α hinj hπ
+  exact Nat.forall_mem_of_forall_seq (A := O.𝔄) (S := fun l ↦ latticeArc Y Y' (T.n l * t l) I)
+    (T := fun l ↦ latticeArc Y Y' (T.n l * t l) J) (h k hk)
+    (fun _ hl ↦ O.carry hl a) (by rw [O.carry_refl]; exact ha)
+    (fun _ hl ↦ DFunLike.congr_fun (O.carry_succ hl) a) l hkl
+
 /-- The lattice vector tower. `module: lattice-stage-tower.tower` -/
 theorem exists_latticeStageTower (D D' : (Center.isUnitary C).FullSubcategory)
     [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
@@ -104,25 +150,11 @@ theorem exists_latticeStageTower (D D' : (Center.isUnitary C).FullSubcategory)
       ∃ L : (stageObservables S α hα hV).Local,
         ∀ k I, L.arc k I = latticeArc D.obj.1 D'.obj.1 (T.n k * (R k * m k)) I := by
   have hR0 (k) : 0 < R k := NeZero.pos (R k)
-  have step (k : ℕ) := stageStep D D' hD i hi (T.n_succ k) (t := R k * m k)
-    (s := R (k + 1) * m (k + 1)) (by
-      linarith [hm k, mul_comm (R k) (m k), mul_comm (R (k + 1)) (m (k + 1))])
-    (hR0 k) (hR0 (k + 1)) ((hR k).mul_left 2) (isUnitCopies_groupCopies (hR0 k) (hb k))
-    (isUnitCopies_groupCopies (hR0 (k + 1)) (hb (k + 1))) (T.circuit k)
-  choose V α hinj hπ hC hcollar using step
-  obtain ⟨S, hΛ, rfl⟩ := T.exists_stageTower (fun k ↦ siteCode (b k))
-    (fun k ↦ siteCode_isometry (hR0 k) (hb k)) V hC
-  refine ⟨S, α, hinj, hπ, hΛ, hC, ⟨fun k I ↦ latticeArc D.obj.1 D'.obj.1 _ I,
-    fun k I J h ↦ latticeArc_mono _ _ _ h, fun k I J h x hx y hy ↦ latticeArc_commute _ _ _ h hx hy,
-    fun I J hIJ ↦ ?_⟩, fun _ _ ↦ rfl⟩
-  obtain ⟨k₀, h⟩ := exists_latticeCollar D.obj.1 D'.obj.1 (n := T.n) (s := fun k ↦ R k * m k)
-    T.n_succ T.depth T.width α hcollar hIJ
-  refine eventually_atTop.2 ⟨k₀, fun k hk l hkl a ha ↦ ?_⟩
-  let O := stageObservables S α hinj hπ
-  exact Nat.forall_mem_of_forall_seq (A := O.𝔄)
-    (S := fun l ↦ latticeArc D.obj.1 D'.obj.1 (T.n l * (R l * m l)) I)
-    (T := fun l ↦ latticeArc D.obj.1 D'.obj.1 (T.n l * (R l * m l)) J) (h k hk)
-    (fun _ hl ↦ O.carry hl a) (by rw [O.carry_refl]; exact ha)
-    (fun _ hl ↦ DFunLike.congr_fun (O.carry_succ hl) a) l hkl
+  exact exists_stageTower_of_steps D.obj.1 D'.obj.1 T (fun k ↦ R k * m k) (fun k ↦ siteCode (b k))
+    (fun k ↦ siteCode_isometry (hR0 k) (hb k)) fun k ↦
+      stageStep D D' hD i hi (T.n_succ k) (t := R k * m k) (s := R (k + 1) * m (k + 1))
+        (by linarith [hm k, mul_comm (R k) (m k), mul_comm (R (k + 1)) (m (k + 1))])
+        (hR0 k) (hR0 (k + 1)) ((hR k).mul_left 2) (isUnitCopies_groupCopies (hR0 k) (hb k))
+        (isUnitCopies_groupCopies (hR0 (k + 1)) (hb (k + 1))) (T.circuit k)
 
 end CategoryTheory.Center
