@@ -9,6 +9,7 @@ public import CftAnyons.Defs.IsingChain
 public import CftAnyons.Defs.MajoranaRing
 public import CftAnyons.Results.Fermion.IsingChainMajoranas.Pauli
 import CftAnyons.ForMathlib.EuclideanSpaceOperators
+import CftAnyons.ForMathlib.SumRangeTwoMul
 import Mathlib.Data.Finset.Piecewise
 
 /-!
@@ -92,7 +93,8 @@ private theorem chainMajorana_anticomm {x y : ℕ} (hxy : x < y) (hy : y < 2 * n
     (by omega), spinString_mul_comm, pauliX_mul_comm, smul_neg_op, smul_neg_op, neg_inj]
   exact ContinuousLinearMap.ext fun x ↦ smul_comm z z' _
 
-private theorem chainMajorana_mul_self {x : ℕ} (hx : x < 2 * n) :
+/-- A Jordan–Wigner operator has the square `1`. `module: ising-chain-majoranas.relations` -/
+theorem chainMajorana_mul_self {x : ℕ} (hx : x < 2 * n) :
     chainMajorana n x * chainMajorana n x = 1 := by
   obtain ⟨j, rfl | rfl⟩ := Nat.even_or_odd' x
   · rw [chainMajorana_two_mul, string_mul_string_of_le _ (by omega) le_rfl, spinString_mul_self,
@@ -219,12 +221,6 @@ theorem chainMajorana_relations (n : ℕ) [NeZero n] :
       spinString_self_mul_pauliX, mul_neg_op, mul_assoc]
 
 /-! ### The two rings -/
-
-private theorem sum_range_two_mul {M : Type*} [AddCommMonoid M] (f : ℕ → M) (n : ℕ) :
-    ∑ x ∈ range (2 * n), f x = ∑ i ∈ range n, (f (2 * i) + f (2 * i + 1)) := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [mul_add_one, sum_range_succ, sum_range_succ, ih, sum_range_succ, add_assoc]
 
 /-- The chain is the ring with the seam where the product of all `Z j` is `1` and the ring without a
 seam where it is `-1`. The scalar `n` is the difference of the two conventions for the energy.
