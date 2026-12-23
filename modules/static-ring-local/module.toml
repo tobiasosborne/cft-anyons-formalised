@@ -1,0 +1,353 @@
+id = "static-ring-local"
+title = "The static Hamiltonian on the ring of sites: local terms, period and code"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = ["A20"]
+source_files = ["research/static-chain.md", "research/reviews/static-chain.md"]
+source_commit = "ef53f4f"
+lean_module = "CftAnyons.Results.Fusion.StaticRingLocal"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''A20 §2, the final step: one element for all punctures, terms on two neighbouring blocks, period one group. The comparison with the static code is A21 §1, final step. The model is site-clock-hamiltonian. Second of the four modules into which static-site-hamiltonian is split (2026-12-23).
+terms needs nR ≥ 3, because the arc of one block is enlarged to two blocks with stage-algebra.mono, which wants a proper arc. nonneg is general and not about the static Hamiltonian; its proof is inside norm_exp_neg_smul_le (AllPunctureBound.lean) and should be taken from there.
+code takes W as any operator with the given values on the word basis, so that it does not depend on static-ring-code.words. In code nR ≠ 0 is an instance.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "chain-letter"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "static-ring-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-pairing"
+
+[[input]]
+kind = "definition"
+ref = "site-regrouping"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "puncture-block"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra-equivalence"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "chain-site-matrix"
+
+[[input]]
+kind = "definition"
+ref = "chain-bond-matrix"
+
+[[input]]
+kind = "definition"
+ref = "stage-arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "puncture-sum"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "link-letter"
+
+[[input]]
+kind = "definition"
+ref = "chain-word-space"
+
+[[input]]
+kind = "definition"
+ref = "neutral-ring"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "static-code"
+
+[[input]]
+kind = "definition"
+ref = "link-ring-insertion"
+
+[[input]]
+kind = "definition"
+ref = "chain-insertion"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "static-site-term"
+
+[[input]]
+kind = "definition"
+ref = "static-bond-term"
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "natural-family"
+
+[[input]]
+kind = "definition"
+ref = "block-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "definition"
+ref = "dual-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "module"
+name = "terms"
+ref = "static-ring-code.terms"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing B B'] [IsStandard B B'] {R N l₁ l₂ : ℕ}
+    (h₁ : 1 + l₁ = N) (h₂ : 2 + l₂ = N) {X S : Type*} [Fintype X] [DecidableEq X] [Fintype S]
+    [DecidableEq S] {b : ChainLetter X S → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b)
+    {P Q : S → Matrix X X ℂ} (hPQ : ∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) (c : ℝ) {κ : ℝ}
+    {i : ℕ} (hκ : ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainSite R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ ∧
+      ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainBond R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ) (j : ℤ) :
+    let x : RingSpace z a' B N →L[ℂ] RingSpace z a' B N :=
+      ringOp a' (arcOp z B B' h₁ j (staticSiteTerm R b P Q c i)) +
+        ringOp a' (arcOp z B B' h₂ j (staticBondTerm R b P Q i))
+    IsSelfAdjoint x ∧ ‖x‖ ≤ (R : ℝ) ^ 36 + 2 * κ * (R : ℝ) ^ 32 + |c|'''
+
+[[input]]
+kind = "module"
+name = "gate"
+ref = "site-spin-lift.gate"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m N M a l a₁ l₁ : ℕ} [NeZero M]
+    (hM : N * m = M) (h : a + l = N) (ha : a₁ = a * m) (h' : a₁ + l₁ = M) (j : ℤ) (i : ZMod M)
+    (hi : i = ((j * m : ℤ) : ZMod M)) (T : tensorPow (tensorPow Y m) a ⟶ tensorPow (tensorPow Y m) a) :
+    letI := tensorPowExactPairing Y Y' m
+    ∃ x ∈ stageArc Y Y' h' i, ∀ (p : Puncture C),
+      block ((stageEquiv Y M x : naturalFamilyAlgebra C Y M) : PunctureSum C Y M →L[ℂ] _) p p ∘L
+          siteRegroup p.obj.obj p.dual Y m N hM =
+        siteRegroup p.obj.obj p.dual Y m N hM ∘L
+          ringOp p.dual (arcOp p.obj.obj (tensorPow Y m) (dualPow Y' m) h j T)'''
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "stage-algebra.mono"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m n m' n' M : ℕ} [NeZero M]
+    (h : m + n = M) (h' : m' + n' = M) (i j : ZMod M) (hm : m' < M)
+    (hij : cyclicArc M m i ⊆ cyclicArc M m' j) : stageArc Y Y' h i ≤ stageArc Y Y' h' j'''
+
+[[input]]
+kind = "module"
+name = "norm"
+ref = "stage-algebra.norm"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) (a : StageAlgebra C Y M) : ‖stageEquiv Y M a‖ = ‖a‖'''
+
+[[input]]
+kind = "module"
+name = "clock_group_code_apply"
+ref = "clock-group-code.apply"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (a' : C) [ExactPairing z.1 a'] (Y : C) (m N : ℕ) {M : ℕ}
+    (h : N * m = M) (f : z.1 ⟶ tensorPow (tensorPow Y m) N) :
+    siteRegroup z a' Y m N h f =
+      (f ≫ (blockPowerIso Y m N).hom ≫ eqToHom (congrArg (tensorPow Y) h) : z.1 ⟶ tensorPow Y M)'''
+
+[[input]]
+kind = "module"
+name = "clock_group_code_regroup"
+ref = "clock-group-code.regroup"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] (Y : C)
+    (m N : ℕ) {M : ℕ} (h : N * m = M) :
+    adjoint (siteRegroup z a' Y m N h) ∘L siteRegroup z a' Y m N h = 1 ∧
+      siteRegroup z a' Y m N h ∘L adjoint (siteRegroup z a' Y m N h) = 1'''
+
+[[input]]
+kind = "module"
+name = "rotation"
+ref = "clock-group-code.rotation"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (m N : ℕ) {M : ℕ} (e : N * m = M) :
+    letI := tensorPowExactPairing Y Y' m
+    (ringOp a' (ringRotation z Y Y' M).toLinearMap ^ m) ∘L siteRegroup z a' Y m N e =
+      siteRegroup z a' Y m N e ∘L ringOp a' (ringRotation z (tensorPow Y m) (dualPow Y' m) N).toLinearMap'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "nested-block-bend.standard"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y'] (k : ℕ) :
+    letI := tensorPowExactPairing Y Y' k
+    IsStandard (tensorPow Y k) (dualPow Y' k)'''
+
+[[input]]
+kind = "module"
+name = "periodic"
+ref = "ring-locality.periodic"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m),
+  arcOp z Y Y' h (j + M) T = arcOp z Y Y' h j T'''
+
+[[input]]
+kind = "module"
+name = "group_code_apply"
+ref = "group-code.apply"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {t n d : ℕ} [NeZero n] {Λ : Type*} [Fintype Λ]
+    (g : Fin d × Λ → (𝟙_ C ⟶ tensorPow Y t)) (χ : (ZMod n → Λ) → ℂ) (w : ZMod n → Fin d) :
+    groupCode g χ (spinWordBasis n d w) = (∑ l : ZMod n → Λ, χ l • (unitWord g n (fun i ↦
+      (w (ZMod.finEquiv n i), l (ZMod.finEquiv n i))) ≫ (blockPowerIso Y t n).hom) :
+        𝟙_ C ⟶ tensorPow Y (n * t))'''
+
+[[input]]
+kind = "module"
+name = "letters"
+ref = "group-words.letters"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
+    {X : C} {ι : Type*} (b : ι → (𝟙_ C ⟶ X)) (M : ℕ) (w : Fin M → ι) :
+    unitWord id M (fun i ↦ b (w i)) = unitWord b M w'''
+
+[[input]]
+kind = "module"
+name = "group_words_regroup"
+ref = "group-words.regroup"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
+    (Y : C) (s a n : ℕ) (h : Fin n → Fin a → (𝟙_ C ⟶ tensorPow Y s)) :
+    unitWord id n (fun p ↦ unitWord id a (h p) ≫ (blockPowerIso Y s a).hom) ≫
+        (blockPowerIso Y (a * s) n).hom =
+      (unitWord id (n * a) (fun i ↦ h i.divNat i.modNat) ≫ (blockPowerIso Y s (n * a)).hom) ≫
+        eqToHom (by rw [Nat.mul_assoc])'''
+
+[[output]]
+name = "terms"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {n R m M l : ℕ}
+    [NeZero M] (h : 2 ≤ n * R) (h3 : 3 ≤ n * R) (hm : 0 < m) (e : n * R * m = M)
+    (h2 : 2 * m + l = M) {X S : Type*} [Fintype X] [DecidableEq X] [Fintype S] [DecidableEq S]
+    {b : ChainLetter X S → (𝟙_ C ⟶ tensorPow Y m)} (hb : IsUnitCopies b)
+    {P Q : S → Matrix X X ℂ} (hPQ : ∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) (c : ℝ) {κ : ℝ}
+    (hκ : ∀ i, ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainSite R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ ∧
+      ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainBond R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ) :
+    letI := tensorPowExactPairing Y Y' m
+    ∃ x : Fin (n * R) → StageAlgebra C Y M,
+      (∀ i, IsSelfAdjoint (x i) ∧ ‖x i‖ ≤ (R : ℝ) ^ 36 + 2 * κ * (R : ℝ) ^ 32 + |c| ∧
+        x i ∈ stageArc Y Y' h2 ((i.val * m : ℕ) : ZMod M)) ∧
+      ∀ p : Puncture C,
+        block ((stageEquiv Y M (∑ i, x i) : naturalFamilyAlgebra C Y M) :
+            PunctureSum C Y M →L[ℂ] _) p p ∘L siteRegroup p.obj.obj p.dual Y m (n * R) e =
+          siteRegroup p.obj.obj p.dual Y m (n * R) e ∘L
+            staticHamiltonian p.obj.obj p.dual (tensorPow Y m) (dualPow Y' m) h b P Q c'''
+statement = '''Let $Y$ have a standard solution (\dref{standard-solution}), $N=nR\ge3$, $m>0$, $M=Nm$, $b$ orthonormal copies of the unit in $Y^{\otimes m}$ (\dref{unit-copies}) indexed by the letters of the chain over finite sets $X$ and $S$ (\dref{chain-letter}), $P_\alpha,Q_\alpha$ Hermitian matrices on $\ell^2(X)$, $c\in\RR$, and let $\kappa$ bound the norms of the matrices \dref{chain-site-matrix} and \dref{chain-bond-matrix} for $P$, $Q$ and the coupling $R^{-16}$ at every site. There are self-adjoint $x_0,\dots,x_{N-1}\in\StAlg M$ (\dref{stage-algebra}) with $\norm{x_j}\le R^{36}+2\kappa R^{32}+\abs c$, $x_j$ in the arc subalgebra (\dref{stage-arc-subalgebra}) of the $2m$ sites from site $jm$, such that at every puncture (\dref{standard-puncture}) the block (\dref{puncture-block}) of $\sum_jx_j$ is the static Hamiltonian (\dref{static-ring-hamiltonian}) of $P$, $Q$ and $c$ on $N$ blocks $Y^{\otimes m}$ with the nested solution (\dref{tensor-power-pairing}), regrouped to sites (\dref{site-regrouping}).'''
+lean = "CategoryTheory.Center.exists_staticTerms"
+
+[[output]]
+name = "period"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
+    {n R m M : ℕ} (h : 2 ≤ n * R) (e : n * R * m = M) {X S : Type*} [Fintype X]
+    [Fintype S] [DecidableEq S] {b : ChainLetter X S → (𝟙_ C ⟶ tensorPow Y m)}
+    {P Q : S → Matrix X X ℂ} {c : ℝ} (p : Puncture C)
+    {A : RingSpace p.obj.obj p.dual Y M →L[ℂ] RingSpace p.obj.obj p.dual Y M}
+    (hA : letI := tensorPowExactPairing Y Y' m
+      A ∘L siteRegroup p.obj.obj p.dual Y m (n * R) e =
+        siteRegroup p.obj.obj p.dual Y m (n * R) e ∘L
+          staticHamiltonian p.obj.obj p.dual (tensorPow Y m) (dualPow Y' m) h b P Q c) :
+    Commute (ringOp p.dual (ringRotation p.obj.obj Y Y' M).toLinearMap ^ (R * m)) A'''
+statement = '''Let $Y$ have a standard solution, $N=nR\ge2$ and $M=Nm$. Let $b$ be any family of maps $\funit\to Y^{\otimes m}$ indexed by the letters of the chain, $P$, $Q$ any matrices and $c\in\RR$. If $A$ is an operator on the ring space of $M$ sites at a puncture and $A\,\SReg Nm=\SReg NmH$ for the static Hamiltonian $H$ of $P$, $Q$ and $c$ at this puncture, then $A$ commutes with the $Rm$-th power of the rotation (\dref{ring-rotation}) of the ring of $M$ sites.'''
+lean = "CategoryTheory.Center.commute_rotation_of_static"
+
+[[output]]
+name = "nonneg"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {M : ℕ} (x : StageAlgebra C Y M)
+    (hx : ∀ p : Puncture C, 0 ≤ block ((stageEquiv Y M x : naturalFamilyAlgebra C Y M) :
+      PunctureSum C Y M →L[ℂ] _) p p) :
+    0 ≤ ((stageEquiv Y M x : naturalFamilyAlgebra C Y M) :
+      PunctureSum C Y M →L[ℂ] PunctureSum C Y M)'''
+statement = '''Let $Y$ be an object, $M\in\NN$ and $x\in\StAlg M$. If the block of $x$ at every puncture is nonnegative (\dref{loewner-order}), then the natural family of $x$ (\dref{stage-algebra-equivalence}) is a nonnegative operator on the Hilbert sum over all punctures (\dref{puncture-sum}).'''
+lean = "CategoryTheory.Center.nonneg_of_blocks"
+
+[[output]]
+name = "code"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {n R m d : ℕ} [NeZero n] [NeZero d]
+    [NeZero (n * R)] {S : Type*} [Fintype S] [DecidableEq S]
+    (b : ChainLetter (LinkLetter n d) S → (𝟙_ C ⟶ tensorPow Y m)) :
+    letI : ExactPairing (𝟙_ (Center C)).1 (𝟙_ C) := exactPairingUnit
+    ∀ W : ChainWords (n * R) (LinkLetter n d) S →L[ℂ]
+        RingSpace (𝟙_ (Center C)) (𝟙_ C) (tensorPow Y m) (n * R),
+      (∀ w, W (EuclideanSpace.single w 1) = unitWord b (n * R) (w ∘ ZMod.finEquiv (n * R))) →
+      siteRegroup (𝟙_ (Center C)) (𝟙_ C) Y m (n * R) (Nat.mul_assoc n R m) ∘L W ∘L
+        chainInsert n R (LinkLetter n d) S ∘L linkRingInsert n d = staticCode b'''
+statement = '''Let $n,d\ge1$, $N=nR\ge1$, let $X$ be the set of letters of the ring of links (\dref{link-letter}) and $b$ any family of maps $\funit\to Y^{\otimes m}$ indexed by the letters of the chain over $X$ and a finite set $S$. Let $W$ be an operator from the word space of the chain (\dref{chain-word-space}) to the neutral ring of $N$ blocks (\dref{neutral-ring}) that sends the basis vector of every word $w$ to the unit word $b_w$ (\dref{unit-word}). Then $\SReg Nm\,W\,\iota\,I$ is the static code of $b$ (\dref{static-code}), with the insertion $I$ of empty links (\dref{link-ring-insertion}) and the insertion $\iota$ of empty registers (\dref{chain-insertion}).'''
+lean = "CategoryTheory.Center.siteRegroup_comp_chainInsert"
