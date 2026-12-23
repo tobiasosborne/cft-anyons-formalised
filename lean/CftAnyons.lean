@@ -28,6 +28,7 @@ import CftAnyons.Defs.SpinArc
 import CftAnyons.Defs.SpinGate
 import CftAnyons.ForMathlib.Ell2Basis
 import CftAnyons.ForMathlib.EuclideanSpaceOperators
+import CftAnyons.ForMathlib.SumRangeTwoMul
 import CftAnyons.ForMathlib.FamilyBlock
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
 import CftAnyons.ForMathlib.HilbertBasisSum
@@ -686,6 +687,8 @@ import CftAnyons.Results.Fermion.HalfParity
 import CftAnyons.Results.Fermion.ImplementerContinuity
 import CftAnyons.Results.Fermion.IsingChainMajoranas
 import CftAnyons.Results.Fermion.IsingChainMajoranas.Pauli
+import CftAnyons.Results.Fermion.IsingChainVacua
+import CftAnyons.Results.Fermion.IsingChainVacua.VacuumOverlap
 import CftAnyons.Results.Fermion.MajoranaIndexFour
 import CftAnyons.Results.Fermion.MajoranaRing
 import CftAnyons.Results.Fermion.MajoranaRingEnergy
