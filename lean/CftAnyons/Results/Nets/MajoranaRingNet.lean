@@ -60,8 +60,8 @@ private noncomputable def evenPair (f g : h) : H →L[ℂ] H :=
 
 private theorem adjoint_evenPair (hc : IsFockRep c Ω) (f g : h) :
     adjoint (evenPair c j f g) = evenPair c j g f := by
-  rw [evenPair, adjoint_comp, adjoint_comp, adjoint_adjoint, ← star_eq_adjoint (c f * c g), star_mul,
-    (hc.isSelfAdjoint f).star_eq, (hc.isSelfAdjoint g).star_eq]
+  rw [evenPair, adjoint_comp, adjoint_comp, adjoint_adjoint, ← star_eq_adjoint (c f * c g),
+    star_mul, (hc.isSelfAdjoint f).star_eq, (hc.isSelfAdjoint g).star_eq]
   rfl
 
 private theorem apply_evenPair (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) (f g : h) (x : H) :
@@ -278,9 +278,9 @@ theorem mem_twoBranch_of_weakLimit
 /-- **The lattice algebras of an arc converge to the algebra of the arc.** Let the even parts `K r`
 of the rings with `4 r` sites be embedded by `V r` into the even part `H` of two branches. An
 operator `T` on `H` lies in the even algebra of the proper arc `I` if and only if there are
-operators `A r` in the even algebras of the sites in `I`, with `‖A r‖ ≤ 2 ‖T‖`, such that `V r (A r) (V r)†`
-converges strongly to `T` and the adjoints converge strongly to the adjoint of `T`.
-`module: majorana-ring-net.limits` -/
+operators `A r` in the even algebras of the sites in `I`, with `‖A r‖ ≤ 2 ‖T‖`, such that
+`V r (A r) (V r)†` converges strongly to `T` and the adjoints converge strongly to the adjoint of
+`T`. `module: majorana-ring-net.limits` -/
 theorem mem_twoBranch_iff_majoranaRingLimit
     {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]

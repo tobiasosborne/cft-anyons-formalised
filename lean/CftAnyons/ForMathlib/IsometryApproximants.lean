@@ -10,7 +10,6 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 import CftAnyons.ForMathlib.KaplanskyDensity.SelfAdjoint
 import CftAnyons.ForMathlib.SeqMemTendsto
 import CftAnyons.ForMathlib.StrongConvergenceSpan
-import Mathlib.Analysis.CStarAlgebra.Module.Constructions
 
 /-!
 # Limits of operators along a sequence of isometries
