@@ -13,10 +13,10 @@ public import CftAnyons.Results.Nets.LocalisedOddSector.ArcCommutant
 public import CftAnyons.Results.Nets.LocalisedOddSector.ChargedFamily
 public import CftAnyons.Results.Nets.LocalisedOddSector.OddRepresentation
 public import Mathlib.Analysis.InnerProductSpace.l2Space
+import CftAnyons.Defs.CoverWeightBasis
 import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.OddPartRules
-import CftAnyons.Results.Nets.LocalisedOddSector.Weights
 
 /-!
 # The odd part of a fermionic standard localisation is a Möbius covariant sector
