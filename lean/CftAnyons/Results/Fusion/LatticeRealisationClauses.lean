@@ -82,7 +82,9 @@ embeddings are fields of `LatticeVacuumModel`. Every element of the norm closure
 is covered by (6), as a norm limit of a bounded sequence `x k`. On every site the Hamiltonians are
 built from copies of the unit and identities only, so they select no interaction from `𝒞`. In
 Lean the trivial net and the ultralocal net (module ultralocal-lattice-realised) are lattice
-realised. The second is not a conformal field theory.
+realised. The second is not a conformal field theory. Clauses of this kind (`HasLatticeClauses`) are
+proved for the even part of n real free fermions (module multiplet-completely-rational) and the
+tensor product of two chiral halves of the real free fermion (module product-cylinder-example).
 `module: lattice-realisation-clauses.clauses` -/
 theorem IsLatticeRealised.clauses
     {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y']
