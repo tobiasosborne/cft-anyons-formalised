@@ -339,15 +339,15 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [protected-band](modules/protected-band/module.toml) | Words of spectator measurements at distinct times see only the protected band | L65 | none | none | verified |
 | [finite-records](modules/finite-records/module.toml) | L65: an alternating finite register suppresses returns at pairwise distinct times | L65 | alternating-register, protected-band, spreading-phase | none | verified |
 | [fixed-arc-implementers](modules/fixed-arc-implementers/module.toml) | An implementer of a map that fixes an arc commutes with the algebra of the arc |  | none | none | verified |
-| [fixed-point-additive](modules/fixed-point-additive/module.toml) | Strong additivity of the net of fixed points |  | charged-isometries, circle-net-consequences, reeh-schlieder, spatial-split-from-split-property, strong-density, wot-compact-ball | none | accepted |
-| [fixed-point-commutant](modules/fixed-point-commutant/module.toml) | The commutant of the fixed points of a finite group on the invariant vectors |  | none | none | draft |
-| [fixed-point-diffeos](modules/fixed-point-diffeos/module.toml) | Diffeomorphism covariance of the net of fixed points |  | none | none | draft |
+| [fixed-point-additive](modules/fixed-point-additive/module.toml) | Strong additivity of the net of fixed points |  | charged-isometries, circle-net-consequences, reeh-schlieder, spatial-split-from-split-property, strong-density, wot-compact-ball | none | draft |
+| [fixed-point-commutant](modules/fixed-point-commutant/module.toml) | The commutant of the fixed points of a finite group on the invariant vectors |  | none | none | accepted |
+| [fixed-point-diffeos](modules/fixed-point-diffeos/module.toml) | Diffeomorphism covariance of the net of fixed points |  | none | none | accepted |
 | [two-arc-dual-circle](modules/two-arc-dual-circle/module.toml) | The dual algebra of two arcs on the line and on the circle |  | circle-net-consequences | none | verified (Lamport review waived) |
 | [fixed-point-index](modules/fixed-point-index/module.toml) | Finite two-interval index of the net of fixed points |  | charged-isometries, dual-expectation, fixed-point-commutant, reeh-schlieder, spatial-split-from-split-property, two-arc-dual-circle | none | open |
-| [fixed-point-net-exists](modules/fixed-point-net-exists/module.toml) | The net of fixed points of a finite symmetry group |  | fixed-point-commutant, reeh-schlieder | none | draft |
+| [fixed-point-net-exists](modules/fixed-point-net-exists/module.toml) | The net of fixed points of a finite symmetry group |  | fixed-point-commutant, reeh-schlieder | none | accepted |
 | [intertwiner-bernstein](modules/intertwiner-bernstein/module.toml) | Cantor–Bernstein for isometries that intertwine operators |  | none | none | accepted |
-| [fixed-point-split](modules/fixed-point-split/module.toml) | The split property of the net of fixed points |  | charged-isometries, fixed-point-net-exists, intertwiner-bernstein, spatial-split-from-split-property | none | accepted |
-| [fixed-point-net](modules/fixed-point-net/module.toml) | The net of fixed points of a finite group is completely rational |  | arc-lifts, charged-isometries, conformal-net-hypotheses, fixed-point-additive, fixed-point-diffeos, fixed-point-index, fixed-point-net-exists, fixed-point-split, heat-separability, reeh-schlieder | none | accepted |
+| [fixed-point-split](modules/fixed-point-split/module.toml) | The split property of the net of fixed points |  | charged-isometries, fixed-point-net-exists, intertwiner-bernstein, spatial-split-from-split-property | none | draft |
+| [fixed-point-net](modules/fixed-point-net/module.toml) | The net of fixed points of a finite group is completely rational |  | arc-lifts, charged-isometries, conformal-net-hypotheses, fixed-point-additive, fixed-point-diffeos, fixed-point-index, fixed-point-net-exists, fixed-point-split, heat-separability, reeh-schlieder | none | draft |
 | [fock-isometry](modules/fock-isometry/module.toml) | Second quantisation of an isometry, and the basis of occupied modes |  | fock-representation-rules | none | verified |
 | [fock-representation-exists](modules/fock-representation-exists/module.toml) | Every Hilbert space has a Fock representation |  | none | mathlib-exists-hilbert-basis, mathlib-well-ordering | verified |
 | [fourier-injection](modules/fourier-injection/module.toml) | Nested Fourier injections compose, carry low modes exactly and converge in energy at rate n^-2 | W11 | exterior-inner, plane-waves | none | verified |
@@ -802,15 +802,15 @@ graph BT
   protected-band["protected-band<br/>verified"]
   finite-records["finite-records<br/>verified"]
   fixed-arc-implementers["fixed-arc-implementers<br/>verified"]
-  fixed-point-additive["fixed-point-additive<br/>accepted"]
-  fixed-point-commutant["fixed-point-commutant<br/>draft"]
-  fixed-point-diffeos["fixed-point-diffeos<br/>draft"]
+  fixed-point-additive["fixed-point-additive<br/>draft"]
+  fixed-point-commutant["fixed-point-commutant<br/>accepted"]
+  fixed-point-diffeos["fixed-point-diffeos<br/>accepted"]
   two-arc-dual-circle["two-arc-dual-circle<br/>verified"]
   fixed-point-index["fixed-point-index<br/>open"]
-  fixed-point-net-exists["fixed-point-net-exists<br/>draft"]
+  fixed-point-net-exists["fixed-point-net-exists<br/>accepted"]
   intertwiner-bernstein["intertwiner-bernstein<br/>accepted"]
-  fixed-point-split["fixed-point-split<br/>accepted"]
-  fixed-point-net["fixed-point-net<br/>accepted"]
+  fixed-point-split["fixed-point-split<br/>draft"]
+  fixed-point-net["fixed-point-net<br/>draft"]
   fock-isometry["fock-isometry<br/>verified"]
   fock-representation-exists["fock-representation-exists<br/>verified"]
   fourier-injection["fourier-injection<br/>verified"]
