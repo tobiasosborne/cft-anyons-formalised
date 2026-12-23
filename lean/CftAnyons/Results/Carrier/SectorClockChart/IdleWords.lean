@@ -77,16 +77,18 @@ private theorem ringRotation_pow_self {b : C} {N : ℕ} (hN : 0 < N)
     (f : z.1 ⟶ b) (W : b ⟶ tensorPow X N) {τ : ℂ} (hτ : τ ≠ 0)
     (hf : inverseTwist z a' ≫ f = τ • f) :
     (ringRotation z X X' N ^ N) (f ≫ W) = τ⁻¹ • (f ≫ W) := by
-  obtain ⟨t, ht⟩ := exists_hom_f_eq_inverseTwist z hz a'
-  have hU (k : ℕ) (g : z.1 ⟶ tensorPow X N) :
-      (ringRotation z X X' N ^ k) (t.f ≫ g) = t.f ≫ (ringRotation z X X' N ^ k) g := by
-    induction k with
-    | zero => rfl
-    | succ k ih =>
-      rw [pow_succ', mul_apply_eq_comp, mul_apply_eq_comp, ih, ringRotation_centre_comp z hz]
-  have h := inverseTwist_comp_ringRotation_pow z hz a' X X' N hN (f ≫ W)
-  rw [← ht, ← hU, ht, ← Category.assoc, hf, Linear.smul_comp, map_smul] at h
-  rw [← h, smul_smul, inv_mul_cancel₀ hτ, one_smul, h]
+  let U : (z.1 ⟶ tensorPow X N) →ₗ[ℂ] (z.1 ⟶ tensorPow X N) :=
+    (ringRotation z X X' N ^ N).toLinearMap
+  let A : (z.1 ⟶ tensorPow X N) →ₗ[ℂ] (z.1 ⟶ tensorPow X N) :=
+    Linear.leftComp ℂ _ (inverseTwist z a')
+  have hAU : A * U = 1 := LinearMap.ext (inverseTwist_comp_ringRotation_pow z hz a' X X' N hN)
+  have hUA : U (A (f ≫ W)) = f ≫ W :=
+    LinearMap.congr_fun (mul_eq_one_comm.1 hAU) (f ≫ W)
+  have hA : A (f ≫ W) = τ • (f ≫ W) := by
+    refine (Category.assoc _ _ _).symm.trans ?_
+    rw [hf, Linear.smul_comp]
+  rw [hA, map_smul] at hUA
+  exact (eq_inv_smul_iff₀ hτ).2 hUA
 
 include hz hv in
 omit [DecidableEq V] [Fintype Q] [DecidableEq Q] in
