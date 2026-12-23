@@ -90,9 +90,9 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 /-- The Hamiltonians are sums of self-adjoint terms. -/
 private theorem StaticVacuumModel.isSelfAdjoint (𝓛 : StaticVacuumModel Y Y' T W) (k : ℕ) :
     IsSelfAdjoint (𝓛.h k) := by
-  obtain ⟨-, x, hx, h⟩ := 𝓛.terms k
+  obtain ⟨_, x, hx, hterm⟩ := 𝓛.terms k
   rw [hx]
-  exact isSelfAdjoint_sum _ fun i _ ↦ (h i).1
+  exact isSelfAdjoint_sum _ fun i _ ↦ (hterm i).1
 
 /-- Off the code the spin energy is the complementary energy. -/
 private theorem le_re_inner_K (T : FiniteSpinTower A Rot X) (k : ℕ)
@@ -163,8 +163,8 @@ theorem IsStaticallyRealised.clauses {Y Y' : C} [ExactPairing Y Y'] [IsStandard 
   have hh := 𝓛.isSelfAdjoint
   have h0 (k) : (0 : ℝ) < T.n k := Nat.cast_pos.2 (NeZero.pos (T.n k))
   have hpos (k) : 0 < (T.n k : ℝ)⁻¹ := inv_pos.2 (h0 k)
-  have htop : Tendsto (fun k ↦ (T.n k : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop.comp
-    (tendsto_atTop_mono (fun k ↦ (Nat.le_add_right k 2).trans (add_two_le hn T.n_succ k)) tendsto_id)
+  have htop : Tendsto (fun k ↦ (T.n k : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop.comp <|
+    tendsto_atTop_mono (fun k ↦ (Nat.le_add_right k 2).trans (add_two_le hn T.n_succ k)) tendsto_id
   have hlim := tendsto_inv_atTop_zero.comp htop
   refine ⟨T, W, 𝓛, G, _, _, _, j, J, σ, hbands, W.sizes hn T.n_succ, Q,
     fun S ξ ε hε ↦ Q.tendsto_evolution hh hdyn S ξ hε, fun I a ha ↦ ?_,
