@@ -426,7 +426,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [program-polar-step](modules/program-polar-step/module.toml) | The last polar step: a low band of a perturbed program is close to the exact label inclusion | L57 | polar-isometry | mathlib-selfadjoint-eigenbasis | verified |
 | [ramond-one-particle](modules/ramond-one-particle/module.toml) | One-particle vectors of real periodic functions, and the cut of an antiperiodic one |  | majorana-one-particle | none | open |
 | [ramond-irreducible](modules/ramond-irreducible/module.toml) | The products of two periodic fields in arcs are irreducible on the even part |  | fock-representation-rules, majorana-one-particle, ramond-one-particle | none | open |
-| [ramond-local-equivalence](modules/ramond-local-equivalence/module.toml) | On every arc the periodic fermion is unitarily equivalent to the antiperiodic one |  | fock-representation-rules, hilbert-schmidt-absorption, implementer-continuity, majorana-one-particle, ramond-one-particle, shale-stinespring, split-rotation | mathlib-smooth-transition, mathlib-addcircle-haar-volume | open |
+| [ramond-local-equivalence](modules/ramond-local-equivalence/module.toml) | On every arc the periodic fermion is unitarily equivalent to the antiperiodic one |  | arc-lifts, fock-representation-rules, hilbert-schmidt-absorption, implementer-continuity, majorana-one-particle, oscillatory-fourier, ramond-one-particle, shale-stinespring, split-rotation | mathlib-smooth-transition, mathlib-addcircle-haar-volume | open |
 | [ramond-vacuum-orbit](modules/ramond-vacuum-orbit/module.toml) | The vectors into which the Möbius maps move the vacuum of the periodic fermion |  | fock-representation-rules, ramond-one-particle | none | open |
 | [ramond-mobius-representation](modules/ramond-mobius-representation/module.toml) | The covering group of the Möbius group acts on the periodic fermion with lowest weight one sixteenth |  | fock-representation-rules, mobius-cover-cocycle, ramond-one-particle, ramond-vacuum-orbit | none | open |
 | [range-central-charge](modules/range-central-charge/module.toml) | Commutator range one forces zero central charge; range two fixes the second-neighbour moment | R3 | none | none | verified |
@@ -1964,10 +1964,12 @@ graph BT
   fock-representation-rules --> ramond-irreducible
   majorana-one-particle --> ramond-irreducible
   ramond-one-particle --> ramond-irreducible
+  arc-lifts --> ramond-local-equivalence
   fock-representation-rules --> ramond-local-equivalence
   hilbert-schmidt-absorption --> ramond-local-equivalence
   implementer-continuity --> ramond-local-equivalence
   majorana-one-particle --> ramond-local-equivalence
+  oscillatory-fourier --> ramond-local-equivalence
   ramond-one-particle --> ramond-local-equivalence
   shale-stinespring --> ramond-local-equivalence
   split-rotation --> ramond-local-equivalence

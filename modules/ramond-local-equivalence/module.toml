@@ -37,16 +37,6 @@ type = '''(a : ℝ) :
 
 [[input]]
 kind = "module"
-name = "ramond_one_particle_sign"
-ref = "ramond-one-particle.sign"
-type = '''(I : ProperArc) {a a' : ℝ}
-    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ)))
-    (ha' : circleTurnPoint a' ∉ (I : Set (OnePoint ℝ))) :
-    ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ y y' : lp (fun _ : ℕ ↦ ℂ) 2,
-      IsRamondCut a x y → IsRamondCut a' x y' → y' = σ • y'''
-
-[[input]]
-kind = "module"
 name = "majorana_one_particle_function"
 ref = "majorana-one-particle.function"
 type = ''': ∃ ι : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] TurnL2, (∀ f x, IsMajoranaVector f x ↔ ι x = f) ∧
@@ -181,6 +171,31 @@ type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
 
 [[input]]
+kind = "module"
+name = "oscillatory_fourier_bound"
+ref = "oscillatory-fourier.bound"
+type = '''{c : ℝ} (hc : 0 < c) (A B : ℝ) : ∃ C : ℝ, ∀ (a : ℝ → ℂ) (φ : ℝ → ℝ),
+    ContDiff ℝ 2 a → ContDiff ℝ 3 φ → (∀ t, a (t + 1) = a t) → (∀ t, φ (t + 1) = φ t + 1) →
+    (∀ t, ‖a t‖ ≤ A ∧ ‖deriv a t‖ ≤ A ∧ ‖deriv (deriv a) t‖ ≤ A) →
+    (∀ t, c ≤ deriv φ t ∧ |deriv (deriv φ) t| ≤ B ∧ |deriv (deriv (deriv φ)) t| ≤ B) →
+    ∀ (r q : ℝ) (N : ℕ), 0 ≤ r → 0 ≤ q → 0 < N → r + q = N →
+      ‖∫ t in (0 : ℝ)..1, a t * Complex.exp (2 * Real.pi * Complex.I * (r * t + q * φ t))‖ ≤
+        C / N ^ 2'''
+
+[[input]]
+kind = "module"
+name = "oscillatory_fourier_summable"
+ref = "oscillatory-fourier.summable"
+type = ''': Summable fun p : ℕ × ℕ ↦ 1 / ((p.1 + p.2 + 1 : ℕ) : ℝ) ^ 4'''
+
+[[input]]
+kind = "module"
+name = "arc_lifts_exists_turn_arc"
+ref = "arc-lifts.exists_turn_arc"
+type = '''(I : ProperArc) :
+    ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), I = ProperArc.ofTurnIoo a b hab hb'''
+
+[[input]]
 kind = "definition"
 ref = "fock-representation"
 
@@ -219,6 +234,10 @@ ref = "complementary-circle-arc"
 [[input]]
 kind = "definition"
 ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
 
 [[input]]
 kind = "definition"
