@@ -1,0 +1,84 @@
+id = "mobius-sector-vacuum"
+title = "The vacuum has conformal weight zero"
+kind = "proposition"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "b1195f4283c01c3d4d07e95038d397e6d1db34bc0d3173b8c433d0f461598332"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MobiusSectorVacuum"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G11, the conformal weight of a sector, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Irreducibility of the net is the hypothesis, since it is literally a field of mobius-sector. For a local Möbius-covariant net it is equivalent to uniqueness of the vacuum (Guido and Longo, arXiv:hep-th/9505059v1, Proposition 1.2); the library does not have this for every such net and it is not used.'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-irreducible"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover-projection"
+
+[[input]]
+kind = "definition"
+ref = "mobius-sector"
+
+[[input]]
+kind = "definition"
+ref = "conformal-weight"
+
+[[input]]
+kind = "definition"
+ref = "cover-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "cover-trace-class-heat"
+
+[[input]]
+kind = "definition"
+ref = "trace-class-rotation-heat"
+
+[[input]]
+kind = "definition"
+ref = "rotation-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "net-positive-energy"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover-rotation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[output]]
+name = "vacuum"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H}
+    (hirr : A.toCircleNet.IsIrreducible) :
+    A.IsMobiusSector (fun _ a ↦ a) (A.U.comp toMobius) ∧
+      HasConformalWeight (A.U.comp toMobius) 0 ∧
+      (HasTraceClassRotationHeat A.U → HasTraceClassHeat (A.U.comp toMobius))'''
+statement = '''Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} with the representation $U$ whose net on the circle \dref{local-mobius-net-to-circle-net} is irreducible \dref{circle-net-irreducible}. Let $\pi_I(a)=a$ and let $V$ be the composition of $U$ with the projection of the covering group \dref{mobius-cover-projection}. Then $(\pi,V)$ is an irreducible Möbius covariant sector of $A$ with positive energy \dref{mobius-sector} and conformal weight $0$ \dref{conformal-weight}. If the rotations of $A$ have trace-class heat \dref{trace-class-rotation-heat}, then $V$ has trace-class heat \dref{cover-trace-class-heat}.'''
+lean = "CftAnyons.LocalMobiusNet.isMobiusSector_vacuum"
