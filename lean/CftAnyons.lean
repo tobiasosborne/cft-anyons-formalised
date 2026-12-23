@@ -271,6 +271,7 @@ import CftAnyons.ForMathlib.CircleLiftHomeomorph
 import CftAnyons.ForMathlib.ClosedRealSubspace
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CommutingAlgebrasDensity
+import CftAnyons.ForMathlib.CommutingProductsDensity
 import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompactOpenBetween
 import CftAnyons.ForMathlib.CompactErrorSelection
@@ -1052,3 +1053,7 @@ import CftAnyons.Results.Nets.FixedPointAdditive
 import CftAnyons.Results.Nets.DualExpectation
 import CftAnyons.Results.Nets.FixedPointIndex
 import CftAnyons.Results.Fusion.FixedPointNet
+import CftAnyons.Results.Nets.FixedPointIndex.Average
+import CftAnyons.Results.Nets.FixedPointIndex.Expectations
+import CftAnyons.Results.Nets.FixedPointIndex.Gaps
+import CftAnyons.Results.Nets.FixedPointIndex.Restriction
