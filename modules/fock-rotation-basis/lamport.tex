@@ -1,0 +1,45 @@
+\modulehead{fock-rotation-basis}{Implementers of a diagonal one-parameter family are diagonal on the Fock space up to a phase}
+\begin{statement}
+\textbf{basis.} Let $(c,\Omega)$ be a Fock representation of a complex Hilbert space $h$ on $F$ \dref{fock-representation}, $(e_k)_{k\in\kappa}$ a Hilbert basis of $h$, and $\varepsilon_k\in\RR$. For $x\in\RR$ let $D_x\in\BH h$ with $D_xe_k=\ee^{2\pi\ii\varepsilon_kx}e_k$ for all $k$, and let $A_x$ be a unitary of $F$ \dref{unitary} with $A_xc(f)=c(D_xf)A_x$ for all $f\in h$. There are a function $z\colon\RR\to\CC$ and a Hilbert basis $(b_S)$ of $F$, indexed by the finite subsets $S$ of $\kappa$, with $b_\emptyset=\Omega$ and $A_xb_S=z(x)\ee^{2\pi\ii x\sum_{k\in S}\varepsilon_k}b_S$ for all $x$ and $S$. For every even part $j$ of $(c,\Omega)$ \dref{fock-even-part}, $b_S$ is in the range of $j$ if $\card S$ is even, and orthogonal to it if $\card S$ is odd.
+
+\textbf{phase.} Let $F$ be a complex inner product space with Hilbert bases $(b_i)_{i\in I}$ and $(b'_j)_{j\in J}$, $T_x\in\BH F$ for $x\in\RR$, $s\in\RR$ and $z\colon\RR\to\CC$. Let $E_i\ge0$ and $E'_j\ge0$ be real numbers with $E_{i_0}=0$ and $E'_{j_0}=0$ for some $i_0\in I$ and $j_0\in J$. Suppose $T_xb_i=\ee^{2\pi\ii(s+E_i)x}b_i$ and $T_xb'_j=z(x)\ee^{2\pi\ii E'_jx}b'_j$ for all $x$, $i$ and $j$. Then $z(x)=\ee^{2\pi\ii sx}$ for all $x$.
+\end{statement}
+
+\begin{proof}
+A Hilbert basis $(e_k)$ of a space is an orthonormal family such that every vector is $\zeta=\sum_k\ip{e_k}\zeta e_k$, and every square summable family is the family of the coefficients of a vector. In \textbf{basis} $h$ and $F$ are complex Hilbert spaces.
+
+\medskip\textit{Proof of} \textbf{basis}. In $\langle1\rangle1$ to $\langle1\rangle4$ let the objects be as in \textbf{basis}.
+
+\step{1}{1} For every $x\in\RR$ $D_x$ is a complex-linear isometry of $h$ onto $h$.
+\pf $D_x$ is bounded and complex linear. So $\ip{e_k}{D_xf}=\ee^{2\pi\ii\varepsilon_kx}\ip{e_k}f$ for $f\in h$ and $k\in\kappa$. These numbers have the same absolute values as the coefficients of $f$, so $\norm{D_xf}=\norm f$. For $g\in h$ the numbers $\ee^{-2\pi\ii\varepsilon_kx}\ip{e_k}g$ are square summable, hence the coefficients of
+some $f\in h$, and $D_xf=g$.
+
+\step{1}{2} For every $x\in\RR$ there is a unitary $\Gamma_x$ of $F$ with $\Gamma_x\Omega=\Omega$ and $\Gamma_xc(f)=c(D_xf)\Gamma_x$ for all $f\in h$.
+\pf \mref{fock-representation-rules.functor} for $(c,\Omega)$ twice and the isometry $D_x$, by $\langle1\rangle1$.
+
+\step{1}{3} There is $z\colon\RR\to\CC$ with $A_x=z(x)\Gamma_x$ for all $x\in\RR$.
+\pf Fix $x$. $\Gamma_x$ and $A_x$ have the same relation with the fields, for the map $D_x$, by $\langle1\rangle2$ and the assumption on $A_x$. So \mref{shale-stinespring.unique} gives $z(x)$.
+
+\step{1}{4} \textbf{basis} holds.
+\pf Let $(b_S)$ be the Hilbert basis of \mref{fock-representation-rules.basis} for $(c,\Omega)$ and $(e_k)$. It does not depend on $x$. $b_\emptyset=\Omega$ and the claim on even parts are in that output. Let $x\in\RR$. Its last property, for the complex-linear map $D_x$, the numbers $\ee^{2\pi\ii\varepsilon_kx}$ and the operator $\Gamma_x$, is by
+$\langle1\rangle2$ $\Gamma_xb_S=\bigl(\prod_{k\in S}\ee^{2\pi\ii\varepsilon_kx}\bigr)b_S=\ee^{2\pi\ii x\sum_{k\in S}\varepsilon_k}b_S$ for all $S$. Multiply by $z(x)$ and use $\langle1\rangle3$.
+
+\medskip\textit{Proof of} \textbf{phase}. In the following steps let the objects be as in \textbf{phase}.
+
+\step{1}{5} Let $(e_k)$ be a Hilbert basis of $F$, $T\in\BH F$ with $Te_k=w_ke_k$, $w_k\in\CC$, for all $k$, and let $T\zeta=w\zeta$ with $\zeta\in F$ and $w\in\CC$. If $\ip{e_k}\zeta\ne0$, then $w=w_k$.
+\pf $T$ is bounded and linear and $\zeta=\sum_l\ip{e_l}\zeta e_l$. So $w\ip{e_k}\zeta=\ip{e_k}{T\zeta}=w_k\ip{e_k}\zeta$.
+
+\step{1}{6} There is $i\in I$ with $z(x)=\ee^{2\pi\ii(s+E_i)x}$ for all $x\in\RR$.
+\pf $b'_{j_0}\ne0$, so $\ip{b_i}{b'_{j_0}}\ne0$ for some $i\in I$, which does not depend on $x$. Since $E'_{j_0}=0$, $T_xb'_{j_0}=z(x)b'_{j_0}$. Use $\langle1\rangle5$ for $T_x$, $(b_i)$ and $\zeta=b'_{j_0}$, for every $x$.
+
+\step{1}{7} There is $j\in J$ with $\ee^{2\pi\ii sx}=z(x)\ee^{2\pi\ii E'_jx}$ for all $x\in\RR$.
+\pf $b_{i_0}\ne0$, so $\ip{b'_j}{b_{i_0}}\ne0$ for some $j\in J$, which does not depend on $x$. Since $E_{i_0}=0$, $T_xb_{i_0}=\ee^{2\pi\ii sx}b_{i_0}$. Use $\langle1\rangle5$ for $T_x$, $(b'_j)$ and $\zeta=b_{i_0}$, for every $x$.
+
+\step{1}{8} \textbf{phase} holds.
+\pf Let $i$ and $j$ be as in $\langle1\rangle6$ and $\langle1\rangle7$, and $u=E_i+E'_j\ge0$. Insert $\langle1\rangle6$ in $\langle1\rangle7$ and divide by $\ee^{2\pi\ii sx}$: $\ee^{2\pi\ii ux}=1$ for all $x\in\RR$. If $u\ne0$, then $x=1/(2u)$ gives $-1=1$. So $u=0$. As $E_i\ge0$ and $E'_j\ge0$, $E_i=0$, and $\langle1\rangle6$ is the claim.
+
+\qedstep{1} \pf \textbf{basis} is $\langle1\rangle4$ and \textbf{phase} is $\langle1\rangle8$.
+\end{proof}
+
+\begin{remark} In \textbf{phase} the number $s$ is found exactly, and not only up to an energy, because the energies are bounded below in both bases by an energy that occurs. The index sets are not empty by assumption. In \textbf{basis} nothing is said on $z$, and a phase of the unitaries $A_x$ that varies wildly with $x$ is allowed.
+\end{remark}
