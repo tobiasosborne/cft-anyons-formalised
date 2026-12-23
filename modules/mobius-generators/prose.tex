@@ -1,0 +1,25 @@
+Let $P=(0,\infty)$ be the positive half-line \dref{net-positive-half-line}, an arc in the one-point compactification of $\RR$ \dref{proper-circle-arc}. Let $T(a)$ be the translation through $a$ \dref{net-mobius-translation} and $V(s)$ the dilation with parameter $s$ \dref{net-mobius-dilation}. Write $[a,b;c,d]$ for the class in $\NetMobius$ of the real matrix with rows $(a,b)$ and $(c,d)$ and determinant one \dref{net-mobius-group}.
+
+\paragraph{Matrices.} The action of $\NetMobius$ on the circle \dref{net-mobius-action} is faithful. Indeed, if $[a,b;c,d]$ fixes $\infty$, $0$ and $1$, then $c=0$, $b=0$ and $a=d$, so $a^2=1$ and the matrix is $\one$ or $-\one$, whose class is the unit. An element is therefore known from its action, and
+\[T(a)=[1,a;0,1],\qquad V(s)=[\ee^{s/2},0;0,\ee^{-s/2}].\]
+The half angle of $\pi$ is $\pi/2$, so $\NetRot{\pi}=[0,1;-1,0]$ \dref{net-mobius-rotation}. The matrix of $\NetRot{-\pi}$ is the negative of this one, so $\NetRot{-\pi}=\NetRot{\pi}$. Thus $\NetRot{\pi}$ sends $0$ to $\infty$ and a real $x\ne0$ to $-1/x$. Multiplying matrices we find
+\[V(s)\NetRot{\pi}=[0,\ee^{s/2};-\ee^{-s/2},0]=\NetRot{\pi}V(-s),\qquad \NetRot{\pi}T(a)\NetRot{-\pi}=[1,0;-a,1].\tag{1}\]
+The first equation is \textbf{dilate\_half\_turn}.
+
+\paragraph{The positive half-line.} The action on arcs is by direct images \dref{net-mobius-arc-action}. Since $\ee^s>0$, multiplication by $\ee^s$ maps $(0,\infty)$ onto itself, which is \textbf{dilate}. Next, $T(a)P=(a,\infty)$. For $a\ge0$ this is contained in $P$, which is \textbf{translate\_le}. The complement of $(a,\infty)$ in the circle is $(-\infty,a]\cup\{\infty\}$. Its subset $(-\infty,a)$ is open, whereas every neighbourhood of $a$ and every neighbourhood of $\infty$ contains real numbers greater than $a$. So the complementary arc \dref{complementary-circle-arc} is
+\[\NetArcCompl{(T(a)P)}=(-\infty,a),\qquad\text{in particular}\quad\NetArcCompl{P}=(-\infty,0).\tag{2}\]
+The map $x\mapsto-1/x$ is a bijection of $(0,\infty)$ onto $(-\infty,0)$, so $\NetRot{\pi}P=\NetArcCompl{P}$. This is \textbf{half\_turn}.
+
+Möbius transformations preserve inclusions and complementary arcs. Hence $\NetRot{\pi}\NetArcCompl{P}=\NetArcCompl{(\NetRot{\pi}P)}=P$, and for $a\ge0$ we have $T(-a)\NetArcCompl{P}=(-\infty,-a)\subseteq\NetArcCompl{P}$ by (2). As $\NetRot{-\pi}=\NetRot{\pi}$, it follows that
+\[\NetRot{\pi}T(-a)\NetRot{-\pi}P=\NetRot{\pi}T(-a)\NetArcCompl{P}\subseteq\NetRot{\pi}\NetArcCompl{P}=P.\]
+By (1) the map on the left is $[1,0;a,1]$, that is $x\mapsto x/(1+ax)$. This is \textbf{conj\_translate\_le}.
+
+\paragraph{Generation.} Let $G$ be a subgroup of $\NetMobius$ that contains $T(a)$ and $\NetRot{\pi}T(a)\NetRot{-\pi}$ for every real $a$. By (1) it contains $L(c)=[1,0;c,1]$ for every real $c$. Let $g=[a,b;c,d]$, with $ad-bc=1$. If $c\ne0$, then
+\[g=T\bigl(\tfrac{a-1}{c}\bigr)\,L(c)\,T\bigl(\tfrac{d-1}{c}\bigr),\]
+because the product on the right has the diagonal entries $a$ and $d$, the lower left entry $c$, and the upper right entry $\frac{d-1}{c}+\frac{(a-1)d}{c}=\frac{ad-1}{c}=b$. So $g\in G$. If $c=0$, then $ad=1$, so $d\ne0$. The class $gL(1)=[a+b,b;d,d]$ has a nonzero lower left entry, so it lies in $G$, and so does $g=(gL(1))L(1)^{-1}$. Hence $G=\NetMobius$, which is \textbf{generate}.
+
+\paragraph{Transitivity.} We first show that for real $a<b$ some element of $\NetMobius$ carries $P$ onto $(a,b)$. Let $k=T(b)V(\log(b-a))\NetRot{\pi}T(1)$. For $x>0$
+\[kx=b-\frac{b-a}{x+1}.\]
+The fraction lies strictly between $0$ and $b-a$, so $kx\in(a,b)$. Conversely, for $y\in(a,b)$ the number $x=(y-a)/(b-y)$ is positive, $x+1=(b-a)/(b-y)$, and $kx=y$. So $kP=(a,b)$.
+
+Now let $I$ be any proper arc. Its complementary arc is not empty. Choose a point $p$ in it, and choose $g\in\NetMobius$ with $gp=\infty$: the unit if $p=\infty$, and $\NetRot{\pi}T(-p)$ if $p$ is real, because $T(-p)p=0$ and $\NetRot{\pi}0=\infty$. Then $\infty$ lies in $g\NetArcCompl{I}=\NetArcCompl{(gI)}$, which is an open set disjoint from $gI$. By the definition of the topology of the one-point compactification, $gI$ is contained in a compact subset of $\RR$. So $gI$ is a bounded, open, connected and nonempty subset of $\RR$, that is $gI=(a,b)$ with real $a<b$. With $k$ as above, $(g^{-1}k)P=g^{-1}(a,b)=I$. This is \textbf{transitive}.
