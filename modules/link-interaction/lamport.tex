@@ -1,0 +1,218 @@
+\modulehead{link-interaction}{A local interaction of spins and links with any low band}
+\begin{statement}
+\textbf{main.} Let a finite graph have the vertices $V$, $n=\card V\ge2$, and the edges $E$, the edge $e$ from $s(e)$ to $t(e)$; parallel edges and loops are allowed.
+Let every proper nonempty set of vertices have positive cut size (\dref{cut-size}). Let $d\ge1$ and let $K\ge0$ (\dref{loewner-order}) be an operator on $\ell^2$ of
+the words $V\to\Zmod d$ with nonzero kernel. Let $U$ be its interaction of spins and links (\dref{link-interaction}), $D$ the cost of the links (\dref{link-cost}), $J$
+the insertion (\dref{link-insertion}) and $r=(8\max(1,\norm U))^{-1}$. For every real $\tau$ with $0<\tau\le r/2$ there is $e\in\RR$ such that
+$L=\tau^{-n}(D+\tau U-e\one)$ is nonnegative with nonzero kernel and has the energy $K$ as a band (\dref{band-approximation}) with comparison map $J$, errors $2\tau/r$
+and $4\tau/r^{n+1}$, and energies at least $\frac34\tau^{-n}$ off the band.
+
+\textbf{ring.} Let $n\ge2$, $d\ge1$ and let $K\ge0$ be an operator on the words of $n$ spins (\dref{spin-word-space}) with nonzero kernel. Let $R$ be the shift
+(\dref{bin-shift}) for the word basis (\dref{spin-word-basis}), and $RK=KR$. There are $\tau_0>0$ and $c'\in\RR$ such that for every real $\tau$ with
+$0<\tau\le\tau_0$ there is $e\in\RR$ for which the ring of links of $K$ at $\tau$ (\dref{link-ring}) minus $e\one$ is nonnegative with nonzero kernel and has the
+energy $K$ as a band (\dref{band-approximation}) with the insertion \dref{link-ring-insertion}, both errors $c'\tau$, and energies at least $\frac34\tau^{-n}$ off the
+band.
+
+\textbf{pair.} Let $n\ge2$, $d\ge1$, $K$ any operator on the words of $n$ spins and $\tau\in\RR$. Let $X$ be the set of letters of the ring of links
+(\dref{link-letter}). There are Hermitian matrices $P_\alpha,Q_\alpha$ on $\ell^2(X)$, $\alpha\in X\times X$, whose cyclic pair energy (\dref{cyclic-pair-energy}) is
+the ring of links of $K$ at $\tau$ (\dref{link-ring}).
+\end{statement}
+\begin{proof}
+\emph{Local notation.} In steps $\langle1\rangle1$ to $\langle1\rangle17$ the data are those of \textbf{main}. Let $\Sigma$ be $\ell^2$ of the words
+$V\to\Zmod d$ and $H=(\Zmod d)^2$. For $u=(a,b)\in H$ and $x\in\Zmod d$ let $\chi_u(x)$ be the Weyl phase $\ee^{2\pi\ii bx/d}$ (\dref{weyl-phase}). For $u\in H$ and
+$v\in V$ let $u^{(v)}\colon V\to H$ be $u$ at $v$ and $0$ elsewhere. $W(h)$ is the Weyl operator of $h\colon V\to H$ (\dref{weyl-word}), $k_h$ the Weyl coefficient of
+$K$ at $h$ (\dref{weyl-coefficient}), $c$ the cut coefficient (\dref{cut-coefficient}), $b(S)$ the cut size of $S$, $a_h$ the root (\dref{link-root}) for $n$, $c$ and
+$k_h$, and $T_{v,h}$ the move (\dref{link-move}). Let $A$ be the group of labels (\dref{link-label}) and $\Omega$ the group of families $\omega\colon E\to A$. For
+$\omega\in\Omega$ let $\abs\omega$ be the number of edges $e$ with $\omega_e\ne0$. For $v\in V$ and $g\in A$ let $\partial_vg\in\Omega$ be
+$(\partial_vg)_e=[s(e)=v]\,g-[t(e)=v]\,g$, where $[\cdot]$ is $1$ for a true statement and $0$ for a false one. For $\psi\in\Sigma$ and $\omega\in\Omega$ let
+$\psi\otimes\sv\omega$ be the vector of the space of spins and links (\dref{link-space}) with the value $\psi(x)$ at $(x,\omega)$ and $0$ at $(x,\omega')$,
+$\omega'\ne\omega$. An \emph{insertion} is a triple $p=(v,h,\epsilon)$ with $v\in V$, $h\colon V\to H$ and $\epsilon\in\{1,-1\}$. Let $T_p=T_{v,h}$, $\alpha_p=a_h$,
+$S_p=W(h_v^{(v)})$ for $\epsilon=1$ and $T_p=\adj{T_{v,h}}$, $\alpha_p=\conj{a_h}$, $S_p=\adj{W(h_v^{(v)})}$ for $\epsilon=-1$. So $U=\sum_p\alpha_pT_p$, the sum over
+all insertions. For a sequence $\sigma=(p_1,\dots,p_i)$ of insertions $p_m=(v_m,h_m,\epsilon_m)$ let $\alpha_{\sigma}=\prod_m\alpha_{p_m}$,
+$S_{\sigma}=S_{p_i}\cdots S_{p_1}$ and $\omega_l(\sigma)=\sum_{m\le l}\epsilon_m\partial_{v_m}(h_m,1)$ for $0\le l\le i$. The sequence \emph{returns} if
+$\omega_i(\sigma)=0$. It \emph{omits} $v$ if $v_m\ne v$ for all $m$.
+
+\step{1}{1} Let $u,u'\in H$ and $x,x'\in\Zmod d$. Then $\abs{\chi_u(x)}=1$, $\chi_0(x)=1$, $\chi_{u+u'}(x)=\chi_u(x)\chi_{u'}(x)$,
+$\chi_u(x+x')=\chi_u(x)\chi_u(x')$, and $\sum_{b\in\Zmod d}\conj{\chi_{(a,b)}(x')}\chi_{(a,b)}(x)=d\,\kron x{x'}$ for every $a$.
+\pf Let $\zeta=\ee^{2\pi\ii/d}$. Since $\zeta^d=1$, $\chi_{(a,b)}(x)=\zeta^{bx}$ depends on $b$ and $x$ modulo $d$ only, which gives the first four claims. The sum is
+$\sum_{b=0}^{d-1}\eta^b$ with $\eta=\zeta^{x-x'}$, for representatives $x,x'\in\{0,\dots,d-1\}$. For $x=x'$ it is $d$. For $x\ne x'$, $\eta\ne1$ and $\eta^d=1$, so the
+geometric sum is $0$.
+
+\step{1}{2} For $h,h'\colon V\to H$ the operator $W(h)$ is unitary, $W(0)=\one$, and there are $z,z'\in\CC$ with $W(h)W(h')=z\,W(h+h')$ and
+$\adj{W(h)}=z'\,W(-h)$.
+\pf Write $h_v=(a_v,b_v)$, $h'_v=(a'_v,b'_v)$. By \dref{weyl-word} and \dref{monomial-operator}
+$W(h)\sv x=\prod_v\chi_{h_v}(x_v)\,\sv{x+a}$. It permutes the basis up to phases by $\langle1\rangle1$, so it is unitary, and $W(0)=\one$. By $\langle1\rangle1$
+$W(h)W(h')\sv x=\prod_v\chi_{h'_v}(x_v)\chi_{h_v}(x_v+a'_v)\,\sv{x+a+a'}=\prod_v\chi_{h_v}(a'_v)\,W(h+h')\sv x$. So $z=\prod_v\chi_{h_v}(a'_v)$, which is not $0$. With
+$h'=-h$ this is $W(h)W(-h)=z\one$, hence $\adj{W(h)}=W(h)^{-1}=z^{-1}W(-h)$.
+
+\step{1}{3} For $h\colon V\to H$ and every enumeration $v_1,\dots,v_n$ of $V$ without repetition $W(h)=W(h_{v_n}^{(v_n)})\cdots W(h_{v_1}^{(v_1)})$ and
+$\adj{W(h)}=\adj{W(h_{v_n}^{(v_n)})}\cdots\adj{W(h_{v_1}^{(v_1)})}$.
+\pf The factor $W(u^{(v)})$ multiplies $\sv x$ by $\chi_u(x_v)$ and shifts $x_v$ only, by $\langle1\rangle1$ for the other letters. In the product every $x_v$ is
+read before it is shifted, since $v$ occurs once. This is the first claim. It holds for the reversed enumeration too, and the adjoint of that is the second claim.
+
+\step{1}{4} $K=\sum_{h\colon V\to H}k_hW(h)$.
+\pf Let $x$ be a word. By \dref{weyl-coefficient} $k_h=d^{-n}\sum_{x'}\ip{W(h)\sv{x'}}{K\sv{x'}}$. Write $h=(a,b)$ with $a,b\colon V\to\Zmod d$. Then
+\[ \sum_hk_hW(h)\sv x=d^{-n}\sum_a\sum_{x'}\Bigl(\sum_b\prod_v\conj{\chi_{(a_v,b_v)}(x'_v)}\chi_{(a_v,b_v)}(x_v)\Bigr)\ip{\sv{x'+a}}{K\sv{x'}}\,\sv{x+a}. \]
+The sum over $b$ is a product over $v$ of the sums of $\langle1\rangle1$, so it is $d^n\kron x{x'}$. The right side is $\sum_a\ip{\sv{x+a}}{K\sv x}\sv{x+a}=K\sv x$.
+
+\step{1}{5} $D$ and $U$ are self-adjoint, $J$ is an isometry, $DJ=0$, $\ip y{Dy}\ge\norm y^2$ for every $y\perp\ran J$, and $r\norm U\le\frac18$, $0<r\le\frac18$.
+\pf By \dref{link-cost} $D(\psi\otimes\sv\omega)=\abs\omega\,\psi\otimes\sv\omega$, a real diagonal operator. By \dref{link-insertion} $J\psi=\psi\otimes\sv0$, so $J$ is
+an isometry and $DJ=0$. If $y\perp\ran J$, then $y(x,0)=0$ for every $x$, and
+$\ip y{Dy}=\sum_{x,\omega}\abs\omega\abs{y(x,\omega)}^2\ge\norm y^2$, as $\abs\omega\ge1$ for $\omega\ne0$. $U$ is a sum of operators
+$a_hT_{v,h}+\adj{(a_hT_{v,h})}$. The bounds on $r$ are its definition.
+
+\step{1}{6} For every insertion $p=(v,h,\epsilon)$, $\psi\in\Sigma$ and $\omega\in\Omega$:
+$T_p(\psi\otimes\sv\omega)=S_p\psi\otimes\sv{\omega+\epsilon\partial_v(h,1)}$.
+\pf For $\epsilon=1$ and $\psi=\sv x$ this is \dref{link-move}: on the edge $e$ the move adds $(h,1)$ if $s(e)=v$ and then subtracts it if $t(e)=v$, which adds
+$(\partial_v(h,1))_e$; for a loop at $v$ both happen and nothing changes; for parallel edges it happens on each of them. The spin factor is $S_p\sv x$ by
+$\langle1\rangle1$. The general $\psi$ follows by linearity. In particular $T_{v,h}$ maps the subspace of $\omega$ onto that of $\omega+\partial_v(h,1)$ by the unitary
+$S_p$, so it is unitary, and $\adj{T_{v,h}}=T_{v,h}^{-1}$ acts as claimed for $\epsilon=-1$.
+
+\step{1}{7} Let $\abs w=\frac12$. Then $w\one-D$ is invertible, and for every $i\ge0$
+\[ \adj J(w-D)^{-1}\bigl(U(w-D)^{-1}\bigr)^iJ=\sum_{\sigma}\alpha_{\sigma}\prod_{l=0}^i(w-\abs{\omega_l(\sigma)})^{-1}\,S_{\sigma}, \]
+the sum over the sequences $\sigma$ of $i$ insertions that return. For such $\sigma$ the factors $l=0$ and $l=i$ are $w^{-1}$.
+\pf By $\langle1\rangle5$ $w-D$ multiplies $\psi\otimes\sv\omega$ by $w-\abs\omega$, which is not $0$, since $\abs\omega$ is $0$ or at least $1$. Expand every factor
+$U=\sum_p\alpha_pT_p$ and apply $\langle1\rangle6$ from the right, starting at $J\psi=\psi\otimes\sv0$. After $l$ insertions the links are in $\omega_l(\sigma)$, which
+does not depend on $\psi$. Finally $\adj J(\psi\otimes\sv\omega)$ is $\psi$ for $\omega=0$ and $0$ otherwise. The last claim holds as
+$\omega_0(\sigma)=\omega_i(\sigma)=0$.
+
+\step{1}{8} Let $\sigma$ be a sequence of $i$ insertions and $\theta_v=\sum_{m\,:\,v_m=v}\epsilon_m(h_m,1)\in A$ for $v\in V$. The sequence returns if and only if
+$\theta_v=\theta_{v'}$ for all $v,v'\in V$.
+\pf By the definition of $\partial$, $\omega_i(\sigma)_e=\theta_{s(e)}-\theta_{t(e)}$ for every edge $e$. So a constant $\theta$ gives a return. Conversely let
+$\omega_i(\sigma)=0$, $v_0\in V$ and $S=\{v:\theta_v=\theta_{v_0}\}$, which is nonempty. Every edge has $\theta_{s(e)}=\theta_{t(e)}$, so either both ends or no end in
+$S$, and $b(S)=0$. By hypothesis $S$ is not proper, $S=V$.
+
+\step{1}{9} If a sequence $\sigma$ returns and omits a vertex, then $S_{\sigma}\in\CC\one$.
+\pf Let it omit $v'$. Then $\theta_{v'}=0$, the empty sum, and $\theta=0$ by $\langle1\rangle8$. The first component of $\theta_v$ at the vertex $v$ gives
+$\sum_{m\,:\,v_m=v}\epsilon_m(h_m)_v=0$ in $H$ for every $v$. By $\langle1\rangle2$ $S_{p_m}$ is a multiple of $W(\epsilon_m(h_m)_{v_m}^{(v_m)})$, and $S_{\sigma}$ is
+a multiple of $W(h)$ with $h=\sum_m\epsilon_m(h_m)_{v_m}^{(v_m)}$. This holds in any order of the factors and with repeated vertices. The value of $h$ at $v$ is the
+displayed sum, so $h=0$ and $W(h)=\one$. For the empty sequence $S_{\sigma}=\one$.
+
+\step{1}{10} Let $a^{(i)}$, $m^{(i)}$ be the operators $a_i$, $m_i$ of \mref{bottom-band.main} for $D$, $J$, $g=1$ and the perturbation $U$ in the place
+of $V$, with $W=0$. Then $a^{(i)},m^{(i)}\in\CC\one$ for $i<n$, and $a^{(n)}$ is the
+sum of an element of $\CC\one$ and of
+\[ \sum_{\sigma}\alpha_{\sigma}\,\frac1{2\pi\ii}\oint_{\abs w=1/2}w\prod_{l=0}^n(w-\abs{\omega_l(\sigma)})^{-1}dw\;S_{\sigma}, \]
+the sum over the sequences $\sigma$ of $n$ insertions that return and omit no vertex.
+\pf Insert $\langle1\rangle7$ into the integrals. The sums are finite and the coefficients are continuous on the circle. A sequence of $i<n$ insertions omits a vertex,
+since $V$ has $n$ elements, and so does by definition every sequence of $n$ insertions that is not in the displayed sum. Apply $\langle1\rangle9$.
+
+\step{1}{11} The sequences of $n$ insertions that return and omit no vertex are, each once, the sequences $p_m=(\pi_m,h,\epsilon)$, $1\le m\le n$, for an enumeration
+$\pi=(\pi_1,\dots,\pi_n)$ of $V$ without repetition, $h\colon V\to H$ and $\epsilon\in\{1,-1\}$.
+\pf Let $\sigma$ return and omit no vertex. The map $m\mapsto v_m$ from $n$ elements onto $V$ is a bijection. So $\theta_{v_m}=\epsilon_m(h_m,1)$, and all of these
+agree by $\langle1\rangle8$. The components in $\Zmod3$ are $\epsilon_m$, and $1\ne-1$ in $\Zmod3$, so all $\epsilon_m$ are equal to one $\epsilon$, also where
+$h_m=-h_m$. Then the components $\epsilon h_m$ agree, so all $h_m$ are equal. Conversely, for $p_m=(\pi_m,h,\epsilon)$ all $\theta_v$ are $\epsilon(h,1)$, and the sequence
+returns by $\langle1\rangle8$. $\pi$, $h$ and $\epsilon$ are determined by $\sigma$.
+
+\step{1}{12} For $\sigma$ as in $\langle1\rangle11$ let $V_l=\{\pi_1,\dots,\pi_l\}$. Then
+\[ \frac1{2\pi\ii}\oint_{\abs w=1/2}w\prod_{l=0}^n(w-\abs{\omega_l(\sigma)})^{-1}dw=(-1)^{n-1}\prod_{l=1}^{n-1}b(V_l)^{-1}, \]
+and $\alpha_{\sigma}S_{\sigma}$ is $a_h^n\,W(h)$ for $\epsilon=1$ and $\conj{a_h}^{\,n}\,\adj{W(h)}$ for $\epsilon=-1$.
+\pf For $1\le l\le n-1$ $\omega_l(\sigma)_e=\epsilon([s(e)\in V_l]-[t(e)\in V_l])(h,1)$. As $(h,1)\ne0$ and $-(h,1)\ne0$, this is nonzero exactly for the edges with
+one end in $V_l$. So $\abs{\omega_l(\sigma)}=b(V_l)$, and this is at least $1$ since $V_l$ is proper and nonempty. By $\langle1\rangle7$ and $n\ge2$ the integrand is
+$w^{-1}\prod_{l=1}^{n-1}(w-b(V_l))^{-1}$. The product is holomorphic on $\abs w<1$. By Cauchy's formula the integral is its value at $0$. The second claim is
+$\langle1\rangle3$ for the enumeration $\pi$.
+
+\step{1}{13} $c>0$, and $a^{(n)}-K\in\CC\one$.
+\pf In \dref{cut-coefficient} every factor $b(V_l)^{-1}$ is positive by hypothesis, and there is at least one order of the vertices, so $c>0$. By \dref{link-root} and
+$n\ge1$ $a_h^n=(-1)^{n-1}k_h/(2c)$, also for $k_h=0$. By $\langle1\rangle10$ to $\langle1\rangle12$ $a^{(n)}$ is, up to $\CC\one$,
+\[ \sum_h\sum_\pi(-1)^{n-1}\prod_{l=1}^{n-1}b(V_l)^{-1}\bigl(a_h^nW(h)+\conj{a_h}^{\,n}\adj{W(h)}\bigr)
+   =\sum_h\tfrac12\bigl(k_hW(h)+\conj{k_h}\adj{W(h)}\bigr)=\tfrac12(K+\adj K), \]
+where the sum over $\pi$ is $c$ and the last equality is $\langle1\rangle4$ and its adjoint. $K\ge0$ is self-adjoint, so this is $K$.
+
+\step{1}{14} Let $0<\tau\le r/2$, $M=D+\tau U$ and $\delta=2(\tau/r)^{n+1}$. There are $q\in\RR$ and an isometry $B\colon\Sigma\to\ell^2$ of the space of spins and
+links with $M\ran B\subseteq\ran B$, $\norm{B-J}\le2\tau/r$, $\norm{\adj BMB-q\one-\tau^nK}\le\delta$ and $\ip y{My}\ge\frac78\norm y^2$ for $y\perp\ran B$.
+\pf By $\langle1\rangle5$ \mref{bottom-band.main} applies to $D$, the perturbations $U$ and $0$, $J$, $g=1$ and $r$. Let $F_i$ be its operators. By $\langle1\rangle10$ its clause for
+the second perturbation $0$ applies with $n\ge1$: $F_i\in\CC\one$ for $i<n$ and $F_n-a^{(n)}\in\CC\one$. By $\langle1\rangle13$ $F_n-K\in\CC\one$. The space $\Sigma$ is not $0$, since $d\ge1$,
+and all $F_i$ and $K$ are self-adjoint, so these multiples of $\one$ are real. Hence $\sum_{i\le n}\tau^iF_i=q\one+\tau^nK$ with $q\in\RR$. The last clause of
+\mref{bottom-band.main} for $t=\tau$ and $k=n$ is the claim by \dref{band-approximation}. The form is real since $M$ is self-adjoint.
+
+\step{1}{15} In $\langle1\rangle14$ let $e$ be the lowest eigenvalue of $M$. Then $M-e\one$ is nonnegative with nonzero kernel, and $e\le\frac1{16}$.
+\pf $M$ is self-adjoint on a finite-dimensional space that is not $0$. This gives $e$ and the first claim. For a unit vector $\psi\in\Sigma$, by $\langle1\rangle5$,
+$e\le\ip{J\psi}{MJ\psi}=\tau\ip{J\psi}{UJ\psi}\le\frac r2\norm U\le\frac1{16}$.
+
+\step{1}{16} In $\langle1\rangle15$ $\abs{e-q}\le\delta$.
+\pf Let $\psi$ be a unit vector with $K\psi=0$. By $\langle1\rangle14$ $e\le\ip{B\psi}{MB\psi}\le q+\delta$. Let $\xi$ be a unit vector with $M\xi=e\xi$ and
+$\xi=B\phi+y$ with $y\perp\ran B$. As $\ran B$ is invariant under the self-adjoint $M$, so is its orthogonal complement. Hence $My=ey$, and
+$\frac78\norm y^2\le\ip y{My}=e\norm y^2\le\frac1{16}\norm y^2$ gives $y=0$. So $\norm\phi=1$ and
+$e=\ip\phi{\adj BMB\phi}\ge q+\tau^n\ip\phi{K\phi}-\delta\ge q-\delta$, as $K\ge0$.
+
+\step{1}{17} \textbf{main} holds.
+\pf Let $e$ be as in $\langle1\rangle15$ and $L=\tau^{-n}(M-e\one)$. It is nonnegative with nonzero kernel, since $\tau>0$. Take $B$ of $\langle1\rangle14$. Its range is
+invariant under $L$, and $\norm{B-J}\le2\tau/r$. By $\langle1\rangle14$ and $\langle1\rangle16$
+$\norm{\adj BLB-K}\le\tau^{-n}\bigl(\norm{\adj BMB-q\one-\tau^nK}+\abs{q-e}\bigr)\le2\tau^{-n}\delta=4\tau/r^{n+1}$. For $y\perp\ran B$
+$\ip y{Ly}\ge\tau^{-n}(\frac78-\frac1{16})\norm y^2\ge\frac34\tau^{-n}\norm y^2$. This is \dref{band-approximation}.
+
+\step{1}{18} From here to $\langle1\rangle23$ let $n$, $d$, $K$ and $R$ be as in \textbf{ring}, let $V=E=\Zmod n$ with $s(j)=j$ and $t(j)=j+1$, and use the local
+notation for this graph. It has no loops, $s(j-1)\ne t(j-1)=j=s(j)$, and the edges $j-1$ and $j$ are different. Every proper nonempty $S\subseteq\Zmod n$ has
+$b(S)\ge1$.
+\pf Since $n\ge2$, $j\ne j+1$ in $\Zmod n$. For $n=2$ the edges are $0$ from $0$ to $1$ and $1$ from $1$ to $0$, two parallel edges between the same two vertices, and
+$j-1=j+1$ as vertices, which the claims allow. If no edge had exactly one end in $S$, then $j\in S$ would imply $j+1\in S$ for every $j$, and $S$ would be empty or
+everything.
+
+\step{1}{19} For $j\in\Zmod n$ and $(h,\epsilon)\in A$ let $\rho_j(h,\epsilon)=(h(\cdot+j),\epsilon)$. Let $\Theta$ be the operator from the space of spins and links of
+the cycle to $\ell^2$ of the words of letters of the ring of links (\dref{link-letter}) that sends $\sv{(x,\omega)}$ to $\sv y$ with $y_j=(x_j,\rho_j(\omega_j))$. It is
+unitary. $\Theta J$ is the insertion $J'$ of \dref{link-ring-insertion}, and $\Theta D\adj\Theta$ is the diagonal operator $D'$ whose value at $\sv y$ is the number of
+sites with a nonzero label.
+\pf $\rho_j$ is an automorphism of the group $A$, with inverse $\rho_{-j}$. So $\Theta$ permutes the basis vectors, and $\rho_j(g)=0$ if and only if $g=0$. Apply this
+to \dref{link-insertion} and \dref{link-cost}, with the links indexed by their tails $j$.
+
+\step{1}{20} For $j\in\Zmod n$ and $h\colon\Zmod n\to H$, $\Theta T_{j,h}\adj\Theta$ is the move $T'_{j,f}$ on the ring (\dref{link-ring-move}) with $f=h(\cdot+j)$.
+\pf Apply both to the basis vector of $y=\Theta(x,\omega)$. The spin at $j$ is shifted by $h_j=f_0$ with its phase, and no other spin changes. By $\langle1\rangle18$ the
+only edge that leaves $j$ is $j$ and the only one that enters $j$ is $j-1\ne j$. On the edge $j$ the move adds $(h,1)$, that is
+$\rho_j(h,1)=(f,1)$ in the coordinates of the ring. On the edge $j-1$ it subtracts $(h,1)$, that is $\rho_{j-1}(h,1)=(h(\cdot+j-1),1)=(f(\cdot-1),1)$. All other
+labels stay. This is \dref{link-ring-move}, also for $n=2$, where $j-1=j+1$.
+
+\step{1}{21} $k_{h(\cdot+j)}=k_h$ for $h\colon\Zmod n\to H$ and $j\in\Zmod n$.
+\pf By \dref{bin-shift} and \dref{spin-word-basis} $R\sv x=\sv{x(\cdot-1)}$ and $R$ is unitary. For $h=(a,b)$
+\[ RW(h)\adj R\,\sv x=\prod_i\chi_{h_i}(x_{i+1})\,R\,\sv{x(\cdot+1)+a}=\prod_i\chi_{h_{i-1}}(x_i)\,\sv{x+a(\cdot-1)}=W(h(\cdot-1))\sv x. \]
+As $RK=KR$, $K=\adj RKR$. So $d^nk_{h(\cdot-1)}=\Tr(R\adj{W(h)}\adj RK)=\Tr(\adj{W(h)}\adj RKR)=d^nk_h$. Apply this $m$ times, where $m\ge0$ represents $-j$.
+
+\step{1}{22} $\Theta\,\tau^{-n}(D+\tau U)\adj\Theta$ is the ring of links of $K$ at $\tau$, for every $\tau>0$.
+\pf By $\langle1\rangle20$ $\Theta U\adj\Theta=\sum_j\sum_h\bigl(a_hT'_{j,h(\cdot+j)}+\conj{a_h}\adj{(T'_{j,h(\cdot+j)})}\bigr)$. For every $j$ replace $h$ by
+$f=h(\cdot+j)$, a bijection. By $\langle1\rangle21$ $k_h=k_f$. The root $a_h$ is a function of $\card V=n$, the cut coefficient $c$ of the cycle with the edges
+$j\to j+1$ and $k_h$, so $a_h=a_f$. In \dref{link-ring} the roots are formed with the same $n$ and with the cut coefficient of the same graph, so with the same constant
+$c$. Hence $\Theta U\adj\Theta=\sum_j\sum_f(a_fT'_{j,f}+\conj{a_f}\adj{(T'_{j,f})})$. Add $D'$ from $\langle1\rangle19$.
+
+\step{1}{23} \textbf{ring} holds, with $\tau_0=r/2$ and $c'=4/r^{n+1}$, where $r=(8\max(1,\norm U))^{-1}$ for the cycle.
+\pf Let $0<\tau\le\tau_0$. By $\langle1\rangle18$ the cycle satisfies the hypotheses of \textbf{main}. Let $e_0$, $L$ be as in $\langle1\rangle17$ and $B$ its isometry
+onto the band. Let $e=\tau^{-n}e_0$. By $\langle1\rangle22$ the ring of links minus $e\one$ is $L'=\Theta L\adj\Theta$. It is nonnegative with nonzero kernel, since
+$\Theta$ is unitary. Let $B'=\Theta B$, an isometry. Then $L'\ran{B'}=\Theta L\ran B\subseteq\ran{B'}$, $\norm{B'-J'}=\norm{B-J}\le2\tau/r$ by $\langle1\rangle19$, and
+$\adj{(B')}L'B'=\adj BLB$, so $\norm{\adj{(B')}L'B'-K}\le4\tau/r^{n+1}$. If $y\perp\ran{B'}$, then $\adj\Theta y\perp\ran B$ and
+$\ip y{L'y}=\ip{\adj\Theta y}{L\adj\Theta y}\ge\frac34\tau^{-n}\norm y^2$. As $r\le1$, $2/r\le4/r^{n+1}$, so both errors are at most $c'\tau$. The constants depend on $n$,
+$d$ and $K$ only.
+
+\step{1}{24} Let $I$, $Y$ be finite sets and let $N$ be a Hermitian matrix on $\ell^2(I\times Y)$. There are Hermitian matrices $P_\alpha$ on $\ell^2(I)$ and $Q_\alpha$
+on $\ell^2(Y)$, $\alpha\in I\times I$, with $N=\sum_\alpha P_\alpha\otimes Q_\alpha$, where $(A\otimes B)_{(i,x),(j,y)}=A_{i,j}B_{x,y}$.
+\pf Let $z=(1+\ii)/2$. For $p,q\in I$ let $E_{p,q}$ be the matrix with the entry $1$ at $(p,q)$ and $0$ elsewhere, and $N^{p,q}$ the matrix on $\ell^2(Y)$ with the
+entries $N_{(p,x),(q,y)}$. Then $\adj{E_{p,q}}=E_{q,p}$ and $\adj{(N^{p,q})}=N^{q,p}$. Let $P_{(p,q)}=zE_{p,q}+\conj zE_{q,p}$ and
+$Q_{(p,q)}=\conj zN^{p,q}+zN^{q,p}$, which are Hermitian. In $\sum_{p,q}P_{(p,q)}\otimes Q_{(p,q)}$ exchange the names $p,q$ in the terms with $E_{q,p}$. The result is
+$\sum_{p,q}E_{p,q}\otimes\bigl(2\abs z^2N^{p,q}+(z^2+\conj z^2)N^{q,p}\bigr)$. As $\abs z^2=\frac12$ and $z^2=\frac\ii2$, this is
+$\sum_{p,q}E_{p,q}\otimes N^{p,q}=N$.
+
+\step{1}{25} From here on let $n$, $d$, $K$, $\tau$ and $X$ be as in \textbf{pair}. For a matrix $N$ on $\ell^2(X\times X)$ and $j\in\Zmod n$ let $N^{[j]}$ be the
+operator on $\ell^2$ of the words $\Zmod n\to X$ with the entry $N_{(x_j,x_{j+1}),(y_j,y_{j+1})}$ at $x$, $y$ if $x_i=y_i$ for all $i\ne j,j+1$, and $0$ otherwise. Then
+$N\mapsto N^{[j]}$ is linear, $\adj{(N^{[j]})}=(\adj N)^{[j]}$, and $(A\otimes B)^{[j]}$ is the operator $A^{(j)}B^{(j+1)}$ of \dref{pair-placement}.
+\pf All three are read off from the entries. For the last one $j\ne j+1$, so the entry $A_{x_j,y_j}B_{x_{j+1},y_{j+1}}$ is that of a product of operators on two
+different letters, also for $n=2$.
+
+\step{1}{26} There are matrices $C$ and $G_f$, $f\colon\Zmod n\to H$, on $\ell^2(X\times X)$, the same for all $j\in\Zmod n$, with $C$ Hermitian,
+$D'=\sum_jC^{[j]}$ for the diagonal operator $D'$ that counts the sites with a nonzero label, and $T'_{j+1,f}=G_f^{[j]}$ for the moves of \dref{link-ring-move}.
+\pf Let $C$ be the diagonal matrix with the entry $1$ at $(x,x')$ if the label of $x$ is not zero, and $0$ otherwise. If $x=y$, the entry of $C^{[j]}$ at $x,y$ is
+$[\text{the label of }x_j\text{ is not }0]$. If $x\ne y$, it is $0$: either $x_i\ne y_i$ for some $i\ne j,j+1$, or $(x_j,x_{j+1})\ne(y_j,y_{j+1})$. Sum over $j$. For
+letters $(\xi,g)$ of the site $j$ and $(\xi',g')$ of the site $j+1$ let $G_f$ send the basis vector of $((\xi,g),(\xi',g'))$ to $\chi_{f_0}(\xi')$ times that of
+$((\xi,g-(f(\cdot-1),1)),(\xi'+a,g'+(f,1)))$, where $f_0=(a,\cdot)$. The move $T'_{j+1,f}$ changes the letter $j+1$ in this way and the letter $(j+1)-1=j$ in this
+way, and no other letter. As $j\ne j+1$, the two changes do not interfere, also for $n=2$, where $j$ is both neighbours of $j+1$.
+
+\step{1}{27} \textbf{pair} holds.
+\pf Let $a_f$ be the roots of \dref{link-ring} and $N=\tau^{-n}\bigl(C+\tau\sum_f(a_fG_f+\conj{a_f}\adj{G_f})\bigr)$, where
+$\tau^{-1}$ is read as $0$ for $\tau=0$, as in the Lean form of \dref{link-ring}. It is Hermitian, since $\tau$ is real. By $\langle1\rangle25$ and $\langle1\rangle26$
+\[ \sum_jN^{[j]}=\tau^{-n}\Bigl(D'+\tau\sum_j\sum_f\bigl(a_fT'_{j+1,f}+\conj{a_f}\adj{(T'_{j+1,f})}\bigr)\Bigr), \]
+which is the ring of links of $K$ at $\tau$, since $j\mapsto j+1$ is a bijection of $\Zmod n$. Neither the hypothesis $K\ge0$ nor that $K$ commutes with the shift was
+used. By $\langle1\rangle24$ $N=\sum_{\alpha\in X\times X}P_\alpha\otimes Q_\alpha$ with Hermitian $P_\alpha,Q_\alpha$. By $\langle1\rangle25$ and
+\dref{cyclic-pair-energy} the cyclic pair energy of $P$, $Q$ is $\sum_j\sum_\alpha(P_\alpha\otimes Q_\alpha)^{[j]}=\sum_jN^{[j]}$.
+
+\qedstep{1} \pf $\langle1\rangle17$, $\langle1\rangle23$ and $\langle1\rangle27$.
+\end{proof}
+\begin{remark}
+In \textbf{ring} the hypothesis $RK=KR$ is used in $\langle1\rangle21$ only. Without it the ring of links has the root of $k_f$ at every site, where the graph has that of
+$k_h$ with $f=h(\cdot+j)$, and its band need not be $K$. Nothing here makes $K$ local. The operator $\tau^{-n}(D+\tau U)$ itself is not claimed to be nonnegative.
+\end{remark}
