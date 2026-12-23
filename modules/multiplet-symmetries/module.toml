@@ -218,8 +218,7 @@ type = '''(ι : Type) [Fintype ι] [DecidableEq ι] :
       (∀ (g : circleDiffeoGroup) (s : Matrix.SpecialLinearGroup (Fin 2) ℝ),
         (∀ p, g.val p = (s : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) →
           ∃ σ : ℤˣ, ∀ x, R g x = σ • (u s : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
-      ∀ g : circleDiffeoGroup, ∃ Q : lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2,
-        ∀ x i, R g x i = Q (x i)'''
+      ∀ g : circleDiffeoGroup, ∃ Q : lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2, ∀ x i, R g x i = Q (x i)'''
 
 [[input]]
 kind = "module"
@@ -385,15 +384,14 @@ type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [Complete
           ∀ x, j ((A.U (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) : H →L[ℂ] H) x) =
             W (j x)) :
     ∃ U : circleDiffeoGroup → unitary (H →L[ℂ] H),
-      LocalImplementers A.toCircleNet circleDiffeoGroup U ∧ IsProjectivelyContinuous U ∧
-      (∀ (g : circleDiffeoGroup) (I : ProperArc), (∀ p ∈ (I : Set (OnePoint ℝ)), g.val p = p) →
-        (U g : H →L[ℂ] H) ∈ (A.algebras I).commutant) ∧
-      (∀ m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ, ∃ g : circleDiffeoGroup,
-        (∀ p, g.val p = m • p) ∧
-          ∃ z : ℂ, ‖z‖ = 1 ∧ (U g : H →L[ℂ] H) = z • (A.U m : H →L[ℂ] H)) ∧
-      ∀ g, ∃ W : unitary (F →L[ℂ] F),
-        (∀ f, (W : F →L[ℂ] F) * c f = c (R g f) * (W : F →L[ℂ] F)) ∧
-          ∀ x, j ((U g : H →L[ℂ] H) x) = (W : F →L[ℂ] F) (j x)'''
+      (LocalImplementers A.toCircleNet circleDiffeoGroup U ∧ IsProjectivelyContinuous U ∧
+        (∀ (g : circleDiffeoGroup) (I : ProperArc), (∀ p ∈ (I : Set (OnePoint ℝ)), g.val p = p) →
+          (U g : H →L[ℂ] H) ∈ (A.algebras I).commutant) ∧
+        ∀ m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ, ∃ g : circleDiffeoGroup,
+          (∀ p, g.val p = m • p) ∧
+            ∃ z : ℂ, ‖z‖ = 1 ∧ (U g : H →L[ℂ] H) = z • (A.U m : H →L[ℂ] H)) ∧
+      ∀ g, ∃ W : F ≃ₗᵢ[ℂ] F, (∀ f x, W (c f x) = c (R g f) (W x)) ∧
+        ∀ x, j ((U g : H →L[ℂ] H) x) = W (j x)'''
 
 [[input]]
 kind = "module"

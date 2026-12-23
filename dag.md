@@ -401,7 +401,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [mass-functional](modules/mass-functional/module.toml) | The mass functional of a refinement step: its value on the defect, its weighted bound, its response to a deformation and its rank-one cocycles | PR108 | mass-separation | mathlib-cfc-calculus | verified (Lamport review waived) |
 | [multiplet-diffeos](modules/multiplet-diffeos/module.toml) | SL(2,ℝ) and the circle diffeomorphisms act on the one-particle space of several real fermions |  | hilbert-schmidt-absorption, majorana-multiplet, majorana-space-rigidity, spinor-diffeos, spinor-mobius | none | accepted |
 | [multiplet-completely-rational](modules/multiplet-completely-rational/module.toml) | The even part of n real free fermions is a completely rational vacuum net |  | fock-representation-exists, fock-representation-rules, localised-even-covariance, localised-even-duality, localised-even-index, localised-even-net, majorana-heat, majorana-multiplet, multiplet-diffeos, uniform-inverse-completely-rational | none | accepted |
-| [multiplet-symmetries](modules/multiplet-symmetries/module.toml) | Finite groups of orthogonal matrices act on the even net of n real free fermions |  | none | none | open |
+| [multiplet-symmetries](modules/multiplet-symmetries/module.toml) | Finite groups of orthogonal matrices act on the even net of n real free fermions |  | even-algebra-rules, fock-isometry, fock-representation-rules, heat-weight-spaces, localised-even-covariance, localised-even-duality, localised-even-index, localised-even-net, majorana-heat, majorana-multiplet, mobius-diffeo, multiplet-completely-rational, multiplet-diffeos | none | open |
 | [nonintegral-no-tower](modules/nonintegral-no-tower/module.toml) | A non-integral fusion ring has no infinite tower of full-support powers | K3 | fpdim-conjugate, fpdim-unique | mathlib-bounded-algebraic-integers-finite, mathlib-complex-algebraically-closed | verified |
 | [normal-representation-isometry](modules/normal-representation-isometry/module.toml) | A normal representation of all bounded operators contains the identity representation | L94 | none | none | verified |
 | [ordered-eigenbasis](modules/ordered-eigenbasis/module.toml) | The ordered eigenvalues have an orthonormal eigenbasis, are determined by one, and commute with nondecreasing functions | PR95 | bottom-energies | mathlib-selfadjoint-eigenbasis, mathlib-cfc-calculus, mathlib-parseval | verified |
@@ -1952,6 +1952,19 @@ graph BT
   majorana-multiplet --> multiplet-completely-rational
   multiplet-diffeos --> multiplet-completely-rational
   uniform-inverse-completely-rational --> multiplet-completely-rational
+  even-algebra-rules --> multiplet-symmetries
+  fock-isometry --> multiplet-symmetries
+  fock-representation-rules --> multiplet-symmetries
+  heat-weight-spaces --> multiplet-symmetries
+  localised-even-covariance --> multiplet-symmetries
+  localised-even-duality --> multiplet-symmetries
+  localised-even-index --> multiplet-symmetries
+  localised-even-net --> multiplet-symmetries
+  majorana-heat --> multiplet-symmetries
+  majorana-multiplet --> multiplet-symmetries
+  mobius-diffeo --> multiplet-symmetries
+  multiplet-completely-rational --> multiplet-symmetries
+  multiplet-diffeos --> multiplet-symmetries
   fpdim-conjugate --> nonintegral-no-tower
   fpdim-unique --> nonintegral-no-tower
   bottom-energies --> ordered-eigenbasis
