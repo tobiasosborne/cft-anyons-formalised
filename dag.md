@@ -327,7 +327,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [lieb-robinson](modules/lieb-robinson/module.toml) | The Lieb-Robinson bound and the local approximation of the dynamics | L83 | none | mathlib-exp-series-calculus | accepted |
 | [weak-limit-selection](modules/weak-limit-selection/module.toml) | A subsequence along which every weak limit point is a limit | L83 | heat-separability | none | accepted |
 | [lattice-limit-net](modules/lattice-limit-net/module.toml) | From a lattice model to a net | L83 | collar-representatives, heat-selection, lieb-robinson, output-words, weak-limit-selection | none | open |
-| [lattice-limit-duality](modules/lattice-limit-duality/module.toml) | Duality of the limit net at almost every level | L83 | lattice-limit-net, recoverable-commutant | none | open |
+| [lattice-limit-duality](modules/lattice-limit-duality/module.toml) | Duality of the limit net at almost every level | L83 | heat-separability, lattice-limit-net, recoverable-commutant | none | open |
 | [low-band-heat](modules/low-band-heat/module.toml) | Heat and time evolution of a perturbed gapped system converge to those of the compressed perturbation (L8 (4)) | L8 | effective-heat, low-band-angles, low-band-compression, spectral-gap | none | verified (Lamport review waived) |
 | [majorana-one-particle](modules/majorana-one-particle/module.toml) | The localised one-particle vectors of the real fermion are standard subspaces with duality |  | arc-projection-rules, arc-uniqueness | mathlib-fourier-l2-basis, mathlib-addcircle-haar-volume | verified |
 | [spinor-mobius](modules/spinor-mobius/module.toml) | SL(2,R) acts by unitaries on the one-particle space of the real fermion |  | majorana-one-particle | mathlib-fourier-l2-basis, mathlib-addcircle-haar-volume, mathlib-change-of-variables-real-line, mathlib-addcircle-ioc, mathlib-complex-log | verified |
@@ -1569,6 +1569,7 @@ graph BT
   lieb-robinson --> lattice-limit-net
   output-words --> lattice-limit-net
   weak-limit-selection --> lattice-limit-net
+  heat-separability --> lattice-limit-duality
   lattice-limit-net --> lattice-limit-duality
   recoverable-commutant --> lattice-limit-duality
   effective-heat --> low-band-heat
