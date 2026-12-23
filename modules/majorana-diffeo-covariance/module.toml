@@ -1,0 +1,111 @@
+id = "majorana-diffeo-covariance"
+title = "The even part of the real free fermion is a diffeomorphism covariant net"
+kind = "theorem"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "f5455b5a46360259d414feca298ae21e3c1300fbeb4f3e61f12311f8a4d6d56e"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MajoranaDiffeoCovariance"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 70173b76"
+notes = '''No upstream row. Part of the task majorana-diffeo-covariance (modules/majorana-diffeo-covariance/plan.md, advisor, 2026-12-23). It repairs finding 1 of audits/2026-12-22-fermion-example.md. The hypothesis on U is the last clause of majorana-even-net.net. The conclusion for one net with all other properties is in majorana-completely-rational.net.
+We do not compare the net with a Virasoro net. No central charge is computed.'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "diffeomorphism-covariant-net"
+
+[[input]]
+kind = "module"
+name = "implementers"
+ref = "majorana-implementers.exists"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
+    ∃ U : circleDiffeoGroup → unitary (H →L[ℂ] H),
+      LocalImplementers A circleDiffeoGroup U ∧ IsProjectivelyContinuous U ∧
+      ∀ (g : circleDiffeoGroup) (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ),
+        (∀ p, g.val p = m • p) →
+          ∃ (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F) (z : ℂ),
+            (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+              r x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) ∧
+            W Ω = Ω ∧ (∀ f, W * c f = c (r f) * W) ∧ ‖z‖ = 1 ∧
+            ∀ x, j ((U g : H →L[ℂ] H) x) = z • W (j x)'''
+
+[[input]]
+kind = "module"
+name = "mem"
+ref = "mobius-diffeo.mem"
+type = '''(m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) :
+    ∃ g : circleDiffeoGroup, ∀ p, g.val p = m • p'''
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "module"
+name = "fixed"
+ref = "fixed-arc-implementers.commutant"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) {G : Subgroup (OnePoint ℝ ≃ₜ OnePoint ℝ)} {U : G → unitary (H →L[ℂ] H)}
+    (hU : LocalImplementers A.toCircleNet G U) (g : G) (I : ProperArc)
+    (hg : ∀ p ∈ (I : Set (OnePoint ℝ)), g.val p = p) :
+    (U g : H →L[ℂ] H) ∈ (A.algebras I).commutant'''
+
+[[output]]
+name = "covariant"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : LocalMobiusNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    (hU : ∀ (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ)
+      (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+      (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+        r x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
+      W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
+        ∀ x, j ((A.U m : H →L[ℂ] H) x) = W (j x)) : A.IsDiffeomorphismCovariant'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net}, with representation $U$, such that $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}. Suppose that $jU(m)=Wj$ whenever $m\in\NetMobius$ \dref{net-mobius-group}, $r\in\BH{\ell^2(\NN)}$ and $W\in\BH{F}$ satisfy $W\Omega=\Omega$, $Wc(f)=c(rf)W$ for all $f\in\ell^2(\NN)$, and $rx\in\MajSp{mS}$ if and only if $x\in\MajSp{S}$, for every set $S$ of points of the circle and every $x$ \dref{net-mobius-action}. Then $A$ is diffeomorphism covariant \dref{diffeomorphism-covariant-net}.'''
+lean = "CftAnyons.isDiffeomorphismCovariant_of_algebras_eq"

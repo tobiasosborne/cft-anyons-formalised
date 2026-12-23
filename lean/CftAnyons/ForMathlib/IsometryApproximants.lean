@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-import CftAnyons.ForMathlib.KaplanskyDensity.SelfAdjoint
+import CftAnyons.ForMathlib.KaplanskyDensity
 import CftAnyons.ForMathlib.SeqMemTendsto
 import CftAnyons.ForMathlib.StrongConvergenceSpan
 
