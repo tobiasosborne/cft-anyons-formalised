@@ -23,7 +23,8 @@ Rules for all strands.
   pace is no limit. Read `python3 scripts/pace.py` before a dispatch and look at the used share only. Up to 90 per cent of the
   week: go on. From 90: finish what runs, start only short work. From 97: no new worker, land and push what is complete, stop.
   `pace.py` reads a cache that can be hours old: mind its "checked … ago". The advisor reads the live number and writes to all orchestrators at 90 and at 97.
-  The advisor tells Tobias at 85, since only Tobias can use the reset. All subagents are Claude Opus 5.6, high or xhigh; Sol may review.
+  The advisor tells Tobias at 85, since only Tobias can use the reset. All subagents are Claude Opus 5.6, high or xhigh.
+  On 2026-12-23 Tobias wants the quota used up the same day and allows Opus 5.6 only, also for reviews. The thresholds 85, 90 and 97 stay.
 - **Crashes.** The machine went down on 2026-12-22. Every worker commits on its branch at least every half hour, also unfinished
   work with a message that says so, and the orchestrator pushes the branch when a worker reports.
 - A tranche ends when its modules are `verified` or `rejected`, or when nothing can proceed.
@@ -487,7 +488,12 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
     lower bound and word limit (Lean: *arcs*), ring heat and lattice limit (*star*), assembly (*sectors*).
   - The old worktree of `t3/add-roadmap-dashboard-sections` is removed; main has had both views since 239fec52.
 
-**Resume here. Work stopped on 2026-12-22 at 22:28 (Tobias).** The machine was shut down during the last merges; they ran again on the morning
+**2026-12-23, 09:00: work goes on (Tobias), `sector-clock-chart` first.** *site* has the chart, *arcs* the lower bound and the word limit, *star* the
+time width, ring heat and lattice limit, *sectors* the assembly of T and its application to the fermion, *fock* `majorana-diffeo-covariance`, *law* a study
+of the next goals (`audits/2026-12-23-next-goals.md`). An independent audit of the statement of T runs (`audits/2026-12-23-theorem-t-statement.md`).
+09:20: six more goals run, with rulings in `briefs/goals-2026-12-23.md`: *law* the headline theorem for conformal nets in the usual definition, *limit* L83, *star* the critical Ising ring, *multiplet* n real fermions, *sectors* V2, *index* the index and the number of sectors.
+
+**State from which it goes on. Work stopped on 2026-12-22 at 22:28 (Tobias).** The machine was shut down during the last merges; they ran again on the morning
 of 2026-12-23 and nothing was lost. No worker runs. The branches below have no worktree; `scripts/regmerge.sh` needs one.
 
 - **Verified in the last merges:** `sector-tower-vacuum`, `sector-interval-algebras` (tranche J complete), `sector-clock-form`, `sector-schedule`,
@@ -525,6 +531,12 @@ Threads of this wave, for `t3_thread_send`:
 | hypotheses | `thread:delegated-task:command%3Amcp%3Aec8ccef1-41a4-4777-99f2-c5c07545ad30%3Adelegate-task%3A326f346b-b2a9-4dac-812b-de8302675452` |
 | examples | `thread:delegated-task:command%3Amcp%3Aec8ccef1-41a4-4777-99f2-c5c07545ad30%3Adelegate-task%3A822488ef-12be-4ab0-a81b-744f2fa4dd01` |
 | site | `thread:delegated-task:command%3Amcp%3Aec8ccef1-41a4-4777-99f2-c5c07545ad30%3Adelegate-task%3A734e3441-719a-4f63-ba82-fef1effdde83` |
+| fock (diffeomorphism covariance) | `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3A65a18b55-d8b1-49d1-9b50-b5888e67b881` |
+| arcs (lower bound, word limit) | `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3A0b328ff6-b549-43a2-90a5-64826a619df3` |
+| sectors (T, V2) | `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3A58091425-9147-49ca-90cd-58f9eb27efdc` |
+| limit (L83) | `thread:delegated-task:command%3Amcp%3A1c743f82-9655-488e-82b3-ef34470f7434%3Adelegate-task%3A3711b139-0852-4b0b-b56d-8b0ce4048acf` |
+| index | `thread:delegated-task:command%3Amcp%3A1c743f82-9655-488e-82b3-ef34470f7434%3Adelegate-task%3A80c35efa-f725-44a4-9b12-73496ce664a9` |
+| multiplet (n fermions) | `thread:delegated-task:command%3Amcp%3A1c743f82-9655-488e-82b3-ef34470f7434%3Adelegate-task%3A963368ca-e126-4b20-b706-034d3c931d5a` |
 | advisor | `12bb77be-a4a5-4b34-a58a-3529dd76d020` |
 
 12:10: work stopped (Tobias), everything in flight landed.

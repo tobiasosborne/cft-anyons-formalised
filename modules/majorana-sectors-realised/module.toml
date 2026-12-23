@@ -1,0 +1,327 @@
+id = "majorana-sectors-realised"
+title = "The vacuum and the odd part of the real free fermion on one lattice model"
+kind = "theorem"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "1732f8ae1fffcf0a6c09b750bef643a162176e5261f85ff42842aef24564bef4"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fusion.MajoranaSectorsRealised"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (xhigh)"
+notes = '''The application of uniform-inverse-sectors to one net (briefs/l68.md §9, ruling 5; asked for by the advisor on 2026-12-22, statement approved on 2026-12-23). No upstream row. It shows that the hypotheses of the headline hold together for a completely rational net with a sector that is not a shifted vacuum.
+Checked in Lean on 2026-12-23 against the real outputs of all inputs; only uniform-inverse-sectors.chiral stood on a placeholder for sector-lattice-limit.limit. The stronger inputs majorana-odd-sector.sector and majorana-completely-rational.net are used in place of two_sectors, so that the statement says that π is the action on the odd part and which heat it has.
+z is one of the four simple punctures of this category; the three others have inverse twist 1. The net has a further sector, of spin 1/16, that has no puncture here. Both facts are literature, not proved in the library and not used. So nobody may read the theorem as an instance of "sectors that realise Z(𝒞)".
+Review by Claude Opus 5.6 (xhigh): ACCEPT with four minor findings and a nit. Entered: R(x) = stripUnitary X₀ (2πx) in both outputs (without it the output also holds for a vacuum at twice the speed of the odd part), jω = Ω, and the paragraph on what is not claimed. The reviewer checked in Lean that (d) holds at z for the vacuum with energies shifted by 1/2 too. This example does not test the sign between spin and twist, nor whether a puncture carries the label of a sector or its dual, since both punctures are their own dual and the phases ±πi agree.
+The sentence for outside use and the list of words not to be used are in the notes of uniform-inverse-sectors and hold here too, with "completely rational chiral net" replaced by "the even part of the real free fermion". In particular not: "all sectors of the free fermion", "the Ising chain", "a conformal net".
+We say "the even part" and "the odd part of the real free fermion". We do not call the net a conformal net and do not compare it with a Virasoro net.'''
+
+[[input]]
+kind = "module"
+name = "site"
+ref = "charged-letters.exists_site"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    ∃ s : Center.UnitSite C, s.power = 1 ∧ IsGeneratingSite s.obj.1'''
+
+[[input]]
+kind = "module"
+name = "chiral"
+ref = "uniform-inverse-sectors.chiral"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) (hu : IsGeneratingSite u.unitaryObj.obj.1) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : LocalMobiusNet H) (X₀ : H →L[ℂ] H),
+        let Rot : ℝ → unitary (H →L[ℂ] H) := fun x ↦ A.U (mobiusRot (2 * Real.pi * x))
+        IsCompletelyRationalVacuumNet A.toCircleNet Rot X₀ →
+        ∀ {ι : Type*} [Fintype ι] (S : ι → SectorData H) (ζ : ι → Puncture C),
+        (∀ s, (S s).IsSectorOf A.toCircleNet Rot) →
+        (∀ o x, ((SectorData.withVacuum Rot X₀ S o).U x : _ →L[ℂ] _) =
+          stripUnitary (SectorData.withVacuum Rot X₀ S o).X (2 * Real.pi * x)) →
+        IsTwistMatching (fun o : Option ι ↦ o.elim Puncture.unit ζ)
+          (fun o ↦ (SectorData.withVacuum Rot X₀ S o).spin) →
+        SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet Rot X₀ S ζ'''
+
+[[input]]
+kind = "module"
+name = "puncture"
+ref = "graded-minus-one-puncture.puncture"
+type = ''': ∃ z : Puncture (GradedHilb ℤˣ), z.obj.obj.1 = GradedHilb.point (-1) ∧
+      (∀ f : z.obj.obj ⟶ z.obj.obj, ∃ a : ℂ, f.f = a • 𝟙 z.obj.obj.1) ∧ 𝟙 z.obj.obj.1 ≠ 0 ∧
+      inverseTwist z.obj.obj z.dual = -𝟙 z.obj.obj.1'''
+
+[[input]]
+kind = "module"
+name = "matching"
+ref = "minus-one-matching.matching"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {z : Puncture C} (hz : ∀ f : z.obj.obj ⟶ z.obj.obj, ∃ a : ℂ, f.f = a • 𝟙 z.obj.obj.1)
+    (h0 : 𝟙 z.obj.obj.1 ≠ 0) (ht : inverseTwist z.obj.obj z.dual = -𝟙 z.obj.obj.1) :
+    IsTwistMatching (fun s : Option Unit ↦ s.elim Puncture.unit fun _ ↦ z)
+      (fun s ↦ s.elim 0 fun _ ↦ 1 / 2)'''
+
+[[input]]
+kind = "module"
+name = "net"
+ref = "majorana-completely-rational.net"
+type = '''{F H : Type u} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) :
+    ∃ (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      j A.vacuum = Ω ∧
+      (∀ (θ : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+        (∀ n : ℕ, r (lp.single 2 n 1) =
+          Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1) →
+        W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
+          ∀ x, j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) = W (j x)) ∧
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
+      ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t'''
+
+[[input]]
+kind = "module"
+name = "sector"
+ref = "majorana-odd-sector.sector"
+type = '''{F H K : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ)
+    {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    {R : ℝ → unitary (H →L[ℂ] H)}
+    (hR : ∀ (x : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+      (∀ n : ℕ, r (lp.single 2 n 1) =
+        Complex.exp ((n + 1 / 2) * (2 * Real.pi * x) * Complex.I) • lp.single 2 n 1) →
+      W Ω = Ω → (∀ f, W * c f = c (r f) * W) → ∀ ξ, j ((R x : H →L[ℂ] H) ξ) = W (j ξ)) :
+    ∃ (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (U : ℝ → unitary (K →L[ℂ] K)) (X : K →L[ℂ] K)
+      (b : HilbertBasis {S : Finset ℕ // ¬ Even S.card} ℂ K),
+      A.IsCovariantSector R π U X (1 / 2) ∧
+      (∀ x : ℝ, (U x : K →L[ℂ] K) = stripUnitary X (2 * Real.pi * x)) ∧
+      (∀ S, X (b S) = (Real.exp (-∑ n ∈ S.1, ((n : ℝ) + 1 / 2)) : ℂ) • b S) ∧
+      ∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+        ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x,
+          j₁ (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) x) =
+            c f (c g (j₁ x))'''
+
+[[input]]
+kind = "module"
+name = "intertwiner"
+ref = "majorana-odd-sector.intertwiner"
+type = '''{F H K : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ)
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (hπ : ∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+        ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x,
+          j₁ (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) x) =
+            c f (c g (j₁ x)))
+    {T : K →L[ℂ] H} (hT : ∀ I : ProperArc, ∀ a ∈ evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))),
+      T ∘L π I a = a ∘L T) : T = 0'''
+
+[[input]]
+kind = "module"
+name = "fock"
+ref = "fock-representation-exists.exists"
+type = '''(h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [CompleteSpace h] : ∃ (F : Type u) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℂ F)
+      (_ : CompleteSpace F) (c : h →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F), IsFockRep c Ω'''
+
+[[input]]
+kind = "module"
+name = "even_part"
+ref = "fock-representation-rules.even_part"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] {F : Type u}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] {c : h →ₗ[ℝ] (F →L[ℂ] F)}
+    {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j'''
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-vacuum-net"
+
+[[input]]
+kind = "definition"
+ref = "covariant-sector"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "generating-site"
+
+[[input]]
+kind = "definition"
+ref = "graded-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "graded-point"
+
+[[input]]
+kind = "definition"
+ref = "inverse-twist"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "sector-data"
+
+[[input]]
+kind = "definition"
+ref = "sector-of-net"
+
+[[input]]
+kind = "definition"
+ref = "sectors-realised"
+
+[[input]]
+kind = "definition"
+ref = "sectors-with-vacuum"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "twist-matching"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-site-object"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[output]]
+name = "realised"
+statement = '''Let $\cat$ be the category of finite-dimensional Hilbert spaces graded by the group $\{1,-1\}$ (\dref{graded-hilbert-space}). There are a unit site $u$ of $\cat$ of power $1$ (\dref{unit-site}, \dref{unit-site-object}) whose object $Y$ is a generating site (\dref{generating-site}), an object $D'$ of the unitary centre and a standard solution (\dref{standard-solution}) of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), and a puncture $z$ of $\cat$ (\dref{standard-puncture}) whose underlying object is the line of degree $-1$ (\dref{graded-point}) and whose inverse twist is $-1$ (\dref{inverse-twist}), such that the following holds.
+
+Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ (\dref{fock-representation}), $j\colon H\to F$ an even part (\dref{fock-even-part}) and $j_1\colon K\to F$ a linear isometry of a complex Hilbert space $K$ onto the orthogonal complement of $j(H)$. There are a M\"obius covariant net $A$ on $H$ (\dref{local-mobius-net}), $X_0\in\BH{H}$, maps $\pi_I\colon\BH{H}\to\BH{K}$ for all proper arcs $I$ (\dref{proper-circle-arc}), unitaries $U(x)$, $x\in\RR$, on $K$ (\dref{unitary}), $X\in\BH{K}$ and a Hilbert basis $(b_S)$ of $K$, indexed by the finite subsets $S$ of $\NN$ with an odd number of elements, such that, with $R(x)$ the rotation of $A$ by $x$ turns (\dref{net-mobius-rotation}):
+
+(a) $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ (\dref{even-algebra}, \dref{majorana-space}), $j$ maps the vacuum of $A$ to $\Omega$, the underlying net of $A$ (\dref{local-mobius-net-to-circle-net}) with $R$ and $X_0$ is a completely rational vacuum net (\dref{completely-rational-vacuum-net}), and $R(x)=\Ug{X_0}{2\pi x}$ for every $x\in\RR$ (\dref{strip-unitary});
+
+(b) $\pi$ is the action on the odd part, $j_1\pi_I(\adj{j}c(f)c(g)j)=c(f)c(g)j_1$ for every proper arc $I$ and all $f,g\in\MajSp{I}$, and $X$ is the heat of its energies, $Xb_S=\ee^{-\sum_{n\in S}(n+\frac12)}b_S$ for every $S$ and $U(x)=\Ug{X}{2\pi x}$ for every $x\in\RR$ (\dref{strip-unitary});
+
+(c) $(\pi,U,X)$ is an irreducible covariant sector of $A$ and $R$ of spin $\frac12$ (\dref{covariant-sector}), and if $T\colon K\to H$ is a bounded operator with $T\pi_I(a)=aT$ for every proper arc $I$ and every $a\in A(I)$, then $T=0$;
+
+(d) the list with the one member $(K,\pi,U,X,\frac12)$ (\dref{sector-data}), together with the vacuum of $A$, is lattice realised at $z$ on $Y$ (\dref{sectors-realised}): for every bound $\ell<1$ on the length of the arcs there is one lattice model for both, with the vacuum representation at the unit puncture and the odd part at $z$.
+
+The site, $D'$, the solution and $z$ are chosen before the Fock representation. Not claimed: nothing is said on fusion and braiding, in particular not that the odd part times itself is the vacuum, and the field $c(f)$, which exchanges the two parts, is not said to be a limit of lattice operators. The list is not complete: from the literature, which is not used here, $A$ has a further sector of spin $\frac1{16}$, and no simple puncture of $\cat$ has its twist, so this is no realisation of $Z(\cat)$ by the sectors of $A$. The puncture $z$ is a label that is matched by the twist alone: (d) holds at the same $z$ for the vacuum with its energies shifted by $\frac12$, and only (b) and (c) say that the sector is the odd part. At the two other simple punctures only the lower bound of the Hamiltonians is said. The energies of the two representations are put into the Hamiltonians as programs and are not derived from $\cat$; one term contains the whole matrix of the truncated energies, and the couplings grow with the number of blocks. No relation to a known spin chain, in particular to the Ising chain, is claimed. Everything that uniform-inverse-sectors.chiral does not claim is not claimed here either.'''
+type = ''':
+    ∃ (u : UnitSite (GradedHilb ℤˣ)) (D' : (Center.isUnitary (GradedHilb ℤˣ)).FullSubcategory)
+      (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1) (_ : @IsStandard _ _ _ _ _ _ P)
+      (z : Puncture (GradedHilb ℤˣ)),
+      u.power = 1 ∧ IsGeneratingSite u.unitaryObj.obj.1 ∧ IsCentralPairing u.unitaryObj D' ∧
+      z.obj.obj.1 = GradedHilb.point (-1) ∧ inverseTwist z.obj.obj z.dual = -𝟙 z.obj.obj.1 ∧
+      ∀ {F H K : Type w} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+        [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+        {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}, IsFockRep c Ω →
+        ∀ {j : H →ₗᵢ[ℂ] F}, IsEvenPart c Ω j → ∀ {j₁ : K →ₗᵢ[ℂ] F},
+        LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ →
+        ∃ (A : LocalMobiusNet H) (X₀ : H →L[ℂ] H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
+          (U : ℝ → unitary (K →L[ℂ] K)) (X : K →L[ℂ] K)
+          (b : HilbertBasis {S : Finset ℕ // ¬ Even S.card} ℂ K),
+          let Rot : ℝ → unitary (H →L[ℂ] H) := fun x ↦ A.U (mobiusRot (2 * Real.pi * x))
+          (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+          j A.vacuum = Ω ∧ IsCompletelyRationalVacuumNet A.toCircleNet Rot X₀ ∧
+          (∀ x : ℝ, (Rot x : H →L[ℂ] H) = stripUnitary X₀ (2 * Real.pi * x)) ∧
+          (∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+            ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x,
+              j₁ (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap)
+                x) = c f (c g (j₁ x))) ∧
+          (∀ S, X (b S) = (Real.exp (-∑ n ∈ S.1, ((n : ℝ) + 1 / 2)) : ℂ) • b S) ∧
+          (∀ x : ℝ, (U x : K →L[ℂ] K) = stripUnitary X (2 * Real.pi * x)) ∧
+          A.toCircleNet.IsCovariantSector Rot π U X (1 / 2) ∧
+          (∀ T : K →L[ℂ] H, (∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L π I a = a ∘L T) → T = 0) ∧
+          SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet Rot X₀
+            (fun _ : Unit ↦ ⟨K, π, U, X, 1 / 2⟩) (fun _ ↦ z)'''
+lean = "CategoryTheory.Center.exists_sectorsRealised_majorana"
+
+[[output]]
+name = "example"
+statement = '''There are a complex Hilbert space $H$, a M\"obius covariant net $A$ on $H$ (\dref{local-mobius-net}), $X_0\in\BH{H}$ and data $S=(K,\pi,U,X,\frac12)$ of a sector (\dref{sector-data}) such that, with $R(x)$ the rotation of $A$ by $x$ turns (\dref{net-mobius-rotation}), the underlying net of $A$ (\dref{local-mobius-net-to-circle-net}) with $R$ and $X_0$ is a completely rational vacuum net (\dref{completely-rational-vacuum-net}), $R(x)=\Ug{X_0}{2\pi x}$ for every $x\in\RR$, $S$ is a sector of it (\dref{sector-of-net}) with $U(x)=\Ug{X}{2\pi x}$ for every $x\in\RR$ (\dref{strip-unitary}), and no bounded operator $T\colon K\to H$ except $0$ satisfies $T\pi_I(a)=aT$ for every proper arc $I$ (\dref{proper-circle-arc}) and every $a\in A(I)$; and for the graded Hilbert spaces $\cat$ of the group $\{1,-1\}$ (\dref{graded-hilbert-space}) there are a unit site (\dref{unit-site}, \dref{unit-site-object}) whose object $Y$ is a generating site (\dref{generating-site}), an object $D'$ of the unitary centre, a standard solution (\dref{standard-solution}) of $Y$ with its underlying object which is a solution in the centre (\dref{central-solution}), and a puncture $z$ (\dref{standard-puncture}) such that the list with the one member $S$, together with the vacuum of $A$, is lattice realised at $z$ on $Y$ (\dref{sectors-realised}), by one lattice model for every bound $\ell<1$. There is no hypothesis.'''
+type = ''':
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (A : LocalMobiusNet H) (X₀ : H →L[ℂ] H) (S : SectorData H)
+      (u : UnitSite (GradedHilb ℤˣ)) (D' : (Center.isUnitary (GradedHilb ℤˣ)).FullSubcategory)
+      (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1) (_ : @IsStandard _ _ _ _ _ _ P)
+      (z : Puncture (GradedHilb ℤˣ)),
+      let Rot : ℝ → unitary (H →L[ℂ] H) := fun x ↦ A.U (mobiusRot (2 * Real.pi * x))
+      IsCompletelyRationalVacuumNet A.toCircleNet Rot X₀ ∧
+      (∀ x : ℝ, (Rot x : H →L[ℂ] H) = stripUnitary X₀ (2 * Real.pi * x)) ∧
+      S.IsSectorOf A.toCircleNet Rot ∧ S.spin = 1 / 2 ∧
+      (∀ x : ℝ, (S.U x : S.K →L[ℂ] S.K) = stripUnitary S.X (2 * Real.pi * x)) ∧
+      (∀ T : S.K →L[ℂ] H, (∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L S.π I a = a ∘L T) → T = 0) ∧
+      IsGeneratingSite u.unitaryObj.obj.1 ∧ IsCentralPairing u.unitaryObj D' ∧
+      SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet Rot X₀
+        (fun _ : Unit ↦ S) (fun _ ↦ z)'''
+lean = "CategoryTheory.Center.exists_sectorsRealised_example"
