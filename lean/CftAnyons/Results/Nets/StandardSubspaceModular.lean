@@ -42,7 +42,8 @@ private theorem exists_antilinearPart (K : ClosedSubmodule ℝ H) :
     { toFun := fun x ↦ (2⁻¹ : ℝ) • (P x + I • P (I • x))
       map_add' := fun x y ↦ by simp only [smul_add, map_add]; module
       map_smul' := fun c x ↦ by
-        simp only [hc, smul_add, map_add, map_smul, hIc, hI, map_neg, smul_neg, conj_re, conj_im]
+        simp only [hc c, hc (starRingEnd ℂ c), smul_add, map_add, map_smul, hIc, hI, map_neg,
+          smul_neg, conj_re, conj_im]
         module
       cont := by fun_prop }
   have hX (x : H) : realProjLinearPart K x = (2⁻¹ : ℝ) • (P x - I • P (I • x)) := rfl
@@ -147,7 +148,7 @@ theorem modularUnitary_add (s t : ℝ) :
     (realProjLinearPart_injective K)).2
   simp only [modularUnitary]
   rw [neg_add, hV, hU, mul_assoc, mul_assoc, ← mul_assoc _ _ (stripUnitary _ t),
-    (commute_stripUnitary_stripUnitary K s (-t)).eq, mul_assoc]
+    ← (commute_stripUnitary_stripUnitary K s (-t)).eq, mul_assoc]
 
 /-- A unitary carries modular unitaries to modular unitaries.
 `module: standard-subspace-modular.conj` -/
@@ -269,6 +270,45 @@ private theorem cfc_logitPower_apply_mem_symplComp (t : ℝ) {x : H}
   rw [starProjection_symplComp_apply, hP, map_smul, map_smulₛₗ, hBq, conj_I, neg_smul,
     add_neg_cancel, smul_zero, add_zero]
 
+/-- The operator `(X (1 - X))²` commutes with the real projection. -/
+private theorem starProjection_sq_apply (u : H) :
+    K.toClosedSubmodule.toSubmodule.starProjection
+        (((realProjLinearPart K.toClosedSubmodule *
+          (1 - realProjLinearPart K.toClosedSubmodule)) ^ 2 : H →L[ℂ] H) u) =
+      ((realProjLinearPart K.toClosedSubmodule *
+        (1 - realProjLinearPart K.toClosedSubmodule)) ^ 2 : H →L[ℂ] H)
+          (K.toClosedSubmodule.toSubmodule.starProjection u) := by
+  obtain ⟨B, hP, hBX, -⟩ := exists_antilinearPart K.toClosedSubmodule
+  set X := realProjLinearPart K.toClosedSubmodule
+  have h (u : H) : K.toClosedSubmodule.toSubmodule.starProjection ((X * (1 - X)) u) =
+      (X * (1 - X)) (K.toClosedSubmodule.toSubmodule.starProjection u) := by
+    simp only [hP, mul_apply_eq_comp, sub_apply, one_apply_eq_self, map_add, map_sub, hBX]
+    abel
+  rw [sq]
+  exact (h _).trans (congrArg _ (h u))
+
+/-- The values of `(X (1 - X))²` on `K` are dense in `K`. -/
+private theorem mem_closure_sq_image {x : H} (hx : x ∈ K.toClosedSubmodule) :
+    x ∈ closure (((realProjLinearPart K.toClosedSubmodule *
+      (1 - realProjLinearPart K.toClosedSubmodule)) ^ 2 : H →L[ℂ] H) '' K.toClosedSubmodule) := by
+  have hi := realProjLinearPart_injective K
+  have hi' := one_sub_realProjLinearPart_injective K
+  have hX : IsSelfAdjoint (realProjLinearPart K.toClosedSubmodule) :=
+    .of_nonneg (realProjLinearPart_nonneg _)
+  have hT := starProjection_sq_apply K
+  set X := realProjLinearPart K.toClosedSubmodule
+  have hc : Commute X (1 - X) := (Commute.one_right X).sub_right (.refl X)
+  have hs : IsSelfAdjoint ((X * (1 - X)) ^ 2) :=
+    ((IsSelfAdjoint.commute_iff hX (.sub (.one _) hX)).mp hc).pow 2
+  have hinj : Function.Injective ((X * (1 - X)) ^ 2 : H →L[ℂ] H) := by
+    rw [sq]
+    exact (hi.comp hi').comp (hi.comp hi')
+  rw [← Submodule.starProjection_eq_self_iff.mpr hx]
+  refine map_mem_closure (ContinuousLinearMap.continuous _)
+    (hs.denseRange_of_injective hinj x) ?_
+  rintro _ ⟨u, rfl⟩
+  exact ⟨_, Submodule.starProjection_apply_mem _ u, (hT u).symm⟩
+
 /-- The vectors of `K` whose modular orbit continues to the strip `0 ≤ Im z ≤ 1 / 2`, with values
 in the symplectic complement on the upper line, are dense in `K`.
 `module: standard-subspace-modular.strip` -/
@@ -280,46 +320,27 @@ theorem mem_closure_modular_strip {x : H} (hx : x ∈ K.toClosedSubmodule) :
       ∀ t : ℝ, g (t + I / 2) ∈ K.symplComp.toClosedSubmodule} := by
   have h0 := realProjLinearPart_nonneg K.toClosedSubmodule
   have h1 := realProjLinearPart_le_one K.toClosedSubmodule
-  have hi := realProjLinearPart_injective K
-  have hi' := one_sub_realProjLinearPart_injective K
-  obtain ⟨B, hP, hBX, -⟩ := exists_antilinearPart K.toClosedSubmodule
-  set X := realProjLinearPart K.toClosedSubmodule with hXdef
-  have hX : IsSelfAdjoint X := .of_nonneg h0
-  have hc : Commute X (1 - X) := (Commute.one_right X).sub_right (.refl X)
-  have hs : IsSelfAdjoint ((X * (1 - X)) ^ 2) :=
-    ((IsSelfAdjoint.commute_iff hX (.sub (.one _) hX)).mp hc).pow 2
-  have hinj : Function.Injective ((X * (1 - X)) ^ 2 : H →L[ℂ] H) := by
-    rw [sq]
-    exact (hi.comp hi').comp (hi.comp hi')
-  -- `(X (1 - X))²` commutes with the real projection, so its values on `K` are dense in `K`.
-  have hPT (u : H) : K.toClosedSubmodule.toSubmodule.starProjection ((X * (1 - X)) u) =
-      (X * (1 - X)) (K.toClosedSubmodule.toSubmodule.starProjection u) := by
-    simp only [hP, mul_apply_eq_comp, sub_apply, one_apply_eq_self, map_add, map_sub, hBX]
-    abel
-  have hPT2 (u : H) : K.toClosedSubmodule.toSubmodule.starProjection (((X * (1 - X)) ^ 2) u) =
-      ((X * (1 - X)) ^ 2) (K.toClosedSubmodule.toSubmodule.starProjection u) := by
-    rw [sq, mul_apply_eq_comp, hPT, hPT, mul_apply_eq_comp]
-  rw [← Submodule.starProjection_eq_self_iff.mpr hx]
-  refine map_mem_closure (ContinuousLinearMap.continuous _)
-    (hs.denseRange_of_injective hinj x) ?_
-  rintro _ ⟨u, rfl⟩
-  rw [hPT2]
-  set y := K.toClosedSubmodule.toSubmodule.starProjection u with hy
-  have hyK : y ∈ K.toClosedSubmodule := Submodule.starProjection_apply_mem _ u
+  set X := realProjLinearPart K.toClosedSubmodule with hX
+  refine closure_mono ?_ (mem_closure_sq_image K hx)
+  rintro _ ⟨y, hy, rfl⟩
   have hstrip : closure (im ⁻¹' Set.Ioo 0 (1 / 2)) ⊆ {z : ℂ | |z.im| < 2} := by
     refine (closure_minimal (Set.preimage_mono Set.Ioo_subset_Icc_self)
-      (isClosed_Icc.preimage continuous_im)).trans fun z hz ↦ ?_
-    exact abs_lt.mpr ⟨by linarith [hz.1], by linarith [hz.2]⟩
-  refine ⟨?_, fun z ↦ cfc κ[z] X y, ?_, ⟨‖y‖, fun z hz ↦ ?_⟩, fun t ↦ ?_,
-    fun t ↦ cfc_logitPower_apply_mem_symplComp K t hyK⟩
-  · rw [← hPT2]
-    exact Submodule.starProjection_apply_mem _ _
+      (isClosed_Icc.preimage continuous_im)).trans fun z ⟨hz0, hz1⟩ ↦ ?_
+    change |z.im| < 2
+    exact abs_lt.mpr ⟨by linarith, by linarith⟩
+  refine ⟨?_, fun z ↦ cfc κ[z] X y, ?_,
+    ⟨‖y‖, fun z ⟨hz0, hz1⟩ ↦ ?_⟩, fun t ↦ ?_,
+    fun t ↦ cfc_logitPower_apply_mem_symplComp K t hy⟩
+  · refine Submodule.starProjection_eq_self_iff.mp ?_
+    rw [starProjection_sq_apply, Submodule.starProjection_eq_self_iff.mpr hy]
   · exact (((differentiableOn_cfc_logitPower h0 h1).mono hstrip).clm_apply
       (differentiableOn_const y)).diffContOnCl
-  · have hz' : |z.im| ≤ 2 := abs_le.mpr ⟨by linarith [hz.1], by linarith [hz.2]⟩
-    simpa only [one_mul] using (cfc κ[z] X).le_of_opNorm_le (norm_cfc_logitPower_le_one h0 h1 hz') y
+  · have hz : |z.im| ≤ 2 := abs_le.mpr ⟨by linarith, by linarith⟩
+    simpa only [one_mul] using
+      (cfc κ[z] X).le_of_opNorm_le (norm_cfc_logitPower_le_one h0 h1 hz) y
   · change cfc κ[(t : ℂ)] X y = _
-    rw [cfc_logitPower_eq_stripUnitary_mul hX.isStarNormal, modularUnitary, neg_neg]
+    rw [cfc_logitPower_eq_stripUnitary_mul (IsSelfAdjoint.of_nonneg h0).isStarNormal,
+      modularUnitary, neg_neg, ← hX]
     rfl
 
 end CftAnyons

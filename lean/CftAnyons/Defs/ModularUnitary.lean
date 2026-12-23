@@ -8,6 +8,7 @@ module
 public import CftAnyons.Defs.StripUnitary
 public import CftAnyons.ForMathlib.ClosedRealSubspace
 public import CftAnyons.ForMathlib.CfcSemilinear
+public import CftAnyons.ForMathlib.ContinuousLinearMapBounds
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.InnerProductSpace.StandardSubspace
 
@@ -105,10 +106,10 @@ private theorem inner_realProjLinearPart_self (x : H) :
   rw [realProjLinearPart_apply, ← Complex.coe_smul, inner_smul_left, inner_sub_left,
     inner_smul_left]
   apply Complex.ext
-  · simp at h1 h2 ⊢
-    rw [← h1, ← h2]
-    ring
-  · simp at h3 ⊢
+  · rw [ofReal_re, ← h1, ← h2]
+    simp
+  · rw [ofReal_im]
+    simp at h3 ⊢
     linarith
 
 /-- The linear part of a real projection is nonnegative. `db: real-projection-linear-part` -/
@@ -165,8 +166,8 @@ section Intertwining
 
 /-- **Semilinear intertwiners carry strip unitaries to strip unitaries.** Let `A` be linear or
 antilinear with `A X = Y A` for self-adjoint `X`, `Y` and injective `X`. Then `A` carries the strip
-unitary of `X` at time `t` to that of `Y` at time `t'`, where `t' = t` in the linear and `t' = -t` in
-the antilinear case. `db: strip-unitary` -/
+unitary of `X` at time `t` to that of `Y` at time `t'`, where `t' = t` in the linear case and
+`t' = -t` in the antilinear case. `db: strip-unitary` -/
 private theorem map_stripUnitary_apply {σ : ℂ →+* ℂ} (hσ : Continuous σ) {X Y : H →L[ℂ] H}
     (hX : IsSelfAdjoint X) (hi : Function.Injective X) (hY : IsSelfAdjoint Y) (A : H →SL[σ] H)
     (h : ∀ x, A (X x) = Y (A x)) {t t' : ℝ}
