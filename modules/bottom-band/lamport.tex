@@ -1,0 +1,120 @@
+\modulehead{bottom-band}{The lowest band of a perturbed matrix as a power series}
+\begin{statement}
+\textbf{main.} Let $X$, $E$ be finite-dimensional complex Hilbert spaces, $D,V,W\in\BH{E}$ self-adjoint and $J\colon X\to E$ an isometry with $DJ=0$ and
+$\ip{y}{Dy}\ge g\norm{y}^2$ for $y\perp\ran J$, where $g>0$. Let $r>0$ with $r\norm V+r^2\norm W\le g/8$. For $i\ge0$ let
+\[ a_i=\frac1{2\pi\ii}\oint_{|w|=g/2}w\,\adj J(w-D)^{-1}\bigl(V(w-D)^{-1}\bigr)^iJ\,dw,\qquad m_i=\frac1{2\pi\ii}\oint_{|w|=g/2}\adj J(w-D)^{-1}\bigl(V(w-D)^{-1}\bigr)^iJ\,dw. \]
+There are self-adjoint $F_i\in\BH{X}$, $i\ge0$, with $F_0=0$, $F_1=\adj JVJ$ and $\norm{F_i}\le g\,r^{-i}$, such that:
+\begin{itemize}
+\item if $F_1=0$ and $G\colon X\to E$ satisfies $DG=VJ$ and $\adj JG=0$, then $F_2=\adj J(WJ-VG)$;
+\item if $W=0$, $n\ge1$ and $a_i,m_i\in\CC\one$ for all $i<n$, then $F_i\in\CC\one$ for all $i<n$ and $F_n-a_n\in\CC\one$;
+\item for $0<t\le r/2$ and every $k\ge0$ the operator $D+tV+t^2W$ has the energy $\sum_{i\le k}t^iF_i$ as a band (\dref{band-approximation}) with comparison
+map $J$, errors $2t/r$ and $2g(t/r)^{k+1}$, and energies at least $7g/8$ off the band.
+\end{itemize}
+\end{statement}
+
+\begin{proof}
+Notation. Let $P=J\adj J$, the projection onto $\ran J$, and $H(t)=D+tV+t^2W$ for $t\in\RR$. All contour integrals run once counterclockwise over the circle
+$\abs w=g/2$. Let $v=2r\norm V/g$ and $u=2r^2\norm W/g$. So $u,v\ge0$ and $u+v\le\frac14$. Let $c_0=1$, $c_1=v$ and $c_{i+2}=v\,c_{i+1}+u\,c_i$ for $i\ge0$.
+A formal power series $f=\sum_if_iz^i$ with coefficients in $\BH X$ is multiplied by the Cauchy product, with $z$ central. Let
+$\abs f_r=\sum_i\norm{f_i}r^i\in[0,\infty]$. Then $\abs{f+h}_r\le\abs f_r+\abs h_r$ and $\abs{fh}_r\le\abs f_r\abs h_r$. If $\abs f_r<\infty$ and $0\le t\le r$, then
+$f(t)=\sum_it^if_i$ converges absolutely, and $(fh)(t)=f(t)h(t)$ if also $\abs h_r<\infty$.
+
+\step{1}{1} For $\abs w=g/2$ the operator $w-D$ is invertible, and $R_w=(w-D)^{-1}$ satisfies $\norm{R_w}\le2/g$, $R_wJ=w^{-1}J$ and $\adj JR_w=w^{-1}\adj J$. The map
+$w\mapsto R_w$ is continuous on the circle.
+\pf Let $y\in E$, $x=\adj Jy$ and $y'=y-Jx$. Since $J$ is an isometry, $\adj JJ=\one$ and $\adj Jy'=0$, so $y'\perp\ran J$. The adjoint of $DJ=0$ is $\adj JD=0$, so $Dy'\perp\ran J$. Hence
+$(w-D)y=wJx+(w-D)y'$ is an orthogonal sum. Its first term has norm $\frac g2\norm{Jx}$. By hypothesis
+$\RePart\ip{y'}{(D-w)y'}\ge(g-\RePart w)\norm{y'}^2\ge\frac g2\norm{y'}^2$, so $\norm{(w-D)y'}\ge\frac g2\norm{y'}$ by the Cauchy--Schwarz inequality. By Pythagoras
+$\norm{(w-D)y}\ge\frac g2\norm y$. So $w-D$ is injective, hence invertible since $\dimn E<\infty$, and $\norm{R_w}\le2/g$. Multiply $(w-D)J=wJ$ and $\adj J(w-D)=w\adj J$ by
+$w^{-1}R_w$. Inversion is continuous on the invertible operators.
+
+\step{1}{2} For $\abs w=g/2$ let $\rho_0(w)=R_w$, $\rho_1(w)=R_wVR_w$ and $\rho_{i+2}(w)=\rho_{i+1}(w)VR_w+\rho_i(w)WR_w$ for $i\ge0$. Then $\rho_i$ is continuous on the circle,
+$\norm{\rho_i(w)}r^i\le\frac2gc_i$, and $\sum_{i\ge1}c_i\le\frac13$. If $W=0$, then $\rho_i(w)=R_w(VR_w)^i$.
+\pf Continuity follows from $\langle1\rangle1$ by induction. By $\langle1\rangle1$ $r\norm{VR_w}\le v$ and $r^2\norm{WR_w}\le u$, and the bound on $\rho_i(w)$ follows by induction in
+steps of two. Let $s_n=\sum_{i=1}^nc_i$. Then $s_0=0$, $s_1=v\le\frac13$ and $s_{n+2}=v+v\,s_{n+1}+u(1+s_n)$. So $s_n,s_{n+1}\le\frac13$ give
+$s_{n+2}\le(u+v)\frac43\le\frac13$. The case $W=0$ is an induction on $i$.
+
+\step{1}{3} For $0\le t\le r$ and $\abs w=g/2$ the operator $w-H(t)$ is invertible with inverse $\sum_it^i\rho_i(w)$. The series converges absolutely, and uniformly on the circle.
+\pf By $\langle1\rangle2$ $\norm{t^i\rho_i(w)}\le\frac2gc_i$, which is summable and independent of $w$. Let $K$ be the sum. By definition $\rho_0(w)(w-D)=\one$, $\rho_1(w)(w-D)=\rho_0(w)V$ and
+$\rho_{i+2}(w)(w-D)=\rho_{i+1}(w)V+\rho_i(w)W$. Multiply by $t^i$ and sum to get $K(w-D)=\one+tKV+t^2KW$, that is $K(w-H(t))=\one$. Since $\dimn E<\infty$, a left inverse is the inverse.
+
+\step{1}{4} Let $T\in\BH E$ be self-adjoint with $w-T$ invertible for all $\abs w=g/2$, and $\Pi=\frac1{2\pi\ii}\oint(w-T)^{-1}dw$. Then $\Pi=\adj\Pi=\Pi^2$, $T\Pi=\Pi T$ and
+$\frac1{2\pi\ii}\oint w(w-T)^{-1}dw=T\Pi$. If $Ty=\lambda y$ with $y\ne0$, then $\lambda\in\RR$, $\abs\lambda\ne g/2$, $\Pi y=y$ if $\abs\lambda<g/2$, and $\Pi y=0$ if $\abs\lambda>g/2$.
+\pf Let $Ty=\lambda y$ with $y\ne0$. Then $\lambda$ is real. Since $w-T$ is injective on the circle, $\lambda\ne w$ for $\abs w=g/2$. Moreover $(w-T)^{-1}y=(w-\lambda)^{-1}y$, and
+$\frac1{2\pi\ii}\oint(w-\lambda)^{-1}dw$ is $1$ for $\abs\lambda<g/2$ by Cauchy's integral formula and $0$ for $\abs\lambda>g/2$ by Cauchy's theorem. By the spectral theorem in finite dimension
+$E$ has an orthonormal basis of eigenvectors of $T$. In it $T$ is diagonal, and $\Pi$ is diagonal with entries in $\{0,1\}$. This gives the first four equations. For the last one integrate
+$w(w-T)^{-1}=\one+T(w-T)^{-1}$ and use $\oint dw=0$.
+
+\step{1}{5} For $i\ge0$ let $\Pi_i=\frac1{2\pi\ii}\oint\rho_i(w)\,dw$, $M_i=\frac1{2\pi\ii}\oint\adj J\rho_i(w)J\,dw$ and $A_i=\frac1{2\pi\ii}\oint w\,\adj J\rho_i(w)J\,dw$. Then
+$\norm{\Pi_i}r^i\le c_i$, $\norm{M_i}r^i\le c_i$, $\norm{A_i}r^i\le\frac g2c_i$, $\Pi_0=P$, $M_0=\one$, $A_0=0$ and $A_1=\adj JVJ$. If $W=0$, then $M_i=m_i$ and $A_i=a_i$.
+\pf The integrals exist by $\langle1\rangle2$, and the bounds follow from $\langle1\rangle2$, the length $\pi g$ of the circle and $\norm J\le1$. By $\langle1\rangle1$ $\Pi_0$ is the $\Pi$ of
+$\langle1\rangle4$ for $T=D$. Let $Dy=\lambda y$ with $y\ne0$, and $y=Py+y'$ with $y'\perp\ran J$. As in $\langle1\rangle1$ $Dy=Dy'\perp\ran J$, so $\lambda Py=0$ and $Dy'=\lambda y'$. If $\lambda=0$, then
+$g\norm{y'}^2\le\ip{y'}{Dy'}=0$, so $Py=y=\Pi_0y$. If $\lambda\ne0$, then $Py=0$ and $y=y'$, so $g\norm y^2\le\lambda\norm y^2$, thus $\lambda\ge g$ and $\Pi_0y=0=Py$. Since the eigenvectors of $D$ span
+$E$, $\Pi_0=P$. Hence $M_0=\adj JPJ=\one$. By $\langle1\rangle1$ $w\,\adj J\rho_0(w)J=\one$ and $w\,\adj J\rho_1(w)J=w^{-1}\adj JVJ$. Integrate these. The case $W=0$ is that of $\langle1\rangle2$.
+
+\step{1}{6} For $0\le t\le r/2$ let $\Pi(t)=\sum_it^i\Pi_i$, $M(t)=\sum_it^iM_i$ and $A(t)=\sum_it^iA_i$, which converge absolutely. Then $\Pi(t)=\adj{\Pi(t)}=\Pi(t)^2$, $H(t)\Pi(t)=\Pi(t)H(t)$,
+$M(t)=\adj J\Pi(t)J$, $A(t)=\adj JH(t)\Pi(t)J$ and $\norm{\Pi(t)-P}\le t/(3r)\le\frac16$.
+\pf By $\langle1\rangle3$ the sums can be taken under the integrals. So $\Pi(t)=\frac1{2\pi\ii}\oint(w-H(t))^{-1}dw$, $M(t)=\adj J\Pi(t)J$ and
+$A(t)=\adj J\bigl(\frac1{2\pi\ii}\oint w(w-H(t))^{-1}dw\bigr)J$. Apply $\langle1\rangle4$ to the self-adjoint operator $T=H(t)$. For $i\ge1$ $t^i\le\frac tr\,r^i$, so by $\langle1\rangle5$ and
+$\langle1\rangle2$ $\norm{\Pi(t)-P}\le\frac tr\sum_{i\ge1}c_i\le\frac t{3r}$.
+
+\step{1}{7} All $M_i$ and $A_i$ are self-adjoint.
+\pf Let $B_i=M_i-\adj{M_i}$ for all $i$, or $B_i=A_i-\adj{A_i}$ for all $i$. By $\langle1\rangle6$ $M(t)$ and $A(t)$ are self-adjoint, so $\sum_it^iB_i=0$ for $0\le t\le r/2$. By $\langle1\rangle5$ and
+$\langle1\rangle2$ $\sum_i\norm{B_i}r^i<\infty$. Suppose that some $B_i\ne0$, and let $n$ be the least such $i$. For $0<t\le r/2$ divide by $t^n$ to get
+$\norm{B_n}=\norm{\sum_{i>n}t^{i-n}B_i}\le t\sum_{i>n}r^{i-n-1}\norm{B_i}$. As $t\to0$ this gives $B_n=0$, a contradiction.
+
+\step{1}{8} Let $M=\sum_iM_iz^i$. There is a formal power series $N=\sum_iN_iz^i$ with $NMN=\one$, $N_0=\one$, all $N_i$ self-adjoint and $\sum_{i\ge1}\norm{N_i}r^i\le\frac12$, such that for every $n\ge1$:
+if $M_i\in\CC\one$ for all $i<n$, then $N_i\in\CC\one$ for all $i<n$.
+\pf Let $M'=M-\one$, which has constant coefficient $0$ by $\langle1\rangle5$. For $N=\one+Y$ the equation $NMN=\one$ reads
+\[ Y=-\tfrac12\,(M'+YM'+M'Y+YMY). \]
+If $Y_0=0$, then the coefficient of $z^i$ on the right contains only $Y_j$ with $j<i$, since the constant coefficients of $M'$ and $Y$ vanish. For $i=0$ it is $0$. So $Y_0=0$ and the equation define $Y$ by
+recursion. The coefficient of $z^i$ on the right is a real combination of products of the $M_j$, $j\le i$, and the $Y_j$, $j<i$. By $\langle1\rangle7$ and induction, taking the adjoint
+exchanges the coefficients of $YM'$ and $M'Y$ and fixes those of $M'$ and $YMY$, so $Y_i$ is self-adjoint. If $M_j\in\CC\one$ for $j<n$, then $Y_i\in\CC\one$ for $i<n$ by induction. Let
+$\mu=\sum_{i\ge1}\norm{M_i}r^i\le\frac13$ by $\langle1\rangle5$ and $\langle1\rangle2$, and $s_n=\sum_{i=1}^n\norm{Y_i}r^i$. Since $\norm\one\le1$, the equation gives
+$s_{n+1}\le\frac12\bigl(\mu+2\mu s_n+(1+\mu)s_n^2\bigr)$. So $s_n\le\frac12$ implies $s_{n+1}\le\frac12(\frac13+\frac13+\frac13)=\frac12$, and $s_0=0$.
+
+\step{1}{9} Let $A=\sum_iA_iz^i$, $F=NAN$ and $F_i$ the coefficient of $z^i$ in $F$. Then all $F_i$ are self-adjoint, $F_0=0$, $F_1=\adj JVJ$, $\sum_i\norm{F_i}r^i\le\frac{3g}8$, in particular
+$\norm{F_i}\le g\,r^{-i}$, and $F_2=A_2$ if $F_1=0$.
+\pf $F_i=\sum_{j+k+l=i}N_jA_kN_l$, and by $\langle1\rangle7$ and $\langle1\rangle8$ the adjoint exchanges $j$ and $l$. Since $A_0=0$ and $N_0=\one$, $F_0=0$, $F_1=A_1$, which is $\adj JVJ$ by
+$\langle1\rangle5$, and $F_2=A_2+N_1A_1+A_1N_1$. By $\langle1\rangle5$ and $\langle1\rangle2$ $\abs A_r\le\frac g2\cdot\frac13$, and $\abs N_r\le\frac32$ by $\langle1\rangle8$. So
+$\abs F_r\le\frac94\cdot\frac g6=\frac{3g}8$.
+
+\step{1}{10} If $F_1=0$ and $G\colon X\to E$ satisfies $DG=VJ$ and $\adj JG=0$, then $F_2=\adj J(WJ-VG)$.
+\pf By $\langle1\rangle9$ $F_2=A_2$. By $\langle1\rangle1$ $w\,\adj J\rho_2(w)J=w^{-1}\adj J(VR_wV+W)J$. Since $R_wD=wR_w-\one$, $R_wVJ=R_wDG=wR_wG-G$. So the integrand of $A_2$ is
+$\adj JVR_wG+w^{-1}\adj J(WJ-VG)$. By $\langle1\rangle5$ the first term integrates to $\adj JV\Pi_0G=\adj JVJ\adj JG=0$, and the second to $\adj J(WJ-VG)$.
+
+\step{1}{11} If $W=0$, $n\ge1$ and $a_i,m_i\in\CC\one$ for all $i<n$, then $F_i\in\CC\one$ for all $i<n$ and $F_n-a_n\in\CC\one$.
+\pf By $\langle1\rangle5$ $A_i=a_i$ and $M_i=m_i$ for all $i$. By $\langle1\rangle8$ $N_i\in\CC\one$ for $i<n$. So $F_i=\sum_{j+k+l=i}N_jA_kN_l\in\CC\one$ for $i<n$. Moreover $F-A=(N-\one)AN+A(N-\one)$.
+The coefficient of $z^n$ on the right is a sum of products of a coefficient of $N-\one$, a coefficient of $A$ and possibly a coefficient of $N$, whose indices add up to $n$. The constant
+coefficients of $N-\one$ and $A$ are $0$, by $\langle1\rangle8$ and $\langle1\rangle5$. So in every nonzero product the indices of the factors from $N-\one$ and $A$ are at least $1$, and thus all
+indices are less than $n$. Hence every product is in $\CC\one$.
+
+Fix $0<t\le r/2$, and let $N(t)=\sum_it^iN_i$, $F(t)=\sum_it^iF_i$ and $B=\Pi(t)JN(t)\colon X\to E$.
+
+\step{1}{12} $N(t)$ is self-adjoint, $N(t)M(t)N(t)=\one$, $\adj BB=\one$, $\adj BH(t)B=F(t)$ and $\norm{B-J}\le t/r$.
+\pf The first two claims and $F(t)=N(t)A(t)N(t)$ follow from $\langle1\rangle8$, $\langle1\rangle9$ and the absolute convergence at $r$. By $\langle1\rangle6$
+$\adj BB=N(t)\adj J\Pi(t)JN(t)=N(t)M(t)N(t)=\one$ and $\adj BH(t)B=N(t)\adj JH(t)\Pi(t)JN(t)=N(t)A(t)N(t)$. Since $PJ=J$, $B-J=(\Pi(t)-P)JN(t)+J(N(t)-\one)$. By $\langle1\rangle8$
+$\norm{N(t)}\le\frac32$ and $\norm{N(t)-\one}\le\frac tr\cdot\frac12$, since $t^i\le\frac tr\,r^i$ for $i\ge1$. By $\langle1\rangle6$
+$\norm{B-J}\le\frac t{3r}\cdot\frac32+\frac t{2r}=\frac tr$.
+
+\step{1}{13} $\ran B=\ran{\Pi(t)}$, and $H(t)\ran B\subseteq\ran B$.
+\pf By definition $\ran B\subseteq\ran{\Pi(t)}$. Let $y\in\ran{\Pi(t)}$ and $y'=y-B\adj By$. Then $\Pi(t)y'=y'$, as $\Pi(t)B=B$, and $\adj By'=0$ by $\langle1\rangle12$. So
+$N(t)\adj Jy'=N(t)\adj J\Pi(t)y'=\adj By'=0$, and $N(t)$ is injective because $N(t)M(t)N(t)=\one$. Hence $\adj Jy'=0$, $Py'=0$ and $\norm{y'}=\norm{(\Pi(t)-P)y'}\le\frac16\norm{y'}$ by
+$\langle1\rangle6$. So $y'=0$ and $y\in\ran B$. The second claim follows since $H(t)\Pi(t)=\Pi(t)H(t)$.
+
+\step{1}{14} $\RePart\ip y{H(t)y}\ge\frac{7g}8\norm y^2$ for every $y\perp\ran B$.
+\pf By $\langle1\rangle13$ and $\langle1\rangle6$ $\norm{\Pi(t)y}^2=\ip{\Pi(t)y}y=0$. So $\norm{Py}=\norm{(P-\Pi(t))y}\le\frac16\norm y$. Let $y'=y-Py\perp\ran J$. Since $DP=0=PD$,
+$\ip y{Dy}=\ip{y'}{Dy'}\ge g(\norm y^2-\norm{Py}^2)\ge\frac{35}{36}g\norm y^2$. By $t\le r/2$ and the hypothesis on $r$ $\norm{tV+t^2W}\le\frac12(r\norm V+r^2\norm W)\le\frac g{16}$. Finally
+$\frac{35}{36}-\frac1{16}\ge\frac78$.
+
+\qedstep{1}
+\pf The $F_i$ are those of $\langle1\rangle9$, which with $\langle1\rangle10$ and $\langle1\rangle11$ gives everything but the last item. For it take the isometry $B$ in
+\dref{band-approximation}. Its range is invariant by $\langle1\rangle13$, $\norm{B-J}\le t/r\le2t/r$ by $\langle1\rangle12$, and the energies off the band are bounded by $\langle1\rangle14$. By
+$\langle1\rangle12$ and $\langle1\rangle9$, since $t^i\le(t/r)^{k+1}r^i$ for $i\ge k+1$,
+\[ \norm{\adj BH(t)B-\textstyle\sum_{i\le k}t^iF_i}\le\sum_{i>k}t^i\norm{F_i}\le(t/r)^{k+1}\,\frac{3g}8\le2g(t/r)^{k+1}. \]
+\end{proof}
+
+\begin{remark}
+The argument follows static-links.md §1 (A19.1) with three changes. The analytic functions $M(z)$, $A(z)$ and $M(z)^{-1/2}$ are formal power series with summable norms at $r$, so no complex $z$ is needed.
+The count of the eigenvalues below $7g/8$ is replaced by $\norm{\Pi(t)-P}\le\frac16$. The inverse $S$ of $D$ on $\orth{(\ran J)}$, with $SJ=0$, that the source uses is replaced by $G$: if $\adj JVJ=0$, then
+$G=SVJ$ satisfies the two equations. That $A_0=0$ makes the bounds better than stated: the errors are at most $t/r$ and $\frac{3g}8(t/r)^{k+1}$. The spaces $X$ and $E$ may be zero.
+\end{remark}
