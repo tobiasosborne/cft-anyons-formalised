@@ -1254,3 +1254,9 @@ import CftAnyons.Results.Nets.RamondSector
 import CftAnyons.Results.Nets.RamondSector.Covariance
 import CftAnyons.Results.Nets.RamondSector.Family
 import CftAnyons.Results.Nets.RamondSector.Weights
+import CftAnyons.ForMathlib.DiffeoLiftGluing
+import CftAnyons.ForMathlib.UnitaryConjConvergence
+import CftAnyons.Results.Nets.PointDilation.Dilation
+import CftAnyons.Results.Nets.PointDilation.Scaling
+import CftAnyons.Results.Nets.PointDilation.Translations
+import CftAnyons.Results.Nets.PointDilation
