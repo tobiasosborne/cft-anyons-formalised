@@ -721,6 +721,7 @@ import CftAnyons.Results.Fusion.ObjectCopiesUnitary
 import CftAnyons.Results.Fusion.ObjectWordWindow
 import CftAnyons.Results.Fusion.ObjectWords
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
+import CftAnyons.Results.Fusion.OrthogonalFixedPoints
 import CftAnyons.Results.Fusion.PairUnitary
 import CftAnyons.Results.Fusion.PunctureProjection
 import CftAnyons.Results.Fusion.RefinementStep
