@@ -1,0 +1,207 @@
+id = "defect-endomorphism-bound"
+title = "A sector without Haag duality uses up one more place in the bound by the two-interval index"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.DefectEndomorphismBound"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''Goal G20 (audits/2026-12-23-complete-sector-list-plan.md, approved by the advisor on 2026-12-23). No upstream row; the proof is new here, and no new theorem is claimed. main sharpens disjoint-endomorphism-bound.main by one: if one member of the family is irreducible and violates Haag duality at I₂, then (n + 1)c ≤ 1 instead of nc ≤ 1. One more place in all, not one for each such member, and weaker than the known Σd² ≤ 1/c of Kawahigashi, Longo and Müger, arXiv:math/9903104v2.
+index is index-lower-bound.main with elements w_i in place of unitaries: E(w_i* w_i) ≤ 1 suffices, and the bound is one for the operator Σ w_i w_i*.
+The extra element: take b in A(I₂) outside the image of A(I₂) under the copy of ρ localised in I₂. Then x = v* b v is not in the algebra N of the two arcs, by intertwiner-slices.second, and y = v(x − E(x)) ≠ 0 is orthogonal to all v_j.
+Duality of the line at the bounded arc I₂ is line-interval-duality.line_dual. It needs inner continuity, which follows from strong additivity and rotation covariance (circle-net-consequences.inner).
+hx is the violation of duality on the line, for one map ρ i₀ on the bounded arcs. The version for representations on the circle is in sector-list-bound.'''
+
+[[input]]
+kind = "module"
+name = "orthogonal"
+ref = "disjoint-endomorphism-bound.orthogonal"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] {A : CircleNet H}
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hs : A.HasSplitProperty) {I₁ I₂ : ProperArc}
+    (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)}
+    (hE : IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E) {ι : Type*}
+    {ρ : ι → (H →L[ℂ] H) → (H →L[ℂ] H)} (hρ : ∀ i, A.IsTransportable (ρ i))
+    (hd : Pairwise fun i j ↦ A.AreDisjoint (ρ i) (ρ j)) :
+    ∃ (σ τ : ι → (H →L[ℂ] H) → (H →L[ℂ] H)) (u v : ι → unitary (H →L[ℂ] H)),
+      (∀ i, A.IsLocalisedIn (σ i) I₁ ∧ A.IsLocalisedIn (τ i) I₂ ∧ (v i : H →L[ℂ] H) ∈ A.twoArcDual I₁ I₂ ∧
+        ∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J,
+          (u i : H →L[ℂ] H) * ρ i a = σ i a * (u i : H →L[ℂ] H) ∧
+            (v i : H →L[ℂ] H) * σ i a = τ i a * (v i : H →L[ℂ] H)) ∧
+      ∀ i j, i ≠ j → ∀ b ∈ A.algebras I₂, E (star (v i : H →L[ℂ] H) * b * (v j : H →L[ℂ] H)) = 0'''
+
+[[input]]
+kind = "module"
+name = "second"
+ref = "intertwiner-slices.second"
+type = '''{H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H} (hadd : A.IsStronglyAdditive)
+    (hs : A.HasSpatialSplit) {I₁ I₂ : ProperArc}
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    {ρ : (H →L[ℂ] H) → (H →L[ℂ] H)} (hρ : A.IsLocalisedIn ρ I₁)
+    (hirr : ∀ T : H →L[ℂ] H, (∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, Commute T (ρ a)) →
+      ∃ z : ℂ, T = z • 1) {T : H →L[ℂ] H} (hT : T ∈ A.twoArcAlgebra I₁ I₂)
+    (hTi : ∀ a ∈ A.algebras I₁, Commute T (ρ a)) : T ∈ A.algebras I₂'''
+
+[[input]]
+kind = "module"
+name = "isometries"
+ref = "split-arc-algebras.isometries"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) (J : ProperArc) :
+    ∃ s : ℕ → H →L[ℂ] H, (∀ n, s n ∈ A.algebras J) ∧
+      (∀ m n, star (s m) * s n = if m = n then 1 else 0) ∧
+      ∀ ξ, HasSum (fun n ↦ s n (star (s n) ξ)) ξ'''
+
+[[input]]
+kind = "module"
+name = "spatial_split_from_split_property"
+ref = "spatial-split-from-split-property.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    (hadd : A.IsStronglyAdditive) (hHD : A.IsHaagDual) (hs : A.HasSplitProperty) :
+    A.HasSpatialSplit'''
+
+[[input]]
+kind = "module"
+name = "line_dual"
+ref = "line-interval-duality.line_dual"
+type = '''(A : CircleNet H) (hHaag : A.IsHaagDual) (hSA : A.IsStronglyAdditive) (hIC : A.IsInnerContinuous)
+    (a b : ℝ) (hab : a < b) :
+    Set.centralizer (A.algebras (ProperArc.ofIoo a b hab) : Set (H →L[ℂ] H)) =
+      Set.centralizer (Set.centralizer
+        (⋃ (c : ℝ) (d : ℝ) (hcd : c < d) (_ : Disjoint (Set.Ioo c d) (Set.Ioo a b)),
+          (A.algebras (ProperArc.ofIoo c d hcd) : Set (H →L[ℂ] H))))'''
+
+[[input]]
+kind = "module"
+name = "inner"
+ref = "circle-net-consequences.inner"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    (hA : A.IsStronglyAdditive) (hR : A.IsRotationCovariant Rot) : A.IsInnerContinuous'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-dual"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "localised-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "transportable-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "disjoint-representations"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[output]]
+name = "index"
+type = '''{H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {c : ℝ}
+    (hb : ∀ x ∈ M, 0 ≤ x → c • x ≤ E x) {ι : Type*} [Fintype ι] {u s : ι → H →L[ℂ] H}
+    (hu : ∀ i, u i ∈ M) (hE₀ : ∀ i j, i ≠ j → E (star (u i) * u j) = 0)
+    (hE₁ : ∀ i, E (star (u i) * u i) ≤ 1) (hs : ∀ i, s i ∈ N) (hss : ∀ i, star (s i) * s i = 1)
+    (hss' : ∀ i j, i ≠ j → star (s i) * s j = 0) : c • ∑ i, u i * star (u i) ≤ 1'''
+statement = '''Let $N\subseteq M$ be von Neumann algebras on $H$ \dref{von-neumann-algebra}, $E$ a normal conditional expectation of $M$ onto $N$ \dref{normal-expectation} and $c\in\RR$ with $cx\le E(x)$ for every $x\ge0$ in $M$ \dref{loewner-order}. Let $\iota$ be a finite set, $w_i\in M$ with $E(\adj{w_i}w_j)=0$ for $i\ne j$ and $E(\adj{w_i}w_i)\le\one$, and $s_i\in N$ isometries \dref{isometry} with $\adj{s_i}s_j=0$ for $i\ne j$. Then $c\sum_{i\in\iota}w_i\adj{w_i}\le\one$.'''
+lean = "CftAnyons.IsNormalExpectation.smul_sum_mul_star_le_one"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] {A : CircleNet H}
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) {I₁ I₂ : ProperArc}
+    (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)}
+    (hE : IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → c • x ≤ E x) {ι : Type*}
+    {ρ : ι → (H →L[ℂ] H) → (H →L[ℂ] H)} (hρ : ∀ i, A.IsTransportable (ρ i))
+    (hd : Pairwise fun i j ↦ A.AreDisjoint (ρ i) (ρ j)) (i₀ : ι)
+    (hirr : ∀ T : H →L[ℂ] H, (∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, Commute T (ρ i₀ a)) →
+      ∃ z : ℂ, T = z • 1)
+    (hx : ∃ x : H →L[ℂ] H, (∀ J : ProperArc, J.IsBounded → Disjoint (J : Set (OnePoint ℝ)) I₂ →
+      ∀ a ∈ A.algebras J, Commute x (ρ i₀ a)) ∧ ∀ a ∈ A.algebras I₂, x ≠ ρ i₀ a) :
+    Finite ι ∧ (Nat.card ι + 1) * c ≤ 1'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} on a separable Hilbert space $H$ that is rotation covariant \dref{circle-net-rotations}, Haag dual \dref{circle-net-haag-dual} and strongly additive \dref{circle-net-strongly-additive} and has the split property \dref{split-property}, with $A(I)\ne\CC\one$ for every proper arc $I$. Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures, $E$ a normal conditional expectation of $\TwoArcDual{A}{I_1}{I_2}$ onto $\TwoArcAlg{A}{I_1}{I_2}$ \dref{normal-expectation}, \dref{two-arc-dual}, \dref{two-arc-algebra} and $c>0$ with $cx\le E(x)$ for every $x\ge0$ in $\TwoArcDual{A}{I_1}{I_2}$ \dref{loewner-order}. Let $(\rho_i)_{i\in\iota}$ be a family of transportable maps \dref{transportable-endomorphism} that are pairwise disjoint \dref{disjoint-representations}. Suppose that for one $i_0\in\iota$ only the scalars commute with all $\rho_{i_0}(a)$, $a\in A(J)$, $J$ bounded, and that some $x\in\BH{H}$ commutes with $\rho_{i_0}(a)$ for all bounded arcs $J$ disjoint from $I_2$ and $a\in A(J)$, and $x\ne\rho_{i_0}(a)$ for all $a\in A(I_2)$. Then $\iota$ is finite, and its number $n$ of elements satisfies $(n+1)c\le1$.'''
+lean = "CftAnyons.CircleNet.card_add_one_mul_le_one"

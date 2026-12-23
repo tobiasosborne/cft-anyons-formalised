@@ -11,7 +11,8 @@ lean_module = "CftAnyons.Results.Nets.IntertwinerSlices"
 prover = "Claude Opus 5.6 (high)"
 reviewer = "Claude Opus 5.6 (high)"
 statements_checked = "Claude Opus 5.6, 2026-12-23, 66ac944c5c30af6163cf9fcbd313550e898aab13"
-notes = '''No upstream row states this module: it belongs to goal G6 (audits/2026-12-23-next-goals.md §6, ruling 1 of briefs/goals-2026-12-23.md). The middle step of Kawahigashi, Longo and Müger, arXiv:math/9903104v2, Lemma 13, pp. 13–14: there the conditional expectations E_φ of A(I₁) ⊗ A(I₂) onto A(I₁) and the inequivalence of the restrictions to A(I₁); here the slices T_(η,ζ) = (1 ⊗ ⟨η|) W T W* (1 ⊗ |ζ⟩) for the spatial split W. A slice commutes with A(K) for K disjoint from I₁, where ρ and σ are the identity, and it intertwines ρ and σ on A(I₁). So it intertwines them on every bounded arc that misses the two end points of I₁, and by extend on every bounded arc. Then disjointness gives zero for all slices. extend is general: T need not be an isometry, the spaces may differ, and G may be the arcs off finitely many points (arc-generation.generated) or the arcs compactly inside J.'''
+notes = '''No upstream row states this module: it belongs to goal G6 (audits/2026-12-23-next-goals.md §6, ruling 1 of briefs/goals-2026-12-23.md). The middle step of Kawahigashi, Longo and Müger, arXiv:math/9903104v2, Lemma 13, pp. 13–14: there the conditional expectations E_φ of A(I₁) ⊗ A(I₂) onto A(I₁) and the inequivalence of the restrictions to A(I₁); here the slices T_(η,ζ) = (1 ⊗ ⟨η|) W T W* (1 ⊗ |ζ⟩) for the spatial split W. A slice commutes with A(K) for K disjoint from I₁, where ρ and σ are the identity, and it intertwines ρ and σ on A(I₁). So it intertwines them on every bounded arc that misses the two end points of I₁, and by extend on every bounded arc. Then disjointness gives zero for all slices. extend is general: T need not be an isometry, the spaces may differ, and G may be the arcs off finitely many points (arc-generation.generated) or the arcs compactly inside J.
+Output second added, approved by the advisor 2026-12-23, for goal G20 (defect-endomorphism-bound). Its part of the Lamport proof was written with that module and read by the reviewer of that module (modules/defect-endomorphism-bound/review-1.md). The old outputs and inputs are unchanged. The same slices as in vanish: here each one commutes with the whole representation, so it is a scalar, and T lies in the second tensor factor.'''
 
 [[input]]
 kind = "module"
@@ -108,3 +109,16 @@ type = '''{H : Type*} [NormedAddCommGroup H]
     (hTi : ∀ a ∈ A.algebras I₁, T * ρ a = σ a * T) : T = 0'''
 statement = '''Let $A$ be a strongly additive \dref{circle-net-strongly-additive} net on the circle with spatial split \dref{circle-net-spatial-split}, and $I_1,I_2$ proper arcs with disjoint closures. Let $\rho,\sigma$ be endomorphisms of the line restriction localised in $I_1$ \dref{localised-endomorphism} that are disjoint \dref{disjoint-representations}. Let $T\in\TwoArcAlg{A}{I_1}{I_2}$ \dref{two-arc-algebra} with $T\rho(a)=\sigma(a)T$ for all $a\in A(I_1)$. Then $T=0$.'''
 lean = "CftAnyons.CircleNet.AreDisjoint.eq_zero_of_mem_twoArcAlgebra"
+
+[[output]]
+name = "second"
+type = '''{H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H} (hadd : A.IsStronglyAdditive)
+    (hs : A.HasSpatialSplit) {I₁ I₂ : ProperArc}
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    {ρ : (H →L[ℂ] H) → (H →L[ℂ] H)} (hρ : A.IsLocalisedIn ρ I₁)
+    (hirr : ∀ T : H →L[ℂ] H, (∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, Commute T (ρ a)) →
+      ∃ z : ℂ, T = z • 1) {T : H →L[ℂ] H} (hT : T ∈ A.twoArcAlgebra I₁ I₂)
+    (hTi : ∀ a ∈ A.algebras I₁, Commute T (ρ a)) : T ∈ A.algebras I₂'''
+statement = '''Let $A$ be a strongly additive \dref{circle-net-strongly-additive} net on the circle with spatial split \dref{circle-net-spatial-split}, and $I_1,I_2$ proper arcs with disjoint closures. Let $\rho$ be an endomorphism of the line restriction localised in $I_1$ \dref{localised-endomorphism} such that only the scalars in $\BH{H}$ commute with all $\rho(a)$, $a\in A(J)$, $J$ bounded \dref{bounded-arc}. Let $T\in\TwoArcAlg{A}{I_1}{I_2}$ \dref{two-arc-algebra} with $T\rho(a)=\rho(a)T$ for all $a\in A(I_1)$. Then $T\in A(I_2)$.'''
+lean = "CftAnyons.CircleNet.IsLocalisedIn.mem_of_commute"
