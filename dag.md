@@ -438,7 +438,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [ramond-local-equivalence](modules/ramond-local-equivalence/module.toml) | On every arc the periodic fermion is unitarily equivalent to the antiperiodic one |  | fock-representation-rules, hilbert-schmidt-absorption, implementer-continuity, majorana-one-particle, ramond-one-particle, shale-stinespring, split-rotation | mathlib-smooth-transition, mathlib-addcircle-haar-volume | open |
 | [ramond-vacuum-orbit](modules/ramond-vacuum-orbit/module.toml) | The vectors into which the Möbius maps move the vacuum of the periodic fermion |  | fock-representation-rules, ramond-one-particle | none | open |
 | [ramond-mobius-representation](modules/ramond-mobius-representation/module.toml) | The covering group of the Möbius group acts on the periodic fermion with lowest weight one sixteenth |  | fock-representation-rules, mobius-cover-cocycle, ramond-one-particle, ramond-vacuum-orbit | none | open |
-| [ramond-sector](modules/ramond-sector/module.toml) | A sector of spin one sixteenth of the even part of one real free fermion |  | even-algebra-rules, fock-representation-rules, majorana-heat, majorana-one-particle, ramond-irreducible, ramond-local-equivalence, ramond-mobius-representation, ramond-one-particle, spinor-diffeos | none | open |
+| [ramond-sector](modules/ramond-sector/module.toml) | A sector of spin one sixteenth of the even part of one real free fermion |  | even-algebra-rules, fock-representation-rules, majorana-heat, majorana-one-particle, ramond-irreducible, ramond-local-equivalence, ramond-mobius-representation, ramond-one-particle | mathlib-fourier-l2-basis, mathlib-addcircle-ioc, mathlib-change-of-variables-real-line | open |
 | [ramond-sectors-realised](modules/ramond-sectors-realised/module.toml) | The vacuum and two sectors of the real free fermion, of spin one half and one sixteenth, on one sequence of lattice models |  | conformal-net-sectors, conformal-weight, cyclic-punctures, fock-representation-exists, fock-representation-rules, heat-weight-spaces, majorana-diffeo-covariance, majorana-duality, majorana-even-net, majorana-heat, majorana-odd-weight, majorana-split, majorana-two-interval, mobius-sector-unique, mobius-sector-vacuum, ramond-sector | none | open |
 | [range-central-charge](modules/range-central-charge/module.toml) | Commutator range one forces zero central charge; range two fixes the second-neighbour moment | R3 | none | none | verified |
 | [ratio-bank-unitary](modules/ratio-bank-unitary/module.toml) | The bank of any ratio is unitary at every twist and fills each run | W42 | plane-waves | none | verified |
@@ -2022,7 +2022,6 @@ graph BT
   ramond-local-equivalence --> ramond-sector
   ramond-mobius-representation --> ramond-sector
   ramond-one-particle --> ramond-sector
-  spinor-diffeos --> ramond-sector
   conformal-net-sectors --> ramond-sectors-realised
   conformal-weight --> ramond-sectors-realised
   cyclic-punctures --> ramond-sectors-realised
