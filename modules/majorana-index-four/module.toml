@@ -1,0 +1,464 @@
+id = "majorana-index-four"
+title = "The best constant for two arcs of the even part of the real free fermion is one quarter"
+kind = "theorem"
+strand = "fermion"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.MajoranaIndexFour"
+prover = ""
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G6 (audits/2026-12-23-next-goals.md §6, ruling 1 of briefs/goals-2026-12-23.md). Goal G6 (ii). majorana-two-interval.bound has the constant 1/4 as a bound; best shows that no expectation of any pair of arcs has a larger one, and unique that there is only one expectation. So the two-interval index in the sense of Pimsner and Popa, the inverse of the best constant, is 4 for every pair of bounded arcs with disjoint closures. No value of the minimal index of the literature is quoted; that it agrees with the inverse of the best constant for the unique expectation is literature and is not used. The isometries of the algebra of two arcs come from split-arc-algebras.isometries, since the arc algebras are not commutative (majorana-even-net.noncommutative), so not scalar.
+card applies disjoint-endomorphism-bound.main to the net; it says at most four, not that four exist. odd gives one next to the identity: it localises the odd part of majorana-odd-sector.two_sectors by sector-localisation.exists; that module excludes intertwiners on all proper arcs, and intertwiner-slices.extend with inner continuity carries an intertwiner on the bounded arcs to all proper arcs. The arc algebras do not depend on the vacuum vector of A, and the hypotheses on A are carried over from the net of majorana-completely-rational.net, which has the same arc algebras; F and H are in one universe because that module asks it.
+Words: the even part of the real free fermion. No identification with a net of the literature, no central charge, nothing on conjugates or on the number of all sectors.'''
+
+[[input]]
+kind = "module"
+name = "even_index_four_bound"
+ref = "even-index-four.bound"
+type = '''{h F H : Type*} [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : IsEvenPart c Ω j) {V₁ V₂ V₃ V₄ : Set h}
+    (horth : ∀ f ∈ V₁ ∪ V₂, ∀ g ∈ V₃ ∪ V₄, (inner ℂ f g).re = 0)
+    (h₁ : ∃ f ∈ V₁, ‖f‖ = 1) (h₂ : ∃ f ∈ V₂, ‖f‖ = 1) (h₃ : ∃ f ∈ V₃, ‖f‖ = 1)
+    (h₄ : ∃ f ∈ V₄, ‖f‖ = 1) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h))
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2)
+    (hR₁ : ∀ f ∈ V₁, (R f).fst = 0) (hR₂ : ∀ f ∈ V₂, (R f).snd = 0)
+    (R' : h ≃ₗᵢ[ℝ] WithLp 2 (h × h))
+    (hR' : Summable fun i ↦ ‖R' (e i) + Complex.I • R' (Complex.I • e i)‖ ^ 2)
+    (hR₃ : ∀ f ∈ V₃, (R' f).fst = 0) (hR₄ : ∀ f ∈ V₄, (R' f).snd = 0)
+    {N M : VonNeumannAlgebra H} (hN : (N : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      (evenAlgebra c j V₁ ∪ evenAlgebra c j V₂ : Set (H →L[ℂ] H))))
+    (hM : (M : Set (H →L[ℂ] H)) = Set.centralizer
+      (evenAlgebra c j V₃ ∪ evenAlgebra c j V₄ : Set (H →L[ℂ] H)))
+    (hirr : ∀ x ∈ M, (∀ b ∈ N, Commute x b) → ∃ z : ℂ, x = z • 1)
+    {s : ℕ → H →L[ℂ] H} (hs : ∀ n, s n ∈ N)
+    (hss : ∀ m n, star (s m) * s n = if m = n then 1 else 0)
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {t : ℝ}
+    (hb : ∀ x ∈ M, 0 ≤ x → t • x ≤ E x) : t ≤ 4⁻¹'''
+
+[[input]]
+kind = "module"
+name = "disjoint_endomorphism_bound"
+ref = "disjoint-endomorphism-bound.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] {A : CircleNet H}
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hs : A.HasSplitProperty) {I₁ I₂ : ProperArc}
+    (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)}
+    (hE : IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → c • x ≤ E x) {ι : Type*}
+    {ρ : ι → (H →L[ℂ] H) → (H →L[ℂ] H)} (hρ : ∀ i, A.IsTransportable (ρ i))
+    (hd : Pairwise fun i j ↦ A.AreDisjoint (ρ i) (ρ j)) : Finite ι ∧ Nat.card ι * c ≤ 1'''
+
+[[input]]
+kind = "module"
+name = "extend"
+ref = "intertwiner-slices.extend"
+type = '''{H K₁ K₂ : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup K₁] [InnerProductSpace ℂ K₁]
+    [CompleteSpace K₁] [NormedAddCommGroup K₂] [InnerProductSpace ℂ K₂] [CompleteSpace K₂]
+    {A : CircleNet H} {J : ProperArc} {π₁ : (H →L[ℂ] H) → (K₁ →L[ℂ] K₁)}
+    {π₂ : (H →L[ℂ] H) → (K₂ →L[ℂ] K₂)} (h₁ : A.IsLocallyNormalRep {J} π₁)
+    (h₂ : A.IsLocallyNormalRep {J} π₂) {G : Set ProperArc} (hG : ∀ K ∈ G, K ≤ J)
+    (hgen : (A.algebras J : Set (H →L[ℂ] H)) =
+      centralizer (centralizer (⋃ K ∈ G, (A.algebras K : Set (H →L[ℂ] H)))))
+    {T : K₁ →L[ℂ] K₂} (hT : ∀ K ∈ G, ∀ a ∈ A.algebras K, T ∘L π₁ a = π₂ a ∘L T) :
+    ∀ a ∈ A.algebras J, T ∘L π₁ a = π₂ a ∘L T'''
+
+[[input]]
+kind = "module"
+name = "majorana_two_interval_bound"
+ref = "majorana-two-interval.bound"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ)))) :
+    ∃ E : (H →L[ℂ] H) → (H →L[ℂ] H),
+      IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E ∧
+        ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → (4⁻¹ : ℝ) • x ≤ E x'''
+
+[[input]]
+kind = "module"
+name = "two_arcs"
+ref = "majorana-duality.two_arcs"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ)))) :
+    ∃ I₃ I₄ : ProperArc, I₃.IsBounded ∧
+      (closure ((I₁ : Set (OnePoint ℝ)) ∪ I₂))ᶜ = (I₃ : Set (OnePoint ℝ)) ∪ I₄ ∧
+      Disjoint (closure (I₃ : Set (OnePoint ℝ))) (closure (I₄ : Set (OnePoint ℝ))) ∧
+      ∀ x, x ∈ A.twoArcDual I₁ I₂ ↔
+        (∀ a ∈ A.algebras I₃, Commute a x) ∧ ∀ a ∈ A.algebras I₄, Commute a x'''
+
+[[input]]
+kind = "module"
+name = "haag"
+ref = "majorana-duality.haag"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) : A.IsHaagDual'''
+
+[[input]]
+kind = "module"
+name = "additive"
+ref = "majorana-duality.additive"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) : A.IsStronglyAdditive'''
+
+[[input]]
+kind = "module"
+name = "split"
+ref = "majorana-split.split"
+type = '''{F H : Type u} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
+    A.HasSplitProperty'''
+
+[[input]]
+kind = "module"
+name = "noncommutative"
+ref = "majorana-even-net.noncommutative"
+type = '''{F H : Type*}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (I : ProperArc) :
+    ∃ a ∈ evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))),
+      ∃ b ∈ evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))), ¬ Commute a b'''
+
+[[input]]
+kind = "module"
+name = "majorana_completely_rational_net"
+ref = "majorana-completely-rational.net"
+type = '''{F H : Type u} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) :
+    ∃ (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      j A.vacuum = Ω ∧
+      (∀ (θ : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+        (∀ n : ℕ, r (lp.single 2 n 1) =
+          Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1) →
+        W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
+          ∀ x, j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) = W (j x)) ∧
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
+      ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t'''
+
+[[input]]
+kind = "module"
+name = "two_sectors"
+ref = "majorana-odd-sector.two_sectors"
+type = '''{F H K : Type u} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ) :
+    ∃ (A : LocalMobiusNet H) (X₀ : H →L[ℂ] H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
+      (U : ℝ → unitary (K →L[ℂ] K)) (X : K →L[ℂ] K),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X₀ ∧
+      A.toCircleNet.IsCovariantSector (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) (fun _ a ↦ a)
+        (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X₀ 0 ∧
+      A.toCircleNet.IsCovariantSector (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) π U X (1 / 2) ∧
+      (∀ x : ℝ, (A.U (mobiusRot (2 * Real.pi * x)) : H →L[ℂ] H) = stripUnitary X₀ (2 * Real.pi * x)) ∧
+      (∀ x : ℝ, (U x : K →L[ℂ] K) = stripUnitary X (2 * Real.pi * x)) ∧
+      ∀ T : K →L[ℂ] H, (∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L π I a = a ∘L T) → T = 0'''
+
+[[input]]
+kind = "module"
+name = "sector_localisation_exists"
+ref = "sector-localisation.exists"
+type = '''(hHD : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (hπ : A.IsLocallyNormalFamily univ π)
+    (hloc : ∀ J : ProperArc, ∃ V : K ≃ₗᵢ[ℂ] H, ∀ a ∈ A.algebras J, ∀ ξ, V (π J a ξ) = a (V ξ))
+    (I : ProperArc) (hI : I.IsBounded) :
+    ∃ (ρ : (H →L[ℂ] H) → (H →L[ℂ] H)) (V : K ≃ₗᵢ[ℂ] H), A.IsLocalisedIn ρ I ∧
+      A.IsTransportable ρ ∧ ∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, ∀ ξ,
+        V (π J a ξ) = ρ a (V ξ)'''
+
+[[input]]
+kind = "module"
+name = "split_rotation_exists"
+ref = "split-rotation.exists"
+type = '''{I J : ProperArc} (hJ : J.CompactlyInside I) :
+    ∃ R : lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] WithLp 2 (lp (fun _ : ℕ ↦ ℂ) 2 × lp (fun _ : ℕ ↦ ℂ) 2),
+      (∀ x ∈ majoranaSpace (I.compl : Set (OnePoint ℝ)), R x = WithLp.toLp 2 (x, 0)) ∧
+      (∀ x ∈ majoranaSpace (J : Set (OnePoint ℝ)), R x = WithLp.toLp 2 (0, x)) ∧
+      ∀ (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)),
+        Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "majorana-one-particle.standard"
+type = '''{S : Set (OnePoint ℝ)} (hS : (interior S).Nonempty)
+    (hS' : (interior Sᶜ).Nonempty) :
+    ∃ K : StandardSubspace (lp (fun _ : ℕ ↦ ℂ) 2), K.toClosedSubmodule = majoranaSpace S'''
+
+[[input]]
+kind = "module"
+name = "compl"
+ref = "majorana-one-particle.compl"
+type = '''{S : Set (OnePoint ℝ)}
+    (hS : MeasurableSet {t : AddCircle (1 : ℝ) | circleTurnPoint_periodic.lift t ∈ S}) :
+    (majoranaSpace S)ᗮ = majoranaSpace Sᶜ'''
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "majorana-one-particle.mono"
+type = '''{S T : Set (OnePoint ℝ)} (h : (S \ T).Finite) : majoranaSpace S ≤ majoranaSpace T'''
+
+[[input]]
+kind = "module"
+name = "irreducible"
+ref = "two-interval-growth.irreducible"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hin : A.IsInnerContinuous) (hs : A.HasSpatialSplit)
+    {I₁ I₂ : ProperArc} {x : H →L[ℂ] H} (hx : x ∈ A.twoArcDual I₁ I₂)
+    (hc : ∀ b ∈ A.twoArcAlgebra I₁ I₂, Commute x b) : ∃ z : ℂ, x = z • 1'''
+
+[[input]]
+kind = "module"
+name = "inner"
+ref = "circle-net-consequences.inner"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    (hA : A.IsStronglyAdditive) (hR : A.IsRotationCovariant Rot) : A.IsInnerContinuous'''
+
+[[input]]
+kind = "module"
+name = "generated"
+ref = "arc-generation.generated"
+type = '''(hA : A.IsStronglyAdditive) (K' : ProperArc)
+    {F : Set (OnePoint ℝ)} (hF : F.Finite) :
+    (A.algebras K' : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      (⋃ I : {I : ProperArc // I ≤ K' ∧ Disjoint (I : Set (OnePoint ℝ)) F},
+        (A.algebras I.1 : Set (H →L[ℂ] H))))'''
+
+[[input]]
+kind = "module"
+name = "spatial_split_from_split_property"
+ref = "spatial-split-from-split-property.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    (hadd : A.IsStronglyAdditive) (hHD : A.IsHaagDual) (hs : A.HasSplitProperty) :
+    A.HasSpatialSplit'''
+
+[[input]]
+kind = "module"
+name = "isometries"
+ref = "split-arc-algebras.isometries"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) (J : ProperArc) :
+    ∃ s : ℕ → H →L[ℂ] H, (∀ n, s n ∈ A.algebras J) ∧
+      (∀ m n, star (s m) * s n = if m = n then 1 else 0) ∧
+      ∀ ξ, HasSum (fun n ↦ s n (star (s n) ξ)) ξ'''
+
+[[input]]
+kind = "module"
+name = "of_dynamics"
+ref = "heat-separability.of_dynamics"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {Ω : H}
+    {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (h : NetDynamics Ω R X) :
+    TopologicalSpace.SeparableSpace H'''
+
+[[input]]
+kind = "module"
+name = "expectation_basis_exists"
+ref = "expectation-basis.exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H] {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ M, 0 ≤ x → c • x ≤ E x) {s : ℕ → H →L[ℂ] H} (hs : ∀ n, s n ∈ N)
+    (hss : ∀ m n, star (s m) * s n = if m = n then 1 else 0) :
+    ∃ m, IsExpectationBasis M E m'''
+
+[[input]]
+kind = "module"
+name = "unique"
+ref = "expectation-basis.unique"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E F : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {m : H →L[ℂ] H}
+    (hm : IsExpectationBasis M E m)
+    (hirr : ∀ x ∈ M, (∀ b ∈ N, Commute x b) → ∃ z : ℂ, x = z • 1)
+    (hF : IsNormalExpectation N M F) : EqOn F E M'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-dual"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "one-element-basis"
+
+[[input]]
+kind = "definition"
+ref = "localised-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "transportable-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "disjoint-representations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "covariant-sector"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-vacuum-net"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[output]]
+name = "unique"
+type = '''(hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    {E E' : (H →L[ℂ] H) → (H →L[ℂ] H)}
+    (hE : IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E)
+    (hE' : IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E') :
+    EqOn E E' (A.twoArcDual I₁ I₂)'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra}, \dref{majorana-space}, \dref{proper-circle-arc}. Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures. Any two normal conditional expectations \dref{normal-expectation} of $\TwoArcDual{A}{I_1}{I_2}$ onto $\TwoArcAlg{A}{I_1}{I_2}$ \dref{two-arc-dual}, \dref{two-arc-algebra} agree on $\TwoArcDual{A}{I_1}{I_2}$.'''
+lean = "CftAnyons.eqOn_expectation_twoArcDual_majorana"
+
+[[output]]
+name = "best"
+type = '''(hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ)))) :
+    IsGreatest {t : ℝ | ∃ E : (H →L[ℂ] H) → (H →L[ℂ] H),
+      IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E ∧
+        ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → t • x ≤ E x} 4⁻¹'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra}, \dref{majorana-space}, \dref{proper-circle-arc}. Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures. Then $\frac14$ is the greatest real number $t$ for which there is a normal conditional expectation $E$ \dref{normal-expectation} of $\TwoArcDual{A}{I_1}{I_2}$ onto $\TwoArcAlg{A}{I_1}{I_2}$ \dref{two-arc-dual}, \dref{two-arc-algebra} with $tx\le E(x)$ for every $x\ge0$ in $\TwoArcDual{A}{I_1}{I_2}$.'''
+lean = "CftAnyons.isGreatest_inv_four_majorana"
+
+[[output]]
+name = "card"
+type = '''(hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    {ι : Type*} {ρ : ι → (H →L[ℂ] H) → (H →L[ℂ] H)} (hρ : ∀ i, A.IsTransportable (ρ i))
+    (hd : Pairwise fun i j ↦ A.AreDisjoint (ρ i) (ρ j)) : Finite ι ∧ Nat.card ι ≤ 4'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra}, \dref{majorana-space}, \dref{proper-circle-arc}. Let $(\rho_i)_{i\in\iota}$ be a family of transportable maps \dref{transportable-endomorphism} that are pairwise disjoint \dref{disjoint-representations}. Then $\iota$ has at most four elements.'''
+lean = "CftAnyons.finite_and_card_le_four_majorana"
+
+[[output]]
+name = "odd"
+type = '''(hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    {I : ProperArc} (hI : I.IsBounded) :
+    ∃ ρ : (H →L[ℂ] H) → (H →L[ℂ] H), A.IsLocalisedIn ρ I ∧ A.IsTransportable ρ ∧
+      A.AreDisjoint id ρ'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra}, \dref{majorana-space}, \dref{proper-circle-arc}. Let $I$ be a bounded arc \dref{bounded-arc}. There is a transportable endomorphism $\rho$ localised in $I$ \dref{localised-endomorphism}, \dref{transportable-endomorphism} such that the identity and $\rho$ are disjoint \dref{disjoint-representations}.'''
+lean = "CftAnyons.exists_areDisjoint_id_majorana"

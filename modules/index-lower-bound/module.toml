@@ -1,0 +1,41 @@
+id = "index-lower-bound"
+title = "Orthogonal unitaries bound the constant of an expectation"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.IndexLowerBound"
+prover = ""
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G6 (audits/2026-12-23-next-goals.md §6, ruling 1 of briefs/goals-2026-12-23.md). The last step of Kawahigashi, Longo and Müger, arXiv:math/9903104v2, Lemma 13, pp. 13–14, without the Jones extension: with X = Σ u_i s_i* one has XX* = n and c X*X ≤ E(X*X) = Σ s_i s_i* ≤ 1, and ‖X*X‖ = ‖XX*‖ = n. The isometries of N are a hypothesis; the module does not say when N has them. H ≠ 0 is needed. The constant c is any real number, for c ≤ 0 the claim is trivial.'''
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] [Nontrivial H] {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {c : ℝ}
+    (hb : ∀ x ∈ M, 0 ≤ x → c • x ≤ E x) {ι : Type*} [Fintype ι] {u s : ι → H →L[ℂ] H}
+    (hu : ∀ i, u i ∈ M) (huu : ∀ i, u i ∈ unitary (H →L[ℂ] H))
+    (hE₀ : ∀ i j, i ≠ j → E (star (u i) * u j) = 0) (hs : ∀ i, s i ∈ N)
+    (hss : ∀ i, star (s i) * s i = 1) (hss' : ∀ i j, i ≠ j → star (s i) * s j = 0) :
+    Fintype.card ι * c ≤ 1'''
+statement = '''Let $N\subseteq M$ be von Neumann algebras on a Hilbert space $H\ne0$ \dref{von-neumann-algebra}, $E$ a normal conditional expectation of $M$ onto $N$ \dref{normal-expectation} and $c$ a real number with $cx\le E(x)$ for every $x\in M$ with $x\ge0$. Let $\iota$ be a finite set with $n$ elements, $u_i\in M$ unitaries \dref{unitary} with $E(\adj{u_i}u_j)=0$ for $i\ne j$, and $s_i\in N$ isometries \dref{isometry} with $\adj{s_i}s_j=0$ for $i\ne j$. Then $nc\le1$.'''
+lean = "CftAnyons.IsNormalExpectation.card_mul_le_one"
