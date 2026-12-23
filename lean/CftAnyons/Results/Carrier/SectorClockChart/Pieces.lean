@@ -29,20 +29,6 @@ namespace CategoryTheory
 open MonoidalCategory ExactPairing CftAnyons CftAnyons.UnitChart
 open scoped DaggerCategory
 
-section Match
-
-variable {C : Type u} [Category.{v} C] [Preadditive C] [DaggerCategory C] {W P P' : C}
-  {S S' D : Type*} [Fintype S] [Fintype S'] [DecidableEq D] {p : S → (P ⟶ W)}
-  {p' : S' → (P' ⟶ W)} {k : P ⟶ P'} {d : S → D} {d' : S' → D}
-
-/-- If the data determine the copy of the target, the gate of a matching has one term on a copy. -/
-private theorem copy_comp_matchGate_of_eq (hp : IsObjectCopies p) (hd' : d'.Injective) {x : S}
-    {y : S'} (hxy : d' y = d x) : p x ≫ matchGate p p' k d d' = k ≫ p' y := by
-  rw [copy_comp_matchGate hp, Finset.sum_eq_single y
-    (fun y' _ hy ↦ ite_eq_right fun e ↦ hy (hd' (e.trans hxy.symm))) (by simp), ite_eq_left hxy]
-
-end Match
-
 section Gates
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
@@ -57,7 +43,7 @@ theorem letterPair_comp_moveGate_emit (hv : IsObjectCopies v) (q : Q) (d d' : Op
       ((ρ_ (T.mark q)).hom ≫ T.after q) ≫
         letterPair (v ⟨.A q, ⟨fun _ ↦ d, trivial⟩⟩) (v ⟨.H q, ⟨fun _ ↦ d', trivial⟩⟩) := by
   classical
-  exact copy_comp_matchGate_of_eq (isObjectCopies_letterPair hv _ _) pairData_injective
+  exact copy_comp_matching (isObjectCopies_letterPair hv _ _) pairData_injective
     (k := T.move (ClockMove.emit (n := n * R) q)) (d := pairData)
     (x := (⟨fun _ ↦ d, trivial⟩, ⟨fun _ ↦ d', trivial⟩))
     (y := (⟨fun _ ↦ d, trivial⟩, ⟨fun _ ↦ d', trivial⟩)) rfl
@@ -70,7 +56,7 @@ theorem letterPair_comp_moveGate_carry (hv : IsObjectCopies v) (q : Q) (d d' : O
       ((ρ_ (T.probe q)).hom ≫ (λ_ (T.probe q)).inv) ≫
         letterPair (v ⟨.L q, ⟨fun _ ↦ d, trivial⟩⟩) (v ⟨.H q, ⟨fun _ ↦ d', trivial⟩⟩) := by
   classical
-  exact copy_comp_matchGate_of_eq (isObjectCopies_letterPair hv _ _) pairData_injective
+  exact copy_comp_matching (isObjectCopies_letterPair hv _ _) pairData_injective
     (k := T.move (ClockMove.carry (n := n * R) q)) (d := pairData)
     (x := (⟨fun _ ↦ d, trivial⟩, ⟨fun _ ↦ d', trivial⟩))
     (y := (⟨fun _ ↦ d, trivial⟩, ⟨fun _ ↦ d', trivial⟩)) rfl
@@ -82,7 +68,7 @@ theorem letterPair_comp_moveGate_absorb (hv : IsObjectCopies v) (q : Q) (d d' : 
       ((λ_ (T.mark q)).hom ≫ T.before q) ≫
         letterPair (v ⟨.H q, ⟨fun _ ↦ d, trivial⟩⟩) (v ⟨.A q, ⟨fun _ ↦ d', trivial⟩⟩) := by
   classical
-  exact copy_comp_matchGate_of_eq (isObjectCopies_letterPair hv _ _) pairData_injective
+  exact copy_comp_matching (isObjectCopies_letterPair hv _ _) pairData_injective
     (k := T.move (ClockMove.absorb (n := n * R) q)) (d := pairData)
     (x := (⟨fun _ ↦ d, trivial⟩, ⟨fun _ ↦ d', trivial⟩))
     (y := (⟨fun _ ↦ d, trivial⟩, ⟨fun _ ↦ d', trivial⟩)) rfl
@@ -101,14 +87,11 @@ theorem letterPair_comp_dagger_moveGate_collect (hv : IsObjectCopies v) (q : Q) 
   let p' (y : Payload n R V (.P ()) × Payload n R V (.G () 1 le_rfl hn)) :
       T.mark q ⊗ 𝟙_ C ⟶ tensorPow X 2 :=
     letterPair (v ⟨.P q, y.1⟩) (v ⟨.G q 1 le_rfl hn, y.2⟩)
-  have e : moveGate v (.collect q hn) =
-      matchGate p p' (𝟙 (T.mark q ⊗ 𝟙_ C)) pairData pairData := rfl
-  have hp : IsObjectCopies p := isObjectCopies_letterPair hv (.B0 q) .R
   have hp' : IsObjectCopies p' :=
     isObjectCopies_letterPair hv (.P q) (.G q 1 le_rfl hn)
-  rw [e, dagger_matchGate]
-  refine (copy_comp_matchGate_of_eq hp' pairData_injective (x := (⟨Fin.elim0, trivial⟩, ⟨g, hg⟩))
-    (y := (⟨fun _ ↦ g 0, trivial⟩, ⟨fun _ ↦ g (Fin.last _), trivial⟩)) ?_).trans ?_
+  refine (copy_comp_dagger_matching (p := p) (k := 𝟙 _) hp' pairData_injective
+    (y := (⟨Fin.elim0, trivial⟩, ⟨g, hg⟩))
+    (x := (⟨fun _ ↦ g 0, trivial⟩, ⟨fun _ ↦ g (Fin.last _), trivial⟩)) ?_).trans ?_
   · exact (ofFn_append_ofFn Fin.elim0 g).symm
   · rw [DaggerCategory.dagger_id, Category.id_comp]
     rfl
@@ -132,17 +115,14 @@ theorem letterPair_comp_dagger_moveGate_extend (hv : IsObjectCopies v) (q : Q) (
   let p' (y : Payload n R V (.D () i hi hn) × Payload n R V (.G () (i + 1) (by omega) hn)) :
       𝟙_ C ⊗ 𝟙_ C ⟶ tensorPow X 2 :=
     letterPair (v ⟨.D q i hi hn, y.1⟩) (v ⟨.G q (i + 1) (by omega) hn, y.2⟩)
-  have e : moveGate v (.extend q i hi hn) =
-      matchGate p p' (𝟙 (𝟙_ C ⊗ 𝟙_ C)) pairData pairData := rfl
-  have hp : IsObjectCopies p := isObjectCopies_letterPair hv (.G q i hi (by omega)) .R
   have hp' : IsObjectCopies p' :=
     isObjectCopies_letterPair hv (.D q i hi hn) (.G q (i + 1) (by omega) hn)
-  rw [e, dagger_matchGate]
   let x : Payload n R V (.D () i hi hn) × Payload n R V (.G () (i + 1) (by omega) hn) :=
     (⟨Fin.elim0, trivial⟩, ⟨g, hg⟩)
   let y : Payload n R V (.G () i hi (by omega)) × Payload n R V .R :=
     (⟨fun t : Fin (i + 1) ↦ g t.castSucc, hg'⟩, ⟨fun _ ↦ g (Fin.last _), trivial⟩)
-  refine (copy_comp_matchGate_of_eq hp' pairData_injective (x := x) (y := y) ?_).trans ?_
+  refine (copy_comp_dagger_matching (p := p) (k := 𝟙 _) hp' pairData_injective (x := y) (y := x)
+    ?_).trans ?_
   · exact (ofFn_append_ofFn Fin.elim0 g).symm
   · rw [DaggerCategory.dagger_id, Category.id_comp]
     rfl
@@ -159,13 +139,13 @@ theorem letterPair_comp_hopGate (hv : IsObjectCopies v) (q : Q) (d d' : Option V
     letterPair (v ⟨.B0 q, x.1⟩) (v ⟨.R, x.2⟩)
   let p' (y : Payload n R V .R × Payload n R V (.B0 ())) : 𝟙_ C ⊗ T.mark q ⟶ tensorPow X 2 :=
     letterPair (v ⟨.R, y.1⟩) (v ⟨.B0 q, y.2⟩)
-  have e : hopGate v q =
-      matchGate p p' ((ρ_ (T.mark q)).hom ≫ (λ_ (T.mark q)).inv) pairData pairData := by
+  have e : hopGate v q = ∑ x, ∑ y, if pairData y = pairData x then
+      (p x)† ≫ ((ρ_ (T.mark q)).hom ≫ (λ_ (T.mark q)).inv) ≫ p' y else 0 := by
     refine Finset.sum_congr rfl fun x _ ↦ Finset.sum_congr rfl fun y _ ↦ ?_
     simp only [eq_comm (a := pairData x)]
     exact congrArg (ite _ · _) (congrArg _ (Category.assoc _ _ _).symm)
   rw [e]
-  exact copy_comp_matchGate_of_eq (p := p) (p' := p')
+  exact copy_comp_matching (p := p) (p' := p')
     (isObjectCopies_letterPair hv (.B0 q) .R) pairData_injective (x := x) (y := y) rfl
 
 end Gates

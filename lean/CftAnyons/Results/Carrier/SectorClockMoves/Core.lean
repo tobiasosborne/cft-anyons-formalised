@@ -71,11 +71,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [DaggerCategory C] {W P P
 
 variable (p p' k d d') in
 /-- The gate of a matching: the copy `p x` goes to the copy `p' y` with the same data. -/
-noncomputable abbrev matchGate : W ⟶ W :=
+private noncomputable abbrev matchGate : W ⟶ W :=
   ∑ x, ∑ y, if d' y = d x then (p x)† ≫ k ≫ p' y else 0
 
-/-- A copy of the source goes to the copies of the target with the same data. -/
-theorem copy_comp_matchGate (hp : IsObjectCopies p) (x : S) :
+private theorem copy_comp_matchGate (hp : IsObjectCopies p) (x : S) :
     p x ≫ matchGate p p' k d d' = ∑ y, if d' y = d x then k ≫ p' y else 0 := by
   rw [Preadditive.comp_sum, Finset.sum_eq_single x (fun x' _ hx ↦ ?_) (by simp)]
   · rw [Preadditive.comp_sum]
@@ -110,12 +109,29 @@ private theorem dagger_ite {X Y : C} (q : Prop) [Decidable q] (f : X ⟶ Y) :
   split_ifs <;> simp
 
 /-- The adjoint of the gate is the gate of the reversed matching. -/
-theorem dagger_matchGate : (matchGate p p' k d d')† = matchGate p' p (k†) d' d := by
+private theorem dagger_matchGate : (matchGate p p' k d d')† = matchGate p' p (k†) d' d := by
   simp only [DaggerCategory.dagger_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun y _ ↦ Finset.sum_congr rfl fun x _ ↦ ?_
   simp only [dagger_ite, eq_comm (a := d x) (b := d' y)]
   simp
+
+omit [DaggerPreadditive C] in
+/-- If the data determine the copy of the target, the gate of a matching has one term on a copy of
+the source. -/
+theorem copy_comp_matching (hp : IsObjectCopies p) (hd' : d'.Injective) {x : S} {y : S'}
+    (hxy : d' y = d x) :
+    p x ≫ (∑ x, ∑ y, if d' y = d x then (p x)† ≫ k ≫ p' y else 0) = k ≫ p' y := by
+  rw [copy_comp_matchGate hp, Finset.sum_eq_single y
+    (fun y' _ hy ↦ ite_eq_right fun e ↦ hy (hd' (e.trans hxy.symm))) (by simp), ite_eq_left hxy]
+
+/-- If the data determine the copy of the source, the adjoint of the gate of a matching has one term
+on a copy of the target. -/
+theorem copy_comp_dagger_matching (hp' : IsObjectCopies p') (hd : d.Injective) {x : S} {y : S'}
+    (hxy : d x = d' y) :
+    p' y ≫ (∑ x, ∑ y, if d' y = d x then (p x)† ≫ k ≫ p' y else 0)† = k† ≫ p x := by
+  rw [dagger_matchGate]
+  exact copy_comp_matching hp' hd hxy
 
 private theorem matchGate_comp_dagger (hp' : IsObjectCopies p') (y : S') :
     matchGate p p' k d d' ≫ (p' y)† = ∑ x, if d' y = d x then (p x)† ≫ k else 0 := by
