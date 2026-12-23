@@ -105,8 +105,8 @@ theorem exists_groupStageTower (D D' : (Center.isUnitary C).FullSubcategory)
       (∀ k, (S.V k).toContinuousLinearMap ∘L groupCode (g k) (χ k) =
         groupCode (g (k + 1)) (χ (k + 1)) ∘L (T.circuit k).op) ∧
       ∃ L : (stageObservables S α hα hV).Local,
-        ∀ k I, L.arc k I = latticeArc D.obj.1 D'.obj.1 (T.n k * t k) I := by
-  exact exists_stageTower_of_steps D.obj.1 D'.obj.1 T t (fun k ↦ groupCode (g k) (χ k))
+        ∀ k I, L.arc k I = latticeArc D.obj.1 D'.obj.1 (T.n k * t k) I :=
+  exists_stageTower_of_steps D.obj.1 D'.obj.1 T t (fun k ↦ groupCode (g k) (χ k))
     (fun k ↦ groupCode_isometry (hg k) (hχ1 k)) fun k ↦ groupStageStep D D' hD i hi (T.n_succ k)
       (ht k) (hg k) (hg (k + 1)) (T.circuit k) (μ k) (hμ k) (χ k) (χ (k + 1)) (hχ k)
 
@@ -128,8 +128,8 @@ private theorem isUnitCopies_staticLetters {Y : C} {n R m d : ℕ} [NeZero n] [N
 /-- The product code is an isometry. `module: static-stage-tower.isometry` -/
 theorem staticCode_isometry {Y : C} {n R m d : ℕ} [NeZero n] [NeZero d] (hR : 0 < R)
     {S : Type*} {b : ChainLetter (LinkLetter n d) S → (𝟙_ C ⟶ tensorPow Y m)}
-    (hb : IsUnitCopies b) : adjoint (staticCode (R := R) b) ∘L staticCode b = 1 := by
-  exact groupCode_isometry (isUnitCopies_staticLetters hR hb) (by simp)
+    (hb : IsUnitCopies b) : adjoint (staticCode (R := R) b) ∘L staticCode b = 1 :=
+  groupCode_isometry (isUnitCopies_staticLetters hR hb) (by simp)
 
 /-- The lattice vector tower for the product codes of a static schedule.
 `module: static-stage-tower.static` -/
