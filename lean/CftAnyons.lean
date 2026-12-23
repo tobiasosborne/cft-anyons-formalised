@@ -323,6 +323,7 @@ import CftAnyons.ForMathlib.HeatReducingSubspace
 import CftAnyons.ForMathlib.HeatTrace
 import CftAnyons.ForMathlib.HeatTraceEigenbasis
 import CftAnyons.ForMathlib.HilbertBasisDiagonal
+import CftAnyons.ForMathlib.HilbertBasisDiagonalConj
 import CftAnyons.ForMathlib.HilbertBasisWeightedShift
 import CftAnyons.ForMathlib.IndicatorCfc
 import CftAnyons.ForMathlib.InnerMapIsometry
@@ -355,6 +356,7 @@ import CftAnyons.ForMathlib.ListProdCommute
 import CftAnyons.ForMathlib.LocallyFiniteInterior
 import CftAnyons.ForMathlib.LpDiagonal
 import CftAnyons.ForMathlib.MomentInterpolation
+import CftAnyons.ForMathlib.MonotoneEigenbasis
 import CftAnyons.ForMathlib.LpAdjoint
 import CftAnyons.ForMathlib.LpAeEqZero
 import CftAnyons.ForMathlib.LpBlochTransform
@@ -720,6 +722,7 @@ import CftAnyons.Results.Limits.HeatBands.Convergence
 import CftAnyons.Results.Limits.HeatBands.LimitTail
 import CftAnyons.Results.Limits.HeatBands.Spectrum
 import CftAnyons.Results.Limits.HeatBands.TraceTail
+import CftAnyons.Results.Limits.HeatSelection
 import CftAnyons.Results.Limits.HeatTrace
 import CftAnyons.Results.Limits.HilbertDirectLimit
 import CftAnyons.Results.Limits.JointCompressionRules
