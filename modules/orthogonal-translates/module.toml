@@ -2,16 +2,18 @@ id = "orthogonal-translates"
 title = "An operator with orthogonal translates under a finite group of automorphisms"
 kind = "lemma"
 strand = "nets"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "5a9bb8b9aa4e9141c0f899c493a9d63b90da17b8f3198f1c17e006eeb5ea9832"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.OrthogonalTranslates"
 prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "Claude Opus 5.6 (xhigh)"
 notes = '''No upstream row states this module: it belongs to goal G10 (modules/fixed-point-net/plan.md; ruling 1 of briefs/goals-2026-12-23.md covers it, approved by the advisor on 2026-12-23).
 projection, step (3a) of the plan. θ(a) = uau*. For x ∈ M self-adjoint and δ > 0 the projection onto the closure of the range of (x−δ)₊ lies in M, and x ≥ δ on it. There is b ≥ 0 in M such that b − θ(b) is not ≤ 0. A first cut gives a projection f on which b ≥ θ(b) + δ, a second cut of fbf near its norm t a projection g ≤ f with t − δ/2 ≤ b ≤ t on the range of g. So ⟨ξ, θ(b)ξ⟩ ≤ (t − δ)‖ξ‖² on the range of g and ≥ (t − δ/2)‖ξ‖² on that of θ(g), and the two ranges have a positive angle: ‖gθ(g)‖ < 1.
 Only uMu* ⊆ M is assumed for the single unitary u.
-correct, step (3c). p_u = ufu*, q = Σ p_u. By ‖p_up_v‖ ≤ ε for u ≠ v with |G|ε < 1, ‖Σξ_u‖² ≥ (1−|G|ε)Σ‖ξ_u‖² for ξ_u in the ranges of p_u, so q² ≥ (1−|G|ε)q and the spectrum of q avoids (0, 1−|G|ε). Take φ continuous with φ(0) = 0 and φ(t) = t^{−1/2} for t ≥ 1−|G|ε, and ψ = φ(q)f. Then Σ_v p_vφ(q)²p_u = qφ(q)²p_u = p_u, and the independence of the ranges gives p_vφ(q)²p_u = 0 for v ≠ u and p_uφ(q)²p_u = p_u.'''
+correct, step (3c). p_u = ufu*, q = Σ p_u. Let ε be the largest of the norms ‖p_up_v‖ for u ≠ v, and 0 if G = {1}. Then |G|ε < 1 and ‖Σξ_u‖² ≥ (1−|G|ε)Σ‖ξ_u‖² for ξ_u in the ranges of p_u, so q² ≥ (1−|G|ε)q and the spectrum of q avoids (0, 1−|G|ε). Take φ continuous with φ(0) = 0 and φ(t) = t^{−1/2} for t ≥ 1−|G|ε, and ψ = φ(q)f. Then Σ_v p_vφ(q)²p_u = qφ(q)²p_u = p_u, and the independence of the ranges gives p_vφ(q)²p_u = 0 for v ≠ u and p_uφ(q)²p_u = p_u.'''
 
 [[input]]
 kind = "definition"
@@ -48,5 +50,5 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
       Nat.card G * ‖f * ((u : H →L[ℂ] H) * f * star (u : H →L[ℂ] H))‖ < 1) :
     ∃ ψ ∈ M, star ψ * ψ = f ∧ ∀ u ∈ G, u ≠ 1 →
       star ψ * ((u : H →L[ℂ] H) * ψ * star (u : H →L[ℂ] H)) = 0'''
-statement = '''Let $M$ be a von Neumann algebra on $H$ \dref{von-neumann-algebra}, $G$ a finite group of unitaries of $H$ \dref{unitary} with $ua\adj{u}\in M$ for all $u\in G$ and $a\in M$, and $f\in M$ a projection \dref{projection} with $\abs{G}\,\norm{f\,uf\adj{u}}<1$ for all $u\in G$, $u\ne1$. There is $\psi\in M$ with $\adj{\psi}\psi=f$ and $\adj{\psi}\,u\psi\adj{u}=0$ for all $u\in G$, $u\ne1$.'''
+statement = '''Let $M$ be a von Neumann algebra on $H$ \dref{von-neumann-algebra}, $G$ a finite group of unitaries of $H$ \dref{unitary} with $ua\adj{u}\in M$ for all $u\in G$ and $a\in M$, and $f\in M$ a projection \dref{projection} with $\card{G}\,\norm{f\,uf\adj{u}}<1$ for all $u\in G$, $u\ne1$. There is $\psi\in M$ with $\adj{\psi}\psi=f$ and $\adj{\psi}\,u\psi\adj{u}=0$ for all $u\in G$, $u\ne1$.'''
 lean = "CftAnyons.VonNeumannAlgebra.exists_orthogonal_translates"

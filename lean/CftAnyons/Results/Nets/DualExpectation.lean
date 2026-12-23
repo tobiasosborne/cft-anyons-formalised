@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.FiniteIndex
+import CftAnyons.Results.Fermion.EvenExpectations
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 import Mathlib.Analysis.InnerProductSpace.StarOrder
@@ -18,8 +19,7 @@ that intertwines `M` with `N`: every `x ∈ M` has a coefficient `y ∈ N` with 
 `x† m = m y†`. Then `T ↦ r⁻¹ m T m†` is a normal conditional expectation of the commutant of `N`
 onto the commutant of `M`. If `m b = 1` for some `b ∈ N`, it satisfies the Pimsner-Popa inequality.
 
-Inclusions of finite index compose, and the constants multiply. A normal expectation is a
-contraction by the Schwarz inequality, so the composition is again normal.
+Inclusions of finite index compose, and the constants multiply (`IsNormalExpectation.comp`).
 
 ## Main results
 
@@ -108,51 +108,6 @@ theorem hasFiniteIndex_commutant {H : Type*} [NormedAddCommGroup H] [InnerProduc
 
 /-! ### Composition -/
 
-/-- The difference rule for an expectation. -/
-private theorem IsNormalExpectation.map_sub {N M : VonNeumannAlgebra H}
-    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {x y : H →L[ℂ] H} (hx : x ∈ M)
-    (hy : y ∈ M) : E (x - y) = E x - E y := by
-  have h := hE.map_add (x - y) (sub_mem hx hy) y hy
-  rw [sub_add_cancel] at h
-  exact eq_sub_of_add_eq h.symm
-
-/-- The Schwarz inequality for a conditional expectation. -/
-private theorem IsNormalExpectation.star_mul_self_le {N M : VonNeumannAlgebra H}
-    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {x : H →L[ℂ] H} (hx : x ∈ M) :
-    star (E x) * E x ≤ E (star x * x) := by
-  have hd := hE.mem x hx
-  have hdM := hE.le hd
-  have h := hE.nonneg _ (mul_mem (star_mem (sub_mem hx hdM)) (sub_mem hx hdM))
-    (star_mul_self_nonneg (x - E x))
-  have hr : E (star x * E x) = star (E x) * E x := by
-    simpa [hE.map_star x hx] using hE.bimodule 1 (one_mem N) _ (star_mem hx) _ hd
-  have hl : E (star (E x) * x) = star (E x) * E x := by
-    simpa using hE.bimodule _ (star_mem hd) x hx 1 (one_mem N)
-  rw [star_sub, sub_mul, mul_sub, mul_sub,
-    hE.map_sub (sub_mem (mul_mem (star_mem hx) hx) (mul_mem (star_mem hx) hdM))
-      (sub_mem (mul_mem (star_mem hdM) hx) (mul_mem (star_mem hdM) hdM)),
-    hE.map_sub (mul_mem (star_mem hx) hx) (mul_mem (star_mem hx) hdM),
-    hE.map_sub (mul_mem (star_mem hdM) hx) (mul_mem (star_mem hdM) hdM), hr, hl,
-    hE.of_mem _ (mul_mem (star_mem hd) hd), sub_self, sub_zero] at h
-  exact sub_nonneg.1 h
-
-/-- A conditional expectation is a contraction. -/
-private theorem IsNormalExpectation.norm_map_le {N M : VonNeumannAlgebra H}
-    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {x : H →L[ℂ] H} (hx : x ∈ M) :
-    ‖E x‖ ≤ ‖x‖ := by
-  have hx₂ := mul_mem (star_mem hx) hx
-  have h1 : algebraMap ℝ (H →L[ℂ] H) (‖x‖ ^ 2) = ((‖x‖ ^ 2 : ℝ) : ℂ) • 1 := by
-    rw [Algebra.algebraMap_eq_smul_one, RCLike.real_smul_eq_coe_smul (K := ℂ)]; rfl
-  have hc : ((‖x‖ ^ 2 : ℝ) : ℂ) • (1 : H →L[ℂ] H) ∈ N := N.smul_mem (one_mem N) _
-  have h : E (star x * x) ≤ algebraMap ℝ (H →L[ℂ] H) (‖x‖ ^ 2) := by
-    have := hE.nonneg _ (sub_mem (hE.le hc) hx₂)
-      (sub_nonneg.2 (h1 ▸ CStarAlgebra.star_mul_le_algebraMap_norm_sq x))
-    rwa [hE.map_sub (hE.le hc) hx₂, hE.of_mem _ hc, sub_nonneg, ← h1] at this
-  have := (CStarAlgebra.norm_le_iff_le_algebraMap _ (sq_nonneg _) (star_mul_self_nonneg _)).2
-    ((hE.star_mul_self_le hx).trans h)
-  rw [CStarRing.norm_star_mul_self, ← sq] at this
-  exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1 this
-
 /-- If `N ⊆ P` and `P ⊆ M` have finite index, then `N ⊆ M` has finite index. The constants of the
 Pimsner-Popa inequalities multiply. `module: dual-expectation.trans` -/
 theorem HasFiniteIndex.trans {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
@@ -160,20 +115,7 @@ theorem HasFiniteIndex.trans {H : Type*} [NormedAddCommGroup H] [InnerProductSpa
     (h₂ : HasFiniteIndex P M) : HasFiniteIndex N M := by
   obtain ⟨E₂, hE₂, b, hb, hbE⟩ := h₁
   obtain ⟨E₁, hE₁, a, ha, haE⟩ := h₂
-  have hm {x : H →L[ℂ] H} (hx : x ∈ M) := hE₁.mem x hx
-  refine ⟨fun x ↦ E₂ (E₁ x), ⟨hE₂.le.trans hE₁.le, fun x hx ↦ hE₂.mem _ (hm hx),
-    fun x hx y hy ↦ ?_, fun z x hx ↦ ?_, fun x hx ↦ ?_,
-    fun x hx hx₀ ↦ hE₂.nonneg _ (hm hx) (hE₁.nonneg x hx hx₀), fun d hd ↦ ?_,
-    fun d hd x hx d' hd' ↦ ?_, ?_⟩, b * a, mul_pos hb ha, fun x hx hx₀ ↦ ?_⟩
-  · rw [hE₁.map_add x hx y hy, hE₂.map_add _ (hm hx) _ (hm hy)]
-  · rw [hE₁.map_smul z x hx, hE₂.map_smul z _ (hm hx)]
-  · rw [hE₁.map_star x hx, hE₂.map_star _ (hm hx)]
-  · rw [hE₁.of_mem d (hE₂.le hd), hE₂.of_mem d hd]
-  · rw [hE₁.bimodule d (hE₂.le hd) x hx d' (hE₂.le hd'), hE₂.bimodule d hd _ (hm hx) d' hd']
-  · exact hE₂.normal.comp hE₁.normal fun r ↦
-      ⟨r, fun x hx hr ↦ ⟨hm hx, (hE₁.norm_map_le hx).trans hr⟩⟩
-  · rw [mul_smul]
-    exact (smul_le_smul_of_nonneg_left (haE x hx hx₀) hb.le).trans
-      (hbE _ (hm hx) (hE₁.nonneg x hx hx₀))
+  obtain ⟨hE, h⟩ := hE₁.comp hE₂ hb.le haE hbE
+  exact ⟨_, hE, a * b, mul_pos ha hb, h⟩
 
 end CftAnyons
