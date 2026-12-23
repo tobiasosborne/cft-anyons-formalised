@@ -2,14 +2,16 @@ id = "half-parity"
 title = "The parity of one summand on the even part, and conjugation by two fields"
 kind = "lemma"
 strand = "fermion"
-status = "draft"
+status = "verified"
+accepted_sha256 = "4b30ec2093cfc12d3b1994052842794c0c2d28548626da7eaaaf11f0391094ba"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Fermion.HalfParity"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
-notes = '''No upstream row states this module: it belongs to goal G6 (audits/2026-12-23-next-goals.md §6, ruling 1 of briefs/goals-2026-12-23.md). Two facts from the proof of even-expectations (steps 5, 6 and 10 there), which its outputs do not state. In parity the hypotheses are on single vectors: R f in one summand, so that the lemma applies to every pair of sets that R separates. The operator v is not unique: also -v works. The Lean proofs exist as private lemmas of Results/Fermion/EvenExpectations.lean (exists_half_parity, conj_mem). They may be made public there, without a private definition in their statements; no output of even-expectations changes.'''
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 692193dad3cf83819c6317efc3104245bc33ab55"
+notes = '''No upstream row states this module: it belongs to goal G6 (audits/2026-12-23-next-goals.md §6, ruling 1 of briefs/goals-2026-12-23.md). Two facts from the proof of even-expectations (steps 5, 6 and 10 there), which its outputs do not state. In parity the hypotheses are on single vectors: R f in one summand, so that the lemma applies to every pair of sets that R separates. The operator v is not unique: also -v works. The Lean proofs exist as private lemmas of Results/Fermion/EvenExpectations.lean (exists_half_parity, conj_mem). They may be made public there, without a private definition in their statements; no output of even-expectations changes. The input even-expectations.gap is not cited in the Lamport proof: it is declared because the Lean file imports that module for these two lemmas.'''
 
 [[input]]
 kind = "module"
@@ -170,7 +172,11 @@ ref = "unitary"
 
 [[output]]
 name = "parity"
-type = '''(hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     (R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h)) {ι : Type*} (e : HilbertBasis ι ℂ h)
     (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2) :
     ∃ v : H →L[ℂ] H, star v = v ∧ v * v = 1 ∧
@@ -186,7 +192,11 @@ lean = "CftAnyons.IsFockRep.exists_halfParity"
 
 [[output]]
 name = "conjugation"
-type = '''(hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     {V W : Set h} (hVW : ∀ f ∈ V, ∀ g ∈ W, (inner ℂ f g).re = 0) {f₀ g₀ : h} (hf₀ : f₀ ∈ V)
     (hg₀ : g₀ ∈ W) (hf : ‖f₀‖ = 1) (hg : ‖g₀‖ = 1) {w : H →L[ℂ] H}
     (hw : w = adjoint j.toContinuousLinearMap ∘L (c f₀ * c g₀) ∘L j.toContinuousLinearMap) :

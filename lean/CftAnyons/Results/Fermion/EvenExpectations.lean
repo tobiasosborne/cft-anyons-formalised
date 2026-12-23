@@ -315,13 +315,17 @@ private theorem exists_conj_field (hc : IsFockRep c Ω)
   · rw [hVW f₀ hf₀ f hfZ, mul_zero, zero_smul, sub_zero]
     exact ⟨_, hs hfZ hg₀ _, rfl⟩
 
-/-- The operator `w = j† (c f₀) (c g₀) j` is a skew-adjoint unitary, and conjugation by it preserves
-the commutants of the even algebras of `V` and of `W`. -/
-private theorem conj_mem (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+/-- Let `f₀ ∈ V` and `g₀ ∈ W` be unit vectors from two real orthogonal sets. The operator
+`w = j† (c f₀) (c g₀) j` is a skew-adjoint unitary, and conjugation by it preserves the commutants
+of the even algebras of `V` and of `W`. Here `x ↦ w x w` is minus the conjugation, since `w† = -w`.
+A step in the proof of `module: even-expectations.gap`. -/
+theorem IsFockRep.mul_mul_mem_evenAlgebra_commutant (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     (hVW : ∀ f ∈ V, ∀ g ∈ W, (inner ℂ f g).re = 0) (hf₀ : f₀ ∈ V) (hg₀ : g₀ ∈ W)
-    (hf : ‖f₀‖ = 1) (hg : ‖g₀‖ = 1) {w : H →L[ℂ] H} (hw : w = compress j (c f₀ * c g₀)) :
+    (hf : ‖f₀‖ = 1) (hg : ‖g₀‖ = 1) {w : H →L[ℂ] H}
+    (hw : w = adjoint j.toContinuousLinearMap ∘L (c f₀ * c g₀) ∘L j.toContinuousLinearMap) :
     star w = -w ∧ w * w = -1 ∧ ∀ Z, Z = V ∨ Z = W → ∀ x ∈ (evenAlgebra c j Z).commutant,
       w * x * w ∈ (evenAlgebra c j Z).commutant := by
+  change w = compress j (c f₀ * c g₀) at hw
   have hr (f g : h) (x : H) : (c f * c g) (j x) ∈ Set.range j := hj.apply_mem_range hc f g x
   have hanti : c g₀ * c f₀ = -(c f₀ * c g₀) := by
     have := hc.anticomm f₀ g₀
@@ -407,7 +411,7 @@ theorem exists_isNormalExpectation_gap (hc : IsFockRep c Ω) (hj : IsEvenPart c 
       IsNormalExpectation (evenAlgebra c j (V ∪ W)).commutant M E ∧
         ∀ x ∈ M, 0 ≤ x → (2⁻¹ : ℝ) • x ≤ E x := by
   obtain ⟨w, hw⟩ : ∃ w, w = compress j (c f₀ * c g₀) := ⟨_, rfl⟩
-  obtain ⟨hws, hw₂, hconj⟩ := conj_mem hc hj hVW hf₀ hg₀ hf hg hw
+  obtain ⟨hws, hw₂, hconj⟩ := hc.mul_mul_mem_evenAlgebra_commutant hj hVW hf₀ hg₀ hf hg hw
   have hiff {x : H →L[ℂ] H} := mem_union_commutant_iff hc hj hf₀ hg₀ hf hg hw (x := x)
   have hMiff {x : H →L[ℂ] H} := mem_iff_of_coe_eq_centralizer hM (x := x)
   have hw₂' (a) : w * (w * a) = -a := by rw [← mul_assoc, hw₂, neg_one_mul]
@@ -425,13 +429,13 @@ theorem exists_isNormalExpectation_gap (hc : IsFockRep c Ω) (hj : IsEvenPart c 
 
 /-- The parity of the second summand of `h ⊕ h`, transported to `F` by an implementer of `R`. It
 anticommutes with the fields that `R` puts into the second summand, commutes with those of the first
-one, and preserves the even part. -/
-private theorem exists_half_parity (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+one, and preserves the even part. A step in the proof of `module: even-expectations.sum`. -/
+theorem IsFockRep.exists_summandParity (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     (R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h)) {ι : Type*} (e : HilbertBasis ι ℂ h)
     (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2) :
     ∃ v₀ : F →L[ℂ] F, star v₀ = v₀ ∧ v₀ * v₀ = 1 ∧
-      (∀ f g, R f = WithLp.toLp 2 (0, g) → v₀ * c f = -(c f * v₀)) ∧
-      (∀ f g, R f = WithLp.toLp 2 (g, 0) → v₀ * c f = c f * v₀) ∧
+      (∀ f, (R f).fst = 0 → v₀ * c f = -(c f * v₀)) ∧
+      (∀ f, (R f).snd = 0 → v₀ * c f = c f * v₀) ∧
       ∀ x, v₀ (j x) ∈ Set.range j := by
   obtain ⟨P, hPs, hP₂, hP, hPc⟩ := hc.exists_parity
   obtain ⟨c', hc', hcc'⟩ := hc.exists_tensor hc hPs hP₂ hP hPc
@@ -474,12 +478,14 @@ private theorem exists_half_parity (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j
       rw [hQ, hv₀, ← map_mul, ← map_mul, hm, hm, one_mul, mul_one]
     rw [hQP, mul_smul_comm, smul_mul_assoc] at this
     exact smul_right_injective _ hz₀ this
-  refine ⟨v₀, ?_, ?_, fun f g hf ↦ ?_, fun f g hf ↦ ?_, fun x ↦ ?_⟩
+  refine ⟨v₀, ?_, ?_, fun f hf ↦ ?_, fun f hf ↦ ?_, fun x ↦ ?_⟩
   · rw [hv₀, ← map_star, HilbertTensor.star_map, star_one, hPs.star_eq]
   · rw [hv₀, ← map_mul, hm, hP₂, one_mul, HilbertTensor.map_one, map_one]
-  · rw [← hκ f, hf, hcc', map_zero, h0₁, zero_add, hv₀, ← map_mul, ← map_mul, ← map_neg, hm, hm,
+  · replace hf : R f = WithLp.toLp 2 (0, (R f).snd) := by rw [← hf]; rfl
+    rw [← hκ f, hf, hcc', map_zero, h0₁, zero_add, hv₀, ← map_mul, ← map_mul, ← map_neg, hm, hm,
       hPc, hneg₂, one_mul, mul_one]
-  · rw [← hκ f, hf, hcc', map_zero, h0₂, add_zero, hv₀, ← map_mul, ← map_mul, hm, hm]
+  · replace hf : R f = WithLp.toLp 2 ((R f).fst, 0) := by rw [← hf]; rfl
+    rw [← hκ f, hf, hcc', map_zero, h0₂, add_zero, hv₀, ← map_mul, ← map_mul, hm, hm]
     simp only [one_mul, mul_one]
   · refine (hc.mem_range_iff hj hP hPc _).1.mpr ?_
     have hx : P (j x) = j x := (hc.mem_range_iff hj hP hPc _).1.mp ⟨x, rfl⟩
@@ -512,13 +518,17 @@ theorem exists_isNormalExpectation_sum (hc : IsFockRep c Ω) (hj : IsEvenPart c 
     exact h₃
   have hr (f g : h) (x : H) : (c f * c g) (j x) ∈ Set.range j := hj.apply_mem_range hc f g x
   obtain ⟨w, hw⟩ : ∃ w, w = compress j (c f₀ * c g₀) := ⟨_, rfl⟩
-  obtain ⟨hws, hw₂, hconj⟩ := conj_mem hc hj hVW hf₀ hg₀ hf hg hw
+  obtain ⟨hws, hw₂, hconj⟩ := hc.mul_mul_mem_evenAlgebra_commutant hj hVW hf₀ hg₀ hf hg hw
   have hiff {x : H →L[ℂ] H} := mem_union_commutant_iff hc hj hf₀ hg₀ hf hg hw (x := x)
   have hM : (N.commutant : Set (H →L[ℂ] H)) = Set.centralizer
       (evenAlgebra c j V ∪ evenAlgebra c j W : Set (H →L[ℂ] H)) := by
     rw [VonNeumannAlgebra.coe_commutant, hN, Set.centralizer_centralizer_centralizer]
   have hMiff {x : H →L[ℂ] H} := mem_iff_of_coe_eq_centralizer hM (x := x)
-  obtain ⟨v₀, hv₀s, hv₀₂, hv₀V, hv₀W, hv₀j⟩ := exists_half_parity hc hj R e hR
+  obtain ⟨v₀, hv₀s, hv₀₂, h₀V, h₀W, hv₀j⟩ := hc.exists_summandParity hj R e hR
+  have hv₀V (f) (hf : f ∈ V) : v₀ * c f = -(c f * v₀) :=
+    h₀V f (congrArg WithLp.fst (hV f hf))
+  have hv₀W (f) (hf : f ∈ W) : v₀ * c f = c f * v₀ :=
+    h₀W f (congrArg WithLp.snd (hW f hf))
   obtain ⟨v, hv⟩ : ∃ v, v = compress j v₀ := ⟨_, rfl⟩
   have hvs : star v = v := by rw [hv, star_compress, hv₀s]
   have hv₂ : v * v = 1 := by rw [hv, ← compress_mul _ hv₀j, hv₀₂, compress_one]
@@ -528,12 +538,12 @@ theorem exists_isNormalExpectation_sum (hc : IsFockRep c Ω) (hj : IsEvenPart c 
       rw [hv, ← compress_mul _ hv₀j, ← compress_mul v₀ (hr f g), h]
     refine hMiff.mpr ⟨(mem_commutant_iff_compress hc hj).mpr fun f hf g hg ↦ key ?_,
       (mem_commutant_iff_compress hc hj).mpr fun f hf g hg ↦ key ?_⟩
-    · rw [← mul_assoc, hv₀V f f (hV f hf), neg_mul, mul_assoc, hv₀V g g (hV g hg), mul_neg, neg_neg,
+    · rw [← mul_assoc, hv₀V f hf, neg_mul, mul_assoc, hv₀V g hg, mul_neg, neg_neg,
         mul_assoc]
-    · rw [← mul_assoc, hv₀W f f (hW f hf), mul_assoc, hv₀W g g (hW g hg), mul_assoc]
+    · rw [← mul_assoc, hv₀W f hf, mul_assoc, hv₀W g hg, mul_assoc]
   have hvw : v * w = -(w * v) := by
     rw [hv, hw, ← compress_mul v₀ (hr f₀ g₀), ← compress_mul _ hv₀j, ← compress_neg, ← mul_assoc,
-      hv₀V f₀ f₀ (hV f₀ hf₀), neg_mul, mul_assoc, hv₀W g₀ g₀ (hW g₀ hg₀), mul_assoc]
+      hv₀V f₀ hf₀, neg_mul, mul_assoc, hv₀W g₀ hg₀, mul_assoc]
   have hle : (evenAlgebra c j (V ∪ W)).commutant ≤ N.commutant := fun x hx ↦
     hMiff.mpr (hiff.mp hx).1
   refine ⟨_, isNormalExpectation_average (w := v) (fun x hx ↦ ?_) (by rw [hvs, hv₂])
