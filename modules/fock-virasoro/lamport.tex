@@ -1,0 +1,132 @@
+\modulehead{fock-virasoro}{The Virasoro algebra on the Fock space of the real free fermion}
+\begin{statement}
+Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}. Let $e_0,e_1,\dots$ be a Hilbert basis of $h$, $\psi_k\in\BH{F}$, $k\in\ZZ$, the modes of $c$ along it \dref{field-mode} and
+$D\subseteq F$ the space of the vectors with finitely many modes \dref{finite-mode-space}. The restrictions of the $\psi_k$ to $D$ are the modes of one real fermion with the energies $k+\frac12$
+\mref{fock-modes.modes}. Let $L_n\colon D\to D$, $n\in\ZZ$, be their operators \dref{fermion-virasoro-operators}.
+
+\textbf{main.} $D$ is dense in $F$. The family $(L_n)_{n\in\ZZ}$ satisfies the Virasoro relations with the central element $\frac12\one$ \dref{virasoro-relations}, $\ip{L_nv}{w}=\ip{v}{L_{-n}w}$ for all $n\in\ZZ$ and
+$v,w\in D$, and $\Omega\in D$ with $L_n\Omega=0$ for all $n\ge-1$. The space $D$ is the linear span of the eigenvectors of $L_0$ with eigenvalues in $\{\frac n2:n\in\NN\}$.
+
+\textbf{rotation.} For every $\theta\in\RR$ let $r_\theta\in\BH{h}$ with $r_\theta e_n=\ee^{\ii(n+1/2)\theta}e_n$ for all $n\in\NN$, and $W_\theta\in\BH{F}$ with $W_\theta\Omega=\Omega$ and
+$W_\theta c(f)=c(r_\theta f)W_\theta$ for all $f\in h$. Let $E\in\CC$ and $v\in F$. Then $v\in D$ and $L_0v=Ev$ if and only if $W_\theta v=\ee^{\ii E\theta}v$ for all $\theta\in\RR$.
+
+\textbf{energies.} Let $j\colon H\to F$ be an even part \dref{fock-even-part} and $v\in D$. Then $L_0v=0$ if and only if $v\in\CC\Omega$, and $L_0v=\frac12v$ if and only if $v\in\CC\,c(e_0)\Omega$. If $v\ne0$ and
+$L_0v=Ev$ with $E\in\CC$, then $v\in j(H)$ if and only if $E\in\NN$, and $v$ is orthogonal to $j(H)$ if and only if $E\in\NN+\frac12$.
+\end{statement}
+
+\begin{proof}
+For $f\in h$ let $a(f)=\frac12\bigl(c(f)+\ii\,c(\ii f)\bigr)$ \dref{field-annihilation} and $\adj{a}(f)=\frac12\bigl(c(f)-\ii\,c(\ii f)\bigr)$ \dref{field-creation}. By \dref{field-mode}, $\psi_n=a(e_n)$ and $\psi_{-n-1}=\adj{a}(e_n)$ for $n\in\NN$. A list is a finite
+list of natural numbers. It may be empty and may have repetitions. For a list $l$ let $(n,l)$ be the list with the first entry $n$ followed by $l$. Define the vector $w(l)\in F$ and the number $N(l)\in\NN$ by recursion:
+$$w()=\Omega,\quad w(n,l)=\adj{a}(e_n)w(l),\qquad N()=0,\quad N(n,l)=2n+1+N(l).$$
+So $w(n_1,\dots,n_m)=\adj{a}(e_{n_1})\cdots\adj{a}(e_{n_m})\Omega$ and $\frac12N(n_1,\dots,n_m)=\sum_{i=1}^m(n_i+\frac12)$. A vector $w(l)$ may be zero; no step excludes this unless it says so. For $E\in\CC$ and $v\in F$ let
+$O(E,v)$ be the statement
+$$\ip{w(l)}{v}=0\quad\text{for every list $l$ with $\tfrac12N(l)\ne E$}.\eqno O(E,v)$$
+
+\step{1}{1} The restrictions of the $\psi_k$ to $D$ are modes of one real fermion with $\varepsilon=1$ \dref{fermion-modes}, and they are the only linear maps $D\to D$ with the values $\psi_kv$. For all $k\in\ZZ$ and $v,w\in D$,
+$\ip{\psi_kv}{w}=\ip{v}{\psi_{-k-1}w}$. Moreover $\Omega\in D$, and $\psi_k\Omega=0$ for all $k\ge0$.
+\pf \mref{fock-modes.modes}, since a Hilbert basis is an orthonormal sequence. A map into $D\subseteq F$ is determined by its values in $F$. So the family in \textbf{main}, which \mref{fock-modes.modes} provides, and the
+given families in \textbf{rotation} and \textbf{energies} are the same, and so are the operators $L_n$.
+
+\step{1}{2} $\ip{\adj{a}(f)x}{y}=\ip{x}{a(f)y}$ for all $f\in h$ and $x,y\in F$.
+\pf $c(f)$ and $c(\ii f)$ are self-adjoint by \dref{fock-representation}. So
+$\ip{\adj{a}(f)x}{y}=\frac12\ip{c(f)x}{y}+\frac12\ii\,\ip{c(\ii f)x}{y}=\ip{x}{\frac12(c(f)+\ii\,c(\ii f))y}$, because the inner product is conjugate linear in the first slot and $\conj{-\ii}=\ii$.
+
+\step{1}{3} $L_n\Omega=0$ for every integer $n\ge-1$.
+\pf Apply \mref{fermion-virasoro.vacuum} on $V=D$ with $\varepsilon=1$. For $k\in\ZZ$, $2k+1>0$ means $k\ge0$, so its hypothesis is $\langle1\rangle1$. As $1$ is odd, it gives the cases $n\ge1$, $n=0$ and $n=-1$.
+
+\step{1}{4} For every list $l$: $w(l)\in D$ and $L_0w(l)=\frac12N(l)\,w(l)$.
+\pf By induction on $l$. For the empty list this is $\Omega\in D$, $\langle1\rangle1$, and $L_0\Omega=0$, $\langle1\rangle3$. Let it hold for $l$ and let $n\in\NN$. Then $w(n,l)=\psi_{-n-1}w(l)\in D$ by $\langle1\rangle1$. By
+\mref{fermion-virasoro.mode} with $m=0$, $\varepsilon=1$ and $k=-n-1$, $\comm{L_0}{\psi_{-n-1}}=-\bigl(-n-1+\frac12\bigr)\psi_{-n-1}=\bigl(n+\frac12\bigr)\psi_{-n-1}$. So
+$L_0w(n,l)=\psi_{-n-1}L_0w(l)+\bigl(n+\frac12\bigr)\psi_{-n-1}w(l)=\bigl(\frac12N(l)+n+\frac12\bigr)w(n,l)=\frac12N(n,l)\,w(n,l)$. If $w(n,l)=0$, for instance for a repeated entry, this reads $0=0$.
+
+\step{1}{5} \textbf{main} holds.
+\pf $D$ is dense by \mref{fock-modes.dense}. The Virasoro relations are \mref{fermion-virasoro.relations} on $V=D$. The adjoint relation is \mref{fermion-virasoro.adjoint} with $\varepsilon=1$, whose hypothesis
+is $\langle1\rangle1$. $\Omega\in D$ is $\langle1\rangle1$, and $L_n\Omega=0$ for $n\ge-1$ is $\langle1\rangle3$. For the last claim let $S\subseteq D$ be the sum of the kernels of $L_0-\frac n2\one$ over $n\in\NN$. By $\langle1\rangle4$ every
+$w(l)$ lies in the kernel for $n=N(l)$, so in $S$. By \mref{fock-modes.span} the vectors $w(l)$ span $D$, so $S=D$.
+
+\step{1}{6} If $x\in F$ and $\ip{w(l)}{x}=0$ for every list $l$, then $x=0$.
+\pf The set of all $y\in F$ with $\ip yx=0$ is a closed subspace of $F$. It contains every $w(l)$, so it contains $D$ by \mref{fock-modes.span}, and it is $F$ by \mref{fock-modes.dense}. With $y=x$ we get $x=0$.
+
+\step{1}{7} $\ip{w(l)}{L_0v}=\frac12N(l)\ip{w(l)}{v}$ for every list $l$ and every $v\in D$.
+\pf By $\langle1\rangle5$ with $n=0$, and $\langle1\rangle4$, $\ip{w(l)}{L_0v}=\ip{L_0w(l)}{v}=\ip{\frac12N(l)w(l)}{v}$. The number $\frac12N(l)$ is real.
+
+\step{1}{8} Let $E\in\CC$ and $v\in D$. Then $L_0v=Ev$ if and only if $O(E,v)$ holds.
+\pf By $\langle1\rangle7$, $\ip{w(l)}{L_0v-Ev}=\bigl(\frac12N(l)-E\bigr)\ip{w(l)}{v}$ for every $l$. If $L_0v=Ev$, the left side is $0$, so $\ip{w(l)}{v}=0$ whenever $\frac12N(l)\ne E$. If $O(E,v)$ holds, then for
+every $l$ one of the two factors on the right is $0$, and $L_0v-Ev=0$ by $\langle1\rangle6$.
+
+\step{1}{9} $O(\frac12N(l'),w(l'))$ holds for every list $l'$. That is, $\ip{w(l)}{w(l')}=0$ for all lists $l,l'$ with $N(l)\ne N(l')$.
+\pf $\langle1\rangle4$ and $\langle1\rangle8$ for $v=w(l')$ and $E=\frac12N(l')$.
+
+\step{1}{10} Let $E\in\CC$ and $v\in F$ such that $O(E,v)$ holds. Then $\psi_kv=0$ for every $k\in\NN$ with $k\ge\abs{E}$. In particular $v\in D$.
+\pf Let $k\in\NN$ with $k\ge\abs E$. For every list $l$, $\ip{w(l)}{\psi_kv}=\ip{\adj{a}(e_k)w(l)}{v}=\ip{w(k,l)}{v}$ by $\langle1\rangle2$. Here $\frac12N(k,l)=k+\frac12+\frac12N(l)>\abs E$, so
+$\frac12N(k,l)\ne E$, and $\ip{w(k,l)}{v}=0$ by $O(E,v)$. So $\psi_kv=0$ by $\langle1\rangle6$. The last claim is \dref{finite-mode-space}, with any natural number that is at least $\abs E$ as the bound.
+
+For $\langle1\rangle11$ to $\langle1\rangle14$ let $r_\theta$ and $W_\theta$, $\theta\in\RR$, be as in \textbf{rotation}.
+
+\step{1}{11} $W_\theta w(l)=\ee^{\ii N(l)\theta/2}w(l)$ for every list $l$ and every $\theta\in\RR$.
+\pf Since $r_\theta$ is complex linear, $W_\theta\adj{a}(f)=\adj{a}(r_\theta f)W_\theta$ for every $f\in h$. The map $\adj a$ is
+complex linear: it is real linear since $c$ is, and $\adj{a}(\ii f)=\frac12(c(\ii f)+\ii\,c(f))=\ii\,\adj{a}(f)$. So for $f=e_n$ this is
+$W_\theta\adj{a}(e_n)=\ee^{\ii(n+1/2)\theta}\adj{a}(e_n)W_\theta$. Now use induction on $l$. For the empty list the claim is $W_\theta\Omega=\Omega$. If it holds for $l$, then
+$W_\theta w(n,l)=\ee^{\ii(n+1/2)\theta}\,\ee^{\ii N(l)\theta/2}\,\adj{a}(e_n)w(l)=\ee^{\ii N(n,l)\theta/2}w(n,l)$.
+
+\step{1}{12} $\ip{w(l)}{W_\theta v}=\ee^{\ii N(l)\theta/2}\ip{w(l)}{v}$ for every list $l$, every $\theta\in\RR$ and every $v\in F$.
+\pf Fix $l$ and $\theta$. Both sides are linear and continuous in $v$, since $W_\theta$ is bounded. So the set of all $v$ for which they agree is a closed subspace of $F$. It contains every $w(l')$: by $\langle1\rangle11$ the left side
+is $\ee^{\ii N(l')\theta/2}\ip{w(l)}{w(l')}$. If $N(l')=N(l)$, this is the right side. If $N(l')\neq N(l)$, both sides are $0$ by $\langle1\rangle9$. So the subspace contains $D$ by \mref{fock-modes.span}, and it is $F$ by
+\mref{fock-modes.dense}.
+
+\step{1}{13} Let $E\in\CC$ and $v\in F$. Then $W_\theta v=\ee^{\ii E\theta}v$ for all $\theta\in\RR$ if and only if $O(E,v)$ holds.
+\pf
+\step{2}{1} $\ip{w(l)}{W_\theta v-\ee^{\ii E\theta}v}=\bigl(\ee^{\ii N(l)\theta/2}-\ee^{\ii E\theta}\bigr)\ip{w(l)}{v}$ for every list $l$ and every $\theta\in\RR$.
+\pf $\langle1\rangle12$, and the inner product is linear in the second slot.
+\step{2}{2} If $z\in\CC$ and $z\ne0$, there is $\theta\in\RR$ with $\ee^{\ii z\theta}\ne1$.
+\pf Let $\theta=1/\abs z$. Then $\abs{\ii z\theta}=1$. If $\ee^{\ii z\theta}=1$, then $\ii z\theta=2\pi\ii q$ with $q\in\ZZ$, so $1=2\pi\abs q$. This is false for $q=0$, and for $q\neq0$ the right side is greater than $1$.
+\step{2}{3} If $W_\theta v=\ee^{\ii E\theta}v$ for all $\theta\in\RR$, then $O(E,v)$ holds.
+\pf Let $l$ be a list with $\frac12N(l)\ne E$. By $\langle2\rangle2$ for $z=\frac12N(l)-E$ there is $\theta$ with $\ee^{\ii N(l)\theta/2}\ne\ee^{\ii E\theta}$. For this $\theta$ the left side of $\langle2\rangle1$ is $0$ and
+the first factor on the right is not, so $\ip{w(l)}{v}=0$.
+\step{2}{4} If $O(E,v)$ holds, then $W_\theta v=\ee^{\ii E\theta}v$ for all $\theta\in\RR$.
+\pf Let $\theta\in\RR$. For every list $l$ the right side of $\langle2\rangle1$ is $0$: if $\frac12N(l)=E$ the first factor is $0$, and otherwise the second is $0$ by $O(E,v)$. So $W_\theta v-\ee^{\ii E\theta}v=0$ by
+$\langle1\rangle6$.
+\qedstep{2} \pf $\langle2\rangle3$ and $\langle2\rangle4$.
+
+\step{1}{14} \textbf{rotation} holds.
+\pf If $v\in D$ and $L_0v=Ev$, then $O(E,v)$ by $\langle1\rangle8$, and $W_\theta v=\ee^{\ii E\theta}v$ for all $\theta$ by $\langle1\rangle13$. Conversely, if the latter holds, then $O(E,v)$ by $\langle1\rangle13$, so $v\in D$ by
+$\langle1\rangle10$ and $L_0v=Ev$ by $\langle1\rangle8$.
+
+\step{1}{15} Let $l$ be a list. $N(l)=0$ if and only if $l$ is empty. $N(l)=1$ if and only if $l$ is the list $(0)$ with the single entry $0$.
+\pf $N()=0$ and $N(0)=1$. If $l=(n,l')$, then $N(l)=2n+1+N(l')\ge1$, so $N(l)\neq0$. If moreover $N(l)=1$, then $n=0$ and $N(l')=0$, so $l'$ is empty by the first claim.
+
+\step{1}{16} $\norm{w()}=1$, $w(0)=c(e_0)\Omega$ and $\norm{w(0)}=1$. Here $w(0)$ is the vector of the list $(0)$.
+\pf $\norm\Omega=1$ by \dref{fock-representation}. $w(0)=\adj{a}(e_0)\Omega=c(e_0)\Omega-a(e_0)\Omega=c(e_0)\Omega$, since $a(e_0)\Omega=0$ by \dref{fock-representation}. Since $c(e_0)$ is self-adjoint with
+$c(e_0)^2=\norm{e_0}^2\one=\one$, $\norm{c(e_0)\Omega}^2=\ip{\Omega}{c(e_0)^2\Omega}=1$.
+
+\step{1}{17} Let $l_0$ be a list with $\norm{w(l_0)}=1$ such that every list $l$ with $N(l)=N(l_0)$ is equal to $l_0$. Let $v\in D$. Then $L_0v=\frac12N(l_0)v$ if and only if $v=z\,w(l_0)$ for some $z\in\CC$.
+\pf If $v=z\,w(l_0)$, use $\langle1\rangle4$. Conversely let $L_0v=\frac12N(l_0)v$. Let $z=\ip{w(l_0)}{v}$ and $x=v-z\,w(l_0)$. We show $\ip{w(l)}{x}=0$ for every list $l$. If $l=l_0$, the inner product is
+$z-z\norm{w(l_0)}^2=0$. If $l\ne l_0$, then $N(l)\ne N(l_0)$ by assumption, so $\ip{w(l)}{v}=0$ by $\langle1\rangle8$ and $\ip{w(l)}{w(l_0)}=0$ by $\langle1\rangle9$. So $x=0$ by $\langle1\rangle6$.
+
+\step{1}{18} For $v\in D$: $L_0v=0$ if and only if $v\in\CC\Omega$, and $L_0v=\frac12v$ if and only if $v\in\CC\,c(e_0)\Omega$.
+\pf $\langle1\rangle17$ for the empty list and for the list $(0)$. The hypotheses hold by $\langle1\rangle15$ and $\langle1\rangle16$.
+
+For $\langle1\rangle19$ to $\langle1\rangle21$ let $P\in\BH{F}$ with $\adj P=P$, $P\Omega=\Omega$ and $Pc(f)=-c(f)P$ for every $f\in h$, by \mref{fock-representation-rules.exists_parity}.
+
+\step{1}{19} $Pw(l)=(-1)^{N(l)}w(l)$ for every list $l$.
+\pf By induction on $l$. For the empty list this is $P\Omega=\Omega$. The definition of $\adj{a}(e_n)$ gives $P\adj{a}(e_n)=-\adj{a}(e_n)P$. So if the claim holds for $l$, then
+$Pw(n,l)=-(-1)^{N(l)}w(n,l)=(-1)^{N(n,l)}w(n,l)$, since $N(n,l)-N(l)=2n+1$ is odd.
+
+\step{1}{20} Let $v\in D$ with $v\ne0$ and $L_0v=Ev$, $E\in\CC$. Then there is $n\in\NN$ with $E=\frac n2$ and $Pv=(-1)^nv$.
+\pf By $\langle1\rangle6$ there is a list $l_1$ with $\ip{w(l_1)}{v}\ne0$. Let $n=N(l_1)$. $O(E,v)$ holds by $\langle1\rangle8$, so $E=\frac n2$. For every list $l$, $\langle1\rangle19$ and $\adj P=P$ give
+$\ip{w(l)}{Pv-(-1)^nv}=\bigl((-1)^{N(l)}-(-1)^n\bigr)\ip{w(l)}{v}$. If $N(l)=n$, the first factor is $0$. If $N(l)\ne n$, then $\frac12N(l)\neq E$ and the second factor is $0$ by $O(E,v)$. So $Pv=(-1)^nv$ by
+$\langle1\rangle6$.
+
+\step{1}{21} Let $j$ be an even part of $(c,\Omega)$ and let $v,E$ be as in $\langle1\rangle20$. Then $v\in j(H)$ if and only if $E\in\NN$, and $v$ is orthogonal to $j(H)$ if and only if $E\in\NN+\frac12$.
+\pf Let $n$ be as in $\langle1\rangle20$. By \mref{fock-representation-rules.parity}, $v\in j(H)$ if and only if $Pv=v$, and $v$ is orthogonal to $j(H)$ if and only if $Pv=-v$. Since $v\ne0$, we have $v\ne-v$. So by
+$\langle1\rangle20$ the first holds if and only if $n$ is even, and the second if and only if $n$ is odd. For $q\in\NN$, $\frac n2=q$ means $n=2q$, and $\frac n2=q+\frac12$ means $n=2q+1$. So $n$ is even if and only if
+$E\in\NN$, and odd if and only if $E\in\NN+\frac12$.
+
+\qedstep{1} \pf \textbf{main} is $\langle1\rangle5$, \textbf{rotation} is $\langle1\rangle14$, and \textbf{energies} is $\langle1\rangle18$ and $\langle1\rangle21$.
+\end{proof}
+
+\begin{remark}
+Steps $\langle1\rangle8$ and $\langle1\rangle13$ cover $v=0$ and numbers $E$ that are not real or not in $\{\frac n2:n\in\NN\}$: then $O(E,v)$ says that $v$ is orthogonal to every $w(l)$, so $v=0$. No step needs that $W_\theta$ is
+unitary, that $\theta\mapsto W_\theta$ is a homomorphism or continuous, or a decomposition of $v$ into eigenvectors. The module is a statement on operators on $D$.
+It says nothing on the central charge of a net.
+\end{remark}
