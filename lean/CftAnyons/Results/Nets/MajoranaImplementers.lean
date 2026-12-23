@@ -181,8 +181,9 @@ if the algebras of a net are the even algebras of the arcs, the diffeomorphisms 
 local implementers `U g`, which are projectively continuous. If `g` is a Möbius map `m`, then `U g`
 is a phase times the restriction of an operator `W` on the Fock space that fixes the vacuum and is
 the second quantisation of a complex-linear map `r` which moves the localisation as `m` does. Such
-`r` and `W` exist for every Möbius map. That the Möbius representation of the net has the same form
-is not part of the statement. `module: majorana-implementers.exists` -/
+`r` and `W` exist for every Möbius map. For the net of `module: majorana-even-net.net` the Möbius
+representation has the same form, and `module: majorana-diffeo-covariance.covariant` concludes that
+it agrees with `U` up to phases. `module: majorana-implementers.exists` -/
 theorem exists_implementers_of_algebras_eq {F H : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
