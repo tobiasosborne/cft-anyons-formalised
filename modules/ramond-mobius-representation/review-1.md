@@ -48,3 +48,29 @@ The statement was read alone first and compared with the database and with the L
 
 Also re-derived: `f' = |g v|⁻²` with the signs of the two determinants, `A(g) = CgC⁻¹`, `|α|² − |β|² = 1`, the parity argument of <1>15 (two signs cancel,
 and `Pω(γ) = ω(γ)` because `ω(γ)` is in the range of `j₂`), and the passage to `K` in <1>16. The interface agrees with the text, and its inputs are the ones the proof cites.
+
+## Addendum: output whole
+Read at commit 23852220, only the output `whole`, step <1>19 and the input `fock-representation-rules.even_part`. Verdict: ACCEPT. No blocker, no major,
+no minor, 3 nits.
+
+Findings:
+
+1. **nit**, <1>19, <2>QED: `P₀U(γ) = U(γ)P₀` stands only inside the proof of <1>15. Put it in the claim of <1>15, so that it can be cited.
+2. **nit**, `prose.tex` has no paragraph on `whole`. One sentence is enough: `U`, `(a_S)` and `PU(γ) = U(γ)P` are there already. The letter `ρ(t)` of nit 1
+   above is also still in its first paragraph.
+3. **nit**, the remark after the proof says "(c)" and means (c) of `exists`. In `whole` the rotations are (d).
+
+Checked:
+
+- **The statement is true, and the type agrees with the text.** The type has the quantifiers of (a) to (d), the homomorphism into the unitaries of `F₂` and a basis over `Finset ℕ`
+  chosen before `x`. In (b) `r` is any map with `IsRamondAction`, which by the output `action` is `r(γ)`. In (c) `P` is complex linear and bounded, as in the text.
+- **The fixed even part.** In <1>9 to <1>17 the pair `(K, j₂)` is arbitrary. It enters through `Φ`, through "`ω(γ)` is in the range of `j₂`" (<1>10, used in <1>15), and
+  through the parity claims of <1>15 and <1>17. `U` and `a_S` live on `F₂`. The statement of `whole` does not mention `(K, j₂)`, so choosing one by `even_part` is legitimate. That
+  output is verified, has only the hypothesis `IsFockRep`, and gives `K` in the universe of `F₂`, which the orbit allows. There is no circle: <1>19 does not use `exists`.
+- **(c) for every such P.** `P` moves through a product of `m` fields with the sign `(−1)^m` and fixes `Ω₂`. So it is determined on the products of fields applied to `Ω₂`, whose span
+  is dense, and by boundedness everywhere. Hence `P = P₀`; self-adjointness and `P² = 1` follow and need not be assumed. Because `P` is unique, it does not matter which operator the
+  existence statement supplies in <1>15.
+- **Index set and energies.** `basis` gives all finite `S ⊆ ℕ`, and <1>17 proves the formula for both parities before the restriction. The factor `exp(iπx/8)` comes from `Ω₂` and is
+  the same for all `S`, so the energies are `ΣS + 1/16` for odd sets too. The lowest weight 1/16 occurs twice, for `∅` and `{0}`, once in each parity.
+- **Numerically**, the checks in 5 above were made on all of `F₂` (8 modes): the formula for the rotation on all 256 sets of both parities (2e-15), `U(a)U(b) = U(ab)` on all sets of the
+  modes 0, 1, 2 (4e-14), and `U(γ)` commutes with the parity (exactly).
