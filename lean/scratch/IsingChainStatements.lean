@@ -6,6 +6,7 @@ import CftAnyons.Defs.IsingChain
 import CftAnyons.Defs.IsingChainEmbedding
 import CftAnyons.Defs.LocallyNormalFamily
 import CftAnyons.Defs.PeriodicMajoranaRing
+import CftAnyons.Defs.TimeTranslate
 import CftAnyons.Results.Fermion.MajoranaRing
 import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
@@ -219,9 +220,49 @@ theorem exists_isingChain_localLimit (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω
         ∀ ξ, Tendsto (fun k ↦ V k (adjoint (A k) (adjoint (V k).toContinuousLinearMap ξ))) atTop
           (𝓝 (WithLp.toLp 2 (adjoint T ξ.fst, adjoint (π I T) ξ.snd))) := by sorry
 
+/-! ## 12. ising-chain-evolution -/
+
+/-- **The two heats move the local operators in the same way.** If the arc `J` contains all points at
+a distance of at most `|s| / 2π` turns from the arc `I`, then the time evolution of the first summand
+maps the operators of `I` to operators of `J`, and the representation on the second summand carries it
+to the time evolution there. One branch moves by `s / 2π` turns and the other by `-s / 2π`, and `J`
+contains the whole way of both. This is needed: for `s = π` both branches end on the same arc, but with
+opposite signs, so the product of one field of each branch gets the sign `-1`. -/
+theorem timeTranslate_isingRepresentation (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    {B : CircleNet H} (hB : ∀ I : ProperArc, B.algebras I = evenAlgebra c j (twoBranchSpace I))
+    {b : HilbertBasis {S : Finset (Fin 2 ×ₗ ℕ) // Even S.card} ℂ H} {X X' : H →L[ℂ] H}
+    (hb : ∀ S, j (b S) = ((S.1.sort (· ≤ ·)).map fun p ↦
+      fieldCreation c (twoBranchBasisVector (ofLex p))).prod Ω)
+    (hX : ∀ S, X (b S) = (Real.exp (-∑ p ∈ S.1, (((ofLex p).2 : ℝ) + 1 / 2)) : ℂ) • b S)
+    (hX' : ∀ S, X' (b S) =
+      (Real.exp (-(1 / 8 + ∑ p ∈ S.1, (((ofLex p).2 : ℝ) + (ofLex p).1))) : ℂ) • b S)
+    {π : ProperArc → (H →L[ℂ] H) → (H →L[ℂ] H)} (hπ : B.IsLocallyNormalFamily Set.univ π)
+    (hpair : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+      ∀ p ∈ twoBranchSpace (I : Set (OnePoint ℝ)), ∀ p' ∈ twoBranchSpace (I : Set (OnePoint ℝ)),
+        ∀ q q', IsTwoBranchPeriodicCut a p q → IsTwoBranchPeriodicCut a p' q' → ∀ ξ,
+          j (π I (adjoint j.toContinuousLinearMap ∘L (c p * c p') ∘L j.toContinuousLinearMap) ξ) =
+            c q (c q' (j ξ)))
+    (I J : ProperArc) (s : ℝ)
+    (hIJ : ∀ t u : ℝ, circleTurnPoint t ∈ (I : Set (OnePoint ℝ)) → |u| ≤ |s| / (2 * Real.pi) →
+      circleTurnPoint (t + u) ∈ (J : Set (OnePoint ℝ)))
+    {T : H →L[ℂ] H} (hT : T ∈ B.algebras I) :
+    timeTranslate X s T ∈ B.algebras J ∧
+      π J (timeTranslate X s T) = timeTranslate X' s (π I T) := by sorry
+
+/-- **The representation on the second summand is not equivalent to the net itself.** -/
+theorem isingRepresentation_not_equivalent (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    {B : CircleNet H} (hB : ∀ I : ProperArc, B.algebras I = evenAlgebra c j (twoBranchSpace I))
+    {π : ProperArc → (H →L[ℂ] H) → (H →L[ℂ] H)} (hπ : B.IsLocallyNormalFamily Set.univ π)
+    (hpair : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+      ∀ p ∈ twoBranchSpace (I : Set (OnePoint ℝ)), ∀ p' ∈ twoBranchSpace (I : Set (OnePoint ℝ)),
+        ∀ q q', IsTwoBranchPeriodicCut a p q → IsTwoBranchPeriodicCut a p' q' → ∀ ξ,
+          j (π I (adjoint j.toContinuousLinearMap ∘L (c p * c p') ∘L j.toContinuousLinearMap) ξ) =
+            c q (c q' (j ξ))) :
+    ¬ ∃ W : H ≃ₗᵢ[ℂ] H, ∀ I : ProperArc, ∀ T ∈ B.algebras I, ∀ ξ, W (π I T ξ) = T (W ξ) := by sorry
+
 end limit
 
-/-! ## 11. ising-chain-and-net: 6 and 10 together, no hypotheses. Proved from 6 and 10. -/
+/-! ## 11. ising-chain-and-net: 6, 10 and 12 together, no hypotheses. Proved from them. -/
 
 /-- **The critical Ising spin chain and its limit.** The chains with `2 (k + 1)` spins and periodic
 boundary condition, with one scalar subtracted from the Hamiltonian, converge along the whole
@@ -230,9 +271,11 @@ first summand is the value `1` of the spin flip symmetry, the second the value `
 The heats converge in trace norm. The energies of the limit are sums of `m + 1/2` in the first
 summand, and `1/8` plus sums of `m` and `m + 1` in the second. The net `B` of the first summand has an
 irreducible representation `π` on the second one, and every operator of `B` of an arc is in both
-summands the limit of local operators of the chain in the same arc.
+summands the limit of local operators of the chain in the same arc. The second heat moves the
+represented operators as the first moves the operators themselves, in arcs that contain the whole way,
+and the two representations are not equivalent.
 Not said: anything on the operators of a single `X j`, which exchange the summands, on the limits of
-arbitrary bounded families of local operators, and on covariance. -/
+arbitrary bounded families of local operators, and on covariance beyond the time evolution. -/
 theorem exists_criticalIsingChain_net :
     ∃ (F H : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℂ F) (_ : CompleteSpace F)
       (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
@@ -255,20 +298,28 @@ theorem exists_criticalIsingChain_net :
       (∀ I, B.algebras I = evenAlgebra c j (twoBranchSpace I)) ∧ j B.vacuum = Ω ∧ B.IsHaagDual ∧
       B.IsLocallyNormalFamily Set.univ π ∧
       (∀ T : H →L[ℂ] H, (∀ I, ∀ A ∈ B.algebras I, Commute T (π I A)) → ∃ z : ℂ, T = z • 1) ∧
-      ∀ I, ∀ T ∈ B.algebras I, ∃ A : ∀ k : ℕ, SpinWords (2 * (k + 1)) 2 →L[ℂ] SpinWords (2 * (k + 1)) 2,
+      (∀ I, ∀ T ∈ B.algebras I, ∃ A : ∀ k : ℕ, SpinWords (2 * (k + 1)) 2 →L[ℂ] SpinWords (2 * (k + 1)) 2,
         (∀ k, A k ∈ isingEvenAlgebra (2 * (k + 1)) (I : Set (OnePoint ℝ))) ∧
         (∀ k, ‖A k‖ ≤ 2 * ‖T‖) ∧
         (∀ ξ, Tendsto (fun k ↦ V k (A k (adjoint (V k).toContinuousLinearMap ξ))) atTop
           (𝓝 (WithLp.toLp 2 (T ξ.fst, π I T ξ.snd)))) ∧
         ∀ ξ, Tendsto (fun k ↦ V k (adjoint (A k) (adjoint (V k).toContinuousLinearMap ξ))) atTop
-          (𝓝 (WithLp.toLp 2 (adjoint T ξ.fst, adjoint (π I T) ξ.snd))) := by
+          (𝓝 (WithLp.toLp 2 (adjoint T ξ.fst, adjoint (π I T) ξ.snd)))) ∧
+      -- the time evolution, and the inequivalence of the two representations
+      (∀ (I J : ProperArc) (s : ℝ), (∀ t u : ℝ, circleTurnPoint t ∈ (I : Set (OnePoint ℝ)) →
+          |u| ≤ |s| / (2 * Real.pi) → circleTurnPoint (t + u) ∈ (J : Set (OnePoint ℝ))) →
+        ∀ T ∈ B.algebras I, timeTranslate X s T ∈ B.algebras J ∧
+          π J (timeTranslate X s T) = timeTranslate X' s (π I T)) ∧
+      ¬ ∃ W : H ≃ₗᵢ[ℂ] H, ∀ I : ProperArc, ∀ T ∈ B.algebras I, ∀ ξ, W (π I T ξ) = T (W ξ) := by
   obtain ⟨F, _, _, _, c, Ω, hc⟩ := exists_isFockRep TwoBranchL2
   obtain ⟨H, _, _, _, j, hj⟩ := hc.exists_isEvenPart
   obtain ⟨B, hB, hΩ, hD, -⟩ := exists_twoBranchNet hc hj
-  obtain ⟨b, X, X', Y, V, -, hX, hX', hY, -, -, -, hV, hheat⟩ :=
+  obtain ⟨b, X, X', Y, V, hb, hX, hX', hY, -, -, -, hV, hheat⟩ :=
     exists_criticalIsingChain_limit hc hj
-  obtain ⟨π, hπ, -, hirr, hlim⟩ := exists_isingChain_localLimit hc hj hB hV
+  obtain ⟨π, hπ, hpair, hirr, hlim⟩ := exists_isingChain_localLimit hc hj hB hV
   exact ⟨F, H, _, _, _, _, _, _, c, Ω, j, B, b, X, X', Y, V, π, hc, hj, hV, hX, hX', hY,
-    fun t ht ↦ (hheat t ht).1, hB, hΩ, hD, hπ, hirr, hlim⟩
+    fun t ht ↦ (hheat t ht).1, hB, hΩ, hD, hπ, hirr, hlim,
+    fun I J s hIJ T hT ↦ timeTranslate_isingRepresentation hc hj hB hb hX hX' hπ hpair I J s hIJ hT,
+    isingRepresentation_not_equivalent hc hj hB hπ hpair⟩
 
 end CftAnyons

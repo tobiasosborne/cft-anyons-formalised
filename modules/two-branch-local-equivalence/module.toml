@@ -2,13 +2,14 @@ id = "two-branch-local-equivalence"
 title = "The periodic fields of two branches are locally equivalent to the antiperiodic ones"
 kind = "proposition"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "4c5f4c2ae531a861b5045ee8f2a709f325252a97c27d17325f5796cfcff5bf0b"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.TwoBranchLocalEquivalence"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (xhigh)"
 notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. Section 3 of the plan. The one-particle part is ramond-local-equivalence.one_particle on both branches: an orthogonal map S with S = B_a on the localised vectors, where the coordinate 0 of the result is real on them. The rearrangement of the two zero coordinates is an orthogonal map of the sum onto (the sum) ⊕ ℂ that differs from a complex-linear one by finite rank, and the summand ℂ, zero on the localised vectors, is absorbed with hilbert-schmidt-absorption.absorption and pairs of vectors in an arc outside I. Then shale-stinespring and implementer-continuity.even_or_odd as in ramond-local-equivalence.unitary (there a general lemma does the last step, CftAnyons.IsFockRep.exists_even_localisation).'''
 
 [[input]]
@@ -86,6 +87,21 @@ type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
 
 [[input]]
 kind = "module"
+name = "pairs"
+ref = "split-rotation.pairs"
+type = '''(K : ProperArc) {ε : ℝ} (hε : 0 < ε) :
+    ∃ g ∈ majoranaSpace (K : Set (OnePoint ℝ)), ∃ g' ∈ majoranaSpace (K : Set (OnePoint ℝ)),
+      ‖g‖ = 1 ∧ ‖g'‖ = 1 ∧ (inner ℂ g g').re = 0 ∧ ‖Complex.I • g - g'‖ < ε'''
+
+[[input]]
+kind = "module"
+name = "exists_turn_arc"
+ref = "arc-lifts.exists_turn_arc"
+type = '''(I : ProperArc) :
+    ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), I = ProperArc.ofTurnIoo a b hab hb'''
+
+[[input]]
+kind = "module"
 name = "exists"
 ref = "shale-stinespring.exists"
 type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
@@ -116,14 +132,6 @@ type = '''{h h₂ F F₂ H H₂ : Type*} [NormedAddCommGroup h] [InnerProductSpa
 
 [[input]]
 kind = "module"
-name = "standard"
-ref = "two-branch-space.standard"
-type = '''(I : ProperArc) :
-    ∃ K : StandardSubspace TwoBranchL2,
-      K.toClosedSubmodule = twoBranchSpace (I : Set (OnePoint ℝ))'''
-
-[[input]]
-kind = "module"
 name = "mono"
 ref = "two-branch-space.mono"
 type = '''{S T : Set (OnePoint ℝ)} (h : S ⊆ T) :
@@ -135,17 +143,6 @@ name = "arc_compl"
 ref = "two-branch-space.arc_compl"
 type = '''(I : ProperArc) :
     (twoBranchSpace (I : Set (OnePoint ℝ)))ᗮ = twoBranchSpace (I.compl : Set (OnePoint ℝ))'''
-
-[[input]]
-kind = "module"
-name = "invariant"
-ref = "even-algebra-rules.invariant"
-type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
-    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (f g : h) (x : H) :
-    c f (c g (j x)) ∈ Set.range j'''
 
 [[input]]
 kind = "module"
@@ -208,6 +205,14 @@ ref = "circle-turn-point"
 [[input]]
 kind = "definition"
 ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "real-orthocomplement"
 
 [[output]]
 name = "unitary"
