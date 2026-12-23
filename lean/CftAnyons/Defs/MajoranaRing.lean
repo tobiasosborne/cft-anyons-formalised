@@ -60,11 +60,11 @@ noncomputable def majoranaRingGroundEnergy (n : ℕ) : ℝ := -(n / 2) - 1 / Rea
 end
 
 /-- The basis vector `m` of the branch `β` of the one-particle space of two branches.
-`db: majorana-ring-embedding` -/
+`db: two-branch-basis` -/
 noncomputable def twoBranchBasisVector (p : Fin 2 × ℕ) : TwoBranchL2 :=
   if p.1 = 0 then WithLp.toLp 2 (lp.single 2 p.2 1, 0) else WithLp.toLp 2 (0, lp.single 2 p.2 1)
 
-/-- The basis vectors of the two branches are orthonormal. `db: majorana-ring-embedding` -/
+/-- The basis vectors of the two branches are orthonormal. `db: two-branch-basis` -/
 theorem orthonormal_twoBranchBasisVector : Orthonormal ℂ twoBranchBasisVector := by
   classical
   refine orthonormal_iff_ite.2 fun p q ↦ ?_
