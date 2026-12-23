@@ -80,6 +80,7 @@ import CftAnyons.Defs.ExponentialMap
 import CftAnyons.Defs.ExtendedTraceNorm
 import CftAnyons.Defs.ExteriorComparison
 import CftAnyons.Defs.FiniteIndex
+import CftAnyons.Defs.FixedPointNet
 import CftAnyons.Defs.FiniteSpinTower
 import CftAnyons.Defs.FermiProjection
 import CftAnyons.Defs.FieldAnnihilation
@@ -458,6 +459,7 @@ import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.UnitaryListConjugation
 import CftAnyons.ForMathlib.UnitaryOfRealIsometry
 import CftAnyons.ForMathlib.UnitaryTransport
+import CftAnyons.ForMathlib.UpperHalfPlaneUniqueness
 import CftAnyons.ForMathlib.WeakCoefficientLimit
 import CftAnyons.ForMathlib.VonNeumannAlgebra
 import CftAnyons.ForMathlib.VonNeumannAlgebraFactorization
@@ -958,6 +960,7 @@ import CftAnyons.Results.Nets.MovingVacuumDataExists.Equidistant
 import CftAnyons.Results.Nets.MovingVacuumDataFine
 import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.PastedCriterion
+import CftAnyons.Results.Nets.ReehSchlieder
 import CftAnyons.Results.Nets.RigidityFromChargeCancellation
 import CftAnyons.Results.Nets.RigidityFromFiniteIndex
 import CftAnyons.Results.Nets.RotationHeat
@@ -1034,3 +1037,13 @@ import CftAnyons.Results.Reconstruction.RefinementHeatStep
 import CftAnyons.Results.Reconstruction.SpectralMultiplier
 import CftAnyons.Results.Reconstruction.TraceGapStability
 import CftAnyons.Results.Reconstruction.TraceMargins
+import CftAnyons.Results.Nets.FixedPointCommutant
+import CftAnyons.Results.Nets.FixedPointNetExists
+import CftAnyons.Results.Nets.FixedPointDiffeos
+import CftAnyons.Results.Nets.OrthogonalTranslates
+import CftAnyons.Results.Nets.ChargedIsometries
+import CftAnyons.Results.Nets.IntertwinerBernstein
+import CftAnyons.Results.Nets.FixedPointSplit
+import CftAnyons.Results.Nets.FixedPointAdditive
+import CftAnyons.Results.Nets.DualExpectation
+import CftAnyons.Results.Nets.FixedPointIndex
