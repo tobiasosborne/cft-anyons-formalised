@@ -2,6 +2,7 @@
 import CftAnyons.Defs.AnnulusOperator
 import CftAnyons.Defs.ArcOperator
 import CftAnyons.Defs.ArcUnitaryLayers
+import CftAnyons.Defs.BandApproximation
 import CftAnyons.Defs.Bandwidth
 import CftAnyons.Defs.BankLayout
 import CftAnyons.Defs.BankWindows
