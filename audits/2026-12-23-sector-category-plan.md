@@ -201,7 +201,7 @@ No theorem on the category or on conjugates is verified. The files below are eno
 
 | Module | Paper | Review | Lean |
 |---|---|---|---|
-| `line-intertwiners` | accepted | waived by `briefs/goals-2026-12-23.md` | proved on branch `t3/line-intertwiners` (4633a4a3), in the merge queue; `module.toml` says `verified` once it is through |
+| `line-intertwiners` | accepted | waived by `briefs/goals-2026-12-23.md` | verified |
 | `sector-subobject` | complete, status `draft` | `review-1.md`: ACCEPT, its minors are repaired | not started. Needs `CftAnyons.IsTypeIFactor.exists_equiv` of G20 |
 | `sector-conjugate` | accepted | `review-1.md`: ACCEPT, two nits | not started |
 | `sector-category` | accepted | `review-1.md`: ACCEPT; what it asks of the Lean proof is in the module notes | not started |
@@ -216,7 +216,7 @@ proved there, the monoidal structure is `sorry`. `briefs/g19-conj-core.lean` pro
 - §4.3: `line-intertwiners` is a new module that all others use.
 
 **Next steps, in this order.**
-1. `line-intertwiners`: if it is not `verified`, merge the branch. It has the definitions in `lean/CftAnyons/Defs/LineIntertwiner.lean`; drop them from the drafts in `briefs/` when you start from those.
+1. Done: `line-intertwiners` is verified. `IsIntertwiner` and `HasLineDuality` are in `lean/CftAnyons/Defs/LineIntertwiner.lean`; drop them from the drafts in `briefs/` when you start from those.
 2. `sector-conjugate` in Lean, about 600 lines, with `briefs/g19-conj-core.lean`. The names R, R', T there differ from those of the outputs; see the module notes. This is the first theorem worth having. Test: the even part of the free fermion with its odd sector, where σ is equivalent to ρ.
 3. `sector-subobject`: accept it as soon as `locally-vacuum-representation` (G20) is accepted, then Lean, about 300 lines.
 4. `sector-category` in Lean, about 500 lines, from `briefs/g19-category.lean`. Read the module notes first: `rfl` lemmas for the structure, and the place of `tensor`.
