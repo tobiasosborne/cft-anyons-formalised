@@ -7,6 +7,7 @@ module
 
 public import CftAnyons.Defs.LocalImplementers
 public import CftAnyons.Defs.TensorNet
+import CftAnyons.Results.Nets.SmoothProjectiveContinuity
 
 /-! # Implementers of diffeomorphisms on a tensor product of nets
 

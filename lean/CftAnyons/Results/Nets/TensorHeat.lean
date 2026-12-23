@@ -8,6 +8,8 @@ module
 public import CftAnyons.Defs.HilbertTensor
 public import CftAnyons.Defs.NetDynamics
 public import CftAnyons.Defs.StripUnitary
+import CftAnyons.Results.Limits.SmearedProbe
+import CftAnyons.Results.Nets.MajoranaHeat
 
 /-! # The heat of a tensor product
 

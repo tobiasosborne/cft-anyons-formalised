@@ -7,6 +7,10 @@ module
 
 public import CftAnyons.Defs.CompletelyRationalNet
 public import CftAnyons.Defs.TensorNet
+import CftAnyons.Results.Nets.HeatSeparability
+import CftAnyons.Results.Nets.SplitArcAlgebras
+import CftAnyons.Results.Nets.TensorExpectation
+import CftAnyons.Results.Nets.TensorNetRules
 
 /-! # The two-interval index of a tensor product of nets
 

@@ -7,6 +7,7 @@ module
 
 public import CftAnyons.Defs.SplitProperty
 public import CftAnyons.Defs.TensorNet
+import CftAnyons.Results.Nets.TensorCommutation
 
 /-! # The split property of a tensor product of nets
 
