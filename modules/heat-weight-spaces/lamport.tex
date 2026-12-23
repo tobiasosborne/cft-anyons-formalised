@@ -1,0 +1,58 @@
+\modulehead{heat-weight-spaces}{A heat of the rotations with finite trace gives trace-class heat of the rotations}
+\begin{statement}
+Let $U$ be a unitary representation of $\NetMobius$ \dref{net-mobius-action} \dref{unitary} on a complex Hilbert space $H$ and $X$ a heat for a vector $\Omega$ and unitaries $R(x)$, $x\in\RR$ \dref{net-dynamics}, with $U(\NetRot{t})=\Ug{X}{t}$ for every real $t$
+\dref{net-mobius-rotation} \dref{strip-unitary}.
+
+\textbf{eigen.} $X\xi=\ee^{-n}\xi$ for every $n\in\ZZ$ and $\xi\in\RotWeight{U}{n}$ \dref{rotation-weight-space}.
+
+\textbf{trace\_class.} The rotations have trace-class heat \dref{trace-class-rotation-heat}: for every $n\in\NN$ the space $\RotWeight{U}{n}$ has finite dimension, and $\sum_{n\in\NN}\dimn{\RotWeight{U}{n}}\,\ee^{-tn}<\infty$ for every real $t>0$.
+
+\textbf{unique\_vacuum.} Let $A$ be a local M\"obius-covariant net \dref{local-mobius-net} with the representation $U$ and the vacuum $\Omega$, and $X$ a heat for $\Omega$ and unitaries $R(x)$, with $U(\NetRot{t})=\Ug{X}{t}$ for every real $t$. Then every vector that is invariant under $U$ is a multiple of $\Omega$ \dref{net-vacuum-uniqueness}.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} $0\le X\le\one$, $X$ is injective, $\xtnorm{X^s}<\infty$ for every real $s>0$, and $\xtnorm{X}<\infty$ \dref{extended-trace-norm}.
+\pf The first three are clauses of \dref{net-dynamics}. The last is the third for $s=1$, since $X^1=X$ for $X\ge0$.
+
+\step{1}{2} Let $n\in\ZZ$, $\xi\in\RotWeight{U}{n}$, $0<y\le1$ and $\zeta\in H$ with $X\zeta=y\zeta$. Then $y\ip{\zeta}{\xi}=\ee^{-n}\ip{\zeta}{\xi}$.
+\step{2}{1} $\ip{\zeta}{\xi}=\ee^{\ii t(\log y+n)}\ip{\zeta}{\xi}$ for every real $t$.
+\pf $\Ug{X}{t}=U(\NetRot{t})$ by hypothesis, and this is unitary \dref{unitary}. So $\ip{\zeta}{\xi}=\ip{\Ug{X}{t}\zeta}{\Ug{X}{t}\xi}$. By $\langle1\rangle1$ and \mref{smeared-probe.eigenvector}, $\Ug{X}{t}\zeta=\ee^{-\ii t\log y}\zeta$. By
+\dref{rotation-weight-space}, $\Ug{X}{t}\xi=\ee^{\ii nt}\xi$. The inner product is conjugate linear in the first slot.
+\step{2}{2} If $\log y+n\ne0$, then $\ip{\zeta}{\xi}=0$.
+\pf $\langle2\rangle1$ with $t=\pi/(\log y+n)$ gives $\ip{\zeta}{\xi}=\ee^{\ii\pi}\ip{\zeta}{\xi}=-\ip{\zeta}{\xi}$.
+\qedstep{2} \pf If $\log y+n=0$, then $y=\ee^{-n}$. Otherwise both sides are $0$ by $\langle2\rangle2$.
+
+\step{1}{3} \textbf{eigen} holds: $X\xi=\ee^{-n}\xi$ for every $n\in\ZZ$ and $\xi\in\RotWeight{U}{n}$.
+\step{2}{1} $\ip{\zeta}{X\xi-\ee^{-n}\xi}=0$ for every $\zeta\in H$ with $X\zeta=y\zeta$ for some real $0<y\le1$.
+\pf $X$ is self-adjoint by $\langle1\rangle1$ and $y$ is real, so $\ip{\zeta}{X\xi}=\ip{X\zeta}{\xi}=y\ip{\zeta}{\xi}$. By $\langle1\rangle2$ this is $\ee^{-n}\ip{\zeta}{\xi}=\ip{\zeta}{\ee^{-n}\xi}$.
+\qedstep{2} \pf The vectors orthogonal to $X\xi-\ee^{-n}\xi$ form a closed subspace. By $\langle2\rangle1$ it contains the vectors $\zeta$ of \mref{smeared-probe.eigenvectors}, whose span is dense by $\langle1\rangle1$. So it is $H$, and
+$X\xi-\ee^{-n}\xi$ is orthogonal to itself.
+
+\step{1}{4} $X^s\xi=\ee^{-sn}\xi$ for every real $s>0$, $n\in\NN$ and $\xi\in\RotWeight{U}{n}$.
+\step{2}{1} $p(X)\xi=p(\ee^{-n})\xi$ for every polynomial $p$ with real coefficients.
+\pf $X^k\xi=\ee^{-kn}\xi$ for $k\in\NN$ by induction from $\langle1\rangle3$. Take linear combinations.
+\step{2}{2} There are real polynomials $p_k$ with $p_k(x)\to x^s$ uniformly for $x\in[0,1]$, and then $p_k(X)\to X^s$ in norm.
+\pf $x\mapsto x^s$ is continuous on $[0,1]$ since $s>0$, with value $0$ at $0$. So the Weierstrass theorem gives the $p_k$. The spectrum of $X$ lies in $[0,1]$ by $\langle1\rangle1$, and $X^s$ is the value of this function at $X$. The continuous functional
+calculus of a self-adjoint operator is isometric for the supremum norm on the spectrum.
+\qedstep{2} \pf $\ee^{-n}\in[0,1]$ because $n\ge0$. By $\langle2\rangle1$ and $\langle2\rangle2$, $X^s\xi=\lim_kp_k(X)\xi=\lim_kp_k(\ee^{-n})\xi=(\ee^{-n})^s\xi=\ee^{-sn}\xi$.
+
+\step{1}{5} For every real $s>0$ and $n\in\NN$, $\RotWeight{U}{n}$ is finite-dimensional and $\ee^{-sn}\dimn{\RotWeight{U}{n}}\le\xtnorm{X^s}$.
+\pf By $\langle1\rangle4$, $\RePart\ip{\xi}{X^s\xi}=\ee^{-sn}\norm{\xi}^2$ for all $\xi\in\RotWeight{U}{n}$. Apply \mref{trace-in-bases.few_large} to the operator $X^s$, which has $\xtnorm{X^s}<\infty$ by $\langle1\rangle1$, the subspace $\RotWeight{U}{n}$ and
+$r=\ee^{-sn}>0$. It does not assume that the subspace is finite-dimensional.
+
+\step{1}{6} $\sum_{n\in\NN}\dimn{\RotWeight{U}{n}}\,\ee^{-tn}<\infty$ for every real $t>0$.
+\step{2}{1} $0\le\dimn{\RotWeight{U}{n}}\,\ee^{-tn}\le\xtnorm{X^{t/2}}\,(\ee^{-t/2})^n$ for every $n\in\NN$.
+\pf $\ee^{-tn}=\ee^{-(t/2)n}\,\ee^{-(t/2)n}$. Bound the dimension times the first factor by $\langle1\rangle5$ with $s=t/2>0$.
+\qedstep{2} \pf $\xtnorm{X^{t/2}}$ is a finite number by $\langle1\rangle1$, and $0<\ee^{-t/2}<1$. So the right side of $\langle2\rangle1$ is a convergent geometric series. Compare term by term.
+
+\step{1}{7} \textbf{unique\_vacuum} holds.
+\pf Let $\xi\in H$ with $U(g)\xi=\xi$ for all $g\in\NetMobius$. Then $U(\NetRot{\theta})\xi=\xi=\ee^{\ii0\theta}\xi$ for every real $\theta$, so $\xi\in\RotWeight{U}{0}$ \dref{rotation-weight-space}. By $\langle1\rangle3$ with $n=0$, $X\xi=\xi$. The vectors
+fixed by a heat for $\Omega$ are the multiples of $\Omega$ \dref{net-dynamics}. This is \dref{net-vacuum-uniqueness}.
+
+\qedstep{1} \pf \textbf{unique\_vacuum} is $\langle1\rangle7$. \textbf{eigen} is $\langle1\rangle3$. \textbf{trace\_class} is $\langle1\rangle5$ with $s=1$ for the finite dimensions and $\langle1\rangle6$ for the sums, by \dref{trace-class-rotation-heat}.
+\end{proof}
+
+\begin{remark}
+For $n<0$, \textbf{eigen} and $X\le\one$ give $\ee^{-n}\norm{\xi}^2=\ip{\xi}{X\xi}\le\norm{\xi}^2$ with $\ee^{-n}>1$, so $\RotWeight{U}{n}=0$. The input trace-in-bases.basis, the orthogonality of different weight spaces and the density of their span are not used. The
+clauses of \dref{net-dynamics} on $R$ are not used, and of those on $\Omega$ only \textbf{unique\_vacuum} uses one, that the fixed space of $X$ is $\CC\Omega$. No continuity of $U$ is assumed; on the rotations it follows from the hypothesis.
+\end{remark}

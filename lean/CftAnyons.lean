@@ -15,6 +15,7 @@ import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.BlockPower
 import CftAnyons.Defs.ChargedGroupCode
 import CftAnyons.Defs.CutLetters
+import CftAnyons.Defs.DisjointRepresentations
 import CftAnyons.Defs.InterleavedLabels
 import CftAnyons.Defs.LabelCreation
 import CftAnyons.Defs.LabelSpread
@@ -118,6 +119,7 @@ import CftAnyons.Defs.LiftedMobius
 import CftAnyons.Defs.LineKernel
 import CftAnyons.Defs.LineReindex
 import CftAnyons.Defs.LocalImplementers
+import CftAnyons.Defs.LocalInteraction
 import CftAnyons.Defs.LocalMobiusNet
 import CftAnyons.Defs.LocalModeSystem
 import CftAnyons.Defs.LocalRigidity
@@ -141,7 +143,6 @@ import CftAnyons.Defs.NetIntertwiner
 import CftAnyons.Defs.NeutralRing
 import CftAnyons.Defs.NoEscape
 import CftAnyons.Defs.NormalMap
-import CftAnyons.Defs.ObjectWord
 import CftAnyons.Defs.PairWindow
 import CftAnyons.Defs.PairWord
 import CftAnyons.Defs.PastedRepresentation
@@ -165,6 +166,7 @@ import CftAnyons.Defs.RingClock
 import CftAnyons.Defs.RingHamiltonian
 import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
+import CftAnyons.Defs.RotationWeightSpace
 import CftAnyons.Defs.Sea
 import CftAnyons.Defs.SectorClauses
 import CftAnyons.Defs.SectorData
@@ -204,10 +206,12 @@ import CftAnyons.Defs.TensorPower
 import CftAnyons.Defs.TensorSlots
 import CftAnyons.Defs.ThermalDefect
 import CftAnyons.Defs.ThermallyContinuous
+import CftAnyons.Defs.TimeResolutionCriterion
 import CftAnyons.Defs.TimeResolutionFamily
 import CftAnyons.Defs.TimeTranslate
 import CftAnyons.Defs.TraceFormCore
 import CftAnyons.Defs.TraceNorm
+import CftAnyons.Defs.TraceNormTransport
 import CftAnyons.Defs.TransitionGate
 import CftAnyons.Defs.TransitionProfiles
 import CftAnyons.Defs.TrialTest
@@ -244,6 +248,7 @@ import CftAnyons.ForMathlib.BoundedListBlocks
 import CftAnyons.ForMathlib.CategoryTheory.AdjunctionOfExistsUnique
 import CftAnyons.ForMathlib.CategoryTheory.CenterCarry
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
+import CftAnyons.ForMathlib.CategoryTheory.DaggerSemisimple
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingInverse
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingOfSplit
@@ -262,6 +267,7 @@ import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompletionOperator
 import CftAnyons.ForMathlib.ComplexLinearOfReal
+import CftAnyons.ForMathlib.CompressedProgram
 import CftAnyons.ForMathlib.CompressionClosed
 import CftAnyons.ForMathlib.CompressionCommute
 import CftAnyons.ForMathlib.CompressionReducing
@@ -269,6 +275,7 @@ import CftAnyons.ForMathlib.InnerProductRange
 import CftAnyons.ForMathlib.InnerProductFamily
 import CftAnyons.ForMathlib.ContinuousLinearMapBounds
 import CftAnyons.ForMathlib.ConjugateEmbedding
+import CftAnyons.ForMathlib.ConjugationExponential
 import CftAnyons.ForMathlib.ContDiffAtPartialDeriv
 import CftAnyons.ForMathlib.ContractiveFactorization
 import CftAnyons.ForMathlib.CosPiDivFifteen
@@ -324,6 +331,7 @@ import CftAnyons.ForMathlib.HeatReducingSubspace
 import CftAnyons.ForMathlib.HeatTrace
 import CftAnyons.ForMathlib.HeatTraceEigenbasis
 import CftAnyons.ForMathlib.HilbertBasisDiagonal
+import CftAnyons.ForMathlib.HilbertBasisDiagonalConj
 import CftAnyons.ForMathlib.HilbertBasisWeightedShift
 import CftAnyons.ForMathlib.IndicatorCfc
 import CftAnyons.ForMathlib.InnerMapIsometry
@@ -356,6 +364,7 @@ import CftAnyons.ForMathlib.ListProdCommute
 import CftAnyons.ForMathlib.LocallyFiniteInterior
 import CftAnyons.ForMathlib.LpDiagonal
 import CftAnyons.ForMathlib.MomentInterpolation
+import CftAnyons.ForMathlib.MonotoneEigenbasis
 import CftAnyons.ForMathlib.LpAdjoint
 import CftAnyons.ForMathlib.LpAeEqZero
 import CftAnyons.ForMathlib.LpBlochTransform
@@ -392,6 +401,7 @@ import CftAnyons.ForMathlib.PartialIsometryCode
 import CftAnyons.ForMathlib.PeriodicDilation
 import CftAnyons.ForMathlib.PeriodicHomeomorph
 import CftAnyons.ForMathlib.PeriodicSteps
+import CftAnyons.ForMathlib.PeriodicFourierUniqueness
 import CftAnyons.ForMathlib.PeriodicUnitaryEigenbasis
 import CftAnyons.ForMathlib.PermInversions
 import CftAnyons.ForMathlib.PhaseProducts
@@ -439,6 +449,7 @@ import CftAnyons.ForMathlib.UnitaryExponential
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.UnitaryListConjugation
 import CftAnyons.ForMathlib.UnitaryOfRealIsometry
+import CftAnyons.ForMathlib.UnitaryTransport
 import CftAnyons.ForMathlib.WeakCoefficientLimit
 import CftAnyons.ForMathlib.VonNeumannAlgebra
 import CftAnyons.ForMathlib.VonNeumannAlgebraFactorization
@@ -584,6 +595,7 @@ import CftAnyons.Results.Fermion.EvenSplit
 import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.GradedTensorFock
+import CftAnyons.Results.Fermion.HalfParity
 import CftAnyons.Results.Fermion.ImplementerContinuity
 import CftAnyons.Results.Fermion.MajoranaSplit
 import CftAnyons.Results.Fermion.MajoranaTwoInterval
@@ -598,6 +610,8 @@ import CftAnyons.Results.Fusion.BankLocality
 import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary
 import CftAnyons.Results.Fusion.BlockGate
+import CftAnyons.Results.Fusion.CentreFusion
+import CftAnyons.Results.Fusion.CentreFusion.Sums
 import CftAnyons.Results.Fusion.ChargedGateLift
 import CftAnyons.Results.Fusion.ChargedGateLift.Words
 import CftAnyons.Results.Fusion.ChargedLetters
@@ -632,7 +646,6 @@ import CftAnyons.Results.Fusion.LatticeRingHeat
 import CftAnyons.Results.Fusion.LatticeSchedule
 import CftAnyons.Results.Fusion.LatticeStageTower
 import CftAnyons.Results.Fusion.LatticeTimeWidth
-import CftAnyons.Results.Fusion.LatticeTimeWidth.Code
 import CftAnyons.Results.Fusion.LatticeVacuumLimit
 import CftAnyons.Results.Fusion.LatticeVectorTower
 import CftAnyons.Results.Fusion.LayeredHeat
@@ -656,10 +669,13 @@ import CftAnyons.Results.Fusion.RefinementStep
 import CftAnyons.Results.Fusion.RingLocality
 import CftAnyons.Results.Fusion.RingOfBlocks
 import CftAnyons.Results.Fusion.RingRotation
+import CftAnyons.Results.Fusion.SectorLatticeLimit
+import CftAnyons.Results.Fusion.SectorRingHeat
 import CftAnyons.Results.Fusion.SectorIntervalAlgebras
 import CftAnyons.Results.Fusion.SectorSchedule
 import CftAnyons.Results.Fusion.SectorSiteCode
 import CftAnyons.Results.Fusion.SectorStageTower
+import CftAnyons.Results.Fusion.SectorTimeWidth
 import CftAnyons.Results.Fusion.SiteClockHamiltonian
 import CftAnyons.Results.Fusion.SiteSpinLift
 import CftAnyons.Results.Fusion.SphericalTrace
@@ -721,9 +737,11 @@ import CftAnyons.Results.Limits.HeatBands.Convergence
 import CftAnyons.Results.Limits.HeatBands.LimitTail
 import CftAnyons.Results.Limits.HeatBands.Spectrum
 import CftAnyons.Results.Limits.HeatBands.TraceTail
+import CftAnyons.Results.Limits.HeatSelection
 import CftAnyons.Results.Limits.HeatTrace
 import CftAnyons.Results.Limits.HilbertDirectLimit
 import CftAnyons.Results.Limits.JointCompressionRules
+import CftAnyons.Results.Limits.LiebRobinson
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
@@ -835,8 +853,10 @@ import CftAnyons.Results.Nets.FullOutputLifts
 import CftAnyons.Results.Nets.HalfLineReflection
 import CftAnyons.Results.Nets.HeatSeparability
 import CftAnyons.Results.Nets.HilbertSchmidtAbsorption
+import CftAnyons.Results.Nets.IndexLowerBound
 import CftAnyons.Results.Nets.IndicatorCylinderNet
 import CftAnyons.Results.Nets.FiniteSpinsRules
+import CftAnyons.Results.Nets.IntertwinerSlices
 import CftAnyons.Results.Nets.LabelCreation
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MajoranaEvenNet
@@ -916,6 +936,8 @@ import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.RigidityFromChargeCancellation
 import CftAnyons.Results.Nets.RigidityFromFiniteIndex
 import CftAnyons.Results.Nets.RotationHeat
+import CftAnyons.Results.Nets.RotationInvariantVector
+import CftAnyons.Results.Nets.RotationWeights
 import CftAnyons.Results.Nets.SectorCellCopy
 import CftAnyons.Results.Nets.SectorCodesExist
 import CftAnyons.Results.Nets.SectorDataExist
