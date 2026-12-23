@@ -247,8 +247,11 @@ theorem exists_eq_smul_one_of_majoranaSpace
     refine hmul ?_ fun n ↦ ?_ <;> rw [hsub] <;> simp [hsmul, hδ, neg_div, ite_div]
   have hsucc (n : ℕ) : IsMul ι (fun t ↦ (fourier (1 : ℤ) t : ℂ).re) (δ (n + 1))
       ((1 / 2 : ℂ) • (δ n + δ (n + 2))) := by
-    refine hmul ?_ fun k ↦ ?_ <;> rw [hadd] <;> simp [hδ, div_eq_inv_mul, eq_comm]
-    exact add_comm _ _
+    refine hmul ?_ fun k ↦ ?_
+    · rw [hadd]
+      simp [hδ, div_eq_inv_mul, eq_comm]
+    · rw [hadd, add_comm (δ n (k + 1))]
+      simp [hδ, div_eq_inv_mul]
   -- The image of `δ 0` is a real multiple `a` of `δ 0`.
   have h₁ := (isMul_map hι hT hqm hqb hzero).coord hι
   have h₂ := (isMul_map hι hT hqm hqb hzeroI).coord hι
