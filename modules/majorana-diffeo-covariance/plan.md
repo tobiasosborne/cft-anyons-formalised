@@ -52,8 +52,14 @@ Estimate: 300 lines of Lean in all.
    p. 6, in `refs/virasoro/kawahigashi-longo-0201015.pdf`. Quote from there.
 5. L2 has priority. One worker. Above about 450 lines in all, stop and tell the advisor.
 
-## Also open: the words of the example
+## The words of the example
 
-The other findings of the audit, statements unchanged, one branch: findings 1 (one sentence: the implementers are not asked to agree with the
-Möbius representation on Möbius maps), 2, 3, 6, 7, 8 and 9, in Lean docstrings, module notes and db notes. Finding 5: add the rotation clause to
-`majorana-completely-rational.realised` and accept again (approved).
+Done on 2026-12-23 (299dc10d), in the Lean docstrings, statements unchanged: findings 1, 2, 3, 6, 7 and 8 of the audit, and of finding 9 the two
+structures `IsCompletelyRationalVacuumNet` and `IsRationalVacuumNet`.
+
+Open, for the same branch as the five steps or for a small one of its own:
+
+- Finding 1 in the notes of `majorana-completely-rational`: the implementers are not asked to agree with the Möbius representation on Möbius maps.
+- Finding 2 in the notes of `uniform-inverse-completely-rational` (the trivial net is no longer the only example).
+- Finding 5: add the rotation clause to `majorana-completely-rational.realised` and accept again. Approved by the advisor.
+- Finding 9 for the other files and the notes in `db/definitions/` that the audit lists.

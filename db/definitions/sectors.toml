@@ -220,3 +220,19 @@ uses = ["sector-data", "vacuum-as-sector"]
 lean_form = '''abbrev SectorData.withVacuum {ι : Type*} (Rot : ℝ → unitary (H →L[ℂ] H)) (X₀ : H →L[ℂ] H)
     (S : ι → SectorData H) : Option ι → SectorData H :=
   fun o ↦ o.elim (vacuum Rot X₀) S'''
+
+[[definition]]
+id = "sectors-realised"
+term = "lattice realised list of sectors with the vacuum"
+statement = '''Let $Y$ have a standard solution (\dref{standard-solution}). Let $A$ be a net on the circle on $H$ (\dref{circle-net}), $R(x)$, $x\in\RR$, unitaries and $X$ an operator on $H$, $(S_i)_{i\in I}$ a finite family of data of sectors on $H$ (\dref{sector-data}) and $(\zeta_i)_{i\in I}$ punctures (\dref{standard-puncture}). The list $(S_i)$ with the vacuum is lattice realised at the $\zeta_i$ on $Y$ if for every $\ell$ with $0<\ell<1$ the list with the vacuum added (\dref{sectors-with-vacuum}), given by its representations, rotations, heats and spins, has the lattice clauses on $Y$ with length $\ell$ (\dref{sector-clauses}) for $A$, $R$ and $X$, with the vacuum at the unit puncture (\dref{unit-puncture}) and $S_i$ at $\zeta_i$.'''
+notes = '''D13 of briefs/l68.md, the conclusion of the main theorem. File Defs/SectorsRealised. The model may depend on ℓ. The matching of the punctures with the spins is a hypothesis of the theorem and not part of the definition. Nothing is said on fusion or braiding: the punctures are not claimed to realise the sectors as a braided category. For an empty list only the vacuum is realised, by the Hamiltonian with one trial. Example: the conclusion of uniform-inverse-sectors.main. Non-example: any list with a member on a nonzero space whose heat is 2·1, because finite spins force 0 ≤ X ≤ 1 (sector-spin-heat.contraction).'''
+lean = "CategoryTheory.Center.SectorsRealised"
+lean_status = "project"
+uses = ["standard-solution", "circle-net", "sector-data", "sectors-with-vacuum", "standard-puncture", "unit-puncture", "sector-clauses"]
+lean_form = '''def SectorsRealised (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (A : CircleNet H)
+    (Rot : ℝ → unitary (H →L[ℂ] H)) (X₀ : H →L[ℂ] H) {ι : Type*} [Fintype ι] (S : ι → SectorData H)
+    (ζ : ι → Puncture C) : Prop :=
+  let S₀ : Option ι → SectorData H := .withVacuum Rot X₀ S
+  ∀ ℓ : ℝ, 0 < ℓ → ℓ < 1 →
+    HasSectorClauses Y Y' (fun o : Option ι ↦ o.elim Puncture.unit ζ) A Rot X₀ (fun o ↦ (S₀ o).π)
+      (fun o ↦ (S₀ o).U) (fun o ↦ (S₀ o).X) (fun o ↦ (S₀ o).spin) ℓ'''
