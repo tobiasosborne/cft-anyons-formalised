@@ -15,9 +15,14 @@ import CftAnyons.Defs.BinRun
 import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.BlockPower
 import CftAnyons.Defs.ChargedGroupCode
+import CftAnyons.Defs.CompleteSectorList
+import CftAnyons.Defs.CoverWeightBasis
 import CftAnyons.Defs.CutLetters
 import CftAnyons.Defs.DisjointRepresentations
+import CftAnyons.Defs.DualityDefect
+import CftAnyons.Defs.EquivalentNetRepresentations
 import CftAnyons.Defs.InterleavedLabels
+import CftAnyons.Defs.IrreducibleNetRepresentation
 import CftAnyons.Defs.LabelCreation
 import CftAnyons.Defs.LabelSpread
 import CftAnyons.Defs.ModularUnitary
@@ -132,6 +137,7 @@ import CftAnyons.Defs.LatticeVacuumModel
 import CftAnyons.Defs.LiftData
 import CftAnyons.Defs.LiftedMobius
 import CftAnyons.Defs.LimitNet
+import CftAnyons.Defs.LineIntertwiner
 import CftAnyons.Defs.LineKernel
 import CftAnyons.Defs.LineReindex
 import CftAnyons.Defs.LinkInteraction
@@ -339,6 +345,7 @@ import CftAnyons.ForMathlib.StripRealBoundary
 import CftAnyons.ForMathlib.StrongConvergenceSpan
 import CftAnyons.ForMathlib.DiagonalBasis
 import CftAnyons.ForMathlib.DiagonalBounds
+import CftAnyons.ForMathlib.DirichletPath
 import CftAnyons.ForMathlib.DiffContOnClApply
 import CftAnyons.ForMathlib.DoubleAngleCfc
 import CftAnyons.ForMathlib.ENNRealCauchyProduct
@@ -510,6 +517,7 @@ import CftAnyons.ForMathlib.SequenceFromIndex
 import CftAnyons.ForMathlib.ShiftedHeatConvergence
 import CftAnyons.ForMathlib.SimpleFuncUniformApprox
 import CftAnyons.ForMathlib.SincBounds
+import CftAnyons.ForMathlib.SiteOperator
 import CftAnyons.ForMathlib.SmoothJoining
 import CftAnyons.ForMathlib.SpanClosureDense
 import CftAnyons.ForMathlib.SqrtDerivBound
@@ -914,6 +922,14 @@ import CftAnyons.Results.Limits.SpreadingPhase.IntegralBounds
 import CftAnyons.Results.Limits.StaggeredLowerBound
 import CftAnyons.Results.Limits.StaggeredLowerBound.FirstMoment
 import CftAnyons.Results.Limits.StaggeredLowerBound.MomentBounds
+import CftAnyons.Results.Limits.StaticChain
+import CftAnyons.Results.Limits.StaticChain.Bounds
+import CftAnyons.Results.Limits.StaticChain.GroundEnergy
+import CftAnyons.Results.Limits.StaticChain.Hamiltonian
+import CftAnyons.Results.Limits.StaticChain.Insertion
+import CftAnyons.Results.Limits.StaticChain.SecondOrder
+import CftAnyons.Results.Limits.StaticChain.Sites
+import CftAnyons.Results.Limits.StaticChain.Terms
 import CftAnyons.Results.Limits.StripCombinations
 import CftAnyons.Results.Limits.StripCommutators
 import CftAnyons.Results.Limits.StripGeneratorCalculus
@@ -1009,6 +1025,7 @@ import CftAnyons.Results.Nets.IntertwinerSpaceFinite
 import CftAnyons.Results.Nets.InvariantStandardSubspace
 import CftAnyons.Results.Nets.LabelCreation
 import CftAnyons.Results.Nets.LimitCircleNet
+import CftAnyons.Results.Nets.LineIntertwiners
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MajoranaEvenNet
 import CftAnyons.Results.Nets.MajoranaEvenNet.EvenRepresentation
@@ -1099,7 +1116,6 @@ import CftAnyons.Results.Nets.LocalisedOddSector
 import CftAnyons.Results.Nets.LocalisedOddSector.ArcCommutant
 import CftAnyons.Results.Nets.LocalisedOddSector.ChargedFamily
 import CftAnyons.Results.Nets.LocalisedOddSector.OddRepresentation
-import CftAnyons.Results.Nets.LocalisedOddSector.Weights
 import CftAnyons.Results.Nets.MajoranaCompletelyRational
 import CftAnyons.Results.Nets.MajoranaDiffeoCovariance
 import CftAnyons.Results.Nets.MajoranaDuality
@@ -1273,3 +1289,7 @@ import CftAnyons.Results.Nets.PointDilation.Dilation
 import CftAnyons.Results.Nets.PointDilation.Scaling
 import CftAnyons.Results.Nets.PointDilation.Translations
 import CftAnyons.Results.Nets.PointDilation
+import CftAnyons.ForMathlib.TensorSlices
+import CftAnyons.Results.Nets.PointChargeTrivial
+import CftAnyons.Results.Nets.StrongAdditivityFromFiniteIndex
+import CftAnyons.Results.Nets.TwoArcGapIndex

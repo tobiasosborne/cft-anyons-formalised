@@ -1,6 +1,9 @@
 # G22. Full conformal field theories in the usual definition: plan
 
-Orchestrator *law*, Claude Opus 5.6, 2026-12-23. A study with a proof on paper, not yet read by anybody else. Nothing is verified in Lean.
+Orchestrator *law*, Claude Opus 5.6, 2026-12-23. A study with a proof on paper. Nothing is verified in Lean, no interface is written and no prover has started.
+
+Read by the advisor, who recomputed steps 1 to 9, found no error and approved the plan on 2026-12-23. The definitions are approved subject to the fresh reader
+(Claude Opus 5.6, xhigh), whose report is `audits/2026-12-23-full-nets-review.md`. That report is not in yet; this line changes when it is.
 
 **Verdict.** The full case can be brought to the form of the chiral one, by a direct proof with bounded operators. Every clause on the time-zero
 net follows from the definition of a full net and trace-class heat, except finite two-interval index.
@@ -180,12 +183,41 @@ After 1, the modules 2, 6 and 9 can start from statements. 11 is independent of 
 - *Step 7* assumes X ≤ 1 in the definition of trace-class heat. This is L₀ + L̄₀ ≥ 0. It follows from positivity of the Minkowski time translations (Brunetti, Guido, Longo, (1.7), p. 12), but we do not prove it.
 - *Finite index for the example* may cost more than the rest of the example.
 
-## 9. Decision points for the advisor
+## 9. Decisions of the advisor, 2026-12-23
 
-1. The definition on the cylinder with `deck` as a field, not on Minkowski space. I recommend it: the step from M is in the source and has no bearing on the lattice.
-2. Two predicates on (A, U) for G18, with `LocalMobiusNet` mapping to them. I recommend it.
-3. The example by fixed points of a product, not the two-branch net. I recommend it; the two-branch net can follow.
-4. Whether the finite index of a finite extension of rational chiral nets (section 3) should become a module. I would leave it out for now.
+1. The definition is on the cylinder, with `deck` as a field. The notes of the database entry must say three things. The step from Minkowski space is cited and not formalised. `deck` is a
+   theorem in the source and a hypothesis here. The trivial action of a diffeomorphism that is the identity on a cone is asked for all pairs of lifts.
+2. For G18: two predicates on (A, U), to which `LocalMobiusNet` maps. No verified statement changes.
+3. The example is the fixed points of a product. Later.
+4. Finite index of a finite extension of rational chiral nets is left out for now.
+
+Also: the note of `HasTraceClassHeat` says that X ≤ 1 is L₀ + L̄₀ ≥ 0, which follows from the Minkowski energy condition in the literature and is a hypothesis here. Every docstring names the
+order of a pair, (right ray, left ray). One review for each Lamport proof.
+
+*Words.* "The full case for every local conformal net on the cylinder with trace-class heat and finite two-interval index at time zero" only when module 12 is verified. No claim on sectors of the full
+net, none on Minkowski space.
+
+## 10. Order of work for the next session
+
+1. Database entries and Lean definitions: `liftedMobiusGroup` with its topology, `liftedShift`, `liftedTranslate`, `MobiusCylinderNet`, and the action below. All need real proofs, since definitions on main have no `sorry`.
+   Nothing of this exists on main or on a branch; the sketch in the appendix is all there is.
+2. Modules 1, 2, 3 and 4, to main completely: Haag duality at time zero.
+3. Modules 5 to 8: the split property.
+4. Module 11 by whoever knows G18, as soon as G18 is on main.
+5. Modules 9, 10 and 12, then 13.
+
+*Module 1 is better cut in two*, which do not depend on each other. This is a proposal of *law* after the approval, not yet ruled on.
+
+- `lifted-mobius-generators`, on one ray. Write T(a) for the lift of the translation that fixes π, D(t) for the lift of the dilation that fixes π, R(s) for the shift by s, and T′(a) = R(π)T(a)R(−π).
+  (a) T and D are homomorphisms of ℝ, and T, D, R are continuous. (b) D(t)T(a)D(−t) = T(e^t a), D(t)T′(a)D(−t) = T′(e^{−t}a), R(π)D(t)R(−π) = D(−t). (c) R(2r) = T(tan(r/2))T′(sin r)T(tan(r/2)) for |r| < π; the sign is to be checked on
+  matrices. (d) A subgroup with all T(a) and T′(a) is everything: by (c) it contains the shifts, so the kernel of the map to the Möbius group, and `mobius-generators.generate` does the rest.
+  The tool: two lifts of the same Möbius map that agree at one point are equal.
+- `cone-mobius-action`, on the cylinder. (a) The pairs act on `DoubleCone`, so covariance reads U(g)A(O)U(g)* = A(g•O), without the relational form of `Implements`. (b) The action is transitive (`mobius-lift.interval`).
+  (c) The causal complement of O_I is O_{I^c} (`cylinder-geometry.causal_complement`), and complements are carried along (`causal_complement_image`). (d) For W: the boosts (D(−t), D(t)) preserve it; (1, T(a)), (T(−a), 1), (1, T′(−a)) and (T′(a), 1)
+  with a ≥ 0 carry it into itself; (R(−π), R(π)) carries it onto its complement.
+
+With (c) and (d) module 4 gives A(O)′ = A(O′) for all double cones, and the time-zero statement is the case O = O_I. The private lemmas on real vectors in the Lean file of `mobius-net-haag-duality` are about a single
+von Neumann algebra and can move to a shared file.
 
 ## Appendix. Definitions and statements in Lean
 
