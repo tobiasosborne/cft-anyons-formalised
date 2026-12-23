@@ -11,8 +11,11 @@ public import CftAnyons.Defs.TimeTranslate
 public import CftAnyons.ForMathlib.Ell2Basis
 public import Mathlib.Analysis.InnerProductSpace.Trace
 public import Mathlib.Topology.MetricSpace.Thickening
+import CftAnyons.ForMathlib.CompactOpenBetween
+import CftAnyons.ForMathlib.HilbertBasisDiagonal
 import CftAnyons.Results.Limits.CollarRepresentatives
 import CftAnyons.Results.Limits.HeatSelection
+import CftAnyons.Results.Limits.LatticeLimitNet.Comparison
 import CftAnyons.Results.Limits.LiebRobinson
 import CftAnyons.Results.Limits.OutputWords
 import CftAnyons.Results.Limits.WeakLimitSelection
@@ -28,6 +31,20 @@ namespace CftAnyons
 
 local instance {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [FiniteDimensional ℂ H] : CompleteSpace H := FiniteDimensional.completeSpace ℂ H
+
+/-- A subsequence of a uniformly local family is uniformly local with the same constants. -/
+private theorem LocalInteraction.IsUniformlyLocal.comp {X ι κ : Type*} [PseudoMetricSpace X]
+    {K T : ι → Type*} [∀ i, NormedAddCommGroup (K i)] [∀ i, InnerProductSpace ℂ (K i)]
+    [∀ i, CompleteSpace (K i)] [∀ i, Fintype (T i)] {Φ : ∀ i, LocalInteraction X (K i) (T i)}
+    {l : Filter ι} {l' : Filter κ} {a : ι → ℝ} {r J : ℝ} {g : ℕ} (hΦ : IsUniformlyLocal Φ l a r J g)
+    {φ : κ → ι} (hφ : Tendsto φ l' l) :
+    IsUniformlyLocal (fun k ↦ Φ (φ k)) l' (fun k ↦ a (φ k)) r J g where
+  mesh_pos k := hΦ.mesh_pos (φ k)
+  tendsto_mesh := hΦ.tendsto_mesh.comp hφ
+  range_pos := hΦ.range_pos
+  strength_pos := hΦ.strength_pos
+  isBoundedBy k := hΦ.isBoundedBy (φ k)
+  tendsto_log := hΦ.tendsto_log.comp hφ
 
 namespace HeatLimit
 
@@ -116,6 +133,16 @@ end Net
 
 end HeatLimit
 
+/-- The time unit of a heat: for a diagonal Hamiltonian the translate by `t / θ` under the heat at
+inverse temperature `θ` is the translate by `t` under the heat at inverse temperature one. -/
+private theorem timeTranslate_div_of_diagonal {S : Type*} {E : S → ℝ} (hE : ∀ k, 0 ≤ E k) {θ : ℝ}
+    (hθ : 0 < θ) {Q R : lp (fun _ : S ↦ ℂ) 2 →L[ℂ] lp (fun _ : S ↦ ℂ) 2}
+    (hQ : ∀ k, Q (ell2Basis S k) = (Real.exp (-E k) : ℂ) • ell2Basis S k)
+    (hR : ∀ k, R (ell2Basis S k) = (Real.exp (-θ * E k) : ℂ) • ell2Basis S k) (t : ℝ)
+    (b : lp (fun _ : S ↦ ℂ) 2 →L[ℂ] lp (fun _ : S ↦ ℂ) 2) :
+    timeTranslate R (t / θ) b = timeTranslate Q t b := by
+  sorry
+
 /-- **From a lattice model to a net.** Let local interactions on a compact metric space have range
 `r * a n`, strength `J / a n`, at most `g` overlaps, a mesh `a n → 0` and a total strength that
 grows less than exponentially in `1 / a n`. Let `e n` be the lowest energy and let the heat traces
@@ -134,7 +161,8 @@ one of them zero, and an assignment `𝓜` of von Neumann algebras on it such th
 What it does not say. The limit may consist of scalars and the space may be one-dimensional. The
 limit depends on the subsequence. The bound on the heat traces is a hypothesis. No symmetry and no
 identification of the limit is claimed. The estimates for the lattice models of the uniform inverse
-theorem do not give these bounds, so the theorem is not claimed for them. `module: lattice-limit-net.main` -/
+theorem do not give these bounds, so the theorem is not claimed for them.
+`module: lattice-limit-net.main` -/
 theorem exists_lattice_limit_net {X : Type*} [MetricSpace X] [CompactSpace X] {K T : ℕ → Type*}
     [∀ n, NormedAddCommGroup (K n)] [∀ n, InnerProductSpace ℂ (K n)]
     [∀ n, FiniteDimensional ℂ (K n)] [∀ n, Fintype (T n)]
@@ -170,6 +198,51 @@ theorem exists_lattice_limit_net {X : Type*} [MetricSpace X] [CompactSpace X] {K
       ∀ (O U : Set X) (t : ℝ), IsOpen U →
         Metric.cthickening (2 * Real.exp 1 * r * g * J * |t|) O ⊆ U →
           ∀ b ∈ 𝓜 O, timeTranslate Q t b ∈ 𝓜 U := by
-  sorry
+  have hβ' : β < β + 1 := by linarith
+  -- The first subsequence: the heats converge at every `t > β`.
+  obtain ⟨φ₁, S, E, j, J', hφ₁, hE, hE0, hJ', hP⟩ := exists_subseq_heatLimit
+    (fun n ↦ (Φ n).hamiltonian Set.univ - (e n : ℂ) • (1 : K n →L[ℂ] K n))
+    (fun n ↦ sub_nonneg.2 (he n))
+    (fun n ↦ (hground n).imp fun ξ hξ ↦ ⟨hξ.1, by simp [hξ.2]⟩) hβ hZ
+  obtain ⟨P₁, hheat₁, hlim₁, rfl, rfl⟩ := hP (β + 1) hβ'
+  -- The second subsequence: weak limit points of a countable basis of regions are limits.
+  let κ := {f : Set (Set X) // f.Finite ∧ f ⊆ TopologicalSpace.countableBasis X}
+  have : Countable κ :=
+    (Set.countable_ofPred_finite_subset (TopologicalSpace.countable_countableBasis X)).to_subtype
+  obtain ⟨φ₂, hφ₂, hsel⟩ := P₁.exists_subseq_hasWeakLimit (κ := κ)
+    (fun f n ↦ {A | A ∈ (Φ (φ₁ n)).alg (⋃₀ f.1) ∧ ‖A‖ ≤ 1})
+    (fun f n ↦ ⟨0, zero_mem _, by simp⟩) (fun f n A hA ↦ hA.2)
+  let P := P₁.comap φ₂ hφ₂.tendsto_atTop
+  have hΦ' : LocalInteraction.IsUniformlyLocal (fun n ↦ Φ (φ₁ (φ₂ n))) atTop
+      (fun n ↦ a (φ₁ (φ₂ n))) r J g :=
+    hΦ.comp (hφ₁.comp hφ₂).tendsto_atTop
+  have hheat (n) : P.heat n = NormedSpace.exp (-(β + 1) •
+      ((Φ (φ₁ (φ₂ n))).hamiltonian Set.univ - (e (φ₁ (φ₂ n)) : ℂ) • 1)) := hheat₁ (φ₂ n)
+  have hcap : P.CapturesWeakLimits (fun n ↦ (Φ (φ₁ (φ₂ n))).alg) := by
+    intro O U hO hU hc hOU l' _ hl' B b hB hb
+    obtain ⟨V, hV, hOV, hVU, -⟩ := exists_open_between_and_isCompact_closure hc hU hOU
+    obtain ⟨f, hf, hfB, hOf, hfV⟩ := (TopologicalSpace.isBasis_countableBasis X)
+      |>.exists_finite_sUnion_between hc hV hOV
+    obtain ⟨C, hC, hCb⟩ := hsel ⟨f, hf, hfB⟩ l' hl' B b
+      (fun n ↦ ⟨(Φ _).alg.monotone (subset_closure.trans hOf) (hB n).1, (hB n).2⟩) hb
+    exact HeatLimit.exists_fullOutput_of_hasWeakLimit hΦ' P (by linarith) _ hheat hU
+      ((closure_mono hfV).trans hVU) C hC b hCb
+  obtain ⟨Q, hQ⟩ := (ell2Basis S).exists_apply_eq_smul
+    (a := fun k ↦ (Real.exp (-E k) : ℂ)) zero_le_one fun k ↦ by
+      rw [Complex.norm_real, Real.norm_of_nonneg (Real.exp_nonneg _)]
+      exact Real.exp_le_one_iff.2 (neg_nonpos.2 (hE k))
+  refine ⟨φ₁ ∘ φ₂, S, E, Q, P.emb, P.limitEmb, P.limitNet fun n ↦ (Φ (φ₁ (φ₂ n))).alg,
+    hφ₁.comp hφ₂, hE, hE0, hJ', hQ, fun t ht ↦ ?_, P.limitNet_mono _, ?_, fun U hU ↦ ?_, ?_⟩
+  · obtain ⟨P₂, hheat₂, hlim₂, hj, hJ⟩ := hP t ht
+    have hj' : (P₂.comap φ₂ hφ₂.tendsto_atTop).emb = P.emb := funext fun n ↦ congrFun hj (φ₂ n)
+    exact ⟨P₂.comap φ₂ hφ₂.tendsto_atTop, fun n ↦ hheat₂ (φ₂ n), hlim₂, hj', hJ,
+      HeatLimit.limitNet_congr hj' hJ, hcap.congr hj'.symm hJ.symm⟩
+  · exact fun U V hUV b hb c hc ↦
+      P.commute_of_mem_limitNet _ (fun n ↦ (Φ (φ₁ (φ₂ n))).commute) hUV hb hc
+  · rw [P.coe_limitNet_eq_iUnion _ hU]
+    simp only [isClosed_closure.isCompact, true_and]
+  · intro O U t hU hOU b hb
+    rw [← timeTranslate_div_of_diagonal hE (R := P.limitHeat) (θ := β + 1) (by linarith) hQ hlim₁]
+    exact HeatLimit.timeTranslate_mem_limitNet hΦ' P (by linarith) _ hheat hU t hOU hb
 
 end CftAnyons
