@@ -10,7 +10,6 @@ public import CftAnyons.Defs.MajoranaSpace
 public import CftAnyons.Defs.MobiusAction
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 import CftAnyons.ForMathlib.Ell2Basis
-import CftAnyons.ForMathlib.HilbertBasisSum
 import CftAnyons.ForMathlib.IsometryStrongContinuity
 import CftAnyons.Results.Nets.LocalisedOddSector
 import CftAnyons.Results.Nets.SpinorMobius

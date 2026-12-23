@@ -26,13 +26,13 @@ open ContinuousLinearMap Set
 
 namespace CftAnyons
 
-variable {h F H K : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+section conj
+
+variable {h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
   [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-  [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-  {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} {j₁ : K →ₗᵢ[ℂ] F}
+  {c : h →ₗ[ℝ] (F →L[ℂ] F)} {j : H →ₗᵢ[ℂ] F}
 
-omit [CompleteSpace h] in
 /-- The unitary of a second quantisation maps the even algebra of `V` into that of `u '' V`. -/
 private theorem conj_mem_evenAlgebra {u : h → h} {W : unitary (F →L[ℂ] F)}
     (hW : ∀ f, (W : F →L[ℂ] F) * c f = c (u f) * (W : F →L[ℂ] F)) {R : unitary (H →L[ℂ] H)}
@@ -43,11 +43,19 @@ private theorem conj_mem_evenAlgebra {u : h → h} {W : unitary (F →L[ℂ] F)}
     (fun f ↦ DFunLike.congr_fun (hW f)) (Unitary.linearIsometryEquiv R) hR V
   exact h.subset ⟨a, ha, rfl⟩
 
+end conj
+
 /-- The odd part carries a locally normal family of representations of a net of even algebras. On
 every arc it is the vacuum representation up to a unitary, on the generators it is the restriction
 of the products of two fields, and it is covariant under every second quantisation that permutes the
 sets of one-particle vectors. `module: localised-odd-sector.family` -/
-theorem IsEvenPart.exists_charged_family (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+theorem IsEvenPart.exists_charged_family {h F H K : Type*}
+    [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} {j₁ : K →ₗᵢ[ℂ] F}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ) {A : CircleNet H}
     {V : ProperArc → Set h} (hV : Monotone V) (hA : ∀ I, A.algebras I = evenAlgebra c j (V I))
     (hg : ∀ I, ∃ g : h, ‖g‖ = 1 ∧ ∀ f ∈ V I, (inner ℂ f g).re = 0) :
