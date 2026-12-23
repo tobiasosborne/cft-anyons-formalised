@@ -5,6 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.ForMathlib.ConjugationExponential
 public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 public import Mathlib.Analysis.Complex.Exponential
@@ -70,6 +71,45 @@ noncomputable def evolution (Φ : LocalInteraction X K T) (U : Set X) (t : ℝ) 
     K →L[ℂ] K :=
   exp (((t : ℂ) * Complex.I) • Φ.hamiltonian U) * A *
     exp ((((-t : ℝ) : ℂ) * Complex.I) • Φ.hamiltonian U)
+
+/-- The sum of all terms is the Hamiltonian of the whole space. `db: interaction-hamiltonian` -/
+theorem hamiltonian_univ (Φ : LocalInteraction X K T) :
+    Φ.hamiltonian Set.univ = ∑ z, Φ.term z := by
+  classical
+  simp [hamiltonian]
+
+/-- The sum of the terms supported in `U` is self-adjoint. `db: interaction-hamiltonian` -/
+theorem isSelfAdjoint_hamiltonian (Φ : LocalInteraction X K T) (U : Set X) :
+    IsSelfAdjoint (Φ.hamiltonian U) :=
+  isSelfAdjoint_sum _ fun z _ ↦ Φ.isSelfAdjoint_term z
+
+/-- The sum of the terms supported in `U` lies in the algebra of `U`.
+`db: interaction-hamiltonian` -/
+theorem hamiltonian_mem (Φ : LocalInteraction X K T) (U : Set X) : Φ.hamiltonian U ∈ Φ.alg U := by
+  classical
+  exact sum_mem fun z hz ↦ Φ.alg.monotone (Finset.mem_filter.1 hz).2 (Φ.term_mem z)
+
+/-- The evolution at time zero is the identity. `db: interaction-evolution` -/
+@[simp]
+theorem evolution_zero (Φ : LocalInteraction X K T) (U : Set X) (A : K →L[ℂ] K) :
+    Φ.evolution U 0 A = A := by
+  simp [evolution]
+
+/-- The evolution preserves the norm. `db: interaction-evolution` -/
+theorem norm_evolution (Φ : LocalInteraction X K T) (U : Set X) (t : ℝ) (A : K →L[ℂ] K) :
+    ‖Φ.evolution U t A‖ = ‖A‖ :=
+  norm_conj_exp (Φ.isSelfAdjoint_hamiltonian U) A t
+
+/-- On a finite-dimensional space the evolution with the terms supported in `U` maps the algebra of
+`U` into itself. `db: interaction-evolution` -/
+theorem evolution_mem [FiniteDimensional ℂ K] (Φ : LocalInteraction X K T) (U : Set X) (t : ℝ)
+    {A : K →L[ℂ] K} (hA : A ∈ Φ.alg U) : Φ.evolution U t A ∈ Φ.alg U := by
+  let _ : Algebra ℚ (K →L[ℂ] K) := .compHom _ (algebraMap ℚ ℂ)
+  have hc : IsClosed (Φ.alg U : Set (K →L[ℂ] K)) :=
+    (Subalgebra.toSubmodule (Φ.alg U).toSubalgebra).isClosed_of_finiteDimensional
+  have he (z : ℂ) : exp (z • Φ.hamiltonian U) ∈ Φ.alg U :=
+    exp_mem hc ((Φ.alg U).smul_mem (Φ.hamiltonian_mem U) z)
+  exact mul_mem (mul_mem (he _) hA) (he _)
 
 /-- Every support has diameter at most `R`, every term has norm at most `b`, and every support meets
 at most `g` supports, counted with multiplicity and with itself. `db: interaction-bounds` -/

@@ -1,0 +1,110 @@
+\modulehead{tensor-implementers}{Implementers of diffeomorphisms on a tensor product of nets}
+\begin{statement}
+Let $H$ and $K$ be complex Hilbert spaces.
+
+\textbf{main.} Let $A$ be a net on the circle on $H$ and $B$ one on $K$ \dref{circle-net}. Let $G$ be a group of homeomorphisms of the circle, $U(g)$ projective local implementers of $G$ on $A$ and $V(g)$ on $B$ \dref{circle-net-local-implementers}, and
+let $W(g)$, $g\in G$, be unitaries on $\HTensor{H}{K}$ with $W(g)=U(g)\otimes V(g)$ \dref{operator-tensor}. Then the $W(g)$ are projective local implementers of $G$ on $\TensorNet{A}{B}$ \dref{tensor-net}.
+
+\textbf{continuous.} Let $g\mapsto U(g)$ and $g\mapsto V(g)$ be projectively continuous maps \dref{circle-net-projective-continuity} from $\CircDiff$ \dref{circle-diffeo-group} to the unitaries on $H$ and on $K$, and let $W(g)$ be unitaries on
+$\HTensor{H}{K}$ with $W(g)=U(g)\otimes V(g)$ for every $g\in\CircDiff$. Then $W$ is projectively continuous.
+\end{statement}
+
+\begin{proof}
+\textbf{Conventions.} The operators $a\otimes b$ satisfy $(a\otimes b)(c\otimes d)=ac\otimes bd$, $\adj{(a\otimes b)}=\adj{a}\otimes\adj{b}$, $\one\otimes\one=\one$ and $(za)\otimes(wb)=zw(a\otimes b)$ for $z,w\in\CC$ \dref{operator-tensor}, checked on elementary
+tensors, whose span is dense \dref{hilbert-tensor}. For von Neumann algebras $M$ on $H$ and $N$ on $K$ the \emph{generators} of $\VNTensor{M}{N}$ are the operators $a\otimes\one$, $a\in M$, and $\one\otimes b$, $b\in N$. The von Neumann algebra $\VNTensor{M}{N}$ is the
+bicommutant of the set of its generators \dref{von-neumann-tensor-product}. So it contains them, and an operator that commutes with all generators commutes with all of $\VNTensor{M}{N}$. Unitaries $u$ satisfy $\adj{u}u=u\adj{u}=\one$ and preserve norms and inner
+products \dref{unitary}. The inner product is linear in the second slot.
+
+\step{1}{1} (Conjugation.) Let $M,P$ be von Neumann algebras on $H$ and $N,Q$ on $K$, and let $u\in\BH{H}$ and $v\in\BH{K}$ be unitaries with $uM\adj{u}\subseteq P$ and $vN\adj{v}\subseteq Q$. Then
+$(u\otimes v)(\VNTensor{M}{N})\adj{(u\otimes v)}\subseteq\VNTensor{P}{Q}$.
+\pf Let $w=u\otimes v$. It is unitary, since $\adj{w}=\adj{u}\otimes\adj{v}$. Let $X\in\VNTensor{M}{N}$ and let $D\in\BH{\HTensor{H}{K}}$ commute with all generators of $\VNTensor{P}{Q}$.
+\step{2}{1} $\adj{w}Dw$ commutes with all generators of $\VNTensor{M}{N}$.
+\pf For $a\in M$, $w(a\otimes\one)\adj{w}=ua\adj{u}\otimes v\adj{v}=ua\adj{u}\otimes\one$ is a generator of $\VNTensor{P}{Q}$ and commutes with $D$. Conjugation with $\adj{w}$ shows that $a\otimes\one$ commutes with $\adj{w}Dw$. For $b\in N$,
+$w(\one\otimes b)\adj{w}=u\adj{u}\otimes vb\adj{v}=\one\otimes vb\adj{v}$ is a generator of $\VNTensor{P}{Q}$ and commutes with $D$, so $\one\otimes b$ commutes with $\adj{w}Dw$.
+\qedstep{2}
+\pf By $\langle2\rangle1$, $\adj{w}Dw$ commutes with $X$, so $D$ commutes with $wX\adj{w}$. As $D$ was arbitrary, $wX\adj{w}$ lies in the bicommutant $\VNTensor{P}{Q}$ of the generators.
+
+\step{1}{2} Clause (D1) holds in \textbf{main}: $W(g)(\TensorNet{A}{B})(I)\adj{W(g)}=(\TensorNet{A}{B})(gI)$ for all $g\in G$ and proper arcs $I$, where $gI$ is the image arc \dref{proper-arc-image}.
+\pf Let $u=U(g)$, $v=V(g)$. By \dref{tensor-net}, $(\TensorNet{A}{B})(J)=\VNTensor{A(J)}{B(J)}$ for every proper arc $J$. By (D1) for $U$ and for $V$, $uA(I)\adj{u}=A(gI)$ and $vB(I)\adj{v}=B(gI)$ \dref{circle-net-local-implementers}.
+\step{2}{1} $W(g)(\TensorNet{A}{B})(I)\adj{W(g)}\subseteq(\TensorNet{A}{B})(gI)$.
+\pf $\langle1\rangle1$ for $u$, $v$, $M=A(I)$, $N=B(I)$, $P=A(gI)$, $Q=B(gI)$, and $W(g)=u\otimes v$.
+\step{2}{2} $\adj{u}A(gI)u\subseteq A(I)$ and $\adj{v}B(gI)v\subseteq B(I)$.
+\pf Every $c\in A(gI)$ is $ua\adj{u}$ with $a\in A(I)$, and then $\adj{u}cu=a$. Every $d\in B(gI)$ is $vb\adj{v}$ with $b\in B(I)$, and then $\adj{v}dv=b$.
+\step{2}{3} $(\TensorNet{A}{B})(gI)\subseteq W(g)(\TensorNet{A}{B})(I)\adj{W(g)}$.
+\pf Let $X\in(\TensorNet{A}{B})(gI)$. By $\langle2\rangle2$ and $\langle1\rangle1$ for the unitaries $\adj{u}$, $\adj{v}$ and $M=A(gI)$, $N=B(gI)$, $P=A(I)$, $Q=B(I)$, the operator $Y=\adj{W(g)}XW(g)$ lies in $(\TensorNet{A}{B})(I)$, because
+$\adj{u}\otimes\adj{v}=\adj{W(g)}$. And $X=W(g)Y\adj{W(g)}$.
+\qedstep{2}
+\pf $\langle2\rangle1$ and $\langle2\rangle3$.
+
+\step{1}{3} Clause (D2) holds in \textbf{main}: if $g\in G$ and the closure of $\{p : gp\neq p\}$ lies in the proper arc $I$, then $W(g)\in(\TensorNet{A}{B})(I)$.
+\pf By (D2) for $U$ and for $V$, $U(g)\in A(I)$ and $V(g)\in B(I)$ \dref{circle-net-local-implementers}. So $U(g)\otimes\one$ and $\one\otimes V(g)$ are generators of $\VNTensor{A(I)}{B(I)}=(\TensorNet{A}{B})(I)$ \dref{tensor-net}. Their product
+$(U(g)\otimes\one)(\one\otimes V(g))=U(g)\otimes V(g)=W(g)$ lies in this algebra.
+
+\step{1}{4} Clause (D3) holds in \textbf{main}: for all $g,h\in G$ there is $z\in\CC$ with $\abs{z}=1$ and $W(g)W(h)=z\,W(gh)$.
+\pf By (D3) for $U$ and for $V$ there are $x,y\in\CC$ with $\abs{x}=\abs{y}=1$, $U(g)U(h)=x\,U(gh)$ and $V(g)V(h)=y\,V(gh)$ \dref{circle-net-local-implementers}. Then $W(g)W(h)=U(g)U(h)\otimes V(g)V(h)=(x\,U(gh))\otimes(y\,V(gh))=xy\,W(gh)$, and $\abs{xy}=1$.
+
+\step{1}{5} \textbf{main} holds.
+\pf $\langle1\rangle2$, $\langle1\rangle3$ and $\langle1\rangle4$ are the clauses of \dref{circle-net-local-implementers}. The $W(g)$ are unitaries by hypothesis.
+
+\step{1}{6} (Choice of phases.) Let $L$ be a complex Hilbert space, and let $u$ and $u_k$, $k\in\NN$, be unitaries on $L$ with $\abs{\ip{\eta}{u_k\xi}}\to\abs{\ip{\eta}{u\xi}}$ as $k\to\infty$ for all $\xi,\eta\in L$. Then there are $z_k\in\CC$ with
+$\abs{z_k}=1$, $k\in\NN$, such that $z_ku_k\xi\to u\xi$ for every $\xi\in L$.
+\step{2}{1} The claim holds if $L=0$.
+\pf Take $z_k=1$ for all $k$. The only vector is $\xi=0$.
+\step{2}{2} Assume $L\neq0$ from here on, and choose $\xi_0\in L$ with $\norm{\xi_0}=1$. There are $z_k\in\CC$ with $\abs{z_k}=1$ and $z_k\ip{u\xi_0}{u_k\xi_0}=\abs{\ip{u\xi_0}{u_k\xi_0}}$ for all $k\in\NN$. Fix them and let $v_k=z_ku_k$.
+\pf Let $c=\ip{u\xi_0}{u_k\xi_0}$. If $c\neq0$ take $z_k=\conj{c}/\abs{c}$, and if $c=0$ take $z_k=1$.
+\step{2}{3} Every $v_k$ is unitary, and $\abs{\ip{\eta}{v_k\xi}}\to\abs{\ip{\eta}{u\xi}}$ for all $\xi,\eta\in L$.
+\pf $\abs{z_k}=1$ gives $\adj{v_k}v_k=\adj{u_k}u_k=\one$ and $v_k\adj{v_k}=\one$, and $\abs{\ip{\eta}{v_k\xi}}=\abs{\ip{\eta}{u_k\xi}}$.
+\step{2}{4} For all $\xi\in L$ and $k\in\NN$, $\norm{v_k\xi-u\xi}^2=2\norm{\xi}^2-2\RePart\ip{u\xi}{v_k\xi}$.
+\pf Expand the square, with $\norm{v_k\xi}=\norm{\xi}=\norm{u\xi}$.
+\step{2}{5} $v_k\xi_0\to u\xi_0$.
+\pf By $\langle2\rangle2$, $\ip{u\xi_0}{v_k\xi_0}=\abs{\ip{u\xi_0}{u_k\xi_0}}$ is real. It tends to $\abs{\ip{u\xi_0}{u\xi_0}}=1$ by hypothesis. By $\langle2\rangle4$, $\norm{v_k\xi_0-u\xi_0}^2\to2-2=0$.
+\step{2}{6} Let $\xi\in L$. Then $\ip{u\xi_0}{v_k\xi}\to\ip{\xi_0}{\xi}$ and $\ip{u\xi}{v_k\xi_0}\to\ip{\xi}{\xi_0}$.
+\pf $\ip{u\xi_0}{v_k\xi}=\ip{v_k\xi_0}{v_k\xi}+\ip{u\xi_0-v_k\xi_0}{v_k\xi}$. The first term is $\ip{\xi_0}{\xi}$, and the second is at most $\norm{u\xi_0-v_k\xi_0}\norm{\xi}$ in absolute value, which tends to $0$ by $\langle2\rangle5$. Also by $\langle2\rangle5$,
+$\ip{u\xi}{v_k\xi_0}\to\ip{u\xi}{u\xi_0}=\ip{\xi}{\xi_0}$.
+\step{2}{7} Let $\xi\in L$. There is $s\in\{1,-1\}$ such that $\beta=1+2s\RePart\ip{\xi_0}{\xi}$ satisfies $\beta\ge1$.
+\pf Take $s=1$ if $\RePart\ip{\xi_0}{\xi}\ge0$ and $s=-1$ otherwise.
+\step{2}{8} Let $\xi\in L$, let $s$ and $\beta$ be as in $\langle2\rangle7$, and let $a_k=\ip{u\xi}{v_k\xi}$ and $r=\norm{\xi}^2$. Then $\abs{a_k}\to r$ and $\abs{a_k+\beta}\to r+\beta$.
+\pf The first limit is $\langle2\rangle3$ with $\eta=u\xi$, since $\ip{u\xi}{u\xi}=r$. For the second let $\zeta=\xi+s\xi_0$. As $s^2=1$ and $s$ is real,
+\[\ip{u\zeta}{v_k\zeta}=a_k+b_k,\qquad b_k=s\ip{u\xi}{v_k\xi_0}+s\ip{u\xi_0}{v_k\xi}+\ip{u\xi_0}{v_k\xi_0}.\]
+By $\langle2\rangle5$ and $\langle2\rangle6$, $b_k\to s\ip{\xi}{\xi_0}+s\ip{\xi_0}{\xi}+1=\beta$. By $\langle2\rangle3$ with $\eta=u\zeta$, $\abs{a_k+b_k}\to\norm{\zeta}^2=r+2s\RePart\ip{\xi_0}{\xi}+1=r+\beta$. Finally
+$\bigl|\abs{a_k+\beta}-\abs{a_k+b_k}\bigr|\le\abs{\beta-b_k}\to0$.
+\step{2}{9} In the situation of $\langle2\rangle8$, $\RePart a_k\to r$.
+\pf $\beta$ is real, so $\abs{a_k+\beta}^2=\abs{a_k}^2+2\beta\RePart a_k+\beta^2$, that is $\RePart a_k=(\abs{a_k+\beta}^2-\abs{a_k}^2-\beta^2)/(2\beta)$, where $\beta\ge1$. By $\langle2\rangle8$ this tends to $((r+\beta)^2-r^2-\beta^2)/(2\beta)=r$.
+\qedstep{2}
+\pf If $L=0$ use $\langle2\rangle1$. Otherwise let $\xi\in L$ be arbitrary. By $\langle2\rangle4$ and $\langle2\rangle9$, $\norm{v_k\xi-u\xi}^2=2r-2\RePart a_k\to0$. The $z_k$ were fixed in $\langle2\rangle2$ and do not depend on $\xi$. The vectors $\xi=0$, $\xi=\xi_0$ and
+vectors that are not orthogonal to $\xi_0$ are included.
+
+\step{1}{7} (Products.) Let $u,u_k$ be unitaries on $H$ and $v,v_k$ unitaries on $K$, $k\in\NN$, with $u_k\xi\to u\xi$ for every $\xi\in H$ and $v_k\eta\to v\eta$ for every $\eta\in K$. Then $(u_k\otimes v_k)\zeta\to(u\otimes v)\zeta$ for every
+$\zeta\in\HTensor{H}{K}$.
+\step{2}{1} The claim holds for $\zeta=\xi\otimes\eta$ with $\xi\in H$ and $\eta\in K$.
+\pf $(u_k\otimes v_k)\zeta-(u\otimes v)\zeta=u_k\xi\otimes v_k\eta-u\xi\otimes v\eta=(u_k\xi-u\xi)\otimes v_k\eta+u\xi\otimes(v_k\eta-v\eta)$ \dref{operator-tensor}. As $\norm{x\otimes y}=\norm{x}\norm{y}$ \dref{hilbert-tensor}, the norm is at most
+$\norm{u_k\xi-u\xi}\norm{\eta}+\norm{\xi}\norm{v_k\eta-v\eta}$, which tends to $0$.
+\step{2}{2} The claim holds for every $\zeta$ in the span of the elementary tensors.
+\pf $\langle2\rangle1$. The operators are linear, and limits respect finite sums and multiples.
+\qedstep{2}
+\pf Let $\zeta\in\HTensor{H}{K}$ and $\varepsilon>0$. The span is dense \dref{hilbert-tensor}, so it has an element $\zeta_0$ with $\norm{\zeta-\zeta_0}<\varepsilon/3$. The operators $u_k\otimes v_k$ and $u\otimes v$ have norm at most $1$ \dref{operator-tensor}. So
+\[\norm{(u_k\otimes v_k)\zeta-(u\otimes v)\zeta}\le2\norm{\zeta-\zeta_0}+\norm{(u_k\otimes v_k)\zeta_0-(u\otimes v)\zeta_0},\]
+and the last term is less than $\varepsilon/3$ for all large $k$ by $\langle2\rangle2$.
+
+\step{1}{8} \textbf{continuous} holds.
+\pf Say that a sequence $g_k\in\CircDiff$, $k\in\NN$, \emph{converges smoothly} to $g_\infty\in\CircDiff$ if there are functions $f_k$ and $f_\infty$ as in the condition of \mref{smooth-projective-continuity.iff}. This condition does not mention the Hilbert space or the
+unitaries.
+\step{2}{1} It suffices to show: if $g_k$ converges smoothly to $g_\infty$, then $\abs{\ip{\omega}{W(g_k)\zeta}}\to\abs{\ip{\omega}{W(g_\infty)\zeta}}$ for all $\zeta,\omega\in\HTensor{H}{K}$.
+\pf \mref{smooth-projective-continuity.iff} for $W$ on $\HTensor{H}{K}$, from right to left. Fix now $g_k$ and $g_\infty$ as described.
+\step{2}{2} $\abs{\ip{\eta}{U(g_k)\xi}}\to\abs{\ip{\eta}{U(g_\infty)\xi}}$ for all $\xi,\eta\in H$, and $\abs{\ip{\eta}{V(g_k)\xi}}\to\abs{\ip{\eta}{V(g_\infty)\xi}}$ for all $\xi,\eta\in K$.
+\pf \mref{smooth-projective-continuity.iff} for $U$ and for $V$, from left to right, with the same functions $f_k$ and $f_\infty$.
+\step{2}{3} There are $x_k,y_k\in\CC$ with $\abs{x_k}=\abs{y_k}=1$, $k\in\NN$, such that $x_kU(g_k)\xi\to U(g_\infty)\xi$ for every $\xi\in H$ and $y_kV(g_k)\eta\to V(g_\infty)\eta$ for every $\eta\in K$.
+\pf $\langle2\rangle2$ and $\langle1\rangle6$, once for $L=H$ and once for $L=K$. The cases $H=0$ and $K=0$ are included there.
+\step{2}{4} $x_ky_kW(g_k)\zeta\to W(g_\infty)\zeta$ for every $\zeta\in\HTensor{H}{K}$.
+\pf $x_kU(g_k)$ and $y_kV(g_k)$ are unitaries, and $(x_kU(g_k))\otimes(y_kV(g_k))=x_ky_kW(g_k)$. Use $\langle2\rangle3$ and $\langle1\rangle7$.
+\qedstep{2}
+\pf Let $\zeta,\omega\in\HTensor{H}{K}$. As $\abs{x_ky_k}=1$, $\abs{\ip{\omega}{W(g_k)\zeta}}=\abs{\ip{\omega}{x_ky_kW(g_k)\zeta}}$. By $\langle2\rangle4$ and the continuity of the inner product this tends to $\abs{\ip{\omega}{W(g_\infty)\zeta}}$. Use $\langle2\rangle1$.
+
+\qedstep{1}
+\pf $\langle1\rangle5$ and $\langle1\rangle8$.
+\end{proof}
+
+\begin{remark}
+Step $\langle1\rangle1$ is \texttt{CftAnyons.conj\_mem\_vonNeumannTensor}. Step $\langle1\rangle6$ does not split $\xi$ into a multiple of $\xi_0$ and an orthogonal vector. The sign $s$ keeps $\beta$ away from $0$, where the modulus of $a_k+\beta$ says nothing about
+$\RePart a_k$. Steps $\langle1\rangle6$ and $\langle1\rangle7$ are general facts on sequences of unitaries.
+\end{remark}
