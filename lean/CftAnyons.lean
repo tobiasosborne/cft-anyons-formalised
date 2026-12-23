@@ -1068,3 +1068,4 @@ import CftAnyons.Results.Reconstruction.RefinementHeatStep
 import CftAnyons.Results.Reconstruction.SpectralMultiplier
 import CftAnyons.Results.Reconstruction.TraceGapStability
 import CftAnyons.Results.Reconstruction.TraceMargins
+import CftAnyons.Results.Nets.IntertwinerBernstein
