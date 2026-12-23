@@ -1,0 +1,90 @@
+\modulehead{lattice-limit-duality}{Duality of the limit net at almost every level}
+% Used below and not yet declared in the interface (2026-12-23): module finite-bicommutant.main and the definitions commutant, probe-family,
+% heat-limit-comap, full-output-convergence.
+\begin{statement}
+Let $X$ be a compact space, and let a heat limit along a proper filter $l$ on a set $I$ be given (\dref{heat-limit}), with unital star subalgebras
+$M_i(S)\subseteq\BH{K_i}$ for all $i\in I$ and $S\subseteq X$ such that $M_i(S)\subseteq M_i(S')$ for $S\subseteq S'$, and $M_i(S)$ and $M_i(S')$ commute for
+$S\cap S'=\emptyset$. Let the heat limit capture the weak limits of these algebras (\dref{captures-weak-limits}). $\Lambda(U)$ is the limit algebra of
+$U\subseteq X$ (\dref{limit-net}). Let $h\colon X\to\RR$ be continuous, and for $t\in\RR$ let $O_t=\{x\in X:h(x)<t\}$ and $U_t=\{x\in X:h(x)>t\}$. Let $D\subseteq\RR$ be dense, such that
+for every $s\in D$, eventually along $l$, $\cmt{M_i(O_s)}=M_i(U_s)$.
+
+\textbf{inclusions.} For every $t\in\RR$, $\Lambda(O_t)\subseteq\cmt{\Lambda(U_t)}$, and $\cmt{\Lambda(U_t)}\subseteq\Lambda(O_u)$ for every $u>t$.
+
+\textbf{levels.} $\Lambda(O_t)=\cmt{\Lambda(U_t)}$ for all but countably many $t\in\RR$.
+\end{statement}
+\begin{proof}
+``Eventually'' means for all $i$ in some member of $l$. $\cmt{R}$ is the commutant of a set $R$ of bounded operators (\dref{commutant}), $\clo{O}$ is the closure of
+$O\subseteq X$, and $L(U)$ is the set of local limits of $U\subseteq X$ (\dref{local-limits}). So $\Lambda(U)=\cmt{(\cmt{L(U)})}$ by \dref{limit-net}.
+
+\step{1}{1} (Commutants) For sets $R,N$ of bounded operators on one Hilbert space, $R\subseteq\cmt{(\cmt{R})}$, and $R\subseteq N$ implies $\cmt{N}\subseteq\cmt{R}$ and
+$\cmt{(\cmt{R})}\subseteq\cmt{(\cmt{N})}$. In particular $L(U)\subseteq\Lambda(U)$ for $U\subseteq X$.
+\pf This is \dref{commutant}. The last inclusion of the first sentence is the middle one applied twice.
+
+\step{1}{2} (Level sets) For real $s<s'$ the sets $O_s$ and $U_s$ are open, $\clo{O_s}$ and $\clo{U_{s'}}$ are compact, $\clo{O_s}\subseteq O_{s'}$ and $\clo{U_{s'}}\subseteq U_s$.
+\pf $h$ is continuous. So $O_s$ and $U_s$ are open, and $\{h\le s\}$ and $\{h\ge s'\}$ are closed. Hence $\clo{O_s}\subseteq\{h\le s\}\subseteq O_{s'}$ and $\clo{U_{s'}}\subseteq\{h\ge s'\}\subseteq U_s$. A closed subset of the compact space $X$ is compact.
+
+\step{1}{3} (First inclusion) $\Lambda(O_t)\subseteq\cmt{\Lambda(U_t)}$ for every $t\in\RR$.
+\pf $O_t\cap U_t=\emptyset$, $l$ is proper and the stage algebras of disjoint sets commute. So by \mref{lattice-limit-net.local} every element of $\Lambda(O_t)$ commutes with every element of $\Lambda(U_t)$.
+
+For $s\in\RR$ let $W_s\subseteq\BH{\Hlim}$ be the set of all weak physical limits, along proper filters $l'\le l$, of families $C_i\in\cmt{M_i(U_s)}$, $i\in I$, with $\norm{C_i}\le1$ (\dref{probe-family}, \dref{heat-limit-comap}).
+\step{1}{4} Let $s\in D$ and $u>s$. Then $W_s\subseteq L(O_u)$.
+\pf Let $w\in W_s$ be the weak physical limit of $(C_i)$ along $l'$, with $C_i\in\cmt{M_i(U_s)}$ and $\norm{C_i}\le1$. Let $s'=\frac12(s+u)$, so $s<s'<u$.
+\step{2}{1} Eventually $C_i\in M_i(O_s)$.
+\pf As $s\in D$, eventually $M_i(U_s)=\cmt{M_i(O_s)}$. For such $i$, $\cmt{M_i(U_s)}=\cmt{(\cmt{M_i(O_s)})}=M_i(O_s)$ by \mref{finite-bicommutant.main}, as $K_i$ is finite-dimensional and $M_i(O_s)$ is a unital star subalgebra.
+\step{2}{2} Let $C'_i=C_i$ if $C_i\in M_i(O_s)$ and $C'_i=0$ otherwise. Then $C'_i\in M_i(O_s)$ and $\norm{C'_i}\le1$ for all $i\in I$, and $w$ is the weak physical limit of $(C'_i)$ along $l'$.
+\pf The first two claims are clear. By $\langle2\rangle1$ $C'_i=C_i$ for all $i$ in some member of $l$, which is a member of $l'$ as $l'\le l$. So the numbers whose limits along $l'$ occur in \dref{probe-family} are the same for both families, $l'$-eventually.
+\step{2}{3} There are $B_i\in M_i(O_{s'})$, $i\in I$, that converge to $w$ in full output along $l$.
+\pf By $\langle1\rangle2$ $O_s$ and $O_{s'}$ are open and $\clo{O_s}$ is compact and contained in $O_{s'}$. As the heat limit captures the weak limits, \dref{captures-weak-limits} for $O_s$, $O_{s'}$, $l'$ and the family of $\langle2\rangle2$ gives such $B_i$.
+\qedstep{2}
+\pf By $\langle1\rangle2$ $O_{s'}$ is open and $\clo{O_{s'}}$ is compact and contained in $O_u$. With $\langle2\rangle3$ this is $w\in L(O_u)$ by \dref{local-limits}.
+
+\step{1}{5} (Second inclusion) $\cmt{\Lambda(U_t)}\subseteq\Lambda(O_u)$ for all real $t<u$.
+\pf $D$ is dense, so there is $s\in D$ with $t<s<u$.
+\step{2}{1} $\cmt{W_s}\subseteq\Lambda(U_t)$.
+\pf Let $a\in\cmt{W_s}$. Apply \mref{recoverable-commutant.main} to the unital star subalgebras $M_i(U_s)$, $i\in I$. Its condition (b) for $a$ is $a\in\cmt{W_s}$. So there are $A_i\in M_i(U_s)$, $i\in I$, that converge to $a$ in full output (\dref{full-output-convergence}).
+By $\langle1\rangle2$ $U_s$ is open and $\clo{U_s}$ is compact and contained in $U_t$. So $a\in L(U_t)$ by \dref{local-limits}, and $L(U_t)\subseteq\Lambda(U_t)$ by $\langle1\rangle1$.
+\qedstep{2}
+\pf By $\langle2\rangle1$, $\langle1\rangle4$ and $\langle1\rangle1$, $\cmt{\Lambda(U_t)}\subseteq\cmt{(\cmt{W_s})}\subseteq\cmt{(\cmt{L(O_u)})}=\Lambda(O_u)$.
+
+\step{1}{6} (Output \textbf{inclusions})
+\pf $\langle1\rangle3$ and $\langle1\rangle5$.
+
+\step{1}{7} (Right jumps) Let $Y$ be a second countable topological space and $F_t\subseteq Y$, $t\in\RR$, closed sets with $F_t\subseteq F_u$ for $t\le u$. Then the set $J$ of all $t\in\RR$ with $F_t\ne\bigcap_{u>t}F_u$ is countable.
+\pf Let $\beta$ be a countable basis of the topology of $Y$. Let $t\in J$. As $F_t\subseteq\bigcap_{u>t}F_u$, there is $z\in\bigcap_{u>t}F_u$ with $z\notin F_t$. As $F_t$ is closed, there is $G_t\in\beta$ with $z\in G_t$ and $G_t\cap F_t=\emptyset$. Also $G_t\cap F_u\ne\emptyset$ for all $u>t$, as $z$ is in
+it. Choose such a $G_t$ for every $t\in J$. If $t<t'$ are in $J$, then $G_t\cap F_{t'}\ne\emptyset$ and $G_{t'}\cap F_{t'}=\emptyset$, so $G_t\ne G_{t'}$. So $t\mapsto G_t$ is an injection of $J$ into the countable set $\beta$.
+
+Let $\Gamma=\{T\in\BH{\Hlim}:\norm{T}\le1\}$.
+\step{1}{8} (The unit ball) There is a second countable topology on $\Gamma$ in which $\Gamma\cap\cmt{R}$ is closed for every set $R\subseteq\BH{\Hlim}$.
+\step{2}{1} There are $\xi_p\in\Hlim$, $p\in\NN$, that form a dense set.
+\pf The limit space is separable because it carries an injective heat of finite trace norm: by \dref{heat-limit} the limit heat is injective, at least $0$ and has finite extended trace norm, so $\Hlim$ has a countable dense subset by \mref{heat-separability.of_trace}. It is not empty, as $0\in\Hlim$.
+
+Give $\Gamma$ the coarsest topology in which $f_{pq}\colon\Gamma\to\CC$, $f_{pq}(T)=\ip{\xi_p}{T\xi_q}$, is continuous for all $p,q\in\NN$.
+\step{2}{2} This topology is second countable.
+\pf Let $\beta_0$ be a countable basis of the topology of $\CC$. The countably many sets $f_{pq}^{-1}(G)$ with $p,q\in\NN$ and $G\in\beta_0$ generate the topology, and their finite intersections, with $\Gamma$ itself, are a countable basis.
+\step{2}{3} For all $\xi,\eta\in\Hlim$ the function $T\mapsto\ip{\eta}{T\xi}$ is continuous on $\Gamma$.
+\pf For $T\in\Gamma$ and $p,q\in\NN$, $\abs{\ip{\eta}{T\xi}-f_{pq}(T)}\le\norm{\eta-\xi_p}\norm{\xi}+\norm{\xi_p}\norm{\xi-\xi_q}$. By $\langle2\rangle1$ one can choose first $p$ and then $q$ such that this is less than a given $\varepsilon>0$, for all $T\in\Gamma$ at once. So the function is a uniform limit of continuous functions.
+\qedstep{2}
+\pf The topology is second countable by $\langle2\rangle2$. An operator $T$ is in $\cmt{R}$ if and only if $\ip{\eta}{Tr\xi}-\ip{\adj{r}\eta}{T\xi}=0$ for all $r\in R$ and $\xi,\eta\in\Hlim$. By $\langle2\rangle3$, applied to the pairs $(r\xi,\eta)$ and $(\xi,\adj{r}\eta)$, each of these equations defines a closed subset of $\Gamma$, and $\Gamma\cap\cmt{R}$ is
+their intersection.
+
+\step{1}{9} (Output \textbf{levels})
+\step{2}{1} Let $F_t=\Gamma\cap\Lambda(O_t)$ for $t\in\RR$. The set $J$ of all $t\in\RR$ with $F_t\ne\bigcap_{u>t}F_u$ is countable.
+\pf In the topology of $\langle1\rangle8$ $F_t$ is closed, since $\Lambda(O_t)=\cmt{(\cmt{L(O_t)})}$ is a commutant. For $t\le u$, $O_t\subseteq O_u$, so $F_t\subseteq F_u$ by \mref{lattice-limit-net.isotone}. Use $\langle1\rangle7$.
+\step{2}{2} If $t\in\RR$ and $\Lambda(O_t)\ne\cmt{\Lambda(U_t)}$, then $t\in J$.
+\pf By $\langle1\rangle6$ $\Lambda(O_t)\subseteq\cmt{\Lambda(U_t)}$, so there is $b\in\cmt{\Lambda(U_t)}$ with $b\notin\Lambda(O_t)$. As $0\in\Lambda(O_t)$, $b\ne0$. Let $b_0=\norm{b}^{-1}b\in\Gamma$. Both algebras are linear subspaces, so $b_0\in\cmt{\Lambda(U_t)}$ and $b_0\notin\Lambda(O_t)$. By
+$\langle1\rangle6$ $b_0\in\Lambda(O_u)$ for every $u>t$. So $b_0$ is in $\bigcap_{u>t}F_u$ and not in $F_t$.
+\qedstep{2}
+\pf By $\langle2\rangle2$ the set of exceptional $t$ is a subset of $J$, which is countable by $\langle2\rangle1$.
+
+\qedstep{1}
+\pf $\langle1\rangle6$ and $\langle1\rangle9$.
+\end{proof}
+\begin{remark}
+(1) The hypothesis that $M_i(S)\subseteq M_i(S')$ for $S\subseteq S'$ is not used. The increase of the limit algebras comes from the definition of the local limits.
+
+(2) The topology of $\langle1\rangle8$ is the weak operator topology on the unit ball: by $\langle2\rangle3$ there it makes all coefficients continuous, and it is the coarsest with this property for some of them. The proof does not need this.
+
+(3) $\langle1\rangle7$ is a general fact about second countable spaces.
+
+(4) Nothing is claimed at a given exceptional $t$ beyond \textbf{inclusions}. The algebras may consist of scalars. For countably many functions $h$ the exceptional levels of all of them together are countable, as a countable union.
+\end{remark}
