@@ -15,6 +15,11 @@ public import CftAnyons.Results.Carrier.SectorClockChart.ProgramEdges
 
 Module `sector-clock-chart`. The words of the collecting branch, with the coordinates of their
 sectors, the two collecting moves and the program on the final head.
+
+The branch word `k` with the data `b` has the mark `P` in the cell `0`, the letters `D` in the cells
+`1, …, k`, the head in the cell `k + 1`, which stores the first `k + 2` data of `b`, and the letter
+`R` with its datum in every later cell. The head exists only if these data are a prefix of a sparse
+word, that is, if the basis vector of `b` lies in `sparsePrefixSpace n R V (k + 2)`.
 -/
 
 @[expose] public section
@@ -36,6 +41,7 @@ variable {Q : Type*} {n R : ℕ} {V : Type*}
 private def IsPrefix (l : ℕ) (b : Fin (n * R) → Option V) : Prop :=
   ∃ (s : Fin R) (x : Fin n → V), ∀ t : Fin (n * R), (t : ℕ) < l → b t = sparseWord s x t
 
+/-- A sparse prefix has sparse prefixes. -/
 private theorem isPrefix_mono {l l' : ℕ} {b : Fin (n * R) → Option V} (h : l ≤ l')
     (hb : IsPrefix l' b) : IsPrefix l b := by
   obtain ⟨s, x, hs⟩ := hb
@@ -96,6 +102,7 @@ private theorem branchLetter_of_gt (hb : IsPrefix (k + 2) b) (hi : k.val + 1 < i
 
 end Values
 
+/-- A decorated letter is its clock letter with a payload. -/
 private theorem exists_payload {a : ClockLetter Q (n * R)} {l : SectorLetter Q n R V}
     (h : l.1 = a) : ∃ x, l = ⟨a, x⟩ := by
   cases h
@@ -241,11 +248,13 @@ private theorem sigma_branchLetter (hb : IsPrefix (k + 2) b) {i : Fin (n * R)} (
     (⟨T.obj (branchLetter q k b hb i).1, v (branchLetter q k b hb i)⟩ : Σ D, D ⟶ X) =
       ⟨𝟙_ C, branchUnit v q k b i⟩ := by
   have key {l : SectorLetter Q n R V} (h : branchLetter q k b hb i = l) :
-      (⟨_, v (branchLetter q k b hb i)⟩ : Σ D, D ⟶ X) = ⟨_, v l⟩ := congrArg (fun l ↦ (⟨T.obj l.1, v l⟩ : Σ D, D ⟶ X)) h
+      (⟨_, v (branchLetter q k b hb i)⟩ : Σ D, D ⟶ X) = ⟨_, v l⟩ :=
+    congrArg (fun l ↦ (⟨T.obj l.1, v l⟩ : Σ D, D ⟶ X)) h
   have key' {f : 𝟙_ C ⟶ X} (h : branchUnit v q k b i = f) :
       (⟨𝟙_ C, f⟩ : Σ D, D ⟶ X) = ⟨𝟙_ C, branchUnit v q k b i⟩ := by rw [h]
   obtain h | h | h := lt_trichotomy i.val (k.val + 1)
-  · exact (key (branchLetter_of_lt q hb (by omega) h)).trans (key' (branchUnit_of_lt v q (by omega) h))
+  · have hi' : 1 ≤ i.val := by omega
+    exact (key (branchLetter_of_lt q hb hi' h)).trans (key' (branchUnit_of_lt v q hi' h))
   · exact (key (branchLetter_head q hb h)).trans (key' (branchUnit_head v q hb h))
   · exact (key (branchLetter_of_gt q hb h)).trans (key' (branchUnit_of_gt v q h))
 
@@ -368,6 +377,7 @@ section Coordinates
 variable {E F G : Type*} [AddCommGroup E] [Module ℂ E] [AddCommGroup F] [Module ℂ F]
   [AddCommGroup G] [Module ℂ G]
 
+/-- The range of `id ⊗ f` depends only on the range of `f`. -/
 private theorem range_lTensor_of_range_eq (f : F →ₗ[ℂ] G) {Y : Submodule ℂ G}
     (hf : LinearMap.range f = Y) :
     LinearMap.range (f.lTensor E) = LinearMap.range (Y.subtype.lTensor E) := by
@@ -455,7 +465,8 @@ theorem exists_branchWords [NeZero (n * R)] (h : 2 ≤ n * R) (q : Q) :
         ∃ Θ : wordSector z a' X v (clockPathWord q j (.branch k)) ≃ₗᵢ[ℂ]
             ((sparsePrefixSpace n R V (k + 2)).subtype.lTensor (HomSpace z.1 a' (T.mark q))).range,
           ∀ b : Fin (n * R) → Option V,
-            EuclideanSpace.single b (1 : ℂ) ∈ sparsePrefixSpace n R V (k + 2) → ∀ m : z.1 ⟶ T.mark q,
+            EuclideanSpace.single b (1 : ℂ) ∈ sparsePrefixSpace n R V (k + 2) →
+            ∀ m : z.1 ⟶ T.mark q,
             ∃ x : wordSector z a' X v (clockPathWord q j (.branch k)),
               (x : RingSpace z a' X (n * R)) =
                 (ringRotation z X X' (n * R) ^ (j : ℕ)) (m ≫ ω k b) ∧
@@ -483,13 +494,14 @@ theorem exists_branchWords [NeZero (n * R)] (h : 2 ≤ n * R) (q : Q) :
           ∑ b' : Fin (n * R) → Option V,
             if EuclideanSpace.single b' (1 : ℂ) ∈ sparsePrefixSpace n R V (n * R) then
             (((clockNorm (n * R) / ((((n * R : ℕ) : ℝ) ^ 2)⁻¹) ^ 2 : ℝ) : ℂ) *
-              ⟪(wordShift (n * R) (Option V) ^ (finRotate (n * R) t : ℕ)) (EuclideanSpace.single b' 1),
+              ⟪(wordShift (n * R) (Option V) ^ (finRotate (n * R) t : ℕ))
+                  (EuclideanSpace.single b' 1),
                 K q ((wordShift (n * R) (Option V) ^ (finRotate (n * R) t : ℕ))
                   (EuclideanSpace.single b 1))⟫_ℂ) •
               (m ≫ ω k b')
             else 0 := by
-  refine ⟨fun k b ↦ branchWord v q k b, fun j k A hA ↦ ?_, fun k hk b hb m ↦ ?_, fun k k' hk b hb m ↦ ?_,
-    fun K k hk t b hb m ↦ ?_⟩
+  refine ⟨fun k b ↦ branchWord v q k b, fun j k A hA ↦ ?_, fun k hk b hb m ↦ ?_,
+    fun k k' hk b hb m ↦ ?_, fun K k hk t b hb m ↦ ?_⟩
   · obtain ⟨Θ, hΘ⟩ := exists_branch_coordinates z hz a' X X' hv q j k A hA
     exact ⟨Θ, fun b hb m ↦ hΘ b (single_mem_sparsePrefixSpace_iff.1 hb) m⟩
   · exact arcOp_branchWord_collect z X X' hv q b m h k hk (single_mem_sparsePrefixSpace_iff.1 hb)
