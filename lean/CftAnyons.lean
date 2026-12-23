@@ -780,6 +780,7 @@ import CftAnyons.Results.Limits.AlternatingRegister.Construction
 import CftAnyons.Results.Limits.AnnulusPropagation
 import CftAnyons.Results.Limits.AnnulusCounterexamples
 import CftAnyons.Results.Limits.AnnulusThreeWidths
+import CftAnyons.Results.Limits.BandComposition
 import CftAnyons.Results.Limits.BandHeat
 import CftAnyons.Results.Limits.BareRotationLimit
 import CftAnyons.Results.Limits.AveragedProbes
