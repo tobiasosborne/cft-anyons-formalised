@@ -599,6 +599,7 @@ import CftAnyons.Results.Fermion.AlternatingStandardSubspace
 import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.EvenDuality
 import CftAnyons.Results.Fermion.EvenExpectations
+import CftAnyons.Results.Fermion.EvenIndexFour
 import CftAnyons.Results.Fermion.EvenSplit
 import CftAnyons.Results.Fermion.FockIsometry
 import CftAnyons.Results.Fermion.FockRepresentationExists
@@ -606,6 +607,7 @@ import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.GradedTensorFock
 import CftAnyons.Results.Fermion.HalfParity
 import CftAnyons.Results.Fermion.ImplementerContinuity
+import CftAnyons.Results.Fermion.MajoranaIndexFour
 import CftAnyons.Results.Fermion.MajoranaRing
 import CftAnyons.Results.Fermion.MajoranaRingEnergy
 import CftAnyons.Results.Fermion.MajoranaSplit
@@ -934,6 +936,7 @@ import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.FixedArcImplementers
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.CommonCodeLifts
+import CftAnyons.Results.Nets.DisjointEndomorphismBound
 import CftAnyons.Results.Nets.FourPointDiffeo
 import CftAnyons.Results.Nets.HeatWeightSpaces
 import CftAnyons.Results.Nets.IndexFromOnePair
