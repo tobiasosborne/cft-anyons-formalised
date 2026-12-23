@@ -1,0 +1,393 @@
+id = "uniform-inverse-sectors"
+title = "One lattice model for a finite list of sectors at punctures with matching twists"
+kind = "theorem"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "86232fea4bc87680c938ed0105186b78a1966e130bff77adc097828fb72c9151"
+rows = ["L68"]
+source_files = ["research/chiral-vector.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Fusion.UniformInverseSectors"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''The main theorem of the goal sectors (briefs/l68.md, D13). The headline is chiral; main is the general form. Review by GPT-6.2 Sol: ACCEPT with three minor findings, all entered (title and first sentence of chiral name the matching, two limits added, two justifications). Statement approved by the advisor on 2026-12-22 as SectorTheorem and ChiralSectorTheorem of modules/sector-definitions/Assembly.lean. Since then the matching of the punctures stands in the theorem and no longer inside the definition sectors-realised; the content is the same. It composes accepted and verified modules and has no idea of its own: net side sector-tower-vacuum, lattice side sector-lattice-limit, interval algebras sector-interval-algebras. The composition was checked in Lean from the stated outputs, with sorry in the four that are not verified, before those were proved.
+No clause for full theories, because L68 treats chiral nets only. Difference to L68: joint interval algebras only for reducing elements and for arcs shorter than ℓ < 1 turns, in a model that may depend on ℓ; everything else is there or follows (docstring of HasSectorClauses). exists_vacuum_matching (sector-examples.matching) shows how little the matching says: the vacuum with shifted energies matches every finite family of simple, pairwise different punctures. After Lean the advisor orders an independent audit of the statement. An application is planned as a module of its own: the free fermion with its odd part on GradedHilb of ℤ/2 (majorana-odd-sector, graded-minus-one-puncture).'''
+
+[[input]]
+kind = "module"
+name = "tower"
+ref = "sector-tower-vacuum.tower"
+type = '''{H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} (hA : IsRationalVacuumNet A Rot X₀)
+    {ι : Type*} [Finite ι] {S : ι → SectorData H} (hS : ∀ s, (S s).IsSectorOf A Rot) {ℓ : ℝ} (hℓ : ℓ < 1) :
+    ∃ (F : FiniteSpinTower A Rot X₀)
+      (T : ∀ o : Option ι, SectorSpins F (SectorData.withVacuum Rot X₀ S o).π
+        (SectorData.withVacuum Rot X₀ S o).U (SectorData.withVacuum Rot X₀ S o).X
+        (SectorData.withVacuum Rot X₀ S o).spin),
+      (T none).T = F.T ∧ (∀ k, F.n k = 8 * 2 ^ k) ∧ (∀ k, (F.n k : ℝ) ^ 2 ≤ F.c k) ∧
+      ∀ o, F.HasExteriorComparison (SectorData.withVacuum Rot X₀ S o).π (T o).T ℓ'''
+
+[[input]]
+kind = "module"
+name = "sectors"
+ref = "sector-tower-vacuum.sectors"
+type = '''{H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} (hA : IsRationalVacuumNet A Rot X₀)
+    {ι : Type*} {S : ι → SectorData H} (hS : ∀ s, (S s).IsSectorOf A Rot) (o : Option ι) :
+    (SectorData.withVacuum Rot X₀ S o).IsSectorOf A Rot'''
+
+[[input]]
+kind = "module"
+name = "schedule"
+ref = "sector-schedule.exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) (hu : IsGeneratingSite u.obj.1) {ι : Type*} [Finite ι] {ζ : ι → Puncture C}
+    (P : SectorProbe ζ) (n d : ℕ → ℕ) (hn : ∀ k, 2 ≤ n k) (c : ℕ → ℝ) :
+    Nonempty (SectorSchedule u.obj.1 P n d c)'''
+
+[[input]]
+kind = "module"
+name = "limit"
+ref = "sector-lattice-limit.limit"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (D D' : (Center.isUnitary C).FullSubcategory)
+    [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
+    (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i)
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {ι : Type*} [Fintype ι] {K : ι → Type w} [∀ s, NormedAddCommGroup (K s)]
+    [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)] {ζ : ι → Puncture C} (P : SectorProbe ζ)
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} (F : FiniteSpinTower A Rot X₀)
+    (hn : 2 ≤ F.n 0)
+    {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)} {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)}
+    (hU : ∀ s x y, U s (x + y) = U s x * U s y) (hUc : ∀ s (ξ : K s), Continuous fun x ↦ (U s x : K s →L[ℂ] K s) ξ)
+    {X : ∀ s, K s →L[ℂ] K s} (hX : ∀ s (t : ℝ), 0 < t → extendedTraceNorm (X s ^ t) ≠ ⊤)
+    {spin : ι → ℝ} (T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s)) (hζ : IsTwistMatching ζ spin)
+    (W : SectorSchedule D.obj.1 P F.n F.d F.c) :
+    ∃ (𝓛 : SectorModel D.obj.1 D'.obj.1 P F T W)
+      (G : ι → Type v) (_ : ∀ s, NormedAddCommGroup (G s)) (_ : ∀ s, InnerProductSpace ℂ (G s))
+      (_ : ∀ s, CompleteSpace (G s))
+      (j : ∀ s k, RingSpace (ζ s).obj.obj (ζ s).dual D.obj.1 (W.size k) →ₗᵢ[ℂ] G s) (J : ∀ s, K s →ₗᵢ[ℂ] G s)
+      (σ : ∀ s k, StageAlgebra C D.obj.1 (W.size k) →⋆ₐ[ℂ] (G s →L[ℂ] G s)),
+      (∀ s, IsSectorScalingLimit (O := 𝓛.obs s) 𝓛.h (X s) (j s) (J s) (σ s)) ∧
+      (∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ p : Puncture C,
+        -ε • (1 : RingSpace p.obj.obj p.dual D.obj.1 (W.size k) →L[ℂ] _) ≤ stagePunctureProjection p D.obj.1 _ (𝓛.h k)) ∧
+      (∀ s (t₀ : ℝ) (ξ : K s) (ε : ℝ), 0 < ε → ∀ᶠ k in atTop, ∀ t : ℝ, |t| ≤ t₀ →
+        ‖σ s k (exp (((t : ℂ) * Complex.I) • 𝓛.h k)) (J s ξ) - J s (stripUnitary (X s) t ξ)‖ < ε) ∧
+      ∃ ρ : ∀ k, unitary (StageAlgebra C D.obj.1 (W.size k)), (∀ k, IsStageRotation D.obj.1 D'.obj.1 _ (ρ k)) ∧
+        ∀ s (q : ℕ → ℤ) (u : ℝ), Tendsto (fun k ↦ (q k : ℝ) * (1 / F.n k)) atTop (𝓝 u) → ∀ ξ,
+          Tendsto (fun k ↦ σ s k (((ρ k ^ (W.R k * W.m k)) ^ q k : unitary (StageAlgebra C D.obj.1 (W.size k))) :
+            StageAlgebra C D.obj.1 (W.size k)) (J s ξ)) atTop (𝓝 (J s ((U s u : K s →L[ℂ] K s) ξ)))'''
+
+[[input]]
+kind = "module"
+name = "contains"
+ref = "sector-interval-algebras.contains"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] {ι : Type*} [Fintype ι] {K : ι → Type w}
+    [∀ s, NormedAddCommGroup (K s)] [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {ζ : ι → Puncture C} {P : SectorProbe ζ} {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀} {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)}
+    {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)} {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ}
+    {T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s)} {W : SectorSchedule Y P F.n F.d F.c}
+    (𝓛 : SectorModel Y Y' P F T W) (hζ : IsTwistMatching ζ spin) (hA : A.IsInnerContinuous)
+    (hπ : ∀ s, A.IsLocallyNormalFamily Set.univ (π s)) {G : ι → Type*} [∀ s, NormedAddCommGroup (G s)]
+    [∀ s, InnerProductSpace ℂ (G s)] [∀ s, CompleteSpace (G s)]
+    {j : ∀ s k, RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k) →ₗᵢ[ℂ] G s} {J : ∀ s, K s →ₗᵢ[ℂ] G s}
+    {σ : ∀ s k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G s →L[ℂ] G s)}
+    (hJ : ∀ s ξ, Tendsto (fun k ↦ j s k ((𝓛.tower s).Λ k ξ)) atTop (𝓝 (J s ξ)))
+    (hσ : ∀ s k x ψ, σ s k x (j s k ψ) = j s k (stagePunctureProjection (ζ s) Y _ x ψ))
+    (s₀ : ι) (I : ProperArc)
+    {a : H →L[ℂ] H} (ha : a ∈ A.algebras I) : (fun s ↦ π s I a) ∈ 𝓛.jointCompression s₀ J σ I'''
+
+[[input]]
+kind = "module"
+name = "equal"
+ref = "sector-interval-algebras.equal"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] {ι : Type*} [Fintype ι] {K : ι → Type w}
+    [∀ s, NormedAddCommGroup (K s)] [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {ζ : ι → Puncture C} {P : SectorProbe ζ} {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀} {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)}
+    {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)} {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ}
+    {T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s)} {W : SectorSchedule Y P F.n F.d F.c}
+    (𝓛 : SectorModel Y Y' P F T W) (hζ : IsTwistMatching ζ spin) (hA : A.IsInnerContinuous)
+    (hπ : ∀ s, A.IsLocallyNormalFamily Set.univ (π s)) {G : ι → Type*} [∀ s, NormedAddCommGroup (G s)]
+    [∀ s, InnerProductSpace ℂ (G s)] [∀ s, CompleteSpace (G s)]
+    {j : ∀ s k, RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k) →ₗᵢ[ℂ] G s} {J : ∀ s, K s →ₗᵢ[ℂ] G s}
+    {σ : ∀ s k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G s →L[ℂ] G s)}
+    (hJ : ∀ s ξ, Tendsto (fun k ↦ j s k ((𝓛.tower s).Λ k ξ)) atTop (𝓝 (J s ξ)))
+    (hσ : ∀ s k x ψ, σ s k x (j s k ψ) = j s k (stagePunctureProjection (ζ s) Y _ x ψ))
+    (hα : ∀ s k x, σ s (k + 1) (𝓛.α k x) = σ s k x) (s₀ : ι) (I : ProperArc)
+    (hHD : A.IsHaagDual) {o : ι} (ho : Nonempty ((ζ o).obj.obj.1 ≅ 𝟙_ C)) (V : K o ≃ₗᵢ[ℂ] H)
+    (hV : ∀ I, ∀ a ∈ A.algebras I, ∀ ξ, V (π o I a ξ) = a (V ξ)) (hT : ∀ k ξ, (T o).T k ξ = F.T k (V ξ))
+    {ℓ : ℝ} (hℓ : ∀ s, s ≠ o → F.HasExteriorComparison (π s) (T s).T ℓ) (hI : I.IsShorterThan ℓ)
+    {B : ∀ s, K s →L[ℂ] K s} (hB : B ∈ 𝓛.jointCompression s₀ J σ I) :
+    ∃ a ∈ A.algebras I, B = fun s ↦ π s I a'''
+
+[[input]]
+kind = "module"
+name = "dual"
+ref = "lattice-vacuum-limit.site"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), letI := P; IsCentralPairing u.unitaryObj D''''
+
+[[input]]
+kind = "module"
+name = "probe"
+ref = "centre-averaging.exists"
+type = '''(C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    ∃ (c c' : C) (p : ExactPairing c c') (_ : @IsStandard C _ _ _ c c' p) (κ : c ⟶ c),
+      IsDimensionWeightedProbe c c' κ'''
+
+[[input]]
+kind = "module"
+name = "cup_isometry"
+ref = "centre-averaging.cup_isometry"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (q : Center C) (hq : q.2.IsUnitary) (c c' : C) [ExactPairing c c'] [IsStandard c c']
+    {κ : c ⟶ c} (hκ : IsDimensionWeightedProbe c c' κ) :
+    probeAfter q c c' κ ≫ (probeAfter q c c' κ)† = 𝟙 q.1 ∧
+    probeBefore q c c' κ ≫ (probeBefore q c c' κ)† = 𝟙 q.1'''
+
+[[input]]
+kind = "module"
+name = "inner"
+ref = "circle-net-consequences.inner"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    (hA : A.IsStronglyAdditive) (hR : A.IsRotationCovariant Rot) : A.IsInnerContinuous'''
+
+[[input]]
+kind = "module"
+name = "rational"
+ref = "uniform-inverse-completely-rational.rational"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (h : IsCompletelyRationalVacuumNet A Rot X) :
+    IsRationalVacuumNet A Rot X'''
+
+[[input]]
+kind = "module"
+name = "generating"
+ref = "charged-letters.exists_site"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    ∃ s : Center.UnitSite C, s.power = 1 ∧ IsGeneratingSite s.obj.1'''
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "central-vacancy"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-vacuum-net"
+
+[[input]]
+kind = "definition"
+ref = "covariant-sector"
+
+[[input]]
+kind = "definition"
+ref = "dimension-weighted-probe"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "generating-site"
+
+[[input]]
+kind = "definition"
+ref = "joint-compression"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "probe-cup-after"
+
+[[input]]
+kind = "definition"
+ref = "probe-cup-before"
+
+[[input]]
+kind = "definition"
+ref = "rational-vacuum-net"
+
+[[input]]
+kind = "definition"
+ref = "sector-clauses"
+
+[[input]]
+kind = "definition"
+ref = "sector-model"
+
+[[input]]
+kind = "definition"
+ref = "sector-model-observables"
+
+[[input]]
+kind = "definition"
+ref = "sector-of-net"
+
+[[input]]
+kind = "definition"
+ref = "sector-probe"
+
+[[input]]
+kind = "definition"
+ref = "sector-scaling-limit"
+
+[[input]]
+kind = "definition"
+ref = "sector-schedule"
+
+[[input]]
+kind = "definition"
+ref = "sector-spins"
+
+[[input]]
+kind = "definition"
+ref = "sectors-realised"
+
+[[input]]
+kind = "definition"
+ref = "sectors-with-vacuum"
+
+[[input]]
+kind = "definition"
+ref = "short-arc"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "tower-exterior-comparison"
+
+[[input]]
+kind = "definition"
+ref = "twist-matching"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-site-object"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-as-sector"
+
+[[output]]
+name = "main"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) (hu : IsGeneratingSite u.unitaryObj.obj.1) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H},
+        IsRationalVacuumNet A Rot X₀ → ∀ {ι : Type*} [Fintype ι] (S : ι → SectorData H)
+        (ζ : ι → Puncture C), (∀ s, (S s).IsSectorOf A Rot) →
+        IsTwistMatching (fun o : Option ι ↦ o.elim Puncture.unit ζ)
+          (fun o ↦ (SectorData.withVacuum Rot X₀ S o).spin) →
+        SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A Rot X₀ S ζ'''
+statement = '''Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}) and $u$ a unit site of $\cat$ whose object $Y$ (\dref{unit-site}, \dref{unit-site-object}) is a generating site (\dref{generating-site}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that the following holds for every net $A$ on $H$ with $R(x)$ and $X$ that is a rational vacuum net (\dref{rational-vacuum-net}), every finite family $(S_i)_{i\in I}$ of data that are sectors of $A$ and $R$ (\dref{sector-of-net}) and all punctures $(\zeta_i)_{i\in I}$ (\dref{standard-puncture}). If the punctures $\zeta_i$ together with the unit puncture (\dref{unit-puncture}) match the spins of the list with the vacuum added (\dref{twist-matching}, \dref{sectors-with-vacuum}), then the list $(S_i)$ with the vacuum is lattice realised at the $\zeta_i$ on $Y$ (\dref{sectors-realised}). The list need not be complete and may be empty. Only $D'$ and the solution are chosen before the net. This covers sectors of the time-zero net of a full theory, but it does not say that their heats are the time evolution of a representation of the net on the cylinder.'''
+lean = "CategoryTheory.Center.uniformInverse_sectors"
+
+[[output]]
+name = "chiral"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) (hu : IsGeneratingSite u.unitaryObj.obj.1) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : LocalMobiusNet H) (X₀ : H →L[ℂ] H),
+        let Rot : ℝ → unitary (H →L[ℂ] H) := fun x ↦ A.U (mobiusRot (2 * Real.pi * x))
+        IsCompletelyRationalVacuumNet A.toCircleNet Rot X₀ →
+        ∀ {ι : Type*} [Fintype ι] (S : ι → SectorData H) (ζ : ι → Puncture C),
+        (∀ s, (S s).IsSectorOf A.toCircleNet Rot) →
+        (∀ o x, ((SectorData.withVacuum Rot X₀ S o).U x : _ →L[ℂ] _) =
+          stripUnitary (SectorData.withVacuum Rot X₀ S o).X (2 * Real.pi * x)) →
+        IsTwistMatching (fun o : Option ι ↦ o.elim Puncture.unit ζ)
+          (fun o ↦ (SectorData.withVacuum Rot X₀ S o).spin) →
+        SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet Rot X₀ S ζ'''
+statement = '''The headline. Take a completely rational chiral net and a finite list of its sectors, with the heats that generate their rotations, and suppose that $\cat$ has simple, pairwise different punctures, other than the unit, whose twists are the full turns of the sectors. Then the list together with the vacuum of the net is a scaling limit of one lattice model on a generating site of $\cat$, one sector at each puncture, for every bound $\ell<1$ on the length of the arcs. In detail: let $\cat$, $u$ and $Y$ be as in main. There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that the following holds for every M\"obius covariant net $A$ on the circle (\dref{local-mobius-net}) with $R(x)$ its rotation by $x$ turns whose underlying net (\dref{local-mobius-net-to-circle-net}) with $R(x)$ and $X$ is a completely rational vacuum net (\dref{completely-rational-vacuum-net}), every finite family $(S_i)_{i\in I}$ of data that are sectors of it (\dref{sector-of-net}) and all punctures $(\zeta_i)_{i\in I}$. Suppose that for every member of the list with the vacuum added (\dref{sectors-with-vacuum}), with rotations $U$ and heat $X'$, $U(x)=\Ug{X'}{2\pi x}$ for every real $x$ (\dref{strip-unitary}), and that the $\zeta_i$ with the unit puncture match the spins of this list (\dref{twist-matching}). Then the list $(S_i)$ with the vacuum is lattice realised at the $\zeta_i$ on $Y$ (\dref{sectors-realised}). The hypothesis on the heats says which dynamics is realised, the generator of the rotations; the proof does not use it. The clauses are about the list with the vacuum added, whose new member is the vacuum representation on $H$ itself, at the unit puncture (\dref{unit-puncture}). Not claimed: the energies of the members are put into the Hamiltonian as programs and not derived from $\cat$. Nothing in the hypotheses ties a sector to its puncture except the twist: every finite family of simple punctures that are pairwise not isomorphic in the centre is matched by the vacuum representation with shifted energies, and two members of the list may be equivalent sectors at different punctures. Nothing is said on fusion, on braiding or on an identification of the sectors of $A$ with $Z(\cat)$. The matching excludes the unit puncture and every repetition from the $\zeta_i$. The clause on interval algebras is about elements that reduce the image of the net, with equality on arcs shorter than $\ell$ turns, in a model that may depend on $\ell$; the compression of all elements can be larger (L68 \S4). Real time is ordinary strong convergence, uniform for bounded times; the statement of L68 \S2 on time averages of width $1/n_k$ is not part of the theorem. Of the punctures outside the list only the lower bound of the Hamiltonian is said.'''
+lean = "CategoryTheory.Center.uniformInverse_sectors_chiral"
+
+[[output]]
+name = "site"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    ∃ (u : UnitSite C) (D' : (Center.isUnitary C).FullSubcategory)
+      (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1) (_ : @IsStandard C _ _ _ _ _ P),
+      u.power = 1 ∧ IsGeneratingSite u.unitaryObj.obj.1 ∧ IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H},
+        IsRationalVacuumNet A Rot X₀ → ∀ {ι : Type*} [Fintype ι] (S : ι → SectorData H)
+        (ζ : ι → Puncture C), (∀ s, (S s).IsSectorOf A Rot) →
+        IsTwistMatching (fun o : Option ι ↦ o.elim Puncture.unit ζ)
+          (fun o ↦ (SectorData.withVacuum Rot X₀ S o).spin) →
+        SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A Rot X₀ S ζ'''
+statement = '''The hypothesis on the site is no restriction on the category: every unitary fusion category $\cat$ has a unit site of power $1$ whose object $Y$ is a generating site, with $D'$ and a solution for which the conclusion of main holds, for all nets and lists at once.'''
+lean = "CategoryTheory.Center.exists_unitSite_sectorsRealised"

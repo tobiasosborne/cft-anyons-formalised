@@ -173,6 +173,7 @@ import CftAnyons.Defs.SectorLetter
 import CftAnyons.Defs.SectorModel
 import CftAnyons.Defs.SectorScalingLimit
 import CftAnyons.Defs.SectorSpins
+import CftAnyons.Defs.SectorsRealised
 import CftAnyons.Defs.SectorVectorCode
 import CftAnyons.Defs.SectorWord
 import CftAnyons.Defs.SemisimpleCategory
@@ -559,6 +560,7 @@ import CftAnyons.Results.Fermion.GradedTensorFock
 import CftAnyons.Results.Fermion.ImplementerContinuity
 import CftAnyons.Results.Fermion.MajoranaSplit
 import CftAnyons.Results.Fermion.MajoranaTwoInterval
+import CftAnyons.Results.Fermion.OddPartRules
 import CftAnyons.Results.Fermion.ShaleStinespring
 import CftAnyons.Results.Fusion.AngularCollars
 import CftAnyons.Results.Fusion.AnnulusHeat
@@ -584,6 +586,7 @@ import CftAnyons.Results.Fusion.Duality
 import CftAnyons.Results.Fusion.FPDimConjugate
 import CftAnyons.Results.Fusion.FPDimUnique
 import CftAnyons.Results.Fusion.GeneratingSite
+import CftAnyons.Results.Fusion.GradedMinusOnePuncture
 import CftAnyons.Results.Fusion.GroupCode
 import CftAnyons.Results.Fusion.GroupGateLift
 import CftAnyons.Results.Fusion.GroupPairStep
@@ -611,6 +614,7 @@ import CftAnyons.Results.Fusion.MarkTransfer
 import CftAnyons.Results.Fusion.MarkTransfer.Codes
 import CftAnyons.Results.Fusion.MarkTransfer.Cut
 import CftAnyons.Results.Fusion.MarkWave
+import CftAnyons.Results.Fusion.MinusOneMatching
 import CftAnyons.Results.Fusion.NaturalArcAlgebra
 import CftAnyons.Results.Fusion.NaturalFamilyRules
 import CftAnyons.Results.Fusion.NestedBlockBend
@@ -808,6 +812,11 @@ import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MajoranaEvenNet
 import CftAnyons.Results.Nets.MajoranaEvenNet.EvenRepresentation
 import CftAnyons.Results.Nets.MajoranaHeat
+import CftAnyons.Results.Nets.MajoranaOddSector
+import CftAnyons.Results.Nets.MajoranaOddSector.ArcCommutant
+import CftAnyons.Results.Nets.MajoranaOddSector.ChargedFamily
+import CftAnyons.Results.Nets.MajoranaOddSector.OddHeat
+import CftAnyons.Results.Nets.MajoranaOddSector.OddRotations
 import CftAnyons.Results.Nets.MajoranaImplementers
 import CftAnyons.Results.Nets.MajoranaOneParticle
 import CftAnyons.Results.Nets.MobiusLift
@@ -884,6 +893,7 @@ import CftAnyons.Results.Nets.SectorExteriorComparison.Readable
 import CftAnyons.Results.Nets.SectorExteriorComparison.Transfer
 import CftAnyons.Results.Nets.SectorSpinsExist
 import CftAnyons.Results.Nets.SectorTowerExists
+import CftAnyons.Results.Nets.SectorTowerVacuum
 import CftAnyons.Results.Nets.SpatialSplit
 import CftAnyons.Results.Nets.SpinorDiffeos
 import CftAnyons.Results.Nets.SpinorDiffeos.HalfDensity
