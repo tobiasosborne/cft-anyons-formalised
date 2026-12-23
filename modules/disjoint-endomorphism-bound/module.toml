@@ -2,14 +2,15 @@ id = "disjoint-endomorphism-bound"
 title = "Finite two-interval index bounds the number of disjoint transportable endomorphisms"
 kind = "theorem"
 strand = "nets"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "325c5fcb03ce121a152b5b9a177d5b516b9a912c8ea337ea5874a8e2b525bc07"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.DisjointEndomorphismBound"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
-notes = '''No upstream row states this module: it belongs to goal G6 (audits/2026-12-23-next-goals.md §6, ruling 1 of briefs/goals-2026-12-23.md). Source in the literature: Kawahigashi, Longo and Müger, arXiv:math/9903104v2, Lemma 13, pp. 13–14, "at most ⌊μ_A⌋ mutually different irreducible sectors"; no new theorem is claimed. Differences: the members may be reducible, with pairwise disjoint in place of different (of_irreducible gives the irreducible case back); one pair of arcs and any expectation with constant c in place of the minimal index; the isometries of the algebra of two arcs replace the Jones extension. They come from split-arc-algebras.isometries if no arc algebra is scalar. If one is, then all are by split-arc-algebras.scalars, every transportable map is the identity on scalars, two members are never disjoint, and c ≤ 1 by E(1) = 1. Transportability alone is asked of the ρ_i. It keeps the zero map out of the family, which is disjoint from every map: ρ_i is unitarily equivalent to a localised endomorphism, which is unital, and H ≠ 0 because of the vacuum. Without this the bound would fail. A localised transportable endomorphism is the case of interest; if ρ is only transportable, it is unitarily equivalent on the line to a localised one, and both hypotheses and conclusion do not change. Nothing is said on conjugates, on a tensor category or on the number of all sectors of a given net.'''
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G6 (audits/2026-12-23-next-goals.md §6, ruling 1 of briefs/goals-2026-12-23.md). Source in the literature: Kawahigashi, Longo and Müger, arXiv:math/9903104v2, Lemma 13, pp. 13–14, "at most ⌊μ_A⌋ mutually different irreducible sectors"; no new theorem is claimed. Differences: the members may be reducible, with pairwise disjoint in place of different (of_irreducible gives the irreducible case back); one pair of arcs and any expectation with constant c in place of the minimal index; the isometries of the algebra of two arcs replace the Jones extension. They come from split-arc-algebras.isometries if no arc algebra is scalar. If one is, then all are by split-arc-algebras.scalars, every transportable map is the identity on scalars, two members are never disjoint, and c ≤ 1 by E(1) = 1. Transportability alone is asked of the ρ_i. It keeps the zero map out of the family, which is disjoint from every unital map: ρ_i is unitarily equivalent to a localised endomorphism, which is unital, and H ≠ 0 because of the vacuum. Without this the bound would fail. A localised transportable endomorphism is the case of interest; if ρ is only transportable, it is unitarily equivalent on the line to a localised one, and both hypotheses and conclusion do not change. Nothing is said on conjugates, on a tensor category or on the number of all sectors of a given net.'''
 
 [[input]]
 kind = "module"
@@ -111,10 +112,6 @@ ref = "normal-expectation"
 
 [[input]]
 kind = "definition"
-ref = "finite-index"
-
-[[input]]
-kind = "definition"
 ref = "localised-endomorphism"
 
 [[input]]
@@ -136,6 +133,10 @@ ref = "unitary"
 [[input]]
 kind = "definition"
 ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
 
 [[output]]
 name = "of_irreducible"
@@ -167,5 +168,5 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     (hb : ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → c • x ≤ E x) {ι : Type*}
     {ρ : ι → (H →L[ℂ] H) → (H →L[ℂ] H)} (hρ : ∀ i, A.IsTransportable (ρ i))
     (hd : Pairwise fun i j ↦ A.AreDisjoint (ρ i) (ρ j)) : Finite ι ∧ Nat.card ι * c ≤ 1'''
-statement = '''Let $A$ be a net on the circle \dref{circle-net} on a separable Hilbert space that is rotation covariant \dref{circle-net-rotations}, Haag dual \dref{circle-net-haag-dual} and strongly additive \dref{circle-net-strongly-additive} and has the split property \dref{split-property}. Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures, $E$ a normal conditional expectation of $\TwoArcDual{A}{I_1}{I_2}$ onto $\TwoArcAlg{A}{I_1}{I_2}$ \dref{normal-expectation}, \dref{two-arc-dual}, \dref{two-arc-algebra} and $c>0$ with $cx\le E(x)$ for every $x\ge0$ in $\TwoArcDual{A}{I_1}{I_2}$. Let $(\rho_i)_{i\in\iota}$ be a family of transportable maps \dref{transportable-endomorphism} that are pairwise disjoint \dref{disjoint-representations}. Then $\iota$ is finite, and its number $n$ of elements satisfies $nc\le1$.'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} on a separable Hilbert space that is rotation covariant \dref{circle-net-rotations}, Haag dual \dref{circle-net-haag-dual} and strongly additive \dref{circle-net-strongly-additive} and has the split property \dref{split-property}. Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures, $E$ a normal conditional expectation of $\TwoArcDual{A}{I_1}{I_2}$ onto $\TwoArcAlg{A}{I_1}{I_2}$ \dref{normal-expectation}, \dref{two-arc-dual}, \dref{two-arc-algebra} and $c>0$ with $cx\le E(x)$ for every $x\ge0$ in $\TwoArcDual{A}{I_1}{I_2}$ \dref{loewner-order}. Let $(\rho_i)_{i\in\iota}$ be a family of transportable maps \dref{transportable-endomorphism} that are pairwise disjoint \dref{disjoint-representations}. Then $\iota$ is finite, and its number $n$ of elements satisfies $nc\le1$.'''
 lean = "CftAnyons.CircleNet.finite_and_card_mul_le_one"
