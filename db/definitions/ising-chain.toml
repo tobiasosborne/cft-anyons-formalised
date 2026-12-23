@@ -1,0 +1,115 @@
+# The critical Ising spin chain and the Majorana ring without a seam. Goal G16, orchestrator star, audits/2026-12-23-ising-chain-plan.md.
+
+[[definition]]
+id = "pauli-x"
+term = "spin flip at a site"
+statement = '''Let $n\ge1$ and $j\in\Zmod n$. $\PauliX{j}$ is the linear operator on the spin word space of $n$ letters with two values \dref{spin-word-space} that maps the basis vector of the word $w$ to that of the word $w'$ with $w'_j=1-w_j$ and $w'_i=w_i$ for $i\ne j$.'''
+notes = '''The letter 0 is the spin up. In the basis (up, down) of one site this is the first Pauli matrix.'''
+lean = "CftAnyons.pauliX"
+lean_status = "project"
+uses = ["spin-word-space", "pauli-x-symbol"]
+lean_form = '''noncomputable def pauliX (j : ZMod n) : SpinWords n 2 →L[ℂ] SpinWords n 2 :=
+  LinearMap.toContinuousLinearMap ((EuclideanSpace.basisFun (ZMod n → Fin 2) ℂ).toBasis.constr ℂ
+    fun w ↦ EuclideanSpace.single (Function.update w j (1 - w j)) 1)'''
+
+[[definition]]
+id = "pauli-z"
+term = "spin direction at a site"
+statement = '''Let $n\ge1$ and $j\in\Zmod n$. $\PauliZ{j}$ is the linear operator on the spin word space of $n$ letters with two values \dref{spin-word-space} that multiplies the basis vector of the word $w$ by $(-1)^{w_j}$.'''
+notes = '''The third Pauli matrix at the site j.'''
+lean = "CftAnyons.pauliZ"
+lean_status = "project"
+uses = ["spin-word-space", "pauli-z-symbol"]
+lean_form = '''noncomputable def pauliZ (j : ZMod n) : SpinWords n 2 →L[ℂ] SpinWords n 2 :=
+  LinearMap.toContinuousLinearMap ((EuclideanSpace.basisFun (ZMod n → Fin 2) ℂ).toBasis.constr ℂ
+    fun w ↦ ((-1 : ℂ) ^ (w j : ℕ)) • EuclideanSpace.single w 1)'''
+
+[[definition]]
+id = "spin-string"
+term = "string of spin directions"
+statement = '''Let $n\ge1$ and $m\in\NN$. $\SpinString{n}{m}$ is the linear operator on the spin word space of $n$ letters with two values \dref{spin-word-space} that multiplies the basis vector of the word $w$ by $(-1)^{\sum w_i}$, with the sum over the sites $i=0,\dots,n-1$ with $i<m$. So it is the product of the $\PauliZ{i}$ \dref{pauli-z} with $i<m$. $\SpinString{n}{n}$ is the spin flip symmetry of the chain.'''
+notes = '''The spin flip symmetry has the value 1 on words with an even number of spins down. It exchanges the two eigenvectors of every X_j, hence its name, and commutes with the Hamiltonian of the chain. One entry for the string and the symmetry, because the string over all sites is the symmetry.'''
+lean = "CftAnyons.spinString"
+lean_status = "project"
+uses = ["spin-word-space", "pauli-z", "spin-string-symbol"]
+lean_form = '''noncomputable def spinString (m : ℕ) : SpinWords n 2 →L[ℂ] SpinWords n 2 :=
+  LinearMap.toContinuousLinearMap ((EuclideanSpace.basisFun (ZMod n → Fin 2) ℂ).toBasis.constr ℂ
+    fun w ↦ ((-1 : ℂ) ^ ∑ i : ZMod n, if i.val < m then (w i : ℕ) else 0) •
+      EuclideanSpace.single w 1)'''
+
+[[definition]]
+id = "ising-chain-hamiltonian"
+term = "Hamiltonian of the critical Ising spin chain"
+statement = '''For $n\ge1$, $\IsingHam{n}=-\frac12\sum_{j\in\Zmod n}\bigl(\PauliX{j}\PauliX{j+1}+\PauliZ{j}\bigr)$ on the spin word space of $n$ letters with two values \dref{spin-word-space} \dref{pauli-x} \dref{pauli-z}.'''
+notes = '''The transverse field Ising chain with periodic boundary condition at the critical ratio of the two couplings. For n = 2 the bond occurs twice, and for n = 1 it is the scalar 1. Lowest energy -1/sin(π/2n), with spin flip 1; the lowest energy with spin flip -1 is -cot(π/2n) (exact diagonalisation for n = 2, 3, 4, 5, 6, 8, audits/2026-12-23-ising-chain-plan.md).'''
+lean = "CftAnyons.isingChainHamiltonian"
+lean_status = "project"
+uses = ["pauli-x", "pauli-z", "spin-word-space", "ising-chain-hamiltonian-symbol"]
+lean_form = '''noncomputable def isingChainHamiltonian : SpinWords n 2 →L[ℂ] SpinWords n 2 :=
+  -(2⁻¹ : ℂ) • ∑ j : ZMod n, (pauliX n j * pauliX n (j + 1) + pauliZ n j)'''
+
+[[definition]]
+id = "ising-chain-generator"
+term = "rescaled Hamiltonian of the critical Ising spin chain"
+statement = '''For $n\ge1$, $\IsingGen{n}=\frac{n}{2\pi}\bigl(\IsingHam{n}+\frac1{\sin(\pi/2n)}\bigr)$ \dref{ising-chain-hamiltonian}.'''
+notes = '''One scalar is subtracted, the same on both eigenspaces of the spin flip symmetry. The factor is that of majorana-ring-generator, because a chain of n = 2r spins has 4r Majorana operators: r/π = n/2π.'''
+lean = "CftAnyons.isingChainGenerator"
+lean_status = "project"
+uses = ["ising-chain-hamiltonian", "ising-chain-generator-symbol"]
+lean_form = '''noncomputable def isingChainGenerator : SpinWords n 2 →L[ℂ] SpinWords n 2 :=
+  (n / (2 * Real.pi) : ℂ) •
+    (isingChainHamiltonian n + ((1 / Real.sin (Real.pi / (2 * n)) : ℝ) : ℂ) • 1)'''
+
+[[definition]]
+id = "chain-majorana"
+term = "Jordan–Wigner operator of the spin chain"
+statement = '''Let $n\ge1$ and $j\in\NN$. $\ChainMaj{n}{2j}=\SpinString{n}{j}\PauliX{j}$ and $\ChainMaj{n}{2j+1}=-\ii\,\SpinString{n}{j}\PauliX{j}\PauliZ{j}$ \dref{spin-string} \dref{pauli-x} \dref{pauli-z}.'''
+notes = '''Meant for the numbers 0, …, 2n-1. There iγ_{2j}γ_{2j+1} = Z_j, and iγ_{2j+1}γ_{2j+2} = X_j X_{j+1} for j < n-1. At the end of the chain iγ_{2n-1}γ_0 = -P X_{n-1} X_0 with the spin flip symmetry P. So the operators with the seam γ_{2n} = -γ_0 describe the chain where P = 1, and those with γ_{2n} = γ_0 where P = -1. With these signs nothing depends on the parity of n. In Lean the string is written on the left, and the string of the sites before j commutes with X_j and Z_j. A tool: the operators are not local in the spins.'''
+lean = "CftAnyons.chainMajorana"
+lean_status = "project"
+uses = ["spin-string", "pauli-x", "pauli-z", "imaginary-unit", "chain-majorana-symbol"]
+lean_form = '''noncomputable def chainMajorana (x : ℕ) : SpinWords n 2 →L[ℂ] SpinWords n 2 :=
+  if Even x then spinString n (x / 2) * pauliX n (x / 2 : ℕ)
+  else -Complex.I • (spinString n (x / 2) * pauliX n (x / 2 : ℕ) * pauliZ n (x / 2 : ℕ))'''
+
+[[definition]]
+id = "ising-even-algebra"
+term = "local operators of the spin chain that commute with the spin flip"
+statement = '''Let $n\ge1$ and $S$ a set of points of the circle. $\IsingEven{n}{S}$ is the unital *-algebra generated by the $\PauliZ{j}$ and the $\PauliX{i}\PauliX{j}$ \dref{pauli-z} \dref{pauli-x} for the sites $i,j\in\{0,\dots,n-1\}$ with $\TurnPt{i/n}\in S$ and $\TurnPt{j/n}\in S$ \dref{circle-turn-point}.'''
+notes = '''These are all operators on the spins in S that commute with the spin flip symmetry (not used, not proved). A single X_j is not in the algebra: it exchanges the two eigenspaces of the symmetry. No Jordan–Wigner operator occurs in the definition.'''
+lean = "CftAnyons.isingEvenAlgebra"
+lean_status = "project"
+uses = ["pauli-x", "pauli-z", "circle-turn-point", "ising-even-algebra-symbol"]
+lean_form = '''noncomputable def isingEvenAlgebra (S : Set (OnePoint ℝ)) :
+    StarSubalgebra ℂ (SpinWords n 2 →L[ℂ] SpinWords n 2) :=
+  StarAlgebra.adjoin ℂ {A | ∃ i j : ZMod n, circleTurnPoint (i.val / n) ∈ S ∧
+    circleTurnPoint (j.val / n) ∈ S ∧ (A = pauliZ n j ∨ A = pauliX n i * pauliX n j)}'''
+
+[[definition]]
+id = "majorana-periodic-site"
+term = "one-particle vector of a site of the Majorana ring without a seam"
+statement = '''Let $r\in\NN$, $n=4r$ and $x\in\NN$. $\RingPerSite{r}{x}\in\RingMod{r}$ \dref{majorana-ring-modes} has the value $\sqrt{2/n}\,\ee^{-2\pi\ii mx/n}$ at $(0,m)$ for $1\le m<r$, the value $\sqrt{2/n}\,(-1)^x\ee^{2\pi\ii(m+1)x/n}$ at $(1,m)$ for $0\le m<r$, and the value $\sqrt{1/n}\,(1-(-1)^x\ii)$ at $(0,0)$.'''
+notes = '''The ring with γ_{x+n} = γ_x. The momenta are k = 2πm/n at (0,m) and π - 2π(m+1)/n at (1,m); the momentum π/2 is (1,r-1). The value at a mode of momentum k is √(2/n) exp(-ikx), as in majorana-ring-site. The momenta 0 and π have one real mode each, without energy. They form the one complex mode (0,0): its real part is the momentum 0, and minus its imaginary part the momentum π. The other sign would exchange the two values of the spin flip symmetry on the vacuum; with this sign the vacuum has the value -1, for every n (exact diagonalisation for 2 to 8 spins; proof in ising-chain-vacua).'''
+lean = "CftAnyons.majoranaPeriodicSite"
+lean_status = "project"
+uses = ["majorana-ring-modes", "majorana-periodic-site-symbol", "euler", "imaginary-unit"]
+lean_form = '''noncomputable def majoranaPeriodicSite (r x : ℕ) : MajoranaRingModes r :=
+  WithLp.toLp 2 fun p ↦
+    if p.1 = 0 then
+      if (p.2 : ℕ) = 0 then (√(1 / (4 * r)) : ℂ) * (1 - (-1) ^ x * Complex.I)
+      else (√(2 / (4 * r)) : ℂ) * Complex.exp (-(2 * Real.pi * p.2 * x / (4 * r)) * Complex.I)
+    else (√(2 / (4 * r)) : ℂ) *
+      ((-1) ^ x * Complex.exp (2 * Real.pi * (p.2 + 1) * x / (4 * r) * Complex.I))'''
+
+[[definition]]
+id = "two-branch-periodic-cut"
+term = "periodic vector of two branches"
+statement = '''Let $a\in\RR$ and $p=(x_0,x_1)$, $q=(q^0,q^1)$ in $\TwoBr$ \dref{two-branch-one-particle}. $q$ is the periodic vector of $p$ cut at $a$ if there are $y,z\in\ell^2(\NN)$ such that $y$ is the periodic vector of $\conj{x_0}$ cut at $a$, $z$ that of $x_1$ cut at $a$ \dref{ramond-cut}, and $q^0_0=y_0-\ii z_0$, $q^0_m=\conj{y_m}$ for $m\ge1$, $q^1_m=z_{m+1}$ for $m\ge0$.'''
+notes = '''The limit of majorana-periodic-site. y_0 and z_0 are real, the mean values of the two periodic functions. Together they fill the complex coordinate (0,0) of energy 0. So in contrast to one branch (ramond-cut) no auxiliary zero mode is left: for every a the map p ↦ q is real linear, isometric and onto (two-branch-periodic-cut.map). The energies are m at (0,m) and m + 1 at (1,m). The conjugation in the first branch is that of two-branch-space.'''
+lean = "CftAnyons.IsTwoBranchPeriodicCut"
+lean_status = "project"
+uses = ["two-branch-one-particle", "ramond-cut", "conj", "imaginary-unit"]
+lean_form = '''def IsTwoBranchPeriodicCut (a : ℝ) (p q : TwoBranchL2) : Prop :=
+  ∃ y z : lp (fun _ : ℕ ↦ ℂ) 2, IsRamondCut a (star p.fst) y ∧ IsRamondCut a p.snd z ∧
+    q.fst 0 = y 0 - Complex.I * z 0 ∧ (∀ m : ℕ, 1 ≤ m → q.fst m = starRingEnd ℂ (y m)) ∧
+    ∀ m : ℕ, q.snd m = z (m + 1)'''

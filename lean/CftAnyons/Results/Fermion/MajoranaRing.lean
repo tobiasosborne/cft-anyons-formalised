@@ -15,7 +15,7 @@ import CftAnyons.ForMathlib.OrthonormalDiagonal
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
-# The Majorana operators of the critical Ising ring and their modes
+# The Majorana operators of the critical Majorana ring and their modes
 
 The one-particle vectors of the `4 r` sites are a real orthonormal basis of the space of the modes,
 they change sign after one turn, and a diagonal unitary moves each site to the next one. So every
