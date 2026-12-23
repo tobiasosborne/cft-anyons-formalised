@@ -41,6 +41,35 @@ into its worktree to skip the first build.
 
 ## Queue
 
+**2026-12-23, wound down in the afternoon (Tobias: start no new work, land and merge what is in flight).** Nothing runs. This is the state to go on from; the entries below it are older.
+
+*Verified on 2026-12-23. The advisor printed the axioms of the headlines of T, G10 and G12 to G18 on main: propext, Classical.choice, Quot.sound only.*
+- **The common vacuum theorem in its final form** (`uniform-inverse-finite-index`, aef134e2). It asks four things of a chiral net: unique vacuum, diffeomorphism
+  covariance, finite two-interval index for one pair of arcs, trace-class heat. Haag duality (G14), the split property (G15) and strong additivity (G18) are proved.
+  The same for finitely many supplied sectors, matched with punctures by their twists only. *index* did not test the two forms with sectors on a net.
+- T and its fermion example, the goals G9 to G15, G17 stage 1, G18, and G16 stage 1 (`critical-ising-chain`: the heat of the critical Ising spin chain).
+
+*Where to go on. Read the named file first; it has the state, the branch and the order of the modules.*
+
+| Goal | State | Next step | File |
+|---|---|---|---|
+| G17, periodic sectors of n fermions | nine modules accepted on paper, statements in Lean on `t3/ramond-multiplet` | three Lean provers, table in the brief | `briefs/g17-multiplet-sectors.md` |
+| G20, complete list of sectors | three drafts on main, one on `t3/defect-endomorphism-bound`, none reviewed; the reader proved module 2 and two counts in Lean (`t3/sector-list-bound`) | one review each for modules 1, 2, 4, then Lean; n = 1 first. The advisor confirmed the repaired statements of modules 5, 6 and 8 | `audits/2026-12-23-complete-sector-list-plan.md` §8 |
+| G19, category of sectors | `sector-conjugate`, `sector-category` accepted on paper; `sector-subobject` waits for G20 module 1 | `sector-conjugate` in Lean, about 600 lines | `audits/2026-12-23-sector-category-plan.md` §9 |
+| G22, full nets | plan read twice, no blocker | definitions in Lean, then modules 1 to 4 (Haag duality at time zero); module 11 is mostly a renaming, start from `briefs/g22-experiments/`. The advisor agrees with *fock*'s proposal to split off the operator parts of modules 2 and 6 | `audits/2026-12-23-full-nets-plan.md` |
+| G16, Ising chain, stage 2 | `periodic-sampled-fields` accepted on paper, three modules open | its Lean proof, then `ising-chain-local-limit` | `audits/2026-12-23-ising-chain-plan.md` |
+| G8, static Hamiltonians | see the brief | see the brief | `briefs/g8-static.md` |
+| G21, central charge | plan and statements by one author, read by nobody else; `t3/central-charge` | a fresh reader, then six decisions of the advisor | `audits/2026-12-23-central-charge-plan.md`, `briefs/g21-reader.md` |
+
+*Also open:* a second audit of the many new modules (the last one is `audits/2026-12-23-library.md`, before G15 and G18); the clean-up of double private lemmas;
+one pair of arcs gives all pairs without diffeomorphisms (`audits/2026-12-23-sector-conjugates-review.md`, F1 (b)).
+
+*Lessons.* (1) A sentence about a model is checked against the definitions, not against another review: a false one on the local terms of G8 passed the advisor.
+(2) When an example is restated, compare its clauses with the verified one: G20 lost the three that tie the heats to the rotations. (3) Before the gate, look for lemma names
+that exist on main already; only the build of the whole library shows a clash.
+
+*Worktrees.* Tobias allowed on 2026-12-23 to delete an untracked `.claude/` in a merged worktree if it is identical to that of the main checkout. Never without the comparison.
+
 State at 09:11 on 2026-12-21: the L94 line is planned and wave 2 runs. `briefs/l94.md` is the plan: the target in
 three theorems that compose (a net has a cyclic vector code; a code gives a finite spin tower; a tower and an
 admissible site give the rings and the limits), eleven rulings, the interface definitions with their owners, and
