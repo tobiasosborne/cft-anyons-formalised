@@ -125,8 +125,8 @@ theorem uniformInverse_sectors_chiral {C : Type u} [Category.{v} C] [Preadditive
   exact ⟨D', P, hP, hD, fun A X₀ hA ι _ S ζ hS _ hζ ↦ h hA.isRationalVacuumNet S ζ hS hζ⟩
 
 /-- The hypothesis on the site is no restriction on `𝒞`: every unitary fusion category has a unit
-site of power one whose object is a generating site, and on it all of this holds. `module:
-uniform-inverse-sectors.site` -/
+site of power one whose object is a generating site, and on it all of this holds.
+`module: uniform-inverse-sectors.site` -/
 theorem exists_unitSite_sectorsRealised {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
     [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
     ∃ (u : UnitSite C) (D' : (Center.isUnitary C).FullSubcategory)
