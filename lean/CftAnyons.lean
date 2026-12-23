@@ -1264,3 +1264,7 @@ import CftAnyons.Results.Nets.PointDilation.Dilation
 import CftAnyons.Results.Nets.PointDilation.Scaling
 import CftAnyons.Results.Nets.PointDilation.Translations
 import CftAnyons.Results.Nets.PointDilation
+import CftAnyons.ForMathlib.TensorSlices
+import CftAnyons.Results.Nets.PointChargeTrivial
+import CftAnyons.Results.Nets.StrongAdditivityFromFiniteIndex
+import CftAnyons.Results.Nets.TwoArcGapIndex
