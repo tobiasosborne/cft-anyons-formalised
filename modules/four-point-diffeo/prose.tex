@@ -1,0 +1,41 @@
+We write diffeomorphisms of the circle by their lifts in turns. Recall from \dref{circle-turn-point} that
+$t\mapsto\TurnPt{t}$ is continuous with $\TurnPt{t+1}=\TurnPt{t}$, and that $\TurnPt{t}$ is the point at infinity of
+the real chart exactly when $t\in\frac12+\ZZ$: its Cayley image is $\ee^{2\pi\ii t}$, and that of the point at infinity
+is $-1$.
+
+\paragraph{Moving one point.} Let $c\le l<c+1$ and let $z,w\in(l,c+1)$. We claim that there are $h\in\CircDiff$ and a
+smooth strictly increasing $\varphi\colon\RR\to\RR$ with $\varphi(t+1)=\varphi(t)+1$ and
+$h(\TurnPt{t})=\TurnPt{\varphi(t)}$ for all $t$, such that $\varphi(t)=t$ on $[c,l]$ and $\varphi(z)=w$.
+We use \mref{circle-dilations.dilation}, always with $a=l$ and $b=c+1$. Here $b\le a+1$, because $c\le l$. For
+$0<s\le1$ it gives $h_s\in\CircDiff$ with a lift $F(s,\cdot)$ that is the identity on $[c+1,l+1]$, hence on $[c,l]$,
+since the lift commutes with $t\mapsto t+1$. On an interval $[u,v]$ of our choice the lift is the contraction
+$t\mapsto m+s(t-m)$ to a centre $m\in[u,v]$. We have to choose the centre on the far side of the target.
+
+If $w\le z$, the point moves to the left. Take $m=(l+w)/2$, $[u,v]=[m,z]$ and $s=(w-m)/(z-m)$. Then $l<m<w\le z<c+1$, so
+$0<s\le1$ and the contraction sends $z$ to $m+s(z-m)=w$.
+If $z<w$, the point moves to the right. Take $m=(w+c+1)/2$, $[u,v]=[z,m]$ and $s=(m-w)/(m-z)$. Then $l<z<w<m<c+1$, so
+$0<s<1$ and the contraction sends $z$ to $m-s(m-z)=w$. In both cases $h=h_s$ and $\varphi=F(s,\cdot)$ do it.
+
+\paragraph{\texttt{interpolate}.} Induction on $n$. For $n=0$ take the identities. Suppose the claim holds for $n$ points,
+and let $x_1<\dots<x_{n+1}$ and $y_1<\dots<y_{n+1}$ in $(c,c+1)$ be given. The first $n$ points give $g$ and $f$ with
+$f(c)=c$ and $f(x_i)=y_i$ for $i\le n$. Let $l=c$ if $n=0$ and $l=y_n$ if $n\ge1$; let $z=f(x_{n+1})$ and $w=y_{n+1}$. Then
+$c\le l<w<c+1$. As $f$ is strictly increasing and $f(c+1)=c+1$, also $l<z<c+1$: for $n=0$ because $l=c=f(c)$, and for
+$n\ge1$ because $l=f(x_n)$. Take $h$ and $\varphi$ for these data. The diffeomorphism $hg$ has the lift
+$\varphi\circ f$, which is smooth, strictly increasing, and commutes with $t\mapsto t+1$. It fixes $c$, sends $x_i$ to
+$\varphi(y_i)=y_i$ for $i\le n$, since $c<y_i\le l$, and sends $x_{n+1}$ to $\varphi(z)=w=y_{n+1}$.
+
+\paragraph{Bounded arcs in turns.} Let $I$ be a bounded arc. By \mref{arc-lifts.exists_turn_arc} it is
+$\TurnArc{a'}{b'}$ with $a'<b'<a'+1$. Its closure consists of the $\TurnPt{t}$ with $a'\le t\le b'$ and does not contain
+the point at infinity, so $[a',b']$ contains no half-integer (element of $\frac12+\ZZ$). Hence there is an integer $k$ with
+$k-\frac12<a'<b'<k+\frac12$. With $a=a'-k$ and $b=b'-k$ we get $I=\TurnArc{a}{b}$ and $-\frac12<a<b<\frac12$.
+
+\paragraph{\texttt{arcs}.} Write $I_1=\TurnArc{a_1}{b_1}$ and $I_2=\TurnArc{a_2}{b_2}$ in this way. The closures are
+disjoint, so $[a_1,b_1]$ and $[a_2,b_2]$ are disjoint, and one of them lies to the left of the other: $b_1<a_2$ or
+$b_2<a_1$. So there are four numbers $-\frac12<r_1<r_2<r_3<r_4<\frac12$ such that $I_1$ and $I_2$ are, in one of the two
+orders, the arcs $\TurnArc{r_1}{r_2}$ and $\TurnArc{r_3}{r_4}$. In the same way $J_1$ and $J_2$ are, in one of the two
+orders, $\TurnArc{s_1}{s_2}$ and $\TurnArc{s_3}{s_4}$ with $-\frac12<s_1<s_2<s_3<s_4<\frac12$. Apply
+\texttt{interpolate} with $c=-\frac12$ and $n=4$. The resulting $g$ has a lift $f$ with $f(-\frac12)=-\frac12$ and
+$f(r_i)=s_i$. So $g$ fixes $\TurnPt{-1/2}$, the point at infinity. By \mref{circle-dilations.map_turn_arc} it maps
+$\TurnArc{r_1}{r_2}$ to $\TurnArc{s_1}{s_2}$ and $\TurnArc{r_3}{r_4}$ to $\TurnArc{s_3}{s_4}$; the hypothesis of that result
+holds because all $s_i$ lie in an open interval of length one. If the two pairs are listed in the same order, then
+$gI_1=J_1$ and $gI_2=J_2$. Otherwise $gI_1=J_2$ and $gI_2=J_1$.

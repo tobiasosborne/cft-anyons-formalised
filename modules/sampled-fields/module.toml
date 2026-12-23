@@ -1,0 +1,86 @@
+id = "sampled-fields"
+title = "Sampled functions: every localised vector is a limit of lattice vectors of the same arc"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = ["F5"]
+source_files = ["research/ising-limit.md", "research/reviews/ising-limit.md"]
+source_commit = "d0661a7"
+lean_module = "CftAnyons.Results.Nets.SampledFields"
+prover = ""
+reviewer = ""
+notes = '''In place of the wavelet bank of F5.2 to F5.4 and of the compact supports in F5.6. This is NOT the argument of the source, so it gets a normal review (ruling 2 of the brief).
+Proof idea. Let g_0, g_1 be real continuous antiperiodic functions with compact support in I. The lattice vector n^{-1/2} Σ_x (g_0(x/n) + (-1)^x g_1(x/n)) v_x lies in the real span of the sites in I. (a) Each of its components converges to that of the vector of (g_0, g_1): at (0,m) it is √2 times the Riemann sum of exp(-2πi(m+1/2)t) g_0(t), plus an alternating sum of a continuous function, which tends to 0; at (1,m) the roles change.
+(b) Its norm converges, since the sites are orthonormal for the real part: ‖·‖² = n^{-1} Σ_x (g_0(x/n) + (-1)^x g_1(x/n))² → ∫(g_0² + g_1²). Bounded, components convergent and norms convergent give convergence in norm. No smoothness and no rate is needed. (c) Continuous functions with compact support in I are dense in L²(I), and the symmetry conj f = exp(2πit) f is kept by averaging; choose a diagonal sequence.
+The map from functions to vectors is majorana-one-particle.function. Numbers: for a smooth bump the errors at n = 16, 64, 256 are 1.6e-3, 2.7e-5, 7e-9 for the right branch and 2.8e-2, 1.5e-3, 8e-6 for the wrong one.'''
+
+[[input]]
+kind = "module"
+name = "orthonormal"
+ref = "majorana-ring.orthonormal"
+type = '''{r x y : ℕ} (hx : x < 4 * r) (hy : y < 4 * r) :
+    (⟪majoranaSite r x, majoranaSite r y⟫_ℂ).re = if x = y then 1 else 0'''
+
+[[input]]
+kind = "module"
+name = "function"
+ref = "majorana-one-particle.function"
+type = ''': ∃ ι : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] TurnL2, (∀ f x, IsMajoranaVector f x ↔ ι x = f) ∧
+    ∀ f : TurnL2, (∀ᵐ t, starRingEnd ℂ (f t) = fourier (1 : ℤ) t * f t) → ∃ x, ι x = f'''
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-modes"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-site"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-sites-in"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-embedding"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-one-particle"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-basis"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-space"
+
+[[input]]
+kind = "definition"
+ref = "majorana-vector"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[output]]
+name = "dense"
+type = '''(I : ProperArc) {f : TwoBranchL2}
+    (hf : f ∈ twoBranchSpace (I : Set (OnePoint ℝ))) :
+    ∃ g : ∀ r, MajoranaRingModes r, (∀ r, g r ∈ Submodule.span ℝ (majoranaSitesIn r I)) ∧
+      Tendsto (fun r ↦ majoranaRingEmbedding r (g r)) atTop (𝓝 f)'''
+statement = '''Let $I$ be a proper arc \dref{proper-circle-arc} and $f\in\TwoBrSp{I}$ \dref{two-branch-space}. There are vectors $g_r\in\RingMod{r}$, $r\in\NN$, in the real span of $\RingSitesIn{r}{I}$ \dref{majorana-ring-sites-in} with $\RingEmb{r}g_r\to f$ in $\TwoBr$ as $r\to\infty$ \dref{majorana-ring-embedding}.'''
+lean = "CftAnyons.exists_tendsto_majoranaSite_span"

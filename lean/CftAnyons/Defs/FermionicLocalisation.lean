@@ -10,15 +10,16 @@ public import CftAnyons.Defs.UltralocalNet
 public import Mathlib.Analysis.InnerProductSpace.StandardSubspace
 
 /-!
-# Standard localisations of a Hilbert space on the circle
+# Fermionic standard localisations of a Hilbert space on the circle
 
-A standard localisation assigns to every set of points of the circle a closed real subspace of a
-complex Hilbert space `h`, with duality for the real part of the inner product, additivity, the
-one-particle Reeh–Schlieder property and inner continuity. These are the properties of the localised
-one-particle vectors of the real free fermion, and of finite direct sums of them. The even algebras
-of the spaces of the arcs then form a net on the circle with Haag duality.
+A fermionic standard localisation assigns to every set of points of the circle a closed real
+subspace of a complex Hilbert space `h`, with duality for the real part of the inner product,
+additivity, the one-particle Reeh–Schlieder property and inner continuity. These are the properties
+of the localised one-particle vectors of the real free fermion, and of finite direct sums of them.
+The even algebras of the spaces of the arcs then form a net on the circle with Haag duality.
 
-No covariance is part of the notion.
+The duality is the one for fermions, with the real orthogonal complement, and not the one with the
+symplectic complement for nets of standard subspaces of bosons. No covariance is part of the notion.
 -/
 
 @[expose] public section
@@ -27,9 +28,9 @@ open scoped ClosedSubmodule
 
 namespace CftAnyons
 
-/-- `V` is a standard localisation of the Hilbert space `h` on the circle. The orthogonal complement
-`ᗮ` is the one for the real part of the inner product. `db: standard-localisation` -/
-structure IsStandardLocalisation {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+/-- `V` is a fermionic standard localisation of the Hilbert space `h` on the circle. The orthogonal
+complement `ᗮ` is the one for the real part of the inner product. `db: fermionic-localisation` -/
+structure IsFermionicLocalisation {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [CompleteSpace h] (V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h) : Prop where
   /-- The space grows with the set, and finite sets do not matter. -/
   mono : ∀ {S T : Set (OnePoint ℝ)}, (S \ T).Finite → V S ≤ V T

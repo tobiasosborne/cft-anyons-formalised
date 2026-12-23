@@ -1,5 +1,5 @@
 id = "localised-even-index"
-title = "Split property and finite two-interval index for the even algebras of a standard localisation"
+title = "Split property and finite two-interval index for the even algebras of a fermionic standard localisation"
 kind = "theorem"
 strand = "nets"
 status = "open"
@@ -16,7 +16,7 @@ In split, F and H lie in one universe, because even-split.split needs it.'''
 
 [[input]]
 kind = "definition"
-ref = "standard-localisation"
+ref = "fermionic-localisation"
 
 [[input]]
 kind = "definition"
@@ -162,7 +162,7 @@ type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [Complete
     {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
-    (hV : IsStandardLocalisation V) (hc : IsFockRep c Ω)
+    (hV : IsFermionicLocalisation V) (hc : IsFockRep c Ω)
     (hj : IsEvenPart c Ω j) {A : CircleNet H}
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I)) : A.IsHaagDual'''
 
@@ -176,7 +176,7 @@ type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [Complete
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
     [Nontrivial h]
-    (hV : IsStandardLocalisation V)
+    (hV : IsFermionicLocalisation V)
     (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
     (hu : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : h),
       (u g : h →L[ℂ] h) x ∈
@@ -199,14 +199,14 @@ type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [Complete
     [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
-    [Nontrivial h] (hV : IsStandardLocalisation V) {κ : Type*} (e : HilbertBasis κ ℂ h)
+    [Nontrivial h] (hV : IsFermionicLocalisation V) {κ : Type*} (e : HilbertBasis κ ℂ h)
     (hR : ∀ I J : ProperArc, J.CompactlyInside I → ∃ R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h),
       (∀ x ∈ V I.compl, R x = WithLp.toLp 2 (x, 0)) ∧ (∀ x ∈ V J, R x = WithLp.toLp 2 (0, x)) ∧
       Summable fun k ↦ ‖R (e k) + Complex.I • R (Complex.I • e k)‖ ^ 2)
     (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : CircleNet H}
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I)) : A.HasSplitProperty'''
-statement = '''Let $h$ be a complex Hilbert space, $V$ a standard localisation of $h$ on the circle \dref{standard-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Suppose that $h\ne\{0\}$. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{V(I)}$ for every proper arc $I$ \dref{even-algebra} \dref{proper-circle-arc}. Let $(e_k)$ be a Hilbert basis of $h$. Suppose that for any proper arcs $I$, $J$ with $J$ compactly inside $I$ \dref{compactly-inside} there is a real-linear isometry $R$ of $h$ onto $h\oplus h$ with $Rx=(x,0)$ for $x\in V(\NetArcCompl{I})$ \dref{complementary-circle-arc}, $Rx=(0,x)$ for $x\in V(J)$, and $\sum_k\norm{Re_k+\ii R(\ii e_k)}^2<\infty$. Then $A$ has the split property \dref{split-property}.'''
-lean = "CftAnyons.IsStandardLocalisation.hasSplitProperty"
+statement = '''Let $h$ be a complex Hilbert space, $V$ a fermionic standard localisation of $h$ on the circle \dref{fermionic-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Suppose that $h\ne\{0\}$. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{V(I)}$ for every proper arc $I$ \dref{even-algebra} \dref{proper-circle-arc}. Let $(e_k)$ be a Hilbert basis of $h$. Suppose that for any proper arcs $I$, $J$ with $J$ compactly inside $I$ \dref{compactly-inside} there is a real-linear isometry $R$ of $h$ onto $h\oplus h$ with $Rx=(x,0)$ for $x\in V(\NetArcCompl{I})$ \dref{complementary-circle-arc}, $Rx=(0,x)$ for $x\in V(J)$, and $\sum_k\norm{Re_k+\ii R(\ii e_k)}^2<\infty$. Then $A$ has the split property \dref{split-property}.'''
+lean = "CftAnyons.IsFermionicLocalisation.hasSplitProperty"
 
 [[output]]
 name = "bound"
@@ -216,7 +216,7 @@ type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [Complete
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
     [Nontrivial h]
-    (hV : IsStandardLocalisation V)
+    (hV : IsFermionicLocalisation V)
     (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
     (hu : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : h),
       (u g : h →L[ℂ] h) x ∈
@@ -232,5 +232,5 @@ type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [Complete
     ∃ E : (H →L[ℂ] H) → (H →L[ℂ] H),
       IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E ∧
         ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → (4⁻¹ : ℝ) • x ≤ E x'''
-statement = '''Let $h$ be a complex Hilbert space, $V$ a standard localisation of $h$ on the circle \dref{standard-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Suppose that $h\ne\{0\}$. Let $u$ be a homomorphism of $SL(2,\RR)$ into the unitary group of $h$ \dref{unitary} such that $u(g)x\in V(gS)$ if and only if $x\in V(S)$, for every $g\in SL(2,\RR)$, every set $S$ of points of the circle and every $x\in h$, where $g$ acts through its class in $\NetMobius$ \dref{net-mobius-group} \dref{net-mobius-action}. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{V(I)}$ for every proper arc $I$ \dref{even-algebra} \dref{proper-circle-arc}. Let $(e_k)$ be a Hilbert basis of $h$. Suppose that for any proper arcs $I$, $J$ with $J$ compactly inside $I$ \dref{compactly-inside} there is a real-linear isometry $R$ of $h$ onto $h\oplus h$ with $Rx=(x,0)$ for $x\in V(\NetArcCompl{I})$ \dref{complementary-circle-arc}, $Rx=(0,x)$ for $x\in V(J)$, and $\sum_k\norm{Re_k+\ii R(\ii e_k)}^2<\infty$. Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures. Then there is a normal conditional expectation $E$ \dref{normal-expectation} of the dual algebra of $I_1,I_2$ \dref{two-arc-dual} onto the algebra of $I_1,I_2$ \dref{two-arc-algebra} with $\frac14x\le E(x)$ for every $x\ge0$ in the dual algebra.'''
-lean = "CftAnyons.IsStandardLocalisation.exists_isNormalExpectation_twoArcDual"
+statement = '''Let $h$ be a complex Hilbert space, $V$ a fermionic standard localisation of $h$ on the circle \dref{fermionic-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Suppose that $h\ne\{0\}$. Let $u$ be a homomorphism of $SL(2,\RR)$ into the unitary group of $h$ \dref{unitary} such that $u(g)x\in V(gS)$ if and only if $x\in V(S)$, for every $g\in SL(2,\RR)$, every set $S$ of points of the circle and every $x\in h$, where $g$ acts through its class in $\NetMobius$ \dref{net-mobius-group} \dref{net-mobius-action}. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{V(I)}$ for every proper arc $I$ \dref{even-algebra} \dref{proper-circle-arc}. Let $(e_k)$ be a Hilbert basis of $h$. Suppose that for any proper arcs $I$, $J$ with $J$ compactly inside $I$ \dref{compactly-inside} there is a real-linear isometry $R$ of $h$ onto $h\oplus h$ with $Rx=(x,0)$ for $x\in V(\NetArcCompl{I})$ \dref{complementary-circle-arc}, $Rx=(0,x)$ for $x\in V(J)$, and $\sum_k\norm{Re_k+\ii R(\ii e_k)}^2<\infty$. Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures. Then there is a normal conditional expectation $E$ \dref{normal-expectation} of the dual algebra of $I_1,I_2$ \dref{two-arc-dual} onto the algebra of $I_1,I_2$ \dref{two-arc-algebra} with $\frac14x\le E(x)$ for every $x\ge0$ in the dual algebra.'''
+lean = "CftAnyons.IsFermionicLocalisation.exists_isNormalExpectation_twoArcDual"

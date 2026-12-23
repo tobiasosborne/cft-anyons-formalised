@@ -1,0 +1,210 @@
+id = "majorana-ring-heat"
+title = "The heats of the critical Ising rings converge to the heat of two Majorana branches"
+kind = "theorem"
+strand = "fermion"
+status = "open"
+rows = ["F5"]
+source_files = ["research/ising-limit.md", "research/reviews/ising-limit.md"]
+source_commit = "d0661a7"
+lean_module = "CftAnyons.Results.Nets.MajoranaRingHeat"
+prover = ""
+reviewer = ""
+notes = '''F5.5 item 2, the ring half, with item 3 for the evolution of the limit. The source compares the ring with the label space; here both are Fock representations and the comparison is V_r, the even part of the second quantisation of w_r. V_r is not onto and its range grows to everything. No wavelet and no map between rings is used.
+Proof idea: order the modes of the two branches lexicographically, in the ring and in the limit; then w_r keeps the order and V_r maps the words of occupied modes to words (fock-isometry.basis). In this basis all operators are diagonal: the difference has the entries exp(-tE_r(S)) - exp(-tE(S)) for S in the ring and -exp(-tE(S)) outside, both at most 2 exp(-(2t/π)E(S)) by majorana-ring-energy.bounds,
+which is summable (majorana-heat.sum for two branches), and dominated convergence gives the trace norm. The constant for the traces is the same sum. The stage r = 0 is the ring without sites with the heat 1.
+Checked with numbers: the trace at t = 1 is 2.5711, 2.5232, 2.5205 for n = 64, 256, 1024 and 2.52036 in the limit; the bound is 6.456.'''
+
+[[input]]
+kind = "module"
+name = "basis"
+ref = "fock-isometry.basis"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {ι : Type*} [LinearOrder ι]
+    (e : HilbertBasis ι ℂ h) :
+    ∃ b : HilbertBasis (Finset ι) ℂ F,
+      (∀ S, b S = ((S.sort (· ≤ ·)).map fun i ↦ fieldCreation c (e i)).prod Ω) ∧
+      (∀ S i, fieldCreation c (e i) (fieldAnnihilation c (e i) (b S)) = if i ∈ S then b S else 0) ∧
+      ∀ {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
+          (Even S.card → b S ∈ Set.range j) ∧
+          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)'''
+
+[[input]]
+kind = "module"
+name = "even"
+ref = "fock-isometry.even"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} {H H₂ : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {j : H →ₗᵢ[ℂ] F} {j₂ : H₂ →ₗᵢ[ℂ] F₂} (hj : IsEvenPart c Ω j) (hj₂ : IsEvenPart c₂ Ω₂ j₂)
+    (u : h →ₗᵢ[ℂ] h₂) {U : F →ₗᵢ[ℂ] F₂} (hU : U Ω = Ω₂) (hUc : ∀ f x, U (c f x) = c₂ (u f) (U x)) :
+    ∃! V : H →ₗᵢ[ℂ] H₂, ∀ x, j₂ (V x) = U (j x)'''
+
+[[input]]
+kind = "module"
+name = "hamiltonian"
+ref = "majorana-ring-energy.hamiltonian"
+type = '''{F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {r : ℕ} {c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hr : 0 < r) (hc : IsFockRep c Ω) :
+    majoranaRingHamiltonian (4 * r) (fun x ↦ c (majoranaSite r x)) = (majoranaRingGroundEnergy (4 * r) : ℂ) • 1 +
+      ∑ p : Fin 2 × Fin r, (2 * Real.sin (2 * Real.pi * (p.2 + 1 / 2) / (4 * r)) : ℂ) •
+        (fieldCreation c (EuclideanSpace.single p 1) *
+          fieldAnnihilation c (EuclideanSpace.single p 1))'''
+
+[[input]]
+kind = "module"
+name = "bounds"
+ref = "majorana-ring-energy.bounds"
+type = '''{r m : ℕ} (hm : m < r) :
+    2 / Real.pi * (m + 1 / 2) ≤
+        r / Real.pi * (2 * Real.sin (2 * Real.pi * (m + 1 / 2) / (4 * r))) ∧
+      r / Real.pi * (2 * Real.sin (2 * Real.pi * (m + 1 / 2) / (4 * r))) ≤ m + 1 / 2 ∧
+      (m + 1 / 2 : ℝ) - r / Real.pi * (2 * Real.sin (2 * Real.pi * (m + 1 / 2) / (4 * r))) ≤
+        Real.pi ^ 2 * (m + 1 / 2) ^ 3 / (24 * r ^ 2)'''
+
+[[input]]
+kind = "module"
+name = "sum"
+ref = "majorana-heat.sum"
+type = '''{t : ℝ} (ht : 0 < t) :
+    Summable fun S : Finset ℕ ↦ Real.exp (-(t * ∑ n ∈ S, ((n : ℝ) + 1 / 2)))'''
+
+[[input]]
+kind = "module"
+name = "diagonal"
+ref = "majorana-heat.diagonal"
+type = '''{ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (b : HilbertBasis ι ℂ H) (o : ι) (E : ι → ℝ) (hE : ∀ i, 0 ≤ E i)
+    (ho : ∀ i, E i = 0 ↔ i = o) (hs : ∀ t : ℝ, 0 < t → Summable fun i ↦ Real.exp (-(t * E i)))
+    (R : ℝ → unitary (H →L[ℂ] H))
+    (hR : ∀ t i, (R t : H →L[ℂ] H) (b i) = Complex.exp (t * E i * Complex.I) • b i) :
+    ∃ X : H →L[ℂ] H, (∀ i, X (b i) = (Real.exp (-E i) : ℂ) • b i) ∧
+      NetDynamics (b o) (fun x ↦ R (2 * Real.pi * x)) X ∧
+      ∀ t, (R t : H →L[ℂ] H) = stripUnitary X t'''
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "fock-representation-rules.unitary"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ Γ : unitary (h →L[ℂ] h) →* unitary (F →L[ℂ] F),
+      (∀ u, (Γ u : F →L[ℂ] F) Ω = Ω ∧
+        ∀ f, (Γ u : F →L[ℂ] F) * c f = c ((u : h →L[ℂ] h) f) * (Γ u : F →L[ℂ] F)) ∧
+      ∀ {X : Type*} [TopologicalSpace X] (u : X → unitary (h →L[ℂ] h)),
+        (∀ f, Continuous fun x ↦ (u x : h →L[ℂ] h) f) →
+        ∀ ξ, Continuous fun x ↦ (Γ (u x) : F →L[ℂ] F) ξ'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_basis"
+ref = "fock-representation-rules.basis"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {ι : Type*} (e : HilbertBasis ι ℂ h) :
+    ∃ b : HilbertBasis (Finset ι) ℂ F, b ∅ = Ω ∧
+      (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
+          (Even S.card → b S ∈ Set.range j) ∧
+          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)) ∧
+      ∀ (u : h →ₗ[ℂ] h) (z : ι → ℂ) (U : F →L[ℂ] F), (∀ i, u (e i) = z i • e i) → U Ω = Ω →
+        (∀ f, U * c f = c (u f) * U) → ∀ S, U (b S) = (∏ i ∈ S, z i) • b S'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-one-particle"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-basis"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-modes"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-site"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-ground-energy"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-embedding"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-generator"
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "heat"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} 
+    {F' K : ℕ → Type*} [∀ r, NormedAddCommGroup (F' r)] [∀ r, InnerProductSpace ℂ (F' r)]
+    [∀ r, CompleteSpace (F' r)] [∀ r, NormedAddCommGroup (K r)] [∀ r, InnerProductSpace ℂ (K r)]
+    [∀ r, FiniteDimensional ℂ (K r)] [∀ r, CompleteSpace (K r)]
+    {c' : ∀ r, MajoranaRingModes r →ₗ[ℝ] (F' r →L[ℂ] F' r)} {Ω' : ∀ r, F' r} {j' : ∀ r, K r →ₗᵢ[ℂ] F' r} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
+    ∃ X : H →L[ℂ] H, 0 ≤ X ∧ X ≤ 1 ∧ Function.Injective X ∧
+      (∀ t : ℝ, 0 < t → extendedTraceNorm (X ^ t) ≠ ⊤) ∧
+      (∀ ξ, X ξ = ξ ↔ ∃ z : ℂ, j ξ = z • Ω) ∧
+      (∀ s : ℝ, ∃ (u : unitary (TwoBranchL2 →L[ℂ] TwoBranchL2)) (V : unitary (F →L[ℂ] F)),
+        (∀ p, (u : TwoBranchL2 →L[ℂ] TwoBranchL2) (twoBranchBasisVector p) =
+          Complex.exp (s * (p.2 + 1 / 2) * Complex.I) • twoBranchBasisVector p) ∧
+        (V : F →L[ℂ] F) Ω = Ω ∧ (∀ f, (V : F →L[ℂ] F) * c f = c ((u : _ →L[ℂ] _) f) * V) ∧
+        ∀ ξ, j (stripUnitary X s ξ) = (V : F →L[ℂ] F) (j ξ)) ∧
+      ∀ (hc' : ∀ r, IsFockRep (c' r) (Ω' r)) (hj' : ∀ r, IsEvenPart (c' r) (Ω' r) (j' r))
+        (U : ∀ r, F' r →ₗᵢ[ℂ] F) (hU : ∀ r, U r (Ω' r) = Ω)
+        (hUc : ∀ r f x, U r (c' r f x) = c (majoranaRingEmbedding r f) (U r x))
+        (V : ∀ r, K r →ₗᵢ[ℂ] H) (hV : ∀ r x, j (V r x) = U r (j' r x)) (t : ℝ), 0 < t →
+        (∃ C : NNReal, ∀ r, extendedTraceNorm
+          (NormedSpace.exp ((-t : ℂ) • majoranaRingGenerator r (c' r) (j' r))) ≤ C) ∧
+        ∃ P : HeatLimit atTop K H H,
+          (∀ r, P.heat r = NormedSpace.exp ((-t : ℂ) • majoranaRingGenerator r (c' r) (j' r))) ∧
+          P.limitHeat = X ^ t ∧ P.emb = V ∧ P.limitEmb = LinearIsometry.id'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\TwoBr$ on $F$ with an even part $j\colon H\to F$ \dref{fock-representation} \dref{fock-even-part} \dref{two-branch-one-particle}. There is an injective $X\in\BH{H}$ with $0\le X\le\one$ \dref{loewner-order} and $\xtnorm{X^t}<\infty$ for $t>0$ \dref{extended-trace-norm} such that: (i) $X\xi=\xi$ if and only if $j\xi$ is a multiple of $\Omega$; (ii) for every $s\in\RR$ there are unitaries $u$ on $\TwoBr$ and $W$ on $F$ with $u\TwoBrVec{\beta}{m}=\ee^{\ii s(m+\frac12)}\TwoBrVec{\beta}{m}$ \dref{two-branch-basis}, $W\Omega=\Omega$, $Wc(f)=c(uf)W$ for all $f$ and $j\Ug{X}{s}=Wj$ \dref{strip-unitary}; (iii) for every $r\in\NN$ let $(c_r,\Omega_r)$ be a Fock representation of $\RingMod{r}$ on $F_r$ \dref{majorana-ring-modes} with an even part $j_r\colon K_r\to F_r$, $K_r$ finite dimensional, $U_r\colon F_r\to F$ an isometry with $U_r\Omega_r=\Omega$ and $U_rc_r(f)=c(\RingEmb{r}f)U_r$ \dref{majorana-ring-embedding}, and $V_r\colon K_r\to H$ an isometry with $jV_r=U_rj_r$. Then for every $t>0$ the numbers $\xtnorm{\ee^{-t\RingGen{r}}}$ \dref{majorana-ring-generator} \dref{operator-exponential} are bounded in $r$, and the heats $\ee^{-t\RingGen{r}}$ with the isometries $V_r$ form a heat limit along $r\to\infty$ with limit heat $X^t$ on $H$ \dref{heat-limit}.'''
+lean = "CftAnyons.exists_majoranaRingHeat"

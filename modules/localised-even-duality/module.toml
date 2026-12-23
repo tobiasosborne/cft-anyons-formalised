@@ -1,5 +1,5 @@
 id = "localised-even-duality"
-title = "Haag duality, strong additivity and the dual algebra of two arcs for the even algebras of a standard localisation"
+title = "Haag duality, strong additivity and the dual algebra of two arcs for the even algebras of a fermionic standard localisation"
 kind = "theorem"
 strand = "nets"
 status = "open"
@@ -10,13 +10,13 @@ lean_module = "CftAnyons.Results.Nets.LocalisedEvenDuality"
 prover = ""
 reviewer = ""
 notes = '''Exception granted by the advisor, briefs/goals-2026-12-23.md, ruling 1, goal G4: no upstream row.
-The arguments of majorana-duality for one real fermion, for an abstract family of one-particle spaces. That module becomes the case V = majoranaSpace. The proof uses no property of ℓ²(ℕ) and none of the functions on the circle beyond the five properties of a standard localisation and a covariant u.
+The arguments of majorana-duality for one real fermion, for an abstract family of one-particle spaces. That module becomes the case V = majoranaSpace. The proof uses no property of ℓ²(ℕ) and none of the functions on the circle beyond the five properties of a fermionic standard localisation and a covariant u.
 The arc duality of V, the real orthogonal complement of V(I) is V(I') for the complementary arc I', follows from (i) and (ii) of the definition, because the complement of I and I' differ by at most two points.
 h ≠ 0 is needed only for the argument of additive: for h = 0 all algebras are the scalars. haag holds for h = 0 too. Of u only the covariance of the localised spaces is used, no continuity and no value at -1.'''
 
 [[input]]
 kind = "definition"
-ref = "standard-localisation"
+ref = "fermionic-localisation"
 
 [[input]]
 kind = "definition"
@@ -202,11 +202,11 @@ type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [Complete
     {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
-    (hV : IsStandardLocalisation V) (hc : IsFockRep c Ω)
+    (hV : IsFermionicLocalisation V) (hc : IsFockRep c Ω)
     (hj : IsEvenPart c Ω j) {A : CircleNet H}
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I)) : A.IsHaagDual'''
-statement = '''Let $h$ be a complex Hilbert space, $V$ a standard localisation of $h$ on the circle \dref{standard-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{V(I)}$ for every proper arc $I$ \dref{even-algebra} \dref{proper-circle-arc}. Then $A$ is Haag dual \dref{circle-net-haag-dual}.'''
-lean = "CftAnyons.IsStandardLocalisation.isHaagDual"
+statement = '''Let $h$ be a complex Hilbert space, $V$ a fermionic standard localisation of $h$ on the circle \dref{fermionic-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{V(I)}$ for every proper arc $I$ \dref{even-algebra} \dref{proper-circle-arc}. Then $A$ is Haag dual \dref{circle-net-haag-dual}.'''
+lean = "CftAnyons.IsFermionicLocalisation.isHaagDual"
 
 [[output]]
 name = "two_arcs"
@@ -216,7 +216,7 @@ type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [Complete
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
     [Nontrivial h]
-    (hV : IsStandardLocalisation V)
+    (hV : IsFermionicLocalisation V)
     (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
     (hu : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : h),
       (u g : h →L[ℂ] h) x ∈
@@ -230,8 +230,8 @@ type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [Complete
       Disjoint (closure (I₃ : Set (OnePoint ℝ))) (closure (I₄ : Set (OnePoint ℝ))) ∧
       ∀ x, x ∈ A.twoArcDual I₁ I₂ ↔
         (∀ a ∈ A.algebras I₃, Commute a x) ∧ ∀ a ∈ A.algebras I₄, Commute a x'''
-statement = '''Let $h$ be a complex Hilbert space, $V$ a standard localisation of $h$ on the circle \dref{standard-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Suppose that $h\ne\{0\}$. Let $u$ be a homomorphism of $SL(2,\RR)$ into the unitary group of $h$ \dref{unitary} such that $u(g)x\in V(gS)$ if and only if $x\in V(S)$, for every $g\in SL(2,\RR)$, every set $S$ of points of the circle and every $x\in h$, where $g$ acts through its class in $\NetMobius$ \dref{net-mobius-group} \dref{net-mobius-action}. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{V(I)}$ for every proper arc $I$ \dref{even-algebra} \dref{proper-circle-arc}. Let $I_1$ and $I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures. Then the complement of the closure of $I_1\cup I_2$ is the union of two proper arcs $I_3$ and $I_4$ with disjoint closures, $I_3$ is bounded, and a bounded operator lies in the dual algebra $\TwoArcDual{A}{I_1}{I_2}$ \dref{two-arc-dual} if and only if it commutes with all elements of $A(I_3)$ and of $A(I_4)$.'''
-lean = "CftAnyons.IsStandardLocalisation.exists_gaps_twoArcDual"
+statement = '''Let $h$ be a complex Hilbert space, $V$ a fermionic standard localisation of $h$ on the circle \dref{fermionic-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Suppose that $h\ne\{0\}$. Let $u$ be a homomorphism of $SL(2,\RR)$ into the unitary group of $h$ \dref{unitary} such that $u(g)x\in V(gS)$ if and only if $x\in V(S)$, for every $g\in SL(2,\RR)$, every set $S$ of points of the circle and every $x\in h$, where $g$ acts through its class in $\NetMobius$ \dref{net-mobius-group} \dref{net-mobius-action}. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{V(I)}$ for every proper arc $I$ \dref{even-algebra} \dref{proper-circle-arc}. Let $I_1$ and $I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures. Then the complement of the closure of $I_1\cup I_2$ is the union of two proper arcs $I_3$ and $I_4$ with disjoint closures, $I_3$ is bounded, and a bounded operator lies in the dual algebra $\TwoArcDual{A}{I_1}{I_2}$ \dref{two-arc-dual} if and only if it commutes with all elements of $A(I_3)$ and of $A(I_4)$.'''
+lean = "CftAnyons.IsFermionicLocalisation.exists_gaps_twoArcDual"
 
 [[output]]
 name = "additive"
@@ -240,12 +240,12 @@ type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [Complete
     {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
-    [Nontrivial h] (hV : IsStandardLocalisation V)
+    [Nontrivial h] (hV : IsFermionicLocalisation V)
     (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
     (hu : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : h),
       (u g : h →L[ℂ] h) x ∈
         V ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔ x ∈ V S)
     (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : CircleNet H}
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I)) : A.IsStronglyAdditive'''
-statement = '''Let $h$ be a complex Hilbert space, $V$ a standard localisation of $h$ on the circle \dref{standard-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Suppose that $h\ne\{0\}$. Let $u$ be a homomorphism of $SL(2,\RR)$ into the unitary group of $h$ \dref{unitary} such that $u(g)x\in V(gS)$ if and only if $x\in V(S)$, for every $g\in SL(2,\RR)$, every set $S$ of points of the circle and every $x\in h$, where $g$ acts through its class in $\NetMobius$ \dref{net-mobius-group} \dref{net-mobius-action}. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{V(I)}$ for every proper arc $I$ \dref{even-algebra} \dref{proper-circle-arc}. Then $A$ is strongly additive \dref{circle-net-strongly-additive}.'''
-lean = "CftAnyons.IsStandardLocalisation.isStronglyAdditive"
+statement = '''Let $h$ be a complex Hilbert space, $V$ a fermionic standard localisation of $h$ on the circle \dref{fermionic-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Suppose that $h\ne\{0\}$. Let $u$ be a homomorphism of $SL(2,\RR)$ into the unitary group of $h$ \dref{unitary} such that $u(g)x\in V(gS)$ if and only if $x\in V(S)$, for every $g\in SL(2,\RR)$, every set $S$ of points of the circle and every $x\in h$, where $g$ acts through its class in $\NetMobius$ \dref{net-mobius-group} \dref{net-mobius-action}. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{V(I)}$ for every proper arc $I$ \dref{even-algebra} \dref{proper-circle-arc}. Then $A$ is strongly additive \dref{circle-net-strongly-additive}.'''
+lean = "CftAnyons.IsFermionicLocalisation.isStronglyAdditive"
