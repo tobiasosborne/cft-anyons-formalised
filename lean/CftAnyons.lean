@@ -746,6 +746,7 @@ import CftAnyons.Results.Limits.ProtectedBand.Commutator
 import CftAnyons.Results.Limits.ProtectedBand.Returns
 import CftAnyons.Results.Limits.ProtectedBand.Words
 import CftAnyons.Results.Limits.RangeCentralCharge
+import CftAnyons.Results.Limits.RecoverableCommutant
 import CftAnyons.Results.Limits.ReducingProducts
 import CftAnyons.Results.Limits.RepresentedAgreement
 import CftAnyons.Results.Limits.ScalingLimitProducts
