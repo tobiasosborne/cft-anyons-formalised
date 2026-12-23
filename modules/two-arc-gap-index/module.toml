@@ -1,0 +1,110 @@
+id = "two-arc-gap-index"
+title = "Two arcs have finite index in the commutant of the two gaps"
+kind = "proposition"
+strand = "nets"
+status = "draft"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.TwoArcGapIndex"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G18, strong additivity from finite two-interval index, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-strong-additivity-plan.md, section 2, Setting.
+The dual algebra in our definition of finite index is that of the line, the commutant of the bounded arcs in the gaps. The commutant of the full gaps is smaller, and the expectation is restricted to it. This is the index of Longo and Xu, arXiv:math/0309366v3, p. 2. Neither split nor Haag duality nor strong additivity is used. The arcs I₁, I₂ need not be bounded.'''
+
+[[input]]
+kind = "module"
+name = "pair"
+ref = "index-from-one-pair.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H}
+    {U : circleDiffeoGroup → unitary (H →L[ℂ] H)} (hU : LocalImplementers A circleDiffeoGroup U)
+    {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (hd : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    (h : HasFiniteIndex (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂)) :
+    A.HasFiniteTwoIntervalIndex'''
+
+[[input]]
+kind = "module"
+name = "conj"
+ref = "index-from-one-pair.conj"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M N' M' : VonNeumannAlgebra H} (h : HasFiniteIndex N M)
+    (u : unitary (H →L[ℂ] H))
+    (hN : (fun a : H →L[ℂ] H ↦ (u : H →L[ℂ] H) * a * star (u : H →L[ℂ] H)) '' N = N')
+    (hM : (fun a : H →L[ℂ] H ↦ (u : H →L[ℂ] H) * a * star (u : H →L[ℂ] H)) '' M = M') :
+    HasFiniteIndex N' M''''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "diffeomorphism-covariant-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-one-pair-finite-index"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-finite-two-interval-index"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-dual"
+
+[[input]]
+kind = "definition"
+ref = "finite-index"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-arc-action"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H}
+    (hA : A.IsDiffeomorphismCovariant) (hi : A.toCircleNet.HasFiniteIndexPair)
+    {I₁ I₂ K₁ K₂ : ProperArc}
+    (hd : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    (hK : (K₁ ∪ K₂ : Set (OnePoint ℝ)) =
+      (closure (I₁ : Set (OnePoint ℝ)) ∪ closure (I₂ : Set (OnePoint ℝ)))ᶜ) :
+    HasFiniteIndex (A.toCircleNet.twoArcAlgebra I₁ I₂)
+      (A.toCircleNet.twoArcAlgebra K₁ K₂).commutant'''
+statement = '''Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} that is diffeomorphism covariant \dref{diffeomorphism-covariant-net} and whose net on the circle has finite index for one pair of arcs \dref{circle-net-one-pair-finite-index}. Let $I_1,I_2$ be proper arcs \dref{proper-circle-arc} with disjoint closures, and $K_1,K_2$ proper arcs whose union is the complement of the union of these closures. Then the algebra $\TwoArcAlg{A}{I_1}{I_2}$ \dref{two-arc-algebra} has finite index \dref{finite-index} in the commutant \dref{commutant} of $\TwoArcAlg{A}{K_1}{K_2}$.'''
+lean = "CftAnyons.LocalMobiusNet.IsDiffeomorphismCovariant.hasFiniteIndex_gaps"
