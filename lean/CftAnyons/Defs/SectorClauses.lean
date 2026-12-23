@@ -92,7 +92,8 @@ faithful local representations, it is false for all compressions of the interval
 s` are covariant with rotations `U s` and heats `X s`, that the punctures have the prescribed
 spins (`IsTwistMatching`), and `0 < ℓ < 1`.
 
-**Consequences of these clauses, not stated here**: real time and rotation on the rings
+**Consequences of these clauses on paper, not proved in the library**: the rings grow and the range
+of the terms divided by the size of the ring tends to zero; real time and rotation on the rings
 themselves, finite products of evolved and rotated reducing observables with their adjoints,
 uniformly for bounded times, and for the vacuum, whose heat has a simple largest eigenvalue, the
 convergence of the ground ray with a gap.
