@@ -263,6 +263,7 @@ import CftAnyons.Defs.WindowPlacement
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
 import CftAnyons.Defs.WordSum
+import CftAnyons.ForMathlib.AddCircleAeLift
 import CftAnyons.ForMathlib.AddCircleGridProduct
 import CftAnyons.ForMathlib.AddCircleIntervalAe
 import CftAnyons.ForMathlib.AddCircleInvariantAverage
@@ -317,6 +318,7 @@ import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.CountableIsometries
 import CftAnyons.ForMathlib.DensePointwiseLimit
 import CftAnyons.ForMathlib.RealOrthonormalDenseSpan
+import CftAnyons.ForMathlib.RieszProjection
 import CftAnyons.ForMathlib.RotationIsometry
 import CftAnyons.ForMathlib.StrongConvergenceSpan
 import CftAnyons.ForMathlib.DiagonalBasis
@@ -432,6 +434,7 @@ import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
 import CftAnyons.ForMathlib.NormedRingCommutator
 import CftAnyons.ForMathlib.NumberFieldRoots
 import CftAnyons.ForMathlib.OneParameterWeights
+import CftAnyons.ForMathlib.OneSubCpowSeries
 import CftAnyons.ForMathlib.OperatorAmplification
 import CftAnyons.ForMathlib.OperatorExpansion
 import CftAnyons.ForMathlib.OperatorExponential
@@ -462,6 +465,8 @@ import CftAnyons.ForMathlib.PoissonExtension
 import CftAnyons.ForMathlib.PositiveContractionPowers
 import CftAnyons.ForMathlib.PositiveRealSubspace
 import CftAnyons.ForMathlib.PowMulExpNegSq
+import CftAnyons.ForMathlib.PowerSeriesAbsNorm
+import CftAnyons.ForMathlib.PowerSeriesInvSqrt
 import CftAnyons.ForMathlib.PowerSeriesNormProd
 import CftAnyons.ForMathlib.ProdL2Operators
 import CftAnyons.ForMathlib.ProjectionCoefficients
@@ -780,6 +785,9 @@ import CftAnyons.Results.Limits.BareRotationLimit
 import CftAnyons.Results.Limits.AveragedProbes
 import CftAnyons.Results.Limits.BellPairs
 import CftAnyons.Results.Limits.BinomialFilter
+import CftAnyons.Results.Limits.BottomBand
+import CftAnyons.Results.Limits.BottomBand.Coefficients
+import CftAnyons.Results.Limits.BottomBand.Resolvent
 import CftAnyons.Results.Limits.BoundedRankProjections
 import CftAnyons.Results.Limits.BoundedRankProjections.ColumnBound
 import CftAnyons.Results.Limits.BoundedRankProjections.Diffuse
@@ -1071,6 +1079,12 @@ import CftAnyons.Results.Nets.PositiveTranslations
 import CftAnyons.Results.Nets.ProductCorrelations
 import CftAnyons.Results.Nets.RamondIrreducible
 import CftAnyons.Results.Nets.RamondOneParticle
+import CftAnyons.Results.Nets.RamondVacuumOrbit
+import CftAnyons.Results.Nets.RamondVacuumOrbit.CircleAction
+import CftAnyons.Results.Nets.RamondVacuumOrbit.CircleField
+import CftAnyons.Results.Nets.RamondVacuumOrbit.Descendants
+import CftAnyons.Results.Nets.RamondVacuumOrbit.Modes
+import CftAnyons.Results.Nets.RamondVacuumOrbit.OrbitSeries
 import CftAnyons.Results.Nets.ReehSchlieder
 import CftAnyons.Results.Nets.RigidityFromChargeCancellation
 import CftAnyons.Results.Nets.RigidityFromFiniteIndex
